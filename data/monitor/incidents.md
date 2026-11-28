@@ -20,3 +20,8 @@ Needs owner: top up Anthropic API credit (console billing) so the backup key wor
 - Change: no code changes. Re-dispatched produce.yml at 06:02 UTC, after the subscription limit reset.
 - Verification: new run started. Check that it passes stage A.
 - Needs owner: top up the Anthropic API credit (console.anthropic.com > Billing). Without it, production only has the subscription 5-hour limit and will keep failing whenever that is hit.
+
+## 2026-11-28 22:00 UTC — produce failing: Google TTS 403 (061-tsavo-lions-bridge)
+- Cause: runs 46168210448 and 46193901391 both failed in Stage B (`render --final`) at `studio/tts.py` with `HTTP 403 PERMISSION_DENIED "Permission denied on the service." ACCESS_DENIED` from texttospeech.googleapis.com. The GOOGLE_TTS_API_KEY secret is being rejected (API disabled, billing off, or key restriction/rotation). Not a code bug; Claude stages were fine. Earlier runs today succeeded.
+- Change: none. I did not add silent/fallback narration (would ship a voiceless video and weaken quality). Queue is covered through Wed 2 Dec (060 scheduled), so there is ~4 days of runway; 061 is waiting at `packaged`.
+- Needs owner: in Google Cloud Console check (1) "Cloud Text-to-Speech API" is enabled, (2) the project's billing account is active, (3) the key's API restrictions include Cloud Text-to-Speech API and have no IP/referrer restriction (GitHub runners use changing IPs). If the key was deleted, create a new one and update the GOOGLE_TTS_API_KEY repo secret. Then run `gh workflow run produce.yml`.
