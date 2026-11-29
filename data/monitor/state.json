@@ -38,11 +38,12 @@
   },
   "produce_failing": {
    "first_seen": "2026-11-29T18:01:32+00:00",
-   "agent_attempts": 0,
+   "agent_attempts": 1,
    "last_seen": "2026-11-29T18:01:32+00:00",
    "summary": "Last 6 production runs failed",
    "owner": "agent",
-   "severity": "high"
+   "severity": "high",
+   "agent_at": "2026-11-29T18:01:39+00:00"
   },
   "schedule_gap": {
    "first_seen": "2026-11-29T05:01:38+00:00",
