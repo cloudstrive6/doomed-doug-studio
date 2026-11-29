@@ -1,5 +1,5 @@
 {
- "at": "2026-11-29T05:01:38+00:00",
+ "at": "2026-11-29T06:01:34+00:00",
  "issues": [
   {
    "key": "schedule_gap",
@@ -10,6 +10,23 @@
    "route": "production run",
    "fixed": false,
    "extra": {}
+  },
+  {
+   "key": "produce_failing",
+   "severity": "high",
+   "owner": "agent",
+   "summary": "Last 4 production runs failed",
+   "detail": "2026-11-29T05:01:04Z failure https://github.com/cloudstrive6/doomed-doug-studio/actions/runs/46227282000\n2026-11-28T22:43:28Z failure https://github.com/cloudstrive6/doomed-doug-studio/actions/runs/46198074582\n2026-11-28T21:53:53Z failure https://github.com/cloudstrive6/doomed-doug-studio/actions/runs/46193901391\n2026-11-28T17:01:07Z failure https://github.com/cloudstrive6/doomed-doug-studio/actions/runs/46168210448",
+   "route": "diagnose the run logs, route to the agent that owns the failing stage",
+   "fixed": false,
+   "extra": {
+    "run_ids": [
+     46227282000,
+     46198074582,
+     46193901391,
+     46168210448
+    ]
+   }
   },
   {
    "key": "related_pending",
@@ -42,8 +59,5 @@
    "extra": {}
   }
  ],
- "resolved_since_last": [
-  "queue_low",
-  "produce_failing"
- ]
+ "resolved_since_last": []
 }
