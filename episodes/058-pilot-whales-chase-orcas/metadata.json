@@ -196,5 +196,11 @@
   "url": "https://youtu.be/J68EwT91q-Y",
   "uploaded_at": "2026-11-26T00:49:21+00:00",
   "end_slate_s": 15.0,
-  "upload_warnings": []
+  "upload_warnings": [],
+  "social": {
+    "facebook_video": {
+      "id": "1014827277714918",
+      "url": "https://www.facebook.com/2150858988559570/videos/1014827277714918"
+    }
+  }
 }
