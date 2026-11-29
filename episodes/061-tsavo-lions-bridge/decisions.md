@@ -63,3 +63,18 @@ Non-blocking nit: the rim lines between the forelegs form a small "4" or triangl
 If it PASSes, all three are approved for the A/B/C test with no further CD round. If it FAILs on anything beyond the nits above, send it back to me.
 
 2026-11-28: Showrunner: script 3 rounds (2 screens + CD), assets 2 art rounds, keyframes 4 rounds (art+visual), thumbnails 3 rounds (B/C reworked). RISK: Google TTS returned 403 PERMISSION_DENIED during narrate, so real timing and the pacing pass (24 static shots >5s on estimated timing, worst s064/s025/s144/s098) are NOT done. Rifles rest in soldiers' laps only (CD-approved).
+
+## 2026-11-29: final package approval (creative director)
+Reviewed the title, `build/thumbnail.png` (plus the B/C variants already approved 2026-11-28), the metadata.json description and tags, `build/chapters.txt`, the first ~60 s of script.md and samples f_001-f_003. I also read the visual screener verdict (main PASS, shorts PASS) and qc.json (`problems: []`, 653.7 s, real voice, 2,060 words at 189 wpm overall). `validate metadata` and `validate packaging` both return OK.
+
+**Title: kept** "Why the Tsavo Lions Kept Killing Rail Workers for 9 Months" (T9, 58 chars). It is honest: the episode runs from March to December 1898, and the teeth, hair and "not starving" material answers the "why". I considered swapping to the alt "How Two Lions Killed Enough Men to Stop a Railway in 1898". It is a good hook and the video delivers it (the 1 December walkout, with workers stopping a train). But it is not clearly stronger, and it is already the paired B title in the A/B/C test. Swapping would break the D4 title/thumbnail pairing, so I left it.
+
+**Thumbnail A "NO MANES": approved.** It has one focal point (Doug in the lit tent between two lean, maneless heads with lit eyes). The text is big, it reads at feed size, and there is no blood, rifle or victim. The twist text adds to the title without repeating it. It matches the cold open.
+
+**Description and chapters: approved.** The facts are accurate and attributed (Patterson's 135 is framed as his claim). There are six real sources with links, plus the disclaimer and AI-use lines. `{{CHAPTERS}}` gets filled by `youtube.py` at upload. The chapters start at 0:00, there are 10 of them, and they are all at least 10 s long.
+
+**First 60 s: approved.** No hook section. Item 1 ("two lions stopped a Kenyan railway", then the "Man-Eaters of Tsavo" card) is named within about 30 words. The payoff promise ("Doug is up a tree with the second lion") comes in the first 15 s. The twist (the 2009 hair and bone chemistry gives ~35 eaten vs. Patterson's 135) lands at about 40-45 s. The real victims are handled soberly, and the samples are clean and on-model. I would click this and keep watching.
+
+Non-blocking carry-overs, to fix only on a re-render: short03 s162 zoom clips the HUD. Faint bear-ish ear domes on B and on the s091 sitting lion (illustrator, next use). The DAYS WITHOUT AN INCIDENT board shows 0 before Doug arrives; that is fine.
+
+FINAL: APPROVED

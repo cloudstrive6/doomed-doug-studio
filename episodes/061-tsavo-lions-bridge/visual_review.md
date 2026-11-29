@@ -305,3 +305,52 @@ VERDICT: PASS (C PASS; A and B unchanged PASS; engine change has no side effects
   holds just sheet_01. Re-run a full `keyframes 061-tsavo-lions-bridge` if anyone needs the full contact sheets again.
 
 Next: the post-render round (samples, qc.json, the s001 frame at 0 s, Shorts).
+
+## Round 7: post-render (final.mp4, samples, thumbnails A/B/C, Shorts) (2026-11-29)
+Inputs: `build/final.mp4` (653.7 s), 22 samples, `build/qc.json` (problems: none), extra frames at 0/0.5/2/645/652 s,
+`thumbnail{,_b,_c}.png` and `_small` (all re-rendered 23:10), `metadata.json` packaging (top 3 candidates), and the 3 Shorts
+(previews plus 7-12 frames each, including the last 6 s).
+
+### Main video: PASS
+- Cold open (0-2 s) is the thumbnail A image (NO MANES, two maneless heads at the tent flap, Doug in bed). Click-to-video
+  continuity holds.
+- Samples f_001-f_022: there are no black, blank or glitched frames. Chapter label and DOUG DEATHS / DAYS WITHOUT AN INCIDENT HUD
+  are present and legible on every content shot. The counter climbs correctly from 430 to 435 (red at the final death, f_021). Compositions
+  vary (map, line-up, camp, night tent, thorn boma, skull, bridge, trap interior, platform, tree, end screen), with no run of
+  near-identical frames.
+- Doug is on-model in every sample (red cap, white head) and readable on both the night navy and the day cream backgrounds.
+- Policy: no blood or gore. The deaths are cartoon (ghost Doug f_021; Doug flat with THUD in the Shorts). Rifles appear only resting in the soldiers' laps inside
+  the trap (s127 at 481 s: muzzles away from the lion, per the CD rule). Nothing reads as a kids' show.
+- The end screen (645-653 s) is clean: DOUG'S NEXT DEATH, a video slot, a subscribe circle, and the arrow. There is no "???" teaser card.
+- Non-blocking nits: f_012 (s089 NOT A LAST RESORT) puts a pure-black lion silhouette on near-black #13181a, so it reads only by the thin
+  edge. That works as a mood beat, but a #2a2f30 background would lift it. f_019 (27 DEC): Doug's feet sit within about 5 px of the bottom edge.
+
+### Thumbnails: A PASS, B PASS, C PASS (this covers the pending B/C screener pass in decisions.md)
+- **A "NO MANES"** (title "Why the Tsavo Lions Kept Killing Rail Workers for 9 Months"): has one focal point (Doug between two heads). It is legible at
+  168 px and matches the cold open.
+- **B "LAST ONE HERE"** ("How Two Lions Killed Enough Men to Stop a Railway in 1898"): the text reads at 168 px. Both pairs of yellow almond eyes
+  read as eyes in the grass, and the eye pair at x 600-700 sits clear of the wagon. Doug is large and on-model with the shovel. The
+  departing train with the heads in the wagon tells "everyone left", so it is not misleading. CD nit still open, not blocking: the faint
+  head domes with round ears lean bear or teddy at full size.
+- **C "UP A TREE"** ("How Doug Would Die Guarding the Tsavo Railway Camp in 1898"): unchanged since Round 6 PASS. It has one story (the lion
+  looking up at Doug, who is backlit by the moon). The tail tuft and slit eye carry "lion" at 168 px. There is no "4l" glyph, no rifle and no blood.
+- All three are honest to their titles and contain no rifles. The A/B/C test can go ahead with no further screener round.
+
+### Shorts: PASS
+- **short01** (s115-s128, 51.6 s, "Over 20 Shots at a Trapped Tsavo Lion, and It Walked Out"): the title (red, 3 lines) and the subtitles
+  are legible. The trap is fully in frame. It pays off the title ("out through the gap", with the lion leaving past the door at about 40 s). At 45-50 s the lion
+  sits half-cropped at the left edge, but it is cropped the same way in the main video (s127 peek), so that is intentional. The opening frame shows no visible rifles at
+  Short-cover scale. The end card reads FULL VIDEO: TAP BELOW, and the red arrow points straight down.
+- **short02** (s085-s092 with hook from s089, 35.7 s, "...Weren't Starving, Their Teeth Say"): it pays off the title (CRUNCH / NO BONES /
+  ZOO soft meat). The subtitles are legible and the end card arrow points down. Note: the preview PNG subtitle "...added to an alr" is truncated
+  by `shorts.py` (`mid[4][:40]`). That is a preview-only artifact and is not in the mp4.
+- **short03** (s150-s163, 49.4 s, "The Second Tsavo Lion Kept Charging After Being Shot"): it pays off the title (CAME BACK / KEPT CHARGING /
+  5 YARDS). It ends on a cartoon death (THUD, counter turns red to 435) and then the end card, with the arrow pointing down.
+- Non-blocking (director): **s162** ("It waits.") uses `camera: zoom_in` (x 710, zoom 1.08), so `shot_window` keeps the full 1920
+  width and in short03 (about 42-44 s) the HUD is clipped to "DOUG DEATHS: 43", and the lion is not in frame while the line says "It waits."
+  The main video is fine. If short03 is ever re-rendered, set s162 `camera` to static (or add the lion's lit eyes at the base of the
+  tree) so the Short window content-fits.
+- Nit (illustrator, next use): the sitting lion in s091/s092 (FREE CHECK-UP) has a round ear and dome that read slightly bear or dog in the portrait crop.
+
+VERDICT (main): PASS
+VERDICT (shorts): PASS
