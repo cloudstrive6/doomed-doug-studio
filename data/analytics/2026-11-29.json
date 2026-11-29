@@ -4,7 +4,7 @@
   "viewCount": "74891",
   "subscriberCount": "72",
   "hiddenSubscriberCount": false,
-  "videoCount": "224"
+  "videoCount": "225"
  },
  "videos": [
   {
@@ -357,7 +357,7 @@
   },
   {
    "video": "Fg3gwcKqTlo",
-   "views": 1068,
+   "views": 1069,
    "estimatedMinutesWatched": 622,
    "averageViewDuration": 42,
    "averageViewPercentage": 102.37,
@@ -705,7 +705,7 @@
   },
   {
    "video": "qSDrD_uuX64",
-   "views": 947,
+   "views": 949,
    "estimatedMinutesWatched": 99,
    "averageViewDuration": 15,
    "averageViewPercentage": 62.18,
@@ -715,7 +715,7 @@
    "shares": 0,
    "title": "A Black Mamba Can Strike Up to a Meter High",
    "published": "2026-11-22T14:00:01Z",
-   "lifetime_views": 950,
+   "lifetime_views": 951,
    "retention_curve": [
     [
      0.01,
@@ -821,10 +821,10 @@
   },
   {
    "video": "6trK2fmFRVc",
-   "views": 897,
+   "views": 898,
    "estimatedMinutesWatched": 79,
    "averageViewDuration": 13,
-   "averageViewPercentage": 43.97,
+   "averageViewPercentage": 43.89,
    "subscribersGained": 0,
    "likes": 8,
    "comments": 0,
@@ -836,12 +836,12 @@
     [
      0.01,
      1.13,
-     0.444
+     0.443
     ],
     [
      0.06,
-     1.099,
-     0.31
+     1.098,
+     0.309
     ],
     [
      0.11,
@@ -851,46 +851,46 @@
     [
      0.16,
      0.965,
-     0.243
+     0.242
     ],
     [
      0.21,
-     0.711,
+     0.709,
      0.236
     ],
     [
      0.26,
-     0.521,
-     0.233
+     0.519,
+     0.232
     ],
     [
      0.31,
-     0.454,
-     0.233
+     0.453,
+     0.232
     ],
     [
      0.36,
-     0.412,
+     0.41,
      0.237
     ],
     [
      0.41,
-     0.37,
+     0.368,
      0.247
     ],
     [
      0.46,
-     0.31,
-     0.26
+     0.309,
+     0.259
     ],
     [
      0.51,
-     0.278,
+     0.277,
      0.272
     ],
     [
      0.56,
-     0.264,
+     0.263,
      0.285
     ],
     [
@@ -911,27 +911,27 @@
     [
      0.76,
      0.225,
-     0.549
+     0.55
     ],
     [
      0.81,
-     0.229,
+     0.228,
      0.632
     ],
     [
      0.86,
-     0.211,
+     0.214,
      0.687
     ],
     [
      0.91,
-     0.201,
-     0.735
+     0.2,
+     0.734
     ],
     [
      0.96,
      0.172,
-     0.785
+     0.784
     ]
    ]
   },
@@ -1183,10 +1183,10 @@
   },
   {
    "video": "1Kj3sX9415c",
-   "views": 683,
-   "estimatedMinutesWatched": 143,
-   "averageViewDuration": 21,
-   "averageViewPercentage": 43.79,
+   "views": 685,
+   "estimatedMinutesWatched": 144,
+   "averageViewDuration": 20,
+   "averageViewPercentage": 43.64,
    "subscribersGained": 0,
    "likes": 12,
    "comments": 0,
@@ -1253,10 +1253,10 @@
   },
   {
    "video": "yNzYPTKf4CE",
-   "views": 495,
-   "estimatedMinutesWatched": 32,
+   "views": 497,
+   "estimatedMinutesWatched": 33,
    "averageViewDuration": 16,
-   "averageViewPercentage": 38.5,
+   "averageViewPercentage": 38.65,
    "subscribersGained": 1,
    "likes": 1,
    "comments": 0,
@@ -1379,7 +1379,7 @@
   },
   {
    "video": "fFfYcj4BHxU",
-   "views": 281,
+   "views": 282,
    "estimatedMinutesWatched": 61,
    "averageViewDuration": 25,
    "averageViewPercentage": 50.2,
@@ -1407,10 +1407,10 @@
   },
   {
    "video": "DVDIk6hWTFU",
-   "views": 269,
-   "estimatedMinutesWatched": 42,
+   "views": 272,
+   "estimatedMinutesWatched": 43,
    "averageViewDuration": 29,
-   "averageViewPercentage": 55.25,
+   "averageViewPercentage": 55.95,
    "subscribersGained": 0,
    "likes": 1,
    "comments": 0,
@@ -1434,6 +1434,20 @@
    "lifetime_views": 986
   },
   {
+   "video": "FfiRsbQpl1s",
+   "views": 251,
+   "estimatedMinutesWatched": 25,
+   "averageViewDuration": 17,
+   "averageViewPercentage": 64.89,
+   "subscribersGained": 0,
+   "likes": 1,
+   "comments": 0,
+   "shares": 0,
+   "title": "This Town Fines You $750 for Harassing a White Squirrel",
+   "published": "2026-11-14T19:00:02Z",
+   "lifetime_views": 252
+  },
+  {
    "video": "iomplEdF55k",
    "views": 249,
    "estimatedMinutesWatched": 52,
@@ -1446,20 +1460,6 @@
    "title": "The Giant Isopod That Didn't Eat for Five Years",
    "published": "2026-11-03T14:00:06Z",
    "lifetime_views": 249
-  },
-  {
-   "video": "FfiRsbQpl1s",
-   "views": 247,
-   "estimatedMinutesWatched": 24,
-   "averageViewDuration": 17,
-   "averageViewPercentage": 65.11,
-   "subscribersGained": 0,
-   "likes": 1,
-   "comments": 0,
-   "shares": 0,
-   "title": "This Town Fines You $750 for Harassing a White Squirrel",
-   "published": "2026-11-14T19:00:02Z",
-   "lifetime_views": 252
   },
   {
    "video": "hGkdlMoT2xc",
@@ -1477,7 +1477,7 @@
   },
   {
    "video": "Vna7-DZ-xFg",
-   "views": 239,
+   "views": 243,
    "estimatedMinutesWatched": 29,
    "averageViewDuration": 18,
    "averageViewPercentage": 50.63999999999999,
@@ -1547,7 +1547,7 @@
   },
   {
    "video": "9GTxRh8vZ6o",
-   "views": 189,
+   "views": 190,
    "estimatedMinutesWatched": 38,
    "averageViewDuration": 21,
    "averageViewPercentage": 43.13,
@@ -1558,6 +1558,20 @@
    "title": "That Drunk Moose in an Apple Tree Probably Wasn't Drunk",
    "published": "2026-10-30T23:00:01Z",
    "lifetime_views": 396
+  },
+  {
+   "video": "t_b0IeW9t78",
+   "views": 187,
+   "estimatedMinutesWatched": 46,
+   "averageViewDuration": 24,
+   "averageViewPercentage": 49.99,
+   "subscribersGained": 0,
+   "likes": 5,
+   "comments": 0,
+   "shares": 0,
+   "title": "A Wolverine Climbed 1,500 Meters Up a Peak in 90 Minutes",
+   "published": "2026-11-23T19:00:25Z",
+   "lifetime_views": 187
   },
   {
    "video": "fWJZYY_a8kY",
@@ -1572,20 +1586,6 @@
    "title": "The Teeth That Made Megalodon Seem Modern Were Ancient",
    "published": "2026-11-01T19:00:20Z",
    "lifetime_views": 186
-  },
-  {
-   "video": "t_b0IeW9t78",
-   "views": 186,
-   "estimatedMinutesWatched": 46,
-   "averageViewDuration": 24,
-   "averageViewPercentage": 49.99,
-   "subscribersGained": 0,
-   "likes": 5,
-   "comments": 0,
-   "shares": 0,
-   "title": "A Wolverine Climbed 1,500 Meters Up a Peak in 90 Minutes",
-   "published": "2026-11-23T19:00:25Z",
-   "lifetime_views": 187
   },
   {
    "video": "LKdf1LVFtek",
@@ -1701,10 +1701,10 @@
   },
   {
    "video": "P_GUhMDj2fo",
-   "views": 117,
-   "estimatedMinutesWatched": 172,
+   "views": 118,
+   "estimatedMinutesWatched": 173,
    "averageViewDuration": 98,
-   "averageViewPercentage": 13.76,
+   "averageViewPercentage": 13.65,
    "subscribersGained": 0,
    "likes": 1,
    "comments": 0,
@@ -1738,33 +1738,33 @@
   "rows": [
    [
     "SHORTS",
-    20493,
-    4347
+    20636,
+    4360
    ],
    [
     "SUBSCRIBER",
-    2154,
-    1381
+    2173,
+    1395
    ],
    [
     "YT_SEARCH",
-    1581,
-    413
+    1695,
+    452
    ],
    [
     "RELATED_VIDEO",
-    1065,
-    2856
+    1121,
+    2909
    ],
    [
     "YT_OTHER_PAGE",
-    201,
-    180
+    203,
+    182
    ],
    [
     "YT_CHANNEL",
-    92,
-    260
+    114,
+    262
    ],
    [
     "NO_LINK_OTHER",
@@ -1773,12 +1773,12 @@
    ],
    [
     "EXT_URL",
-    30,
-    20
+    31,
+    21
    ],
    [
     "SHORTS_CONTENT_LINKS",
-    19,
+    20,
     71
    ],
    [
@@ -1811,7 +1811,7 @@
   "rows": [
    [
     "US",
-    14937
+    15077
    ],
    [
     "PH",

@@ -6765,58 +6765,39 @@
   }
  },
  "komodo dragon": {
-  "at": "2026-10-18T14:03:01.338390+00:00",
+  "at": "2026-11-29T21:38:50.590393+00:00",
   "data": {
    "demand": {
-    "score": 9,
+    "score": 7,
     "suggestions": [
      "komodo dragon",
      "komodo dragon eating",
      "komodo dragon eating goat",
      "komodo dragon attack",
      "komodo dragon hunting",
+     "komodo dragon eating deer",
      "komodo dragon vs crocodile",
-     "komodo dragon eating monkey",
      "komodo dragon fight",
-     "komodo dragon for kids",
+     "komodo dragon eating monkey",
      "komodo dragon running",
-     "komodo dragon documentary",
-     "i got a komodo dragon"
+     "komodo dragon for kids"
     ]
    },
    "saturation": {
-    "copies_100k": 3,
+    "copies_100k": 1,
     "channels": [
-     "Agriculture Flow",
-     "Jungle Supreme",
-     "Munna Bhai Vlogs"
+     "Daiichi-TV NEWS"
     ],
-    "vph_median": 2688.7,
-    "vph_best": 3307.5,
+    "vph_median": 1266.3,
+    "vph_best": 1266.3,
     "top": [
      {
-      "title": "KOMODO DRAGONS Ke Bachy Badla Lainy A Gaye😱",
-      "channel": "Munna Bhai Vlogs",
-      "views": 6211232,
-      "age_days": 78.2,
-      "vph": 3307.5,
-      "id": "Rpz2qyb1uu8"
-     },
-     {
-      "title": "Indonesia Is Using Porcupines Against Komodo Dragons… And It’s Brutal",
-      "channel": "Jungle Supreme",
-      "views": 1680643,
-      "age_days": 26.0,
-      "vph": 2688.7,
-      "id": "aSAwVC48FeY"
-     },
-     {
-      "title": "They Released 100 Honey Badgers on an Island Ruled by Komodo Dragons — Nobody Saw This Coming",
-      "channel": "Agriculture Flow",
-      "views": 364801,
-      "age_days": 78.2,
-      "vph": 194.3,
-      "id": "IDgPkH09W7o"
+      "title": "【世界最大のトカゲ】インドネシア国獣･絶滅危惧種｢コモドドラゴン｣ペアが｢iZoo｣に到着！(静岡･河津町)",
+      "channel": "Daiichi-TV NEWS",
+      "views": 988790,
+      "age_days": 32.5,
+      "vph": 1266.3,
+      "id": "-qmfUi1xOKU"
      }
     ]
    }
@@ -13105,7 +13086,7 @@
   }
  },
  "harpy eagle": {
-  "at": "2026-11-01T18:48:42.459598+00:00",
+  "at": "2026-11-29T21:39:20.954931+00:00",
   "data": {
    "demand": {
     "score": 9,
@@ -13113,46 +13094,59 @@
      "harpy eagle",
      "harpy eagle hunting",
      "harpy eagle sound",
+     "harpy eagle hunting monkey",
      "harpy eagle attack",
      "harpy eagle documentary",
-     "harpy eagle hunting monkey",
+     "harpy eagle hunting sloth",
      "harpy eagle call",
      "harpy eagle size",
      "harpy eagle vs bald eagle",
-     "harpy eagle electric oil change extractor pump",
-     "harpy eagle in mexico",
+     "harpy eagle sloth",
      "the biggest harpy eagle"
     ]
    },
    "saturation": {
-    "copies_100k": 0,
-    "channels": [],
-    "vph_median": 102.1,
-    "vph_best": 486.3,
+    "copies_100k": 4,
+    "channels": [
+     "DLTV Official",
+     "Docs Of Survival",
+     "Nature Duel",
+     "imagined wilderness"
+    ],
+    "vph_median": 252.9,
+    "vph_best": 3086.8,
     "top": [
      {
-      "title": "WILD DARIÉN | Why the Treetops Are a Death Trap | Wildlife Documentary",
-      "channel": "Edge of Instinct",
-      "views": 83706,
-      "age_days": 7.2,
-      "vph": 486.3,
-      "id": "MCLFJStFEAU"
+      "title": "Cornered by a Harpy Eagle, Monkey Pulls Off the Impossible",
+      "channel": "Docs Of Survival",
+      "views": 771655,
+      "age_days": 10.4,
+      "vph": 3086.8,
+      "id": "dOgSh_ua-cc"
      },
      {
-      "title": "Harpy Eagle 199 Days From Egg to Survivor A Wildlife Documentary",
-      "channel": "FeralNexa",
-      "views": 98541,
-      "age_days": 40.2,
-      "vph": 102.1,
-      "id": "oSq255IPjhQ"
+      "title": "Bald Uakari Monkeys and the Dramatic Escape from the Claws of the Harpy Eagle",
+      "channel": "DLTV Official",
+      "views": 690747,
+      "age_days": 86.4,
+      "vph": 332.9,
+      "id": "r3wteVMgqW4"
      },
      {
-      "title": "Panama Released 2 Eagles onto an Island Full of Monkeys — No One Expected These Results",
-      "channel": "Blue Trees",
-      "views": 58507,
-      "age_days": 66.4,
-      "vph": 36.7,
-      "id": "pZ3wY-64vco"
+      "title": "Harpy Eagle Defends Its Nest From Capuchin Monkeys | Animal Documentary",
+      "channel": "Nature Duel",
+      "views": 138933,
+      "age_days": 33.5,
+      "vph": 172.9,
+      "id": "kzxGcBzB0rY"
+     },
+     {
+      "title": "Monkeys Surround a Harpy Eagle Chick—Then Its Parents Return",
+      "channel": "imagined wilderness",
+      "views": 119210,
+      "age_days": 81.1,
+      "vph": 61.2,
+      "id": "5lJIHfM6G8Y"
      }
     ]
    }
@@ -18791,45 +18785,37 @@
   }
  },
  "pistol shrimp": {
-  "at": "2026-11-22T14:05:51.131780+00:00",
+  "at": "2026-11-29T21:38:50.590393+00:00",
   "data": {
    "demand": {
     "score": 7,
     "suggestions": [
      "pistol shrimp",
      "pistol shrimp vs mantis shrimp",
-     "pistol shrimp sound",
      "pistol shrimp snap",
+     "pistol shrimp sound",
      "pistol shrimp vs crab",
+     "pistol shrimp slow motion",
      "pistol shrimp punch",
      "pistol shrimp and goby fish",
      "pistol shrimp and goby",
      "pistol shrimp shooting",
-     "pistol shrimp hunting",
      "pistol shrimp kill fish"
     ]
    },
    "saturation": {
     "copies_100k": 0,
     "channels": [],
-    "vph_median": 421.2,
-    "vph_best": 619.4,
+    "vph_median": 0.4,
+    "vph_best": 0.4,
     "top": [
      {
-      "title": "10 Animals With Weapons Built Into Their Bodies (#1 Is as Hot as the Sun)",
-      "channel": "VENÔMICO",
-      "views": 66689,
-      "age_days": 4.5,
-      "vph": 619.4,
-      "id": "n0puud6SE5Q"
-     },
-     {
-      "title": "Tôm Gõ Mõ & Cá Bống: Tôi Đào Nhà, Anh Canh Cửa | Pistol Shrimp & Goby",
-      "channel": "Vũ Trụ Muôn Loài | Animal World",
-      "views": 54231,
-      "age_days": 10.1,
-      "vph": 223.0,
-      "id": "cWOHxlOzXvU"
+      "title": "How the Pistol Shrimp Snaps a 4,700°C Bubble Underwater",
+      "channel": "This-Amazing-World",
+      "views": 12,
+      "age_days": 1.2,
+      "vph": 0.4,
+      "id": "5i8coXd0RLY"
      }
     ]
    }
@@ -22065,6 +22051,1295 @@
       "age_days": 75.9,
       "vph": 1365.0,
       "id": "9i4rbCfe3hk"
+     }
+    ]
+   }
+  }
+ },
+ "hagfish": {
+  "at": "2026-11-29T21:38:50.590393+00:00",
+  "data": {
+   "demand": {
+    "score": 8,
+    "suggestions": [
+     "hagfish",
+     "hagfish slime",
+     "hagfish eating",
+     "hagfish defense mechanism",
+     "hagfish band",
+     "hagfish stamp",
+     "hagfish knot",
+     "hagfish producing mucus",
+     "hagfish mucus",
+     "hagfish cooking",
+     "hagfish vs shark",
+     "eat hagfish"
+    ]
+   },
+   "saturation": {
+    "copies_100k": 0,
+    "channels": [],
+    "vph_median": 11.7,
+    "vph_best": 11.7,
+    "top": [
+     {
+      "title": "Rahasia lendir hagfish yang menakjubkan! Petualangan ekstrem di dasar laut",
+      "channel": "Brave Wilderness Indonesian",
+      "views": 24242,
+      "age_days": 86.4,
+      "vph": 11.7,
+      "id": "PYKa84y3sxw"
+     }
+    ]
+   }
+  }
+ },
+ "why hagfish slime is terrifying": {
+  "at": "2026-11-29T21:38:50.590393+00:00",
+  "data": {
+   "demand": {
+    "score": 0,
+    "suggestions": []
+   },
+   "saturation": {
+    "copies_100k": 0,
+    "channels": [],
+    "vph_median": 0.0,
+    "vph_best": 0.0,
+    "top": [
+     {
+      "title": "Why Sharks Are Terrified of the Hagfish",
+      "channel": "Wild Unmuted",
+      "views": 22,
+      "age_days": 34.0,
+      "vph": 0.0,
+      "id": "eEGqCHEpzqE"
+     },
+     {
+      "title": "Hagfish Slime vs Shark: Why One Bite Is a Terrible Mistake | YellowHat Ranger",
+      "channel": "YellowHat Ranger",
+      "views": 3,
+      "age_days": 8.3,
+      "vph": 0.0,
+      "id": "p1oejj8K_ss"
+     }
+    ]
+   }
+  }
+ },
+ "goblin shark": {
+  "at": "2026-11-29T21:38:50.590393+00:00",
+  "data": {
+   "demand": {
+    "score": 8,
+    "suggestions": [
+     "goblin shark",
+     "goblin shark bite",
+     "goblin shark video",
+     "goblin shark footage",
+     "goblin shark meme",
+     "goblin shark jaw",
+     "goblin shark eating fish",
+     "goblin shark attack",
+     "goblin shark caught on camera",
+     "goblin shark strange wilderness",
+     "goblin shark bites diver",
+     "all about goblin sharks"
+    ]
+   },
+   "saturation": {
+    "copies_100k": 4,
+    "channels": [
+     "Amazing Z Experiments",
+     "Forrest Galante",
+     "Squidium",
+     "WiseFrog"
+    ],
+    "vph_median": 88.5,
+    "vph_best": 1721.3,
+    "top": [
+     {
+      "title": "Why Do Sharks Get Creepier the Deeper You Go",
+      "channel": "Squidium",
+      "views": 1405286,
+      "age_days": 34.0,
+      "vph": 1721.3,
+      "id": "YCuKO4V60_E"
+     },
+     {
+      "title": "5 Deadly Sea Monsters That Actually Exist",
+      "channel": "Forrest Galante",
+      "views": 1619413,
+      "age_days": 78.2,
+      "vph": 862.5,
+      "id": "etPhfaTdrHY"
+     },
+     {
+      "title": "How to Make a Giant GOBLIN SHARK with Giant Coca Cola Rocket, Mtn Dew, Fanta, Cola and Mentos",
+      "channel": "Amazing Z Experiments",
+      "views": 214152,
+      "age_days": 41.4,
+      "vph": 215.4,
+      "id": "xkffwT1iBf0"
+     },
+     {
+      "title": "Only Shark Toys in a BOX - Great White Shark, Hammerhead Shark, Tiger Shark, Bull Shark",
+      "channel": "Dan Surprise Safari",
+      "views": 60296,
+      "age_days": 28.4,
+      "vph": 88.5,
+      "id": "wotItMskLlY"
+     },
+     {
+      "title": "Every Impossible Deep Sea Creature Explained in 8 Minutes",
+      "channel": "WiseFrog",
+      "views": 163435,
+      "age_days": 84.3,
+      "vph": 80.8,
+      "id": "8XSVkEXN7bM"
+     }
+    ]
+   }
+  }
+ },
+ "why the goblin shark jaw shoots out": {
+  "at": "2026-11-29T21:38:50.590393+00:00",
+  "data": {
+   "demand": {
+    "score": 0,
+    "suggestions": []
+   },
+   "saturation": {
+    "copies_100k": 0,
+    "channels": [],
+    "vph_median": 0.0,
+    "vph_best": 0.0,
+    "top": [
+     {
+      "title": "Why the Goblin Shark's Jaws Shoot Out of Its Face",
+      "channel": "Predator Depths",
+      "views": 1,
+      "age_days": 2.9,
+      "vph": 0.0,
+      "id": "ss8KA81rjTY"
+     }
+    ]
+   }
+  }
+ },
+ "stonefish": {
+  "at": "2026-11-29T21:38:50.590393+00:00",
+  "data": {
+   "demand": {
+    "score": 7,
+    "suggestions": [
+     "stonefish",
+     "stonefish sting",
+     "stonefish venom",
+     "stonefish brave wilderness",
+     "stonefish cook",
+     "stonefish eating",
+     "stonefish sting pain",
+     "stonefish vs lionfish",
+     "stonefish videos",
+     "stonefish attack",
+     "stonefish bite"
+    ]
+   },
+   "saturation": {
+    "copies_100k": 0,
+    "channels": [],
+    "vph_median": 252.7,
+    "vph_best": 498.2,
+    "top": [
+     {
+      "title": "Cách làm cá mặt quỷ chế biến món ngon",
+      "channel": "LÀNG NƯỚNG G20 ",
+      "views": 52167,
+      "age_days": 4.4,
+      "vph": 498.2,
+      "id": "xsCx_baXD5Q"
+     },
+     {
+      "title": "☠️මරු දැකීම (🐟ගොම්මහා-The Stone Fish🐡)",
+      "channel": "Nirmal Wishwa Productions(“පට්ටම අමුවට”)",
+      "views": 10519,
+      "age_days": 61.8,
+      "vph": 7.1,
+      "id": "c6Th3hGFkUY"
+     }
+    ]
+   }
+  }
+ },
+ "why the stonefish is the most venomous fish": {
+  "at": "2026-11-29T21:38:50.590393+00:00",
+  "data": {
+   "demand": {
+    "score": 0,
+    "suggestions": []
+   },
+   "saturation": {
+    "copies_100k": 0,
+    "channels": [],
+    "vph_median": 0,
+    "vph_best": 0,
+    "top": []
+   }
+  }
+ },
+ "sea lamprey": {
+  "at": "2026-11-29T21:38:50.590393+00:00",
+  "data": {
+   "demand": {
+    "score": 9,
+    "suggestions": [
+     "sea lamprey",
+     "sea lamprey great lakes",
+     "sea lamprey bite",
+     "sea lamprey invasive species",
+     "sea lamprey on fish",
+     "sea lamprey facts",
+     "sea lamprey dissection",
+     "sea lamprey eating fish",
+     "sea lamprey brave wilderness",
+     "sea lamprey river monsters",
+     "sea lamprey documentary",
+     "the sea lamprey"
+    ]
+   },
+   "saturation": {
+    "copies_100k": 0,
+    "channels": [],
+    "vph_median": 177.0,
+    "vph_best": 1426.6,
+    "top": [
+     {
+      "title": "RIng of Teeth! Will it Bite?",
+      "channel": "Brave Wilderness",
+      "views": 80804,
+      "age_days": 2.4,
+      "vph": 1426.6,
+      "id": "PR3X112rk9Y"
+     },
+     {
+      "title": "Prehistory Sea Eater Origin Evolution: How the Sea Eater Could Have Evolved",
+      "channel": "PLAYNIMATE",
+      "views": 65524,
+      "age_days": 5.6,
+      "vph": 490.3,
+      "id": "syWFg_HJNRM"
+     },
+     {
+      "title": "Wales Tore Out a Dam on Its Biggest River — What Ran Up It the First Autumn Is Unreal",
+      "channel": "Apex Arena",
+      "views": 34718,
+      "age_days": 8.2,
+      "vph": 177.0,
+      "id": "I2o67PkNDOM"
+     },
+     {
+      "title": "LEGO Animal: I Built Giant LAMPREY FISH! | AM Bricks Galaxy",
+      "channel": "AM Bricks Galaxy",
+      "views": 44601,
+      "age_days": 17.3,
+      "vph": 107.5,
+      "id": "iHoDLrik_iU"
+     },
+     {
+      "title": "Every STRANGEST Ocean Parasite That Actually Exist",
+      "channel": "Bacterium",
+      "views": 18162,
+      "age_days": 71.9,
+      "vph": 10.5,
+      "id": "IR5UfKlHE0Y"
+     }
+    ]
+   }
+  }
+ },
+ "why sea lampreys are terrifying": {
+  "at": "2026-11-29T21:38:50.590393+00:00",
+  "data": {
+   "demand": {
+    "score": 0,
+    "suggestions": []
+   },
+   "saturation": {
+    "copies_100k": 0,
+    "channels": [],
+    "vph_median": 0.9,
+    "vph_best": 490.3,
+    "top": [
+     {
+      "title": "Prehistory Sea Eater Origin Evolution: How the Sea Eater Could Have Evolved",
+      "channel": "PLAYNIMATE",
+      "views": 65524,
+      "age_days": 5.6,
+      "vph": 490.3,
+      "id": "syWFg_HJNRM"
+     },
+     {
+      "title": "The Sea Lamprey Is More Horrifying Than You Think… Here's Why",
+      "channel": "Finmore",
+      "views": 1452,
+      "age_days": 15.1,
+      "vph": 4.0,
+      "id": "HN_CvMQrYXI"
+     },
+     {
+      "title": "Blind for Six Years, Then Something Terrifying",
+      "channel": "Fish FAQ",
+      "views": 806,
+      "age_days": 36.9,
+      "vph": 0.9,
+      "id": "9LN4yI3oXLA"
+     },
+     {
+      "title": "Scientists Finally Identified What's Killing Sea Lampreys in the Potomac — And It's Terrifying",
+      "channel": "F1 ENJOYER",
+      "views": 439,
+      "age_days": 85.0,
+      "vph": 0.2,
+      "id": "SJ67w56jQKw"
+     },
+     {
+      "title": "The Ocean's Most TERRIFYING Parasites — One Actually Replaces a Fish's Tongue!",
+      "channel": "Moreshwar Ware",
+      "views": 6,
+      "age_days": 28.1,
+      "vph": 0.0,
+      "id": "co3y8lwdU0g"
+     }
+    ]
+   }
+  }
+ },
+ "why the pistol shrimp snap is louder than a gunshot": {
+  "at": "2026-11-29T21:38:50.590393+00:00",
+  "data": {
+   "demand": {
+    "score": 0,
+    "suggestions": []
+   },
+   "saturation": {
+    "copies_100k": 0,
+    "channels": [],
+    "vph_median": 403.4,
+    "vph_best": 806.3,
+    "top": [
+     {
+      "title": "I Caught Sea Creatures With Superpowers",
+      "channel": "WildKitchenLab",
+      "views": 54182,
+      "age_days": 2.8,
+      "vph": 806.3,
+      "id": "tGjVckXUrUk"
+     },
+     {
+      "title": "The Tiny Animal Louder Than a Gunshot | Pistol Shrimp | English Documentary",
+      "channel": "DiscoverMore",
+      "views": 188,
+      "age_days": 12.1,
+      "vph": 0.6,
+      "id": "AUwJsCUfJfY"
+     }
+    ]
+   }
+  }
+ },
+ "tongue eating louse": {
+  "at": "2026-11-29T21:38:50.590393+00:00",
+  "data": {
+   "demand": {
+    "score": 5,
+    "suggestions": [
+     "tongue eating louse",
+     "tongue eating louse removal",
+     "tongue eating louse big",
+     "tongue eating louse facts",
+     "tongue eating louse isopod",
+     "giant tongue eating louse",
+     "tongue eating louse fish"
+    ]
+   },
+   "saturation": {
+    "copies_100k": 1,
+    "channels": [
+     "Spinosnack"
+    ],
+    "vph_median": 126.3,
+    "vph_best": 243.6,
+    "top": [
+     {
+      "title": "The 7 Levels of Parasitism in Nature",
+      "channel": "Spinosnack",
+      "views": 309884,
+      "age_days": 53.0,
+      "vph": 243.6,
+      "id": "6vBDIPSrjak"
+     },
+     {
+      "title": "@Octonauts, and The Tongue Louse. (Season 5 - ENGLISH)",
+      "channel": "Nick Aldis Sucks.",
+      "views": 13880,
+      "age_days": 64.0,
+      "vph": 9.0,
+      "id": "ac7wE4JQ0fo"
+     }
+    ]
+   }
+  }
+ },
+ "the parasite that replaces a fish's tongue": {
+  "at": "2026-11-29T21:38:50.590393+00:00",
+  "data": {
+   "demand": {
+    "score": 0,
+    "suggestions": []
+   },
+   "saturation": {
+    "copies_100k": 0,
+    "channels": [],
+    "vph_median": 0.9,
+    "vph_best": 0.9,
+    "top": [
+     {
+      "title": "The Animal That Becomes a Fish's Tongue",
+      "channel": "Strange by Design",
+      "views": 46,
+      "age_days": 2.1,
+      "vph": 0.9,
+      "id": "0b-eLZ4XQ5s"
+     }
+    ]
+   }
+  }
+ },
+ "why komodo dragons are terrifying": {
+  "at": "2026-11-29T21:38:50.590393+00:00",
+  "data": {
+   "demand": {
+    "score": 1,
+    "suggestions": [
+     "why komodo dragons are terrifying"
+    ]
+   },
+   "saturation": {
+    "copies_100k": 0,
+    "channels": [],
+    "vph_median": 21.3,
+    "vph_best": 30.7,
+    "top": [
+     {
+      "title": "Giant Komodo Dragon Hunts a Deer — What Happens Next Is Terrifying! 🦎",
+      "channel": "Unlimited Wildlands",
+      "views": 8977,
+      "age_days": 12.2,
+      "vph": 30.7,
+      "id": "RqYkCIqXGn4"
+     },
+     {
+      "title": "Komodo Dragons Are Terrifying... Here's Why",
+      "channel": "Wild Earth",
+      "views": 28621,
+      "age_days": 39.0,
+      "vph": 30.6,
+      "id": "S1L_QhMyLe4"
+     },
+     {
+      "title": "Komodo Dragon Hunts a Goat | Terrifying Wildlife Chase in the Wild",
+      "channel": "wild life official",
+      "views": 33960,
+      "age_days": 63.3,
+      "vph": 22.4,
+      "id": "tbiQjUO0ruQ"
+     },
+     {
+      "title": "What If Komodo Dragons Were the Size of a T-Rex?",
+      "channel": "Animal Files",
+      "views": 1583,
+      "age_days": 3.3,
+      "vph": 20.2,
+      "id": "ENUN2L94v1Q"
+     },
+     {
+      "title": "Komodo Dragon: The Terrifying Hunter That Kills Slowly | Hindi Documentary",
+      "channel": "Wild Chronicle Hindi",
+      "views": 1744,
+      "age_days": 44.0,
+      "vph": 1.7,
+      "id": "pODehc54_xw"
+     }
+    ]
+   }
+  }
+ },
+ "kissing bug": {
+  "at": "2026-11-29T21:38:50.590393+00:00",
+  "data": {
+   "demand": {
+    "score": 9,
+    "suggestions": [
+     "kissing bug",
+     "kissing bug disease",
+     "kissing bug bites",
+     "kissing bug flying",
+     "kissing bug parasite",
+     "kissing bug sound",
+     "kissing bug deep look",
+     "kissing bug california",
+     "kissing bug feeding",
+     "kissing bug video",
+     "kissing bug chagas disease",
+     "kissing bug symptoms"
+    ]
+   },
+   "saturation": {
+    "copies_100k": 2,
+    "channels": [
+     "Benny Goes Wild",
+     "Peekaboo Kidz"
+    ],
+    "vph_median": 11.1,
+    "vph_best": 1052.4,
+    "top": [
+     {
+      "title": "What if these Deadliest Insect Bites You? 🐜🕷️ 🐛 Centipede, Bullet Ant, Cockroach, Bed Bug & Others",
+      "channel": "Peekaboo Kidz",
+      "views": 1550304,
+      "age_days": 61.4,
+      "vph": 1052.4,
+      "id": "AEx6-kPFygI"
+     },
+     {
+      "title": "From the Cutest Bug to the One That Causes 600,000 Deaths a Year",
+      "channel": "Benny Goes Wild",
+      "views": 245983,
+      "age_days": 29.3,
+      "vph": 349.8,
+      "id": "RQE5NBDmuTY"
+     },
+     {
+      "title": "My Pets: Dragonfly, Molly Fish, Gecko, Katydid, Eel, Mouse, Kissing Bug, Quail, Centipede, Snail",
+      "channel": "My Pets",
+      "views": 8793,
+      "age_days": 31.7,
+      "vph": 11.6,
+      "id": "yOirNaD7Bkw"
+     },
+     {
+      "title": "Vivir con vinchucas. Una familia del Chaco boliviano nos abre su hogar – S4e17",
+      "channel": "En Moto Contra el Chagas",
+      "views": 5340,
+      "age_days": 21.1,
+      "vph": 10.5,
+      "id": "1vA32lVT9L8"
+     },
+     {
+      "title": "Every Animal That Attacks While You Sleep",
+      "channel": "The Animal Dude",
+      "views": 6532,
+      "age_days": 30.3,
+      "vph": 9.0,
+      "id": "2qLyj_xNtrc"
+     }
+    ]
+   }
+  }
+ },
+ "why the kissing bug bites your face": {
+  "at": "2026-11-29T21:38:50.590393+00:00",
+  "data": {
+   "demand": {
+    "score": 0,
+    "suggestions": []
+   },
+   "saturation": {
+    "copies_100k": 0,
+    "channels": [],
+    "vph_median": 0.6,
+    "vph_best": 0.6,
+    "top": [
+     {
+      "title": "The Kissing Bug Bites Your Face at Night and Spreads a Deadly Disease",
+      "channel": "lotfi chahed",
+      "views": 656,
+      "age_days": 48.1,
+      "vph": 0.6,
+      "id": "uKpU-ehLDkE"
+     }
+    ]
+   }
+  }
+ },
+ "why vampire bats drink blood": {
+  "at": "2026-11-29T21:38:50.590393+00:00",
+  "data": {
+   "demand": {
+    "score": 1,
+    "suggestions": [
+     "why do vampire bats drink blood",
+     "vampire bats drink blood"
+    ]
+   },
+   "saturation": {
+    "copies_100k": 1,
+    "channels": [
+     "Zoozle"
+    ],
+    "vph_median": 52.8,
+    "vph_best": 149.7,
+    "top": [
+     {
+      "title": "Why It Sucked to Be Born as Vampire Bat?",
+      "channel": "Zoozle",
+      "views": 119730,
+      "age_days": 33.3,
+      "vph": 149.7,
+      "id": "ikLYWJJxVu8"
+     },
+     {
+      "title": "The Animals that Drink Blood",
+      "channel": "All.About.Nature",
+      "views": 51067,
+      "age_days": 40.3,
+      "vph": 52.8,
+      "id": "MSRywjK-MXM"
+     },
+     {
+      "title": "M4M Furry ASMR - Vampire Bat Roommate Nibbles You [Neck biting] [Bloodsucking] [Friends to Lovers]",
+      "channel": "GrimGrilliam ASMR",
+      "views": 10917,
+      "age_days": 44.0,
+      "vph": 10.3,
+      "id": "n8BMZIZaRGU"
+     }
+    ]
+   }
+  }
+ },
+ "why sharks get creepier the deeper you go": {
+  "at": "2026-11-29T21:39:20.954931+00:00",
+  "data": {
+   "demand": {
+    "score": 1,
+    "suggestions": [
+     "why sharks get creepier the deeper you go",
+     "why do sharks get creepier the deeper you go"
+    ]
+   },
+   "saturation": {
+    "copies_100k": 3,
+    "channels": [
+     "BeyondTheBlue",
+     "Spinosnack",
+     "Squidium"
+    ],
+    "vph_median": 0.8,
+    "vph_best": 1721.2,
+    "top": [
+     {
+      "title": "Why Do Sharks Get Creepier the Deeper You Go",
+      "channel": "Squidium",
+      "views": 1405286,
+      "age_days": 34.0,
+      "vph": 1721.2,
+      "id": "YCuKO4V60_E"
+     },
+     {
+      "title": "Why No One Talks About the Second Biggest Shark to Ever Exist",
+      "channel": "BeyondTheBlue",
+      "views": 132956,
+      "age_days": 5.3,
+      "vph": 1049.8,
+      "id": "ZY6xJtWmnPo"
+     },
+     {
+      "title": "Why The Entire Ocean is Terrified of Walruses",
+      "channel": "BeyondTheBlue",
+      "views": 246908,
+      "age_days": 53.3,
+      "vph": 193.1,
+      "id": "JuM63Q_ocqE"
+     },
+     {
+      "title": "The Deeper You Go, The Scarier Prehistoric Sharks Get",
+      "channel": "Spinosnack",
+      "views": 213010,
+      "age_days": 49.9,
+      "vph": 177.8,
+      "id": "iMDrsC02bYg"
+     },
+     {
+      "title": "Why Do Sharks Get Creepier the Deeper You Dive?",
+      "channel": "Tidal Theory",
+      "views": 532,
+      "age_days": 1.1,
+      "vph": 20.3,
+      "id": "iDZ-2L-gZD0"
+     }
+    ]
+   }
+  }
+ },
+ "why sharks get deadlier the deeper you go": {
+  "at": "2026-11-29T21:39:20.954931+00:00",
+  "data": {
+   "demand": {
+    "score": 0,
+    "suggestions": []
+   },
+   "saturation": {
+    "copies_100k": 0,
+    "channels": [],
+    "vph_median": 1.1,
+    "vph_best": 141.1,
+    "top": [
+     {
+      "title": "Why Sperm Whales Get Deadlier the Deeper You Go",
+      "channel": "LetsGoSwimmin'",
+      "views": 24353,
+      "age_days": 7.2,
+      "vph": 141.1,
+      "id": "Bwq2giOrr9I"
+     },
+     {
+      "title": "Why Sharks Get DEADLIER the Deeper You Go",
+      "channel": "Deepfin Files",
+      "views": 289,
+      "age_days": 3.2,
+      "vph": 3.7,
+      "id": "wEqd14KKXMg"
+     },
+     {
+      "title": "why sperm whales get deadlier the deeper you go",
+      "channel": "Abyssapex",
+      "views": 237,
+      "age_days": 5.2,
+      "vph": 1.9,
+      "id": "r08Vr8NuMlo"
+     },
+     {
+      "title": "Why Jellyfish Get Deadlier the Smaller They Get?",
+      "channel": "Quiet Apex",
+      "views": 86,
+      "age_days": 3.1,
+      "vph": 1.1,
+      "id": "Nr-6QWNuvhw"
+     },
+     {
+      "title": "Why Great White Sharks Get Deadlier the Deeper You Go",
+      "channel": "Fathom Score",
+      "views": 234,
+      "age_days": 10.3,
+      "vph": 0.9,
+      "id": "12gbFHXtn6c"
+     }
+    ]
+   }
+  }
+ },
+ "emerald cockroach wasp": {
+  "at": "2026-11-29T21:39:20.954931+00:00",
+  "data": {
+   "demand": {
+    "score": 7,
+    "suggestions": [
+     "emerald cockroach wasp",
+     "emerald cockroach wasp pocket ants",
+     "emerald cockroach wasp vs tarantula hawk",
+     "emerald cockroach wasp birth",
+     "emerald cockroach wasp in hindi",
+     "emerald cockroach wasp life cycle",
+     "emerald cockroach wasp sting humans",
+     "emerald cockroach wasp malayalam",
+     "emerald cockroach wasp vs cockroach malayalam",
+     "emerald cockroach wasp vs cockroach",
+     "emerald cockroach wasp sting"
+    ]
+   },
+   "saturation": {
+    "copies_100k": 0,
+    "channels": [],
+    "vph_median": 49.3,
+    "vph_best": 94.4,
+    "top": [
+     {
+      "title": "جراح الأعصاب المرعب| الدبور الزمردي",
+      "channel": "شغف حكاية",
+      "views": 97902,
+      "age_days": 43.2,
+      "vph": 94.4,
+      "id": "aWwzH4Zkyuk"
+     },
+     {
+      "title": "【ゆっくり解説】 エメラルドゴキブリバチvsゴキブリ",
+      "channel": "ゆっくり生き物語",
+      "views": 3353,
+      "age_days": 33.6,
+      "vph": 4.2,
+      "id": "nPRsfWGO5WE"
+     }
+    ]
+   }
+  }
+ },
+ "the wasp that turns cockroaches into zombies": {
+  "at": "2026-11-29T21:39:20.954931+00:00",
+  "data": {
+   "demand": {
+    "score": 0,
+    "suggestions": []
+   },
+   "saturation": {
+    "copies_100k": 0,
+    "channels": [],
+    "vph_median": 57.3,
+    "vph_best": 114.4,
+    "top": [
+     {
+      "title": "Scientists Found The Last of Us Fungus and It Is Everywhere",
+      "channel": "Astrum Earth",
+      "views": 93904,
+      "age_days": 34.2,
+      "vph": 114.4,
+      "id": "pnTf2uwQYzE"
+     },
+     {
+      "title": "Your Life as The Wasp That Turns Cockroaches Into Zombies",
+      "channel": "Host.mp4",
+      "views": 335,
+      "age_days": 89.0,
+      "vph": 0.2,
+      "id": "SfJfM4-vc50"
+     }
+    ]
+   }
+  }
+ },
+ "why the harpy eagle hunts monkeys": {
+  "at": "2026-11-29T21:39:20.954931+00:00",
+  "data": {
+   "demand": {
+    "score": 0,
+    "suggestions": []
+   },
+   "saturation": {
+    "copies_100k": 3,
+    "channels": [
+     "Docs Of Survival",
+     "Nature Duel",
+     "Wild Stories"
+    ],
+    "vph_median": 29.4,
+    "vph_best": 3086.8,
+    "top": [
+     {
+      "title": "Cornered by a Harpy Eagle, Monkey Pulls Off the Impossible",
+      "channel": "Docs Of Survival",
+      "views": 771655,
+      "age_days": 10.4,
+      "vph": 3086.8,
+      "id": "dOgSh_ua-cc"
+     },
+     {
+      "title": "Eagle Grabs a Baby Monkey… But the Alpha Monkey Does the Unthinkable!| animal world",
+      "channel": "Wild Stories",
+      "views": 583651,
+      "age_days": 61.5,
+      "vph": 395.2,
+      "id": "cxyxYyI3mXQ"
+     },
+     {
+      "title": "Harpy Eagle Defends Its Nest From Capuchin Monkeys | Animal Documentary",
+      "channel": "Nature Duel",
+      "views": 138933,
+      "age_days": 33.5,
+      "vph": 172.9,
+      "id": "kzxGcBzB0rY"
+     },
+     {
+      "title": "Harpy Eagle vs. Ocelot & Monkey Troop: Brutal Survival & Epic Nest Defense (8K Documentary)",
+      "channel": "Avian Lens 8K",
+      "views": 11611,
+      "age_days": 3.9,
+      "vph": 124.3,
+      "id": "TicundKpjSQ"
+     },
+     {
+      "title": "Harpy Eagle vs Monkey — Can She Save Her Baby from Those Talons?harpy eagle hunting",
+      "channel": "African Wildlife                ",
+      "views": 3712,
+      "age_days": 3.7,
+      "vph": 42.2,
+      "id": "3bVpXbdd-fY"
+     }
+    ]
+   }
+  }
+ },
+ "leeches": {
+  "at": "2026-11-29T21:39:20.954931+00:00",
+  "data": {
+   "demand": {
+    "score": 7,
+    "suggestions": [
+     "leeches",
+     "leeches melanie martinez",
+     "leeches movie",
+     "leeches music video",
+     "leeches melanie martinez lyrics",
+     "leeches kenny muney",
+     "leeches melanie martinez karaoke",
+     "leeches slowed",
+     "leeches stand by me",
+     "leeches on skin",
+     "leeches in flames"
+    ]
+   },
+   "saturation": {
+    "copies_100k": 3,
+    "channels": [
+     "CASAU OFFICIAL",
+     "Science and fun",
+     "TRIP THE WILD"
+    ],
+    "vph_median": 387.4,
+    "vph_best": 947.4,
+    "top": [
+     {
+      "title": "20 Deadly Leeches vs My Body! (Crazy Experiment)",
+      "channel": "Science and fun",
+      "views": 966661,
+      "age_days": 42.5,
+      "vph": 947.4,
+      "id": "hoIpNCknWvI"
+     },
+     {
+      "title": "TerraGreen: My PET LEECH Wouldn’t Let Go! Compilation",
+      "channel": "CASAU OFFICIAL",
+      "views": 486020,
+      "age_days": 37.9,
+      "vph": 535.0,
+      "id": "VUII9V6WIZA"
+     },
+     {
+      "title": "is this THE FATTEST Verity Leech?",
+      "channel": "Fady",
+      "views": 92889,
+      "age_days": 16.1,
+      "vph": 239.8,
+      "id": "JyoH-Nj94Sw"
+     },
+     {
+      "title": "Leeches, Crocodiles, and Giant Fish: We Camped in the Danger Zone",
+      "channel": "TRIP THE WILD",
+      "views": 306395,
+      "age_days": 57.3,
+      "vph": 222.8,
+      "id": "URGDrOMkyMI"
+     }
+    ]
+   }
+  }
+ },
+ "why leeches are terrifying": {
+  "at": "2026-11-29T21:39:20.954931+00:00",
+  "data": {
+   "demand": {
+    "score": 0,
+    "suggestions": []
+   },
+   "saturation": {
+    "copies_100k": 0,
+    "channels": [],
+    "vph_median": 0.5,
+    "vph_best": 1.6,
+    "top": [
+     {
+      "title": "Ken Clark, Yvette Vickers | ATTACK OF THE GIANT LEECHES | Full Free Retro Horror Classic Movie",
+      "channel": "Free Movies By CONtv",
+      "views": 2184,
+      "age_days": 55.4,
+      "vph": 1.6,
+      "id": "h9iGCOs4y8Y"
+     },
+     {
+      "title": "A Buffalo’s Terrifying Encounter With Leeches!  | Hidden Danger in the Swamp#leeches #parasite ",
+      "channel": "Echoes Of Discoveries, Mysteries & Extinction",
+      "views": 487,
+      "age_days": 40.7,
+      "vph": 0.5,
+      "id": "-YIbiJB3NyU"
+     },
+     {
+      "title": "THEY CAME FROM THE SWAMP! Attack of the Giant Leeches (1959) Full Movie",
+      "channel": "Endless Perceptions Cinema",
+      "views": 759,
+      "age_days": 81.9,
+      "vph": 0.4,
+      "id": "SP1aMvR-W2Y"
+     },
+     {
+      "title": "GIANT LEECHES INVADE A JUNGLE ANIMAL | The Terrifying Swarm! @Echoes_of_DiscoveriesExtinct ",
+      "channel": "Echoes Of Discoveries, Mysteries & Extinction",
+      "views": 12,
+      "age_days": 58.4,
+      "vph": 0.0,
+      "id": "wWPyJhQBBcI"
+     }
+    ]
+   }
+  }
+ },
+ "sea lamprey great lakes": {
+  "at": "2026-11-29T21:39:20.954931+00:00",
+  "data": {
+   "demand": {
+    "score": 1,
+    "suggestions": [
+     "sea lamprey great lakes",
+     "great lakes sea lamprey from crisis to control"
+    ]
+   },
+   "saturation": {
+    "copies_100k": 2,
+    "channels": [
+     "Drowned States",
+     "Fresh Tech"
+    ],
+    "vph_median": 7.0,
+    "vph_best": 795.8,
+    "top": [
+     {
+      "title": "No One Had Ever Killed These Giants in the Great Lakes Until These Assassins Showed Up",
+      "channel": "Fresh Tech",
+      "views": 634731,
+      "age_days": 33.2,
+      "vph": 795.8,
+      "id": "ETcmx_xPMps"
+     },
+     {
+      "title": "11 Predators in the Great Lakes That Grow Far Bigger Than They Should",
+      "channel": "Drowned States",
+      "views": 215148,
+      "age_days": 55.2,
+      "vph": 162.5,
+      "id": "Uvtbj_k93ac"
+     },
+     {
+      "title": "9 Creatures in the Great Lakes That Fishermen Are Afraid to Pull Up",
+      "channel": "Drowned States",
+      "views": 192565,
+      "age_days": 83.2,
+      "vph": 96.5,
+      "id": "ihXxzB3T-lk"
+     },
+     {
+      "title": "The Worst Invaders of the Great Lakes, Ranked by the Damage They’ve Done",
+      "channel": "Drowned States",
+      "views": 5636,
+      "age_days": 22.2,
+      "vph": 10.6,
+      "id": "CyTkDOwNJ6A"
+     },
+     {
+      "title": "11 Predators in the Great Lakes That Weren’t There 100 Years Ago",
+      "channel": "Drowned States",
+      "views": 4303,
+      "age_days": 20.2,
+      "vph": 8.9,
+      "id": "kkbN_fAqefk"
+     }
+    ]
+   }
+  }
+ },
+ "how the sea lamprey invaded the great lakes": {
+  "at": "2026-11-29T21:39:20.954931+00:00",
+  "data": {
+   "demand": {
+    "score": 0,
+    "suggestions": []
+   },
+   "saturation": {
+    "copies_100k": 0,
+    "channels": [],
+    "vph_median": 0.3,
+    "vph_best": 2.2,
+    "top": [
+     {
+      "title": "No One Had Ever Killed These Giants in the Great Lakes Until These Killers Showed Up",
+      "channel": "Felix Wild",
+      "views": 1626,
+      "age_days": 31.2,
+      "vph": 2.2,
+      "id": "ixmQzmLurF0"
+     },
+     {
+      "title": "Das Meerneunauge: Wie ein VAMPIR die Großen Seen leerfraß",
+      "channel": "Tiefgang",
+      "views": 229,
+      "age_days": 7.7,
+      "vph": 1.2,
+      "id": "Iof87sXlTJ0"
+     },
+     {
+      "title": "A VAMPIRE FISH Invaded the Great Lakes — It DESTROYED 95% of the Lake Trout",
+      "channel": "Apex Stories",
+      "views": 415,
+      "age_days": 19.5,
+      "vph": 0.9,
+      "id": "bCFXIj4wJDE"
+     },
+     {
+      "title": "Sea Lampreys Devastated the Great Lakes—Then Scientists Found an Unexpected Predator",
+      "channel": "Beyond The Unknown",
+      "views": 490,
+      "age_days": 26.3,
+      "vph": 0.8,
+      "id": "MLcw0VOHT44"
+     },
+     {
+      "title": "Something Ancient Is Resurfacing in Great Lakes Waters And Biologists Are Stunned",
+      "channel": "Predator States",
+      "views": 367,
+      "age_days": 38.3,
+      "vph": 0.4,
+      "id": "rFFLfzXli_o"
+     }
+    ]
+   }
+  }
+ },
+ "komodo dragon venom": {
+  "at": "2026-11-29T21:39:20.954931+00:00",
+  "data": {
+   "demand": {
+    "score": 10,
+    "suggestions": [
+     "komodo dragon venom",
+     "komodo dragon venom on meat",
+     "komodo dragon venomous meme",
+     "komodo dragon venom vs blood",
+     "komodo dragon venom effects",
+     "komodo dragon venomous bite",
+     "komodo dragon venom or bacteria",
+     "komodo dragon venom extraction",
+     "komodo dragon venom explained",
+     "komodo dragon venom vs meat",
+     "komodo dragon venom glands",
+     "komodo dragon venom bite"
+    ]
+   },
+   "saturation": {
+    "copies_100k": 4,
+    "channels": [
+     "3 Menit",
+     "Benny Goes Wild",
+     "WILD WISE ",
+     "فاكتوبيا | البراري"
+    ],
+    "vph_median": 105.2,
+    "vph_best": 1648.7,
+    "top": [
+     {
+      "title": "Apa Rasanya Mati Digigit Komodo? ",
+      "channel": "3 Menit",
+      "views": 370393,
+      "age_days": 9.4,
+      "vph": 1648.7,
+      "id": "Ld8gK3hL_ks"
+     },
+     {
+      "title": "KOMODO DRAGON vs Porcupine — Can the World's Largest Lizard Get Passed a Wall of Quills?",
+      "channel": "WILD WISE ",
+      "views": 132735,
+      "age_days": 33.4,
+      "vph": 165.5,
+      "id": "NQkp0x4Evd8"
+     },
+     {
+      "title": "Catching the King of Lizards: THE KOMODO DRAGON",
+      "channel": "Wild Docs",
+      "views": 43581,
+      "age_days": 15.4,
+      "vph": 117.9,
+      "id": "swA8dDSstkY"
+     },
+     {
+      "title": "DEADLY VENOM | Creatures with Nature’s Most Powerful Venom | FULL EPISODE | Wildlife Documentary",
+      "channel": "Wild Extreme TV",
+      "views": 44929,
+      "age_days": 17.5,
+      "vph": 107.1,
+      "id": "9gxYH5UrEkA"
+     },
+     {
+      "title": "From the Weakest Bite to the One That Would Crush Your Bones",
+      "channel": "Benny Goes Wild",
+      "views": 104804,
+      "age_days": 42.3,
+      "vph": 103.2,
+      "id": "bJFGPaWkaLw"
+     }
+    ]
+   }
+  }
+ },
+ "why komodo dragons kill with a bite": {
+  "at": "2026-11-29T21:39:20.954931+00:00",
+  "data": {
+   "demand": {
+    "score": 0,
+    "suggestions": []
+   },
+   "saturation": {
+    "copies_100k": 0,
+    "channels": [],
+    "vph_median": 1.7,
+    "vph_best": 16.4,
+    "top": [
+     {
+      "title": "The Komodo Bit the Boar — Then Waited for the Venom",
+      "channel": "Wild Survival Stories",
+      "views": 13803,
+      "age_days": 35.1,
+      "vph": 16.4,
+      "id": "_vAZqzKDOek"
+     },
+     {
+      "title": "The Komodo Dragon: Everyone Got Its Kill Method Wrong For 80 Years",
+      "channel": "Silly Wilds ",
+      "views": 4053,
+      "age_days": 66.4,
+      "vph": 2.5,
+      "id": "0pMrGXfWNLg"
+     },
+     {
+      "title": "\"Komodo Dragon vs Water Buffalo: The Longest Hunt in Nature\"",
+      "channel": "Wild Animal Survival ",
+      "views": 2822,
+      "age_days": 69.2,
+      "vph": 1.7,
+      "id": "m352swgtXzc"
+     },
+     {
+      "title": "The Komodo Dragon’s Bite Is Deadly. But Scientists Disagree on Why.",
+      "channel": "Toxic Index",
+      "views": 1370,
+      "age_days": 50.3,
+      "vph": 1.1,
+      "id": "D0RdZzOeukE"
+     },
+     {
+      "title": "A Komodo Dragon Bites Once and Then Just Waits| Komodo Dragon Explained",
+      "channel": "The Animal File",
+      "views": 283,
+      "age_days": 83.0,
+      "vph": 0.1,
+      "id": "Vn5VvrRTFnU"
      }
     ]
    }
