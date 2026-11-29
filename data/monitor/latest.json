@@ -1,5 +1,5 @@
 {
- "at": "2026-11-29T15:01:36+00:00",
+ "at": "2026-11-29T16:01:36+00:00",
  "issues": [
   {
    "key": "schedule_gap",
@@ -28,6 +28,16 @@
      46168210448
     ]
    }
+  },
+  {
+   "key": "queue_low",
+   "severity": "medium",
+   "owner": "auto",
+   "summary": "Queue 3/4 and no production running",
+   "detail": "",
+   "route": "dispatch produce.yml",
+   "fixed": false,
+   "extra": {}
   },
   {
    "key": "related_pending",
