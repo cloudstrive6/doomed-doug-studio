@@ -1,41 +1,13 @@
 {
- "at": "2026-11-29T16:01:36+00:00",
+ "at": "2026-11-29T17:01:40+00:00",
  "issues": [
   {
    "key": "schedule_gap",
    "severity": "medium",
    "owner": "auto",
    "summary": "No long video scheduled for Thu 3 Dec 6:00 AM NZDT",
-   "detail": "{\"uploaded_total\": 60, \"queued\": 3, \"target\": 4, \"phase\": \"weekly\", \"in_progress\": [\"061-tsavo-lions-bridge\"], \"need_episode\": true, \"later_scheduled\": []}",
+   "detail": "{\"uploaded_total\": 60, \"queued\": 2, \"target\": 4, \"phase\": \"weekly\", \"in_progress\": [\"061-tsavo-lions-bridge\"], \"need_episode\": true, \"later_scheduled\": []}",
    "route": "production run",
-   "fixed": false,
-   "extra": {}
-  },
-  {
-   "key": "produce_failing",
-   "severity": "high",
-   "owner": "agent",
-   "summary": "Last 5 production runs failed",
-   "detail": "2026-11-29T13:54:33Z failure https://github.com/cloudstrive6/doomed-doug-studio/actions/runs/46269932708\n2026-11-29T05:01:04Z failure https://github.com/cloudstrive6/doomed-doug-studio/actions/runs/46227282000\n2026-11-28T22:43:28Z failure https://github.com/cloudstrive6/doomed-doug-studio/actions/runs/46198074582\n2026-11-28T21:53:53Z failure https://github.com/cloudstrive6/doomed-doug-studio/actions/runs/46193901391\n2026-11-28T17:01:07Z failure https://github.com/cloudstrive6/doomed-doug-studio/actions/runs/46168210448",
-   "route": "diagnose the run logs, route to the agent that owns the failing stage",
-   "fixed": false,
-   "extra": {
-    "run_ids": [
-     46269932708,
-     46227282000,
-     46198074582,
-     46193901391,
-     46168210448
-    ]
-   }
-  },
-  {
-   "key": "queue_low",
-   "severity": "medium",
-   "owner": "auto",
-   "summary": "Queue 3/4 and no production running",
-   "detail": "",
-   "route": "dispatch produce.yml",
    "fixed": false,
    "extra": {}
   },
@@ -43,8 +15,8 @@
    "key": "related_pending",
    "severity": "low",
    "owner": "owner",
-   "summary": "9 Short(s) need their Related video set in Studio (ask Claude to link them in Chrome)",
-   "detail": "Sperm Whales Turn Into a Flower When Orcas Attack -> Why Sperm Whales Circle Their Calves When Orcas Come to Kill\nResearchers Never Saw a Sperm Whale Strike an Orca -> Why Sperm Whales Circle Their Calves When Orcas Come to Kill\nOrcas Pulled One Whale Out. The Family Went Back for It -> Why Sperm Whales Circle Their Calves When Orcas Come to Kill\nOne King Cobra Ate 26 Venomous Pit Vipers in 4.5 Months -> Why King Cobras Hunt the Deadliest Snakes in Asia\nA King Cobra and a Python Were Found Dead Together -> Why King Cobras Hunt the Deadliest Snakes in Asia\nKing Cobras Eat Other King Cobras, Sometimes Alive -> Why King Cobras Hunt the Deadliest Snakes in Asia\nThis Greenland Shark Was Born Before the United States -> The Greenland Shark Has the Creepiest Eye Parasite Alive\nThis Shark Is Slower Than You Walk, Yet It Eats Seals -> The Greenland Shark Has the Creepiest Eye Parasite Alive\nA Greenland Shark Was Reportedly Found With a Whole Reindeer -> The Greenland Shark Has the Creepiest Eye Parasite Alive",
+   "summary": "12 Short(s) need their Related video set in Studio (ask Claude to link them in Chrome)",
+   "detail": "Sperm Whales Turn Into a Flower When Orcas Attack -> Why Sperm Whales Circle Their Calves When Orcas Come to Kill\nResearchers Never Saw a Sperm Whale Strike an Orca -> Why Sperm Whales Circle Their Calves When Orcas Come to Kill\nOrcas Pulled One Whale Out. The Family Went Back for It -> Why Sperm Whales Circle Their Calves When Orcas Come to Kill\nOne King Cobra Ate 26 Venomous Pit Vipers in 4.5 Months -> Why King Cobras Hunt the Deadliest Snakes in Asia\nA King Cobra and a Python Were Found Dead Together -> Why King Cobras Hunt the Deadliest Snakes in Asia\nKing Cobras Eat Other King Cobras, Sometimes Alive -> Why King Cobras Hunt the Deadliest Snakes in Asia\nThis Greenland Shark Was Born Before the United States -> The Greenland Shark Has the Creepiest Eye Parasite Alive\nThis Shark Is Slower Than You Walk, Yet It Eats Seals -> The Greenland Shark Has the Creepiest Eye Parasite Alive\nA Greenland Shark Was Reportedly Found With a Whole Reindeer -> The Greenland Shark Has the Creepiest Eye Parasite Alive\nOff Iceland, Pilot Whales Move In and the Orcas Leave -> Why Orcas Give Up Their Kill When Pilot Whales Show Up\nAn Orca Was Seen Swimming With a Newborn Pilot Whale -> Why Orcas Give Up Their Kill When Pilot Whales Show Up\n4 of 5 Pilot Whales Swam Toward Recorded Orca Calls -> Why Orcas Give Up Their Kill When Pilot Whales Show Up",
    "route": "",
    "fixed": false,
    "extra": {}
@@ -70,5 +42,8 @@
    "extra": {}
   }
  ],
- "resolved_since_last": []
+ "resolved_since_last": [
+  "queue_low",
+  "produce_failing"
+ ]
 }
