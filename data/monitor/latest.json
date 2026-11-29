@@ -1,5 +1,5 @@
 {
- "at": "2026-11-29T14:01:24+00:00",
+ "at": "2026-11-29T15:01:36+00:00",
  "issues": [
   {
    "key": "schedule_gap",
@@ -60,7 +60,5 @@
    "extra": {}
   }
  ],
- "resolved_since_last": [
-  "queue_low"
- ]
+ "resolved_since_last": []
 }
