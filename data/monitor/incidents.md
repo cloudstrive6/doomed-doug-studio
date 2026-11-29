@@ -31,3 +31,7 @@ Needs owner: top up Anthropic API credit (console billing) so the backup key wor
 - Changed: nothing (credentials/billing are owner-only).
 - Needs owner: in Google Cloud console, for the project that owns the GOOGLE_TTS_API_KEY secret, check that the Cloud Text-to-Speech API is enabled, billing is active, and the key's API restrictions allow texttospeech.googleapis.com. If the key was replaced, update the GOOGLE_TTS_API_KEY repo secret. Then run `gh workflow run produce.yml`. 061 resumes from `packaged`.
 - Impact: uploads scheduled through Wed 2 Dec (060); episodes after that will have a schedule gap if not fixed.
+
+## 2026-11-29 UTC — Production failing: Google TTS 403 (unchanged)
+- Cause: same as the 06:02 entry. Latest run 46227282000 still fails at narration for 061-tsavo-lions-bridge with Google TTS HTTP 403 PERMISSION_DENIED. No code bug; no change made.
+- Needs owner: enable Cloud Text-to-Speech API, check billing and the key's API/IP restrictions (or replace the GOOGLE_TTS_API_KEY secret), then `gh workflow run produce.yml`.
