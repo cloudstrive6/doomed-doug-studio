@@ -1,29 +1,13 @@
 {
- "at": "2026-11-29T04:01:42+00:00",
+ "at": "2026-11-29T05:01:38+00:00",
  "issues": [
   {
-   "key": "produce_failing",
-   "severity": "high",
-   "owner": "agent",
-   "summary": "Last 3 production runs failed",
-   "detail": "2026-11-28T22:43:28Z failure https://github.com/cloudstrive6/doomed-doug-studio/actions/runs/46198074582\n2026-11-28T21:53:53Z failure https://github.com/cloudstrive6/doomed-doug-studio/actions/runs/46193901391\n2026-11-28T17:01:07Z failure https://github.com/cloudstrive6/doomed-doug-studio/actions/runs/46168210448",
-   "route": "diagnose the run logs, route to the agent that owns the failing stage",
-   "fixed": false,
-   "extra": {
-    "run_ids": [
-     46198074582,
-     46193901391,
-     46168210448
-    ]
-   }
-  },
-  {
-   "key": "queue_low",
+   "key": "schedule_gap",
    "severity": "medium",
    "owner": "auto",
-   "summary": "Queue 3/4 and no production running",
-   "detail": "",
-   "route": "dispatch produce.yml",
+   "summary": "No long video scheduled for Thu 3 Dec 6:00 AM NZDT",
+   "detail": "{\"uploaded_total\": 60, \"queued\": 3, \"target\": 4, \"phase\": \"weekly\", \"in_progress\": [\"061-tsavo-lions-bridge\"], \"need_episode\": true, \"later_scheduled\": []}",
+   "route": "production run",
    "fixed": false,
    "extra": {}
   },
@@ -58,5 +42,8 @@
    "extra": {}
   }
  ],
- "resolved_since_last": []
+ "resolved_since_last": [
+  "queue_low",
+  "produce_failing"
+ ]
 }
