@@ -6,12 +6,13 @@
    "last_seen": "2026-11-29T13:01:39+00:00",
    "summary": "Queue 3/4 and no production running",
    "owner": "auto",
-   "severity": "medium"
+   "severity": "medium",
+   "resolved": "2026-11-29T14:01:24+00:00"
   },
   "related_pending": {
    "first_seen": "2026-11-26T17:01:43+00:00",
    "agent_attempts": 0,
-   "last_seen": "2026-11-29T13:01:39+00:00",
+   "last_seen": "2026-11-29T14:01:24+00:00",
    "summary": "9 Short(s) need their Related video set in Studio (ask Claude to link them in Chrome)",
    "owner": "owner",
    "severity": "low",
@@ -20,7 +21,7 @@
   "end_screens_pending": {
    "first_seen": "2026-11-03T20:02:00+00:00",
    "agent_attempts": 0,
-   "last_seen": "2026-11-29T13:01:39+00:00",
+   "last_seen": "2026-11-29T14:01:24+00:00",
    "summary": "25 episode(s) need their end screen in Studio (ask Claude to add them in Chrome)",
    "owner": "owner",
    "severity": "low",
@@ -29,7 +30,7 @@
   "thumb_tests_pending": {
    "first_seen": "2026-11-03T20:02:00+00:00",
    "agent_attempts": 0,
-   "last_seen": "2026-11-29T13:01:39+00:00",
+   "last_seen": "2026-11-29T14:01:24+00:00",
    "summary": "24 episode(s) need their thumbnail Test & compare set in Studio (ask Claude)",
    "owner": "owner",
    "severity": "low",
@@ -38,8 +39,8 @@
   "produce_failing": {
    "first_seen": "2026-11-29T06:01:34+00:00",
    "agent_attempts": 2,
-   "last_seen": "2026-11-29T13:01:39+00:00",
-   "summary": "Last 4 production runs failed",
+   "last_seen": "2026-11-29T14:01:24+00:00",
+   "summary": "Last 5 production runs failed",
    "owner": "agent",
    "severity": "high",
    "agent_at": "2026-11-29T12:01:50+00:00"
@@ -47,7 +48,7 @@
   "schedule_gap": {
    "first_seen": "2026-11-29T05:01:38+00:00",
    "agent_attempts": 0,
-   "last_seen": "2026-11-29T13:01:39+00:00",
+   "last_seen": "2026-11-29T14:01:24+00:00",
    "summary": "No long video scheduled for Thu 3 Dec 6:00 AM NZDT",
    "owner": "auto",
    "severity": "medium"
