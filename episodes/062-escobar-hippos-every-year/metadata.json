@@ -25,7 +25,7 @@
   "paid_promotion": false,
   "packaging": {
     "gate": "D4 packaging gate v1 (2026-11-09)",
-    "ranked_at": "2026-11-30T03:18:45Z",
+    "ranked_at": "2026-11-30T03:22:06Z",
     "names": [
       "hippo",
       "hippos",
@@ -48,7 +48,7 @@
       },
       {
         "title": "Escobar's Hippos Escaped, and Every Plan to Stop Them Died",
-        "thumb_text": "4 IN 1993",
+        "thumb_text": "4 → 250",
         "concept": "Grid of four hippo tiles in a row, each one bigger and labelled 4 / ABOUT 40 / ABOUT 170 / ABOUT 250; tiny Doug under the last tile",
         "formula": "T9",
         "chars": 58,
@@ -159,7 +159,7 @@
         "file": "thumbnail_test_b.json",
         "png": "build/thumbnail_b.png",
         "title": "Escobar's Hippos Escaped, and Every Plan to Stop Them Died",
-        "thumb_text": "4 IN 1993",
+        "thumb_text": "4 → 250",
         "concept": "Doug in peril",
         "thumb_idea": "Grid of four hippo tiles in a row, each one bigger and labelled 4 / ABOUT 40 / ABOUT 170 / ABOUT 250; tiny Doug under the last tile",
         "score": 100,
