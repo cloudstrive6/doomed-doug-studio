@@ -32945,6 +32945,17 @@
       "bold": true,
       "boil": 0,
       "appear": 0.55
+     },
+     {
+      "type": "text",
+      "text": "10 HIPPOS",
+      "x": 960,
+      "y": 880,
+      "size": 80,
+      "color": "#ffd84a",
+      "bold": true,
+      "boil": 0,
+      "appear": 0.6
      }
     ]
    },
