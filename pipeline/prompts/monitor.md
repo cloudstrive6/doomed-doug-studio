@@ -10,7 +10,13 @@ publishes keep flowing without the channel owner having to step in.
 **Old format retired (owner, 2026-12-01):** only What If episodes are made (`whatif.yml`). Never run `produce.yml` or
 `compile.yml`, never resume or start an old-format episode, never change `production.old_format` in
 `config/channel.yaml`, and never move a scheduled video. Scheduled old-format videos and Shorts stay exactly as they
-are. An empty publish day is the owner's call: report it only. This overrides everything below.
+are. `settle_frozen()` in `studio/health.py` already handles them by fixed rules, so never re-upload, publish,
+reschedule, edit, remake, cancel or clear the YouTube id of one, whatever its state. (Fixing a failed cross-post
+of one that is already public is fine.) Never re-run an old `produce.yml`,
+`compile.yml` or `remake_shorts.yml` run. The owner does not review these, so do not send him a message about them.
+The health check starts What If episodes itself, up to its own limit: never start `whatif.yml`, and never weaken its
+gates or limit. This overrides everything below, every `route` in `agent_issues.json`, and any other file you read.
+(What If videos, whose `metadata.json` `format` starts with `what-if`, are handled by the normal steps below.)
 
 ## How to work each issue
 1. **Diagnose from evidence.** Useful tools:
@@ -28,14 +34,9 @@ are. An empty publish day is the owner's call: report it only. This overrides ev
    - pipeline code bugs (`studio/*.py`, `pipeline/prompts/*.md`) → fix them yourself, minimal and careful, and run a
      quick check (`python -c "import studio.<module>"`, a `--dry-run`, or the relevant command) before committing.
 3. **Unblock the flow**:
-   - production stuck/failing after a fix → `gh workflow run produce.yml`
    - cross-post missing after a fix → `python -m studio social publish-due`
    - Shorts missing → download from the episode's draft release (`gh release download ep-NNN -p shortNN.mp4 -D
      episodes/<id>/build/shorts`) and `python -m studio shorts upload <id>`
-   - `schedule_gap` with a later episode already scheduled: the owner prefers no empty publish day over a long review
-     window. Move the EARLIEST later-scheduled long video into the first gap if that leaves at least 6 hours before
-     it goes public: update its `publishAt` with the YouTube API (videos.update part=status, keep every other status
-     field) and its `metadata.json` `publish_at`, verify by reading it back, and say so in the report.
 4. **Verify** the fix (re-run the check or command) and commit:
    `git add -A && git commit -m "monitor: <what was fixed>" && git pull --rebase && git push`.
 

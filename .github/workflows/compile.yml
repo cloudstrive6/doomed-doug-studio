@@ -49,6 +49,9 @@ jobs:
           npm install -g @anthropic-ai/claude-code
           git config user.name "doomed-doug-bot"
           git config user.email "${{ github.repository_owner_id }}+${{ github.repository_owner }}@users.noreply.github.com"
+      - name: Old format retired?
+        run: |
+          python -c "import sys; from studio.youtube import old_format_active as on; sys.exit(0 if on() else 'Old format retired (Bryce, 2026-12-01): production.old_format is false in config/channel.yaml')"
       - name: Plan the marathon (creative director)
         run: |
           rm -f .compilation

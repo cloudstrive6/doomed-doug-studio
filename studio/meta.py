@@ -205,6 +205,11 @@ def _is_live(ts: str | None) -> bool:
     return dt.datetime.fromisoformat(ts.replace("Z", "+00:00")) <= dt.datetime.now(dt.timezone.utc)
 
 
+def _live(x: dict) -> bool:
+    """Its publish time has passed and it was not cancelled on YouTube (studio/health.py settle_frozen)."""
+    return not x.get("cancelled") and _is_live(x.get("publish_at"))
+
+
 def _hashtags():
     return load_config().get("social", {}).get("hashtags", "#DoomedDoug #deepsea #ocean #science #animals")
 
@@ -226,7 +231,7 @@ def publish_due(dry_run: bool = False) -> list[str]:
         social = meta.setdefault("social", {})
         yt_url = f"https://youtu.be/{meta.get('youtube_id')}"
         # --- long episode -> Facebook Page video
-        if cfg.get("facebook_long", True) and meta.get("youtube_id") and _is_live(meta.get("publish_at")) \
+        if cfg.get("facebook_long", True) and meta.get("youtube_id") and _live(meta) \
                 and not social.get("facebook_video"):
             premise = meta["description"].split("\n\n")[0]
             desc = f"{premise}\n\nAlso on YouTube: {yt_url}\n\n{_hashtags()}"
@@ -246,7 +251,7 @@ def publish_due(dry_run: bool = False) -> list[str]:
             continue
         shorts = json.loads(sp.read_text(encoding="utf-8"))
         for s in shorts["shorts"]:
-            if not (s.get("youtube_id") and _is_live(s.get("publish_at"))):
+            if not (s.get("youtube_id") and _live(s)):
                 continue
             sm = s.setdefault("social", {})
             caption = f"{s['title']}\n\n{s.get('description', '')}\n\nFull episode on YouTube: Doomed Doug\n\n{_hashtags()}"
