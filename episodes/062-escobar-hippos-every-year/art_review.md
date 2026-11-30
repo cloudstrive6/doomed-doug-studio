@@ -47,3 +47,64 @@ flipped at 0.55, calf at 0.12 and 0.25), the s172 crowd (waterline_front at 0.05
 
 The illustrator does not need to redraw anything. Context-sheet previews still show the old costume tail. Re-run
 `asset-preview manatee_costume` if a fresh sheet is wanted.
+
+---
+
+# Keyframe review (art director, 2026-11-30)
+
+**Verdict: FAIL (composition only, nothing for the illustrator to redraw).** I reviewed all 15 contact sheets (s001-s178 + endslate) and opened
+s085, s112 and s151 at full size. I also checked the shotlist geometry for the background strip (fix K1).
+
+**What passes:**
+- **Doug is on-model in every shot.** The red cap is visible everywhere, including the ghost shots (s041, s076, s117, s157, s173-s177),
+  the scrubs (s072-s074), the costume (s093-s096), the tie and glasses (s132-s135) and the bare-cap deaths (s040, s075, s156, s172).
+  He auto-inks white on night backgrounds (s030, s032, s085).
+- **No gore.** All six deaths are offscreen (black card + cap, crate + cap, ghost). The Pepe shooting (s048-s049) and the cull
+  (s148-s149) are sober grey text cards with no gun, body or blood. The surgery stays behind the curtain. s067 is a flat 3-layer
+  diagram. s069 is a plain silhouette with a "?", with no anatomy shown. The red paint drip on the HUD sign is paint (s160 hand),
+  not blood.
+- **No drug imagery.** No Escobar likeness, cash piles, powder, guns or cartel signs. The gate sign stays blank. The s032 motorbike is neutral.
+- **Style is consistent with the bible:** two tiers (crude Doug, shaded hippos/manatees), chapter caption bars, the persistent
+  DOUG DEATHS and PUERTO TRIUNFO HUD, the dusk bookend (s003 and s169-s171) and the cream diagram cards. The underwater lake
+  palette (s090-s096) stays consistent.
+
+## Required keyframe fixes (route: director)
+
+1. **K1 (blocker): there is an unpainted white strip between the sky bands (end y 640) and the ground rect (starts y 820).** At night
+   it shows as a glaring white band (s112), and at dusk it reads as snow behind the theme-park lake (s173-s175). Fix: extend the
+   last `bands` entry to `y1: 820` in the same colour (day `#d9f1ff`, dusk `#f8d8a0`, night `#2c3a62`). Affected shots:
+   s007 s008 s009 s033 s034 s054 s112 s131 s137 s138 s144 s145 s147 s150 s151 s152 s153 s154 s155 s157 s173 s174 s175
+   (s032 and s071 are already covered by the road, so leave them).
+2. **K2 (blocker): in s151 the right-hand speech bubble sits behind the HUD,** so only its tail shows. Move that `speech` to about
+   x 1450, y 420 (below y 320, the HUD bottom) with the tail toward the scientist.
+3. **K3: the s060-s066 curtain composition repeats.** s060, s061, s062, s064, s065 and s066 use the same curtain-left / clock /
+   Doug-right layout (6 of 7 shots), and s070, s072, s073, s074 and s076 bring it back again. Keep it for s060, s066, s070 and
+   s072-s076 (the payoff). Re-lay s061, s062 and s064 as different shots:
+   - s061: a cream diagram card with `$50,000+` large and a single hippo icon. No curtain.
+   - s062: merge into s061 or show a price-tag close-up.
+   - s064: put the scientist at a field desk outdoors (pond background), not beside the curtain.
+4. **K4: s062 overlap.** The "WHEN IT GOES RIGHT" wordart (y 810) collides with the `$50,000+` label (y 900). If s062 survives K3,
+   move the wordart to y 140 (sky) or drop the label.
+5. **K5: identical grey cards back to back (s088/s089, s148/s149, and s048/s049).** Each pair reads as one held frame with a
+   subtitle appended. Keep the second card of each pair. Make the first one a picture: s088 = a farmer silhouette by a field
+   fence with a warning triangle, s148 = a clipboard "PLAN 2026" with "~80" and no weapons, s048 = a map with a tracking dotted line
+   over 3 days.
+6. **K6: s055-s057 are three near-identical frames** (Doug + placard left, reeds right). Keep s055. For s056, cut wider or follow
+   the hippos into the reeds with Doug small behind them. For s057, make it a close-up of Doug with the sign drooping.
+7. **K7: the "PLEASE GO HOME" placard text spills past the board edges** in s055-s057 (size 22 on a 0.55 placard). Use two lines
+   ("PLEASE" / "GO HOME") at size 20, or scale the placard to 0.7.
+8. **K8: the vet stands in the pond** in s099, s100 and s104 (`vet_dart_tube` at x 460, y 900 sits on the pond's lower rim). Move her
+   onto the grass at x 960 for s099/s104 and at x 300, y 960 in front of the pond for s100. The hippo line already starts at x 800.
+9. **K9: in s018 Doug's head is inside the Africa map** (map at 1480/640, Doug at 1540/932). Move Doug to x 1720 or the map to y 540.
+10. **K10: in s138 the "THE CRATE" title clips the top of the crate.** Move the title to y 300 or lower the truck by 60 px.
+11. **K11 (nit): placards hide the protesters' heads** (s052, s150, s151). Offset the placard about 60 px to the side so the
+    head shows above or beside it. Headless figures read oddly at phone size.
+12. **K12 (nit): label overlaps.** In s007 the "FROM A ZOO IN THE USA, 1981" label crosses the gate pillar, so move it to y 440. In
+    s175 the "STILL COUNTING" label overlaps the left pillar, so move it to x 230. In s123 the "?" overlaps the centre newspaper,
+    so move it to x 1250.
+13. **K13 (nit): in s128 the `journal_paper` figure looks like a lizard or fish under INVASIVE SPECIES.** Overlay a small `hippo`
+    (scale 0.15) on the figure box so the headline is about hippos.
+
+**Not mine:** s001 is "(thumbnail pending)". That belongs to the graphic designer at the packaging stage.
+
+Re-run `keyframes` on the touched shots after the fixes and I will re-check. K1, K2, K3 and K5 must be fixed before art_approved.
