@@ -13,7 +13,7 @@
 8. Words "cocaine", "drug", "cartel", "narco" never spoken. Escobar named once (item 1). -->
 <!-- Pronunciation for the editor: Nápoles = "NAH-po-les"; Puerto Triunfo = "PWER-toh tree-OON-foh"; Magdalena = "mahg-dah-LAY-nah"; Doradal = "doh-rah-DAHL"; Puerto Berrío = "PWER-toh beh-REE-oh"; Barrancabermeja = "bah-RAHN-kah-ber-MAY-hah"; Cornare = "kor-NAH-ray"; GonaCon = "GO-nuh-con"; Antioquia = "ahn-tee-OH-kee-ah"; Medellín = "meh-deh-YEEN". -->
 
-# Escobar's Hippos Are the Scariest Invasion Colombia Has Ever Had (draft 2)
+# Escobar's Hippos Are the Scariest Invasion Colombia Has Ever Had (draft 3)
 
 [Opening frame: the thumbnail. A brown Colombian river at dusk, packed to the horizon with hippo heads, eyes and ears only. Tiny Doug floats in the foreground on a rubber ring, turned round to look, cap on. Text: THEY ESCAPED. Hold 1.5 to 4 seconds.]
 
@@ -21,7 +21,7 @@
 
 In nineteen ninety-three, four hippos were left behind on a ranch in Colombia, and nobody has stopped them since.
 
-By the end, Doug wades in with fourteen hundred they are projected to become.
+By the end, Doug wades in with all fourteen hundred projected hippos.
 
 ## The Four
 
@@ -327,4 +327,4 @@ The gate has been open since nineteen ninety-three. The cap is the only thing th
 
 Doug deaths: four hundred and forty. Like the hippos, it only goes up. Subscribe, and you can watch both numbers beat every forecast.
 
-<!-- words: 2004 (spoken, excluding stage directions, headings and comments); ~10.3 min at 195 wpm. Draft 3. "The Four." at words 34-35; first twist marker at word 117. Items (closing and outro in the boss): The Four 254, The River 223, Pepe 202, The Snip 201, The Lake 223, The Dart 210, The Lawyers 221, The Crate 212, Fourteen Hundred 225, Outro 22 words. -->
+<!-- words: 2002 (spoken, excluding stage directions, headings and comments); ~10.3 min at 195 wpm. Draft 3. "The Four." at words 32-33; first twist marker at word 115. Items (closing and outro in the boss): The Four 252, The River 223, Pepe 202, The Snip 201, The Lake 223, The Dart 210, The Lawyers 221, The Crate 212, Fourteen Hundred 225, Outro 22 words. -->
