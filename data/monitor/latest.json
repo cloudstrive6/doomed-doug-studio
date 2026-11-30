@@ -1,45 +1,6 @@
 {
- "at": "2026-11-29T23:01:39+00:00",
+ "at": "2026-11-30T00:01:36+00:00",
  "issues": [
-  {
-   "key": "schedule_gap",
-   "severity": "medium",
-   "owner": "auto",
-   "summary": "No long video scheduled for Thu 3 Dec 6:00 AM NZDT",
-   "detail": "{\"uploaded_total\": 60, \"queued\": 2, \"target\": 4, \"phase\": \"weekly\", \"in_progress\": [\"061-tsavo-lions-bridge\"], \"need_episode\": true, \"later_scheduled\": []}",
-   "route": "production run",
-   "fixed": false,
-   "extra": {}
-  },
-  {
-   "key": "produce_failing",
-   "severity": "high",
-   "owner": "agent",
-   "summary": "Last 6 production runs failed",
-   "detail": "2026-11-29T17:01:06Z failure https://github.com/cloudstrive6/doomed-doug-studio/actions/runs/46287208616\n2026-11-29T13:54:33Z failure https://github.com/cloudstrive6/doomed-doug-studio/actions/runs/46269932708\n2026-11-29T05:01:04Z failure https://github.com/cloudstrive6/doomed-doug-studio/actions/runs/46227282000\n2026-11-28T22:43:28Z failure https://github.com/cloudstrive6/doomed-doug-studio/actions/runs/46198074582\n2026-11-28T21:53:53Z failure https://github.com/cloudstrive6/doomed-doug-studio/actions/runs/46193901391\n2026-11-28T17:01:07Z failure https://github.com/cloudstrive6/doomed-doug-studio/actions/runs/46168210448",
-   "route": "diagnose the run logs, route to the agent that owns the failing stage",
-   "fixed": false,
-   "extra": {
-    "run_ids": [
-     46287208616,
-     46269932708,
-     46227282000,
-     46198074582,
-     46193901391,
-     46168210448
-    ]
-   }
-  },
-  {
-   "key": "queue_low",
-   "severity": "medium",
-   "owner": "auto",
-   "summary": "Queue 2/4 and no production running",
-   "detail": "",
-   "route": "dispatch produce.yml",
-   "fixed": false,
-   "extra": {}
-  },
   {
    "key": "related_pending",
    "severity": "low",
@@ -54,8 +15,8 @@
    "key": "end_screens_pending",
    "severity": "low",
    "owner": "owner",
-   "summary": "25 episode(s) need their end screen in Studio (ask Claude to add them in Chrome)",
-   "detail": "036-army-ant-swarm https://studio.youtube.com/video/UREGQMHFQqs/editor\n037-sperm-whale-dive https://studio.youtube.com/video/cwAYVjq3DqI/editor\n038-albino-animals-die-first https://studio.youtube.com/video/0-T703DL8XI/editor\n039-chimp-family-tree https://studio.youtube.com/video/hLQCTf5pnc4/editor\n040-trapped-the-longest https://studio.youtube.com/video/JJHDuDSaRzY/editor\n041-grizzly-wont-fight https://studio.youtube.com/video/6l0vPcKl-dU/editor\n042-anaconda-no-venom https://studio.youtube.com/video/aypDFxtjAi0/editor\n043-animal-diseases-closer https://studio.youtube.com/video/mSKlABKubRU/editor\n044-shoebill-spare-chick https://studio.youtube.com/video/FLV5sEBx10M/editor\n045-black-mamba-warnings https://studio.youtube.com/video/AKpg4FqlXNc/editor\n046-biggest-fungus-forest https://studio.youtube.com/video/c5JuRQDsnBs/editor\n047-wolverine-snow-climb https://studio.youtube.com/video/5UiZFKr80zY/editor\n048-false-killer-whale-offer https://studio.youtube.com/video/LKdf1LVFtek/editor\n049-giant-hornet-slaughter https://studio.youtube.com/video/0aUfvArLSDo/editor\n050-octopus-alien-depths https://studio.youtube.com/video/P_GUhMDj2fo/editor\n051-great-white-flees-orcas https://studio.youtube.com/video/X67jp7liY2g/editor\n052-honey-badger-lions https://studio.youtube.com/video/OIJdWDNjyJA/editor\n053-deadly-harmless-plants https://studio.youtube.com/video/zkEy-k1iZwI/editor\n054-cape-buffalo-black-death https://studio.youtube.com/video/xI6z998MBOM/editor\n055-sperm-whale-circle https://studio.youtube.com/video/CYWho-4r7sI/editor\n056-king-cobra-snake-eater https://studio.youtube.com/video/53rLNRsrDk4/editor\n057-greenland-shark-400-years https://studio.youtube.com/video/_Chxsmy_gR8/editor\n058-pilot-whales-chase-orcas https://studio.youtube.com/video/J68EwT91q-Y/editor\n059-whatif-baby-megalodon-pool https://studio.youtube.com/video/B03Cnc4RFi0/editor\n060-oarfish-doomsday-fish https://studio.youtube.com/video/KRBt30As3gI/editor",
+   "summary": "26 episode(s) need their end screen in Studio (ask Claude to add them in Chrome)",
+   "detail": "036-army-ant-swarm https://studio.youtube.com/video/UREGQMHFQqs/editor\n037-sperm-whale-dive https://studio.youtube.com/video/cwAYVjq3DqI/editor\n038-albino-animals-die-first https://studio.youtube.com/video/0-T703DL8XI/editor\n039-chimp-family-tree https://studio.youtube.com/video/hLQCTf5pnc4/editor\n040-trapped-the-longest https://studio.youtube.com/video/JJHDuDSaRzY/editor\n041-grizzly-wont-fight https://studio.youtube.com/video/6l0vPcKl-dU/editor\n042-anaconda-no-venom https://studio.youtube.com/video/aypDFxtjAi0/editor\n043-animal-diseases-closer https://studio.youtube.com/video/mSKlABKubRU/editor\n044-shoebill-spare-chick https://studio.youtube.com/video/FLV5sEBx10M/editor\n045-black-mamba-warnings https://studio.youtube.com/video/AKpg4FqlXNc/editor\n046-biggest-fungus-forest https://studio.youtube.com/video/c5JuRQDsnBs/editor\n047-wolverine-snow-climb https://studio.youtube.com/video/5UiZFKr80zY/editor\n048-false-killer-whale-offer https://studio.youtube.com/video/LKdf1LVFtek/editor\n049-giant-hornet-slaughter https://studio.youtube.com/video/0aUfvArLSDo/editor\n050-octopus-alien-depths https://studio.youtube.com/video/P_GUhMDj2fo/editor\n051-great-white-flees-orcas https://studio.youtube.com/video/X67jp7liY2g/editor\n052-honey-badger-lions https://studio.youtube.com/video/OIJdWDNjyJA/editor\n053-deadly-harmless-plants https://studio.youtube.com/video/zkEy-k1iZwI/editor\n054-cape-buffalo-black-death https://studio.youtube.com/video/xI6z998MBOM/editor\n055-sperm-whale-circle https://studio.youtube.com/video/CYWho-4r7sI/editor\n056-king-cobra-snake-eater https://studio.youtube.com/video/53rLNRsrDk4/editor\n057-greenland-shark-400-years https://studio.youtube.com/video/_Chxsmy_gR8/editor\n058-pilot-whales-chase-orcas https://studio.youtube.com/video/J68EwT91q-Y/editor\n059-whatif-baby-megalodon-pool https://studio.youtube.com/video/B03Cnc4RFi0/editor\n060-oarfish-doomsday-fish https://studio.youtube.com/video/KRBt30As3gI/editor\n061-tsavo-lions-bridge https://studio.youtube.com/video/f9t2lyRgBZM/editor",
    "route": "",
    "fixed": false,
    "extra": {}
@@ -64,12 +25,16 @@
    "key": "thumb_tests_pending",
    "severity": "low",
    "owner": "owner",
-   "summary": "24 episode(s) need their thumbnail Test & compare set in Studio (ask Claude)",
-   "detail": "036-army-ant-swarm https://studio.youtube.com/video/UREGQMHFQqs/edit\n037-sperm-whale-dive https://studio.youtube.com/video/cwAYVjq3DqI/edit\n038-albino-animals-die-first https://studio.youtube.com/video/0-T703DL8XI/edit\n039-chimp-family-tree https://studio.youtube.com/video/hLQCTf5pnc4/edit\n040-trapped-the-longest https://studio.youtube.com/video/JJHDuDSaRzY/edit\n041-grizzly-wont-fight https://studio.youtube.com/video/6l0vPcKl-dU/edit\n042-anaconda-no-venom https://studio.youtube.com/video/aypDFxtjAi0/edit\n043-animal-diseases-closer https://studio.youtube.com/video/mSKlABKubRU/edit\n044-shoebill-spare-chick https://studio.youtube.com/video/FLV5sEBx10M/edit\n045-black-mamba-warnings https://studio.youtube.com/video/AKpg4FqlXNc/edit\n046-biggest-fungus-forest https://studio.youtube.com/video/c5JuRQDsnBs/edit\n047-wolverine-snow-climb https://studio.youtube.com/video/5UiZFKr80zY/edit\n048-false-killer-whale-offer https://studio.youtube.com/video/LKdf1LVFtek/edit\n049-giant-hornet-slaughter https://studio.youtube.com/video/0aUfvArLSDo/edit\n050-octopus-alien-depths https://studio.youtube.com/video/P_GUhMDj2fo/edit\n051-great-white-flees-orcas https://studio.youtube.com/video/X67jp7liY2g/edit\n052-honey-badger-lions https://studio.youtube.com/video/OIJdWDNjyJA/edit\n053-deadly-harmless-plants https://studio.youtube.com/video/zkEy-k1iZwI/edit\n054-cape-buffalo-black-death https://studio.youtube.com/video/xI6z998MBOM/edit\n055-sperm-whale-circle https://studio.youtube.com/video/CYWho-4r7sI/edit\n056-king-cobra-snake-eater https://studio.youtube.com/video/53rLNRsrDk4/edit\n057-greenland-shark-400-years https://studio.youtube.com/video/_Chxsmy_gR8/edit\n058-pilot-whales-chase-orcas https://studio.youtube.com/video/J68EwT91q-Y/edit\n060-oarfish-doomsday-fish https://studio.youtube.com/video/KRBt30As3gI/edit",
+   "summary": "25 episode(s) need their thumbnail Test & compare set in Studio (ask Claude)",
+   "detail": "036-army-ant-swarm https://studio.youtube.com/video/UREGQMHFQqs/edit\n037-sperm-whale-dive https://studio.youtube.com/video/cwAYVjq3DqI/edit\n038-albino-animals-die-first https://studio.youtube.com/video/0-T703DL8XI/edit\n039-chimp-family-tree https://studio.youtube.com/video/hLQCTf5pnc4/edit\n040-trapped-the-longest https://studio.youtube.com/video/JJHDuDSaRzY/edit\n041-grizzly-wont-fight https://studio.youtube.com/video/6l0vPcKl-dU/edit\n042-anaconda-no-venom https://studio.youtube.com/video/aypDFxtjAi0/edit\n043-animal-diseases-closer https://studio.youtube.com/video/mSKlABKubRU/edit\n044-shoebill-spare-chick https://studio.youtube.com/video/FLV5sEBx10M/edit\n045-black-mamba-warnings https://studio.youtube.com/video/AKpg4FqlXNc/edit\n046-biggest-fungus-forest https://studio.youtube.com/video/c5JuRQDsnBs/edit\n047-wolverine-snow-climb https://studio.youtube.com/video/5UiZFKr80zY/edit\n048-false-killer-whale-offer https://studio.youtube.com/video/LKdf1LVFtek/edit\n049-giant-hornet-slaughter https://studio.youtube.com/video/0aUfvArLSDo/edit\n050-octopus-alien-depths https://studio.youtube.com/video/P_GUhMDj2fo/edit\n051-great-white-flees-orcas https://studio.youtube.com/video/X67jp7liY2g/edit\n052-honey-badger-lions https://studio.youtube.com/video/OIJdWDNjyJA/edit\n053-deadly-harmless-plants https://studio.youtube.com/video/zkEy-k1iZwI/edit\n054-cape-buffalo-black-death https://studio.youtube.com/video/xI6z998MBOM/edit\n055-sperm-whale-circle https://studio.youtube.com/video/CYWho-4r7sI/edit\n056-king-cobra-snake-eater https://studio.youtube.com/video/53rLNRsrDk4/edit\n057-greenland-shark-400-years https://studio.youtube.com/video/_Chxsmy_gR8/edit\n058-pilot-whales-chase-orcas https://studio.youtube.com/video/J68EwT91q-Y/edit\n060-oarfish-doomsday-fish https://studio.youtube.com/video/KRBt30As3gI/edit\n061-tsavo-lions-bridge https://studio.youtube.com/video/f9t2lyRgBZM/edit",
    "route": "",
    "fixed": false,
    "extra": {}
   }
  ],
- "resolved_since_last": []
+ "resolved_since_last": [
+  "queue_low",
+  "produce_failing",
+  "schedule_gap"
+ ]
 }
