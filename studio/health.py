@@ -73,11 +73,14 @@ def _edit_record(ep: Path, label: str, change):
     p.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
 
 
-def settle_frozen(api, ep: Path, label: str, vid: str, publish_at: str, st: dict | None, fix: bool) -> Issue | None:
+def settle_frozen(api, ep: Path, label: str, vid: str, publish_at: str, st: dict | None, fix: bool,
+                  held: bool = False) -> Issue | None:
     """The only automatic actions allowed on a scheduled old-format video. YouTube is the truth:
       different date on YouTube          -> copy YouTube's date into the repo (cross-posts follow it)
-      still due, but private with no date,
-        or deleted (checked twice)       -> cancelled: mark it in the repo so nothing cross-posts it
+      private with no date, or missing
+        (looked up twice), when due      -> hold: no cross-posts while YouTube shows that. One odd reading must never
+                                            cancel a video, so the hold changes nothing else, frees no slot, and is
+                                            cleared by the first check that shows a date or a public video again
       date passed, still private, dated  -> make it public, as planned
     It is never re-uploaded, rescheduled, edited or deleted. Anything else is left alone."""
     due = _utc(publish_at)
@@ -89,20 +92,31 @@ def settle_frozen(api, ep: Path, label: str, vid: str, publish_at: str, st: dict
             i.fixed = True
         return i
 
-    def cancel(why):
-        return issue("cancelled", f"{why}; it stays off every platform",
+    def hold(why):
+        if held or due < NOW() - dt.timedelta(hours=2):    # already held, or long past: nothing to do
+            return None
+        return issue("hold", f"{why}, so it is not cross-posted while that lasts",
                      lambda: _edit_record(ep, label, lambda r: r.update(
-                         cancelled=True, cancelled_note=f"{why} (seen {NOW().isoformat(timespec='seconds')})")))
+                         youtube_hold=f"{why} (seen {NOW().isoformat(timespec='seconds')})")))
 
-    still_due = due > NOW() - dt.timedelta(hours=2)
-    if st is None:
-        if still_due and not api.videos().list(part="status", id=vid).execute().get("items"):
-            return cancel("deleted on YouTube before it was due")
+    if st is None:      # missing from the bulk answer: ask for this one video before believing it
+        found = api.videos().list(part="status", id=vid).execute().get("items")
+        if not found:
+            return hold("YouTube does not show this video")
+        st = found[0]["status"]
+    if st.get("uploadStatus") in ("failed", "rejected", "deleted"):
         return None
-    if st.get("uploadStatus") in ("failed", "rejected", "deleted") or st.get("privacyStatus") != "private":
+    if held and (st.get("privacyStatus") != "private" or st.get("publishAt")):
+        def release(r):
+            r.pop("youtube_hold", None)
+            if st.get("publishAt"):
+                r["publish_at"] = st["publishAt"]
+        return issue("release", "YouTube shows it dated or public again, so the hold is cleared",
+                     lambda: _edit_record(ep, label, release))
+    if st.get("privacyStatus") != "private":
         return None
     if not st.get("publishAt"):
-        return cancel("unscheduled on YouTube before it was due") if still_due else None
+        return hold("YouTube shows it private with no date")
     if _utc(st["publishAt"]) != due:
         return issue("date", f"date updated to YouTube's {st['publishAt']} (was {publish_at})",
                      lambda: _edit_record(ep, label, lambda r: r.update(publish_at=st["publishAt"])))
@@ -237,13 +251,15 @@ def check_youtube(fix: bool) -> list[Issue]:
     except Exception as e:
         return [Issue("youtube_auth", "high", "owner", f"YouTube login failed: {str(e)[:150]}",
                       route="owner: python -m studio auth (re-approve), then update YOUTUBE_REFRESH_TOKEN")]
-    want, hands_off = {}, {}
+    want, hands_off, held = {}, {}, set()
     for ep, meta, shorts in _episodes():
         if frozen(meta):
             hands_off[ep.name] = ep
         for x, label in [(meta, "long")] + [(s, s["id"]) for s in shorts]:
-            if x.get("youtube_id") and x.get("publish_at") and not x.get("cancelled"):
+            if x.get("youtube_id") and x.get("publish_at"):
                 want[x["youtube_id"]] = (ep.name, label, x["publish_at"])
+                if x.get("youtube_hold"):
+                    held.add(x["youtube_id"])
         if ep.name in hands_off:
             continue   # an old-format Short that was never uploaded would be a new old-format upload
         if meta.get("youtube_id") and meta.get("publish_at"):
@@ -265,7 +281,10 @@ def check_youtube(fix: bool) -> list[Issue]:
     for vid, (ep, label, publish_at) in want.items():
         st = seen.get(vid)
         if ep in hands_off:
-            i = settle_frozen(api, hands_off[ep], label, vid, publish_at, st, fix)
+            try:
+                i = settle_frozen(api, hands_off[ep], label, vid, publish_at, st, fix, vid in held)
+            except Exception as e:      # one failed call must not stop the checks on the other videos
+                i = Issue(f"old_retry:{vid}", "low", "auto", f"{ep} {label}: will retry next check ({str(e)[:120]})")
             if i:
                 out.append(i)
             continue
@@ -317,8 +336,8 @@ def check_social() -> list[Issue]:
     auth_words = ("OAuthException", "190", "expired", "Invalid OAuth", "permission", "401", "403", "reconnect")
     for ep, meta, shorts in _episodes():
         items = []
-        shorts = [s for s in shorts if not s.get("cancelled")]
-        if meta.get("youtube_id") and meta.get("publish_at") and not meta.get("cancelled") and cfg.get("facebook_long", True):
+        shorts = [s for s in shorts if not s.get("youtube_hold")]
+        if meta.get("youtube_id") and meta.get("publish_at") and not meta.get("youtube_hold") and cfg.get("facebook_long", True):
             items.append((meta, "long", ["facebook_video"], meta.get("social", {})))
         for s in shorts:
             if s.get("youtube_id") and s.get("publish_at"):

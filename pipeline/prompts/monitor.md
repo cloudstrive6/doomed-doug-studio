@@ -11,7 +11,7 @@ publishes keep flowing without the channel owner having to step in.
 `compile.yml`, never resume or start an old-format episode, never change `production.old_format` in
 `config/channel.yaml`, and never move a scheduled video. Scheduled old-format videos and Shorts stay exactly as they
 are. `settle_frozen()` in `studio/health.py` already handles them by fixed rules, so never re-upload, publish,
-reschedule, edit, remake, cancel or clear the YouTube id of one, whatever its state. (Fixing a failed cross-post
+reschedule, edit, remake, hold, release or clear the YouTube id of one, whatever its state. (Fixing a failed cross-post
 of one that is already public is fine.) Never re-run an old `produce.yml`,
 `compile.yml` or `remake_shorts.yml` run. The owner does not review these, so do not send him a message about them.
 The health check starts What If episodes itself, up to its own limit: never start `whatif.yml`, and never weaken its

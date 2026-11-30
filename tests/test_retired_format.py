@@ -37,7 +37,7 @@ class Api:
         return Call({})
 
 
-def run(status, hours, fmt=None, label="long", fix=True, old_active=False):
+def run(status, hours, fmt=None, label="long", fix=True, old_active=False, hold=False):
     """One episode whose video (or Short) is due in `hours`; returns (issues, record, updates, meta file)."""
     with tempfile.TemporaryDirectory() as d:
         ep = Path(d) / "episodes" / "060-x"
@@ -46,8 +46,11 @@ def run(status, hours, fmt=None, label="long", fix=True, old_active=False):
         m = {"title": "t", "description": "d", "youtube_id": "LONG", "publish_at": Z(-500 if label != "long" else hours)}
         if fmt:
             m["format"] = fmt
+        if hold and label == "long":
+            m["youtube_hold"] = "earlier reading"
         (ep / "metadata.json").write_text(json.dumps(m))
-        shorts = [{"id": "short01", "youtube_id": "SHORT", "publish_at": Z(hours)}] if label == "short01" else []
+        shorts = [{"id": "short01", "youtube_id": "SHORT", "publish_at": Z(hours),
+                   **({"youtube_hold": "earlier reading"} if hold else {})}] if label == "short01" else []
         (ep / "shorts.json").write_text(json.dumps({"shorts": shorts}))
         vid = "LONG" if label == "long" else "SHORT"
         state = {} if status is None else {vid: status}
@@ -78,7 +81,7 @@ def test_nobody_is_asked():
 def test_on_schedule_is_untouched():
     for label in ("long", "short01"):
         issues, rec, up = run(priv(Z(5)), 5, label=label)
-        assert not issues and not up and "cancelled" not in rec and rec["publish_at"] == Z(5)
+        assert not issues and not up and "youtube_hold" not in rec and rec["publish_at"] == Z(5)
 
 
 def test_youtube_date_wins():
@@ -87,21 +90,61 @@ def test_youtube_date_wins():
         assert issues[0].fixed and rec["publish_at"] == Z(30) and not up
 
 
-def test_cancelled_or_deleted_stays_off():
+PAST = "2020-01-01T00:00:00Z"
+
+
+def test_private_or_missing_is_held_not_cancelled():
     for st in (priv(), None):
         for label in ("long", "short01"):
-            issues, rec, up = run(st, 5, label=label)
-            assert issues[0].fixed and rec["cancelled"] and not up
-            assert not meta._live({**rec, "publish_at": "2020-01-01T00:00:00Z"})   # never cross-posted
-    assert meta._live({"publish_at": "2020-01-01T00:00:00Z"})
+            for h in (5, -1):                     # before its time, and just after it
+                issues, rec, up = run(st, h, label=label)
+                assert issues[0].fixed and rec["youtube_hold"] and not up and "cancelled" not in rec
+                assert rec["publish_at"] == Z(h) and rec["youtube_id"]        # date, slot and id are kept
+                assert not meta._live({**rec, "publish_at": PAST})            # not cross-posted while held
+                issues, rec, up = run(st, h, label=label, hold=True)          # still the same next hour: stays held
+                assert not issues and rec["youtube_hold"] == "earlier reading" and not up
+    assert meta._live({"publish_at": PAST})
 
 
-def test_old_or_missed_lookups_are_not_cancellations():
-    for st in (priv(), None):                    # an old video made private or deleted much later
+def test_one_odd_reading_clears_itself():
+    public = {"privacyStatus": "public", "uploadStatus": "processed"}
+    for label in ("long", "short01"):
+        for st, h in ((priv(Z(5)), 5), (public, -1), (public, -500), ({**public, "privacyStatus": "unlisted"}, -1)):
+            issues, rec, up = run(st, h, label=label, hold=True)
+            assert issues[0].fixed and "youtube_hold" not in rec and rec["publish_at"] == Z(h) and not up, (label, st, h)
+            assert meta._live({**rec, "publish_at": PAST})
+        issues, rec, up = run(priv(Z(30)), 5, label=label, hold=True)         # rescheduled while held
+        assert "youtube_hold" not in rec and rec["publish_at"] == Z(30) and not up
+
+
+def test_long_past_or_missed_lookups_do_nothing():
+    for st in (priv(), None):                     # an old video made private or deleted much later
         issues, rec, up = run(st, -50)
-        assert not issues and "cancelled" not in rec and not up
-    api = Api({"V": priv(Z(5))})                 # missing from the bulk answer, found by the direct lookup
+        assert not issues and "youtube_hold" not in rec and not up
+    api = Api({"V": priv(Z(5))})                  # missing from the bulk answer, found by the direct lookup
     assert health.settle_frozen(api, Path("x"), "long", "V", Z(5), None, True) is None
+
+
+def test_hold_never_frees_the_day():
+    with tempfile.TemporaryDirectory() as d:
+        ep = Path(d) / "episodes" / "060-x"
+        ep.mkdir(parents=True)
+        (ep / "metadata.json").write_text(json.dumps({"youtube_id": "V", "publish_at": Z(5), "youtube_hold": "x"}))
+        old, youtube.ROOT = youtube.ROOT, Path(d)
+        try:
+            assert youtube.taken_slots() == [Z(5)]
+        finally:
+            youtube.ROOT = old
+
+
+def test_one_failure_does_not_stop_the_rest():
+    real = health.settle_frozen
+    health.settle_frozen = lambda *a: (_ for _ in ()).throw(RuntimeError("quota"))
+    try:
+        issues, rec, up = run(priv(), 5, label="short01")     # both its videos fail, and neither stops the check
+        assert len(issues) == 2 and all(i.owner == "auto" and not i.fixed for i in issues) and "youtube_hold" not in rec
+    finally:
+        health.settle_frozen = real
 
 
 def test_missed_publish_goes_public_as_planned():
@@ -118,12 +161,12 @@ def test_missed_publish_goes_public_as_planned():
 def test_dry_run_changes_nothing():
     for st, h in ((priv(), 5), (priv(Z(30)), 5), (priv(Z(-1)), -1)):
         issues, rec, up = run(st, h, fix=False)
-        assert issues and not issues[0].fixed and not up and "cancelled" not in rec and rec["publish_at"] == Z(h)
+        assert issues and not issues[0].fixed and not up and "youtube_hold" not in rec and rec["publish_at"] == Z(h)
 
 
 def test_what_if_keeps_normal_checks():
     issues, rec, up = run(None, 5, fmt="what-if-v1 (toon engine)")
-    assert [i.owner for i in issues] == ["agent"] and "cancelled" not in rec and not up
+    assert [i.owner for i in issues] == ["agent"] and "youtube_hold" not in rec and not up
     issues, _, _ = run(None, 5, old_active=True)   # control: with the old format on, the agent gets it as before
     assert [i.owner for i in issues] == ["agent"]
 

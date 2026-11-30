@@ -206,8 +206,8 @@ def _is_live(ts: str | None) -> bool:
 
 
 def _live(x: dict) -> bool:
-    """Its publish time has passed and it was not cancelled on YouTube (studio/health.py settle_frozen)."""
-    return not x.get("cancelled") and _is_live(x.get("publish_at"))
+    """Its publish time has passed and it is not on hold (studio/health.py settle_frozen)."""
+    return not x.get("youtube_hold") and _is_live(x.get("publish_at"))
 
 
 def _hashtags():

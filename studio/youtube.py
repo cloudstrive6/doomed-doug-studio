@@ -158,7 +158,7 @@ def taken_slots() -> list[str]:
     out = []
     for m in (ROOT / "episodes").glob("*/metadata.json"):
         j = json.loads(m.read_text(encoding="utf-8"))
-        if j.get("publish_at") and j.get("youtube_id") and not j.get("cancelled"):
+        if j.get("publish_at") and j.get("youtube_id"):
             out.append(j["publish_at"])
     return out
 
