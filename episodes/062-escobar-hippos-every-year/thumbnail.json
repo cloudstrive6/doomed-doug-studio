@@ -1,0 +1,681 @@
+{
+ "background": "#000000",
+ "size": [
+  1280,
+  720
+ ],
+ "elements": [
+  {
+   "type": "rect",
+   "x": -10,
+   "y": -10,
+   "w": 1300,
+   "h": 200,
+   "fill": "#e0602a",
+   "color": "#e0602a",
+   "width": 0,
+   "outline": false,
+   "boil": 0
+  },
+  {
+   "type": "rect",
+   "x": -10,
+   "y": 190,
+   "w": 1300,
+   "h": 150,
+   "fill": "#f2a24a",
+   "color": "#f2a24a",
+   "width": 0,
+   "outline": false,
+   "boil": 0
+  },
+  {
+   "type": "spray",
+   "x": 980,
+   "y": 300,
+   "r": 120,
+   "color": "#ffd27a",
+   "density": 0.15,
+   "boil": 0
+  },
+  {
+   "type": "rect",
+   "x": -10,
+   "y": 330,
+   "w": 1300,
+   "h": 410,
+   "fill": "#5a3c20",
+   "color": "#5a3c20",
+   "width": 0,
+   "outline": false,
+   "boil": 0
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -10,
+     330
+    ],
+    [
+     1290,
+     330
+    ]
+   ],
+   "color": "#3a2a14",
+   "width": 4,
+   "boil": 0
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     40,
+     440
+    ],
+    [
+     100,
+     440
+    ]
+   ],
+   "color": "#7a5634",
+   "width": 3,
+   "boil": 0
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     210,
+     430
+    ],
+    [
+     270,
+     430
+    ]
+   ],
+   "color": "#7a5634",
+   "width": 3,
+   "boil": 0
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     380,
+     420
+    ],
+    [
+     440,
+     420
+    ]
+   ],
+   "color": "#7a5634",
+   "width": 3,
+   "boil": 0
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     550,
+     410
+    ],
+    [
+     610,
+     410
+    ]
+   ],
+   "color": "#7a5634",
+   "width": 3,
+   "boil": 0
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     720,
+     400
+    ],
+    [
+     780,
+     400
+    ]
+   ],
+   "color": "#7a5634",
+   "width": 3,
+   "boil": 0
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     890,
+     390
+    ],
+    [
+     950,
+     390
+    ]
+   ],
+   "color": "#7a5634",
+   "width": 3,
+   "boil": 0
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     1060,
+     380
+    ],
+    [
+     1120,
+     380
+    ]
+   ],
+   "color": "#7a5634",
+   "width": 3,
+   "boil": 0
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     1230,
+     370
+    ],
+    [
+     1290,
+     370
+    ]
+   ],
+   "color": "#7a5634",
+   "width": 3,
+   "boil": 0
+  },
+  {
+   "type": "asset",
+   "name": "hippo_waterline_front",
+   "x": -30,
+   "y": 336,
+   "scale": 0.07,
+   "boil": 0,
+   "flip": false
+  },
+  {
+   "type": "asset",
+   "name": "hippo_waterline_front",
+   "x": 18,
+   "y": 336,
+   "scale": 0.07,
+   "boil": 0,
+   "flip": false
+  },
+  {
+   "type": "asset",
+   "name": "hippo_waterline_front",
+   "x": 67,
+   "y": 336,
+   "scale": 0.07,
+   "boil": 0,
+   "flip": false
+  },
+  {
+   "type": "asset",
+   "name": "hippo_waterline_front",
+   "x": 115,
+   "y": 336,
+   "scale": 0.07,
+   "boil": 0,
+   "flip": false
+  },
+  {
+   "type": "asset",
+   "name": "hippo_waterline_front",
+   "x": 163,
+   "y": 336,
+   "scale": 0.07,
+   "boil": 0,
+   "flip": false
+  },
+  {
+   "type": "asset",
+   "name": "hippo_waterline_front",
+   "x": 212,
+   "y": 336,
+   "scale": 0.07,
+   "boil": 0,
+   "flip": false
+  },
+  {
+   "type": "asset",
+   "name": "hippo_waterline_front",
+   "x": 260,
+   "y": 336,
+   "scale": 0.07,
+   "boil": 0,
+   "flip": false
+  },
+  {
+   "type": "asset",
+   "name": "hippo_waterline_front",
+   "x": 308,
+   "y": 336,
+   "scale": 0.07,
+   "boil": 0,
+   "flip": false
+  },
+  {
+   "type": "asset",
+   "name": "hippo_waterline_front",
+   "x": 356,
+   "y": 336,
+   "scale": 0.07,
+   "boil": 0,
+   "flip": false
+  },
+  {
+   "type": "asset",
+   "name": "hippo_waterline_front",
+   "x": 405,
+   "y": 336,
+   "scale": 0.07,
+   "boil": 0,
+   "flip": false
+  },
+  {
+   "type": "asset",
+   "name": "hippo_waterline_front",
+   "x": 453,
+   "y": 336,
+   "scale": 0.07,
+   "boil": 0,
+   "flip": false
+  },
+  {
+   "type": "asset",
+   "name": "hippo_waterline_front",
+   "x": 501,
+   "y": 336,
+   "scale": 0.07,
+   "boil": 0,
+   "flip": false
+  },
+  {
+   "type": "asset",
+   "name": "hippo_waterline_front",
+   "x": 550,
+   "y": 336,
+   "scale": 0.07,
+   "boil": 0,
+   "flip": false
+  },
+  {
+   "type": "asset",
+   "name": "hippo_waterline_front",
+   "x": 598,
+   "y": 336,
+   "scale": 0.07,
+   "boil": 0,
+   "flip": false
+  },
+  {
+   "type": "asset",
+   "name": "hippo_waterline_front",
+   "x": 646,
+   "y": 336,
+   "scale": 0.07,
+   "boil": 0,
+   "flip": false
+  },
+  {
+   "type": "asset",
+   "name": "hippo_waterline_front",
+   "x": 694,
+   "y": 336,
+   "scale": 0.07,
+   "boil": 0,
+   "flip": false
+  },
+  {
+   "type": "asset",
+   "name": "hippo_waterline_front",
+   "x": 743,
+   "y": 336,
+   "scale": 0.07,
+   "boil": 0,
+   "flip": false
+  },
+  {
+   "type": "asset",
+   "name": "hippo_waterline_front",
+   "x": 791,
+   "y": 336,
+   "scale": 0.07,
+   "boil": 0,
+   "flip": false
+  },
+  {
+   "type": "asset",
+   "name": "hippo_waterline_front",
+   "x": 839,
+   "y": 336,
+   "scale": 0.07,
+   "boil": 0,
+   "flip": false
+  },
+  {
+   "type": "asset",
+   "name": "hippo_waterline_front",
+   "x": 888,
+   "y": 336,
+   "scale": 0.07,
+   "boil": 0,
+   "flip": false
+  },
+  {
+   "type": "asset",
+   "name": "hippo_waterline_front",
+   "x": 936,
+   "y": 336,
+   "scale": 0.07,
+   "boil": 0,
+   "flip": false
+  },
+  {
+   "type": "asset",
+   "name": "hippo_waterline_front",
+   "x": 984,
+   "y": 336,
+   "scale": 0.07,
+   "boil": 0,
+   "flip": false
+  },
+  {
+   "type": "asset",
+   "name": "hippo_waterline_front",
+   "x": 1033,
+   "y": 336,
+   "scale": 0.07,
+   "boil": 0,
+   "flip": false
+  },
+  {
+   "type": "asset",
+   "name": "hippo_waterline_front",
+   "x": 1081,
+   "y": 336,
+   "scale": 0.07,
+   "boil": 0,
+   "flip": false
+  },
+  {
+   "type": "asset",
+   "name": "hippo_waterline_front",
+   "x": 1129,
+   "y": 336,
+   "scale": 0.07,
+   "boil": 0,
+   "flip": false
+  },
+  {
+   "type": "asset",
+   "name": "hippo_waterline_front",
+   "x": 1177,
+   "y": 336,
+   "scale": 0.07,
+   "boil": 0,
+   "flip": false
+  },
+  {
+   "type": "asset",
+   "name": "hippo_waterline_front",
+   "x": 1226,
+   "y": 336,
+   "scale": 0.07,
+   "boil": 0,
+   "flip": false
+  },
+  {
+   "type": "asset",
+   "name": "hippo_waterline_front",
+   "x": 1274,
+   "y": 336,
+   "scale": 0.07,
+   "boil": 0,
+   "flip": false
+  },
+  {
+   "type": "asset",
+   "name": "hippo_waterline_front",
+   "x": 37,
+   "y": 348,
+   "scale": 0.113,
+   "boil": 0,
+   "flip": false
+  },
+  {
+   "type": "asset",
+   "name": "hippo_waterline_front",
+   "x": 115,
+   "y": 348,
+   "scale": 0.113,
+   "boil": 0,
+   "flip": false
+  },
+  {
+   "type": "asset",
+   "name": "hippo_waterline_front",
+   "x": 193,
+   "y": 348,
+   "scale": 0.113,
+   "boil": 0,
+   "flip": false
+  },
+  {
+   "type": "asset",
+   "name": "hippo_waterline_front",
+   "x": 272,
+   "y": 348,
+   "scale": 0.113,
+   "boil": 0,
+   "flip": false
+  },
+  {
+   "type": "asset",
+   "name": "hippo_waterline_front",
+   "x": 350,
+   "y": 348,
+   "scale": 0.113,
+   "boil": 0,
+   "flip": false
+  },
+  {
+   "type": "asset",
+   "name": "hippo_waterline_front",
+   "x": 428,
+   "y": 348,
+   "scale": 0.113,
+   "boil": 0,
+   "flip": false
+  },
+  {
+   "type": "asset",
+   "name": "hippo_waterline_front",
+   "x": 506,
+   "y": 348,
+   "scale": 0.113,
+   "boil": 0,
+   "flip": false
+  },
+  {
+   "type": "asset",
+   "name": "hippo_waterline_front",
+   "x": 584,
+   "y": 348,
+   "scale": 0.113,
+   "boil": 0,
+   "flip": false
+  },
+  {
+   "type": "asset",
+   "name": "hippo_waterline_front",
+   "x": 663,
+   "y": 348,
+   "scale": 0.113,
+   "boil": 0,
+   "flip": false
+  },
+  {
+   "type": "asset",
+   "name": "hippo_waterline_front",
+   "x": 741,
+   "y": 348,
+   "scale": 0.113,
+   "boil": 0,
+   "flip": false
+  },
+  {
+   "type": "asset",
+   "name": "hippo_waterline_front",
+   "x": 819,
+   "y": 348,
+   "scale": 0.113,
+   "boil": 0,
+   "flip": false
+  },
+  {
+   "type": "asset",
+   "name": "hippo_waterline_front",
+   "x": 897,
+   "y": 348,
+   "scale": 0.113,
+   "boil": 0,
+   "flip": false
+  },
+  {
+   "type": "asset",
+   "name": "hippo_waterline_front",
+   "x": 975,
+   "y": 348,
+   "scale": 0.113,
+   "boil": 0,
+   "flip": false
+  },
+  {
+   "type": "asset",
+   "name": "hippo_waterline_front",
+   "x": 1054,
+   "y": 348,
+   "scale": 0.113,
+   "boil": 0,
+   "flip": false
+  },
+  {
+   "type": "asset",
+   "name": "hippo_waterline_front",
+   "x": 1132,
+   "y": 348,
+   "scale": 0.113,
+   "boil": 0,
+   "flip": false
+  },
+  {
+   "type": "asset",
+   "name": "hippo_waterline_front",
+   "x": 1210,
+   "y": 348,
+   "scale": 0.113,
+   "boil": 0,
+   "flip": false
+  },
+  {
+   "type": "asset",
+   "name": "hippo_waterline_front",
+   "x": 1288,
+   "y": 348,
+   "scale": 0.113,
+   "boil": 0,
+   "flip": false
+  },
+  {
+   "type": "asset",
+   "name": "hippo_waterline_front",
+   "x": 47,
+   "y": 382,
+   "scale": 0.157,
+   "boil": 0,
+   "flip": false
+  },
+  {
+   "type": "asset",
+   "name": "hippo_waterline_front",
+   "x": 155,
+   "y": 382,
+   "scale": 0.157,
+   "boil": 0,
+   "flip": false
+  },
+  {
+   "type": "asset",
+   "name": "hippo_waterline_front",
+   "x": 49,
+   "y": 440,
+   "scale": 0.2,
+   "boil": 0,
+   "flip": false
+  },
+  {
+   "type": "asset",
+   "name": "hippo_waterline_front",
+   "x": 187,
+   "y": 440,
+   "scale": 0.2,
+   "boil": 0,
+   "flip": false
+  },
+  {
+   "type": "asset",
+   "name": "hippo_waterline_front",
+   "x": 840,
+   "y": 700,
+   "scale": 4.3,
+   "boil": 0
+  },
+  {
+   "type": "doug",
+   "x": 230,
+   "y": 610,
+   "scale": 0.5,
+   "pose": "float",
+   "expression": "shock",
+   "facing": "right",
+   "boil": 0,
+   "gear": [
+    "sweat"
+   ]
+  },
+  {
+   "type": "asset",
+   "name": "rubber_ring",
+   "x": 230,
+   "y": 640,
+   "scale": 0.62,
+   "boil": 0
+  },
+  {
+   "type": "text",
+   "text": "THEY ESCAPED",
+   "x": 640,
+   "y": 92,
+   "size": 132,
+   "color": "#ffe23a",
+   "outline": "#000000",
+   "outline_width": 16,
+   "bold": true,
+   "boil": 0,
+   "wobble": 0
+  }
+ ]
+}

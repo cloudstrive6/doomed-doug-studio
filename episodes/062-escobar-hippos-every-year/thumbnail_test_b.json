@@ -1,0 +1,619 @@
+{
+ "background": "#000000",
+ "size": [
+  1280,
+  720
+ ],
+ "elements": [
+  {
+   "type": "rect",
+   "x": -10,
+   "y": -10,
+   "w": 1300,
+   "h": 740,
+   "fill": "#2fb8e8",
+   "color": "#2fb8e8",
+   "width": 0,
+   "outline": false,
+   "boil": 0
+  },
+  {
+   "type": "tile",
+   "x": 30,
+   "y": 400,
+   "w": 190,
+   "h": 190,
+   "fill": "#f2a24a",
+   "elements": [
+    {
+     "type": "rect",
+     "x": 20,
+     "y": 390,
+     "w": 210,
+     "h": 210,
+     "fill": "#f2a24a",
+     "color": "#f2a24a",
+     "width": 0,
+     "outline": false,
+     "boil": 0
+    },
+    {
+     "type": "rect",
+     "x": 20,
+     "y": 441.8,
+     "w": 210,
+     "h": 190,
+     "fill": "#6b4a2a",
+     "color": "#6b4a2a",
+     "width": 0,
+     "outline": false,
+     "boil": 0
+    },
+    {
+     "type": "asset",
+     "name": "hippo_waterline_front",
+     "x": 78,
+     "y": 505,
+     "scale": 0.281,
+     "boil": 0
+    },
+    {
+     "type": "asset",
+     "name": "hippo_waterline_front",
+     "x": 172,
+     "y": 505,
+     "scale": 0.281,
+     "boil": 0
+    },
+    {
+     "type": "asset",
+     "name": "hippo_waterline_front",
+     "x": 101,
+     "y": 576,
+     "scale": 0.352,
+     "boil": 0
+    },
+    {
+     "type": "asset",
+     "name": "hippo_waterline_front",
+     "x": 196,
+     "y": 576,
+     "scale": 0.352,
+     "boil": 0
+    }
+   ],
+   "boil": 0
+  },
+  {
+   "type": "tile",
+   "x": 240,
+   "y": 330,
+   "w": 240,
+   "h": 260,
+   "fill": "#f2a24a",
+   "elements": [
+    {
+     "type": "rect",
+     "x": 230,
+     "y": 320,
+     "w": 260,
+     "h": 280,
+     "fill": "#f2a24a",
+     "color": "#f2a24a",
+     "width": 0,
+     "outline": false,
+     "boil": 0
+    },
+    {
+     "type": "rect",
+     "x": 230,
+     "y": 387.2,
+     "w": 260,
+     "h": 260,
+     "fill": "#6b4a2a",
+     "color": "#6b4a2a",
+     "width": 0,
+     "outline": false,
+     "boil": 0
+    },
+    {
+     "type": "asset",
+     "name": "hippo_waterline_front",
+     "x": 280,
+     "y": 446,
+     "scale": 0.237,
+     "boil": 0
+    },
+    {
+     "type": "asset",
+     "name": "hippo_waterline_front",
+     "x": 360,
+     "y": 446,
+     "scale": 0.237,
+     "boil": 0
+    },
+    {
+     "type": "asset",
+     "name": "hippo_waterline_front",
+     "x": 440,
+     "y": 446,
+     "scale": 0.237,
+     "boil": 0
+    },
+    {
+     "type": "asset",
+     "name": "hippo_waterline_front",
+     "x": 300,
+     "y": 511,
+     "scale": 0.267,
+     "boil": 0
+    },
+    {
+     "type": "asset",
+     "name": "hippo_waterline_front",
+     "x": 380,
+     "y": 511,
+     "scale": 0.267,
+     "boil": 0
+    },
+    {
+     "type": "asset",
+     "name": "hippo_waterline_front",
+     "x": 460,
+     "y": 511,
+     "scale": 0.267,
+     "boil": 0
+    },
+    {
+     "type": "asset",
+     "name": "hippo_waterline_front",
+     "x": 280,
+     "y": 576,
+     "scale": 0.296,
+     "boil": 0
+    },
+    {
+     "type": "asset",
+     "name": "hippo_waterline_front",
+     "x": 360,
+     "y": 576,
+     "scale": 0.296,
+     "boil": 0
+    },
+    {
+     "type": "asset",
+     "name": "hippo_waterline_front",
+     "x": 440,
+     "y": 576,
+     "scale": 0.296,
+     "boil": 0
+    }
+   ],
+   "boil": 0
+  },
+  {
+   "type": "tile",
+   "x": 500,
+   "y": 250,
+   "w": 320,
+   "h": 340,
+   "fill": "#f2a24a",
+   "elements": [
+    {
+     "type": "rect",
+     "x": 490,
+     "y": 240,
+     "w": 340,
+     "h": 360,
+     "fill": "#f2a24a",
+     "color": "#f2a24a",
+     "width": 0,
+     "outline": false,
+     "boil": 0
+    },
+    {
+     "type": "rect",
+     "x": 490,
+     "y": 324.8,
+     "w": 340,
+     "h": 340,
+     "fill": "#6b4a2a",
+     "color": "#6b4a2a",
+     "width": 0,
+     "outline": false,
+     "boil": 0
+    },
+    {
+     "type": "asset",
+     "name": "hippo_waterline_front",
+     "x": 540,
+     "y": 383,
+     "scale": 0.237,
+     "boil": 0
+    },
+    {
+     "type": "asset",
+     "name": "hippo_waterline_front",
+     "x": 620,
+     "y": 383,
+     "scale": 0.237,
+     "boil": 0
+    },
+    {
+     "type": "asset",
+     "name": "hippo_waterline_front",
+     "x": 700,
+     "y": 383,
+     "scale": 0.237,
+     "boil": 0
+    },
+    {
+     "type": "asset",
+     "name": "hippo_waterline_front",
+     "x": 780,
+     "y": 383,
+     "scale": 0.237,
+     "boil": 0
+    },
+    {
+     "type": "asset",
+     "name": "hippo_waterline_front",
+     "x": 560,
+     "y": 446,
+     "scale": 0.257,
+     "boil": 0
+    },
+    {
+     "type": "asset",
+     "name": "hippo_waterline_front",
+     "x": 640,
+     "y": 446,
+     "scale": 0.257,
+     "boil": 0
+    },
+    {
+     "type": "asset",
+     "name": "hippo_waterline_front",
+     "x": 720,
+     "y": 446,
+     "scale": 0.257,
+     "boil": 0
+    },
+    {
+     "type": "asset",
+     "name": "hippo_waterline_front",
+     "x": 800,
+     "y": 446,
+     "scale": 0.257,
+     "boil": 0
+    },
+    {
+     "type": "asset",
+     "name": "hippo_waterline_front",
+     "x": 540,
+     "y": 510,
+     "scale": 0.277,
+     "boil": 0
+    },
+    {
+     "type": "asset",
+     "name": "hippo_waterline_front",
+     "x": 620,
+     "y": 510,
+     "scale": 0.277,
+     "boil": 0
+    },
+    {
+     "type": "asset",
+     "name": "hippo_waterline_front",
+     "x": 700,
+     "y": 510,
+     "scale": 0.277,
+     "boil": 0
+    },
+    {
+     "type": "asset",
+     "name": "hippo_waterline_front",
+     "x": 780,
+     "y": 510,
+     "scale": 0.277,
+     "boil": 0
+    },
+    {
+     "type": "asset",
+     "name": "hippo_waterline_front",
+     "x": 560,
+     "y": 574,
+     "scale": 0.296,
+     "boil": 0
+    },
+    {
+     "type": "asset",
+     "name": "hippo_waterline_front",
+     "x": 640,
+     "y": 574,
+     "scale": 0.296,
+     "boil": 0
+    },
+    {
+     "type": "asset",
+     "name": "hippo_waterline_front",
+     "x": 720,
+     "y": 574,
+     "scale": 0.296,
+     "boil": 0
+    },
+    {
+     "type": "asset",
+     "name": "hippo_waterline_front",
+     "x": 800,
+     "y": 574,
+     "scale": 0.296,
+     "boil": 0
+    }
+   ],
+   "boil": 0
+  },
+  {
+   "type": "tile",
+   "x": 840,
+   "y": 170,
+   "w": 410,
+   "h": 420,
+   "fill": "#f2a24a",
+   "elements": [
+    {
+     "type": "rect",
+     "x": 830,
+     "y": 160,
+     "w": 430,
+     "h": 440,
+     "fill": "#f2a24a",
+     "color": "#f2a24a",
+     "width": 0,
+     "outline": false,
+     "boil": 0
+    },
+    {
+     "type": "rect",
+     "x": 830,
+     "y": 262.4,
+     "w": 430,
+     "h": 420,
+     "fill": "#6b4a2a",
+     "color": "#6b4a2a",
+     "width": 0,
+     "outline": false,
+     "boil": 0
+    },
+    {
+     "type": "asset",
+     "name": "hippo_waterline_front",
+     "x": 881,
+     "y": 320,
+     "scale": 0.243,
+     "boil": 0
+    },
+    {
+     "type": "asset",
+     "name": "hippo_waterline_front",
+     "x": 963,
+     "y": 320,
+     "scale": 0.243,
+     "boil": 0
+    },
+    {
+     "type": "asset",
+     "name": "hippo_waterline_front",
+     "x": 1045,
+     "y": 320,
+     "scale": 0.243,
+     "boil": 0
+    },
+    {
+     "type": "asset",
+     "name": "hippo_waterline_front",
+     "x": 1127,
+     "y": 320,
+     "scale": 0.243,
+     "boil": 0
+    },
+    {
+     "type": "asset",
+     "name": "hippo_waterline_front",
+     "x": 1209,
+     "y": 320,
+     "scale": 0.243,
+     "boil": 0
+    },
+    {
+     "type": "asset",
+     "name": "hippo_waterline_front",
+     "x": 902,
+     "y": 383,
+     "scale": 0.258,
+     "boil": 0
+    },
+    {
+     "type": "asset",
+     "name": "hippo_waterline_front",
+     "x": 984,
+     "y": 383,
+     "scale": 0.258,
+     "boil": 0
+    },
+    {
+     "type": "asset",
+     "name": "hippo_waterline_front",
+     "x": 1066,
+     "y": 383,
+     "scale": 0.258,
+     "boil": 0
+    },
+    {
+     "type": "asset",
+     "name": "hippo_waterline_front",
+     "x": 1148,
+     "y": 383,
+     "scale": 0.258,
+     "boil": 0
+    },
+    {
+     "type": "asset",
+     "name": "hippo_waterline_front",
+     "x": 1230,
+     "y": 383,
+     "scale": 0.258,
+     "boil": 0
+    },
+    {
+     "type": "asset",
+     "name": "hippo_waterline_front",
+     "x": 881,
+     "y": 446,
+     "scale": 0.273,
+     "boil": 0
+    },
+    {
+     "type": "asset",
+     "name": "hippo_waterline_front",
+     "x": 963,
+     "y": 446,
+     "scale": 0.273,
+     "boil": 0
+    },
+    {
+     "type": "asset",
+     "name": "hippo_waterline_front",
+     "x": 1045,
+     "y": 446,
+     "scale": 0.273,
+     "boil": 0
+    },
+    {
+     "type": "asset",
+     "name": "hippo_waterline_front",
+     "x": 1127,
+     "y": 446,
+     "scale": 0.273,
+     "boil": 0
+    },
+    {
+     "type": "asset",
+     "name": "hippo_waterline_front",
+     "x": 1209,
+     "y": 446,
+     "scale": 0.273,
+     "boil": 0
+    },
+    {
+     "type": "asset",
+     "name": "hippo_waterline_front",
+     "x": 902,
+     "y": 509,
+     "scale": 0.289,
+     "boil": 0
+    },
+    {
+     "type": "asset",
+     "name": "hippo_waterline_front",
+     "x": 984,
+     "y": 509,
+     "scale": 0.289,
+     "boil": 0
+    },
+    {
+     "type": "asset",
+     "name": "hippo_waterline_front",
+     "x": 1066,
+     "y": 509,
+     "scale": 0.289,
+     "boil": 0
+    },
+    {
+     "type": "asset",
+     "name": "hippo_waterline_front",
+     "x": 1148,
+     "y": 509,
+     "scale": 0.289,
+     "boil": 0
+    },
+    {
+     "type": "asset",
+     "name": "hippo_waterline_front",
+     "x": 1230,
+     "y": 509,
+     "scale": 0.289,
+     "boil": 0
+    },
+    {
+     "type": "asset",
+     "name": "hippo_waterline_front",
+     "x": 881,
+     "y": 572,
+     "scale": 0.304,
+     "boil": 0
+    },
+    {
+     "type": "asset",
+     "name": "hippo_waterline_front",
+     "x": 963,
+     "y": 572,
+     "scale": 0.304,
+     "boil": 0
+    },
+    {
+     "type": "asset",
+     "name": "hippo_waterline_front",
+     "x": 1045,
+     "y": 572,
+     "scale": 0.304,
+     "boil": 0
+    },
+    {
+     "type": "asset",
+     "name": "hippo_waterline_front",
+     "x": 1127,
+     "y": 572,
+     "scale": 0.304,
+     "boil": 0
+    },
+    {
+     "type": "asset",
+     "name": "hippo_waterline_front",
+     "x": 1209,
+     "y": 572,
+     "scale": 0.304,
+     "boil": 0
+    }
+   ],
+   "boil": 0
+  },
+  {
+   "type": "doug",
+   "x": 1045,
+   "y": 665,
+   "scale": 0.3,
+   "pose": "cower",
+   "expression": "shock",
+   "facing": "left",
+   "boil": 0,
+   "gear": [
+    "sweat"
+   ]
+  },
+  {
+   "type": "text",
+   "text": "4 IN 1993",
+   "x": 330,
+   "y": 120,
+   "size": 140,
+   "color": "#ffffff",
+   "outline": "#000000",
+   "outline_width": 16,
+   "bold": true,
+   "boil": 0,
+   "wobble": 0
+  }
+ ]
+}
