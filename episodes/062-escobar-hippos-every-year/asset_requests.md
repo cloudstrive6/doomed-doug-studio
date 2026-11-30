@@ -187,4 +187,9 @@ Anchor = Doug's hips at scale 1 (same x/y/scale as the `doug` element), bbox abo
 swamp waterline (y 440) with hips at y 470, so the costume's lower half sits under water.
 
 
-**DONE** (illustrator, 2026-11-30): `assets/library/manatee_costume.json`. Preview: `assets/previews/062-escobar-hippos-every-year-assets.png` (context sheet; raw `asset-preview` sheets `-assets-1.png`, `-assets-2.png`). Collar y -150..-124, below the chin. In the float pose Doug's arms come out above the flipper paddles. The tail is a round paddle tilted to the right, y +140..+232.
+**DONE** (illustrator, 2026-11-30): `assets/library/manatee_costume.json`. Preview: `assets/previews/062-escobar-hippos-every-year-assets.png` (context sheet; raw `asset-preview` sheets `-assets-1.png`, `-assets-2.png`). Collar y -150..-124, below the chin. In the float pose Doug's arms come out above the flipper paddles. The tail is a round paddle tilted to the right, y +140..+232.### `judge_bench`: s052 s119 s120 s121 s126 s132 s133 s134 s135
+(Added after art review D1.) Raised wooden courtroom judge's bench, front view, no people. Anchor bottom-centre on the floor. Used at
+(760,750) scale 1.0 in the courtroom and at (1450,760) scale 0.55 in s052.
+
+
+**DONE** (illustrator, 2026-11-30): `assets/library/judge_bench.json`. Preview: `assets/previews/062-escobar-hippos-every-year-judge_bench.png` (next to `hippo_witness_box`; the sheet crops the tops of both). Checked in keyframes s052, s119 and s132. It uses the same wood as the witness box: two recessed panels, a dark centre panel with a gold scales-of-justice seal, an overhanging top with a blank brass plate, a gavel on its block at top right, and an empty oxblood high-backed chair behind. Bbox x -280..+328, y -424..0. In s119 the "THE LAWYERS" title sits over the chair, as planned. In s132 the witness box overlaps the bench's left panel and reads as standing in front of it.

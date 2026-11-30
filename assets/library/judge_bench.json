@@ -1,0 +1,816 @@
+{
+ "name": "judge_bench",
+ "description": "Raised wooden courtroom judge's bench, front view with a 3/4 side face on the right (matches hippo_witness_box wood): brown body with two recessed panels and a dark centre panel holding a gold seal with scales of justice, overhanging dark desk-top slab with a blank brass nameplate, gavel lying on its sound block on the top right, and an empty high-backed oxblood leather judge's chair rising behind. No people. Anchor bottom-centre (plinth on the floor), x -280..+328, y -424..0.",
+ "anchor": [
+  0,
+  0
+ ],
+ "tags": [
+  "prop",
+  "furniture",
+  "court",
+  "courtroom",
+  "judge",
+  "062"
+ ],
+ "elements": [
+  {
+   "type": "poly",
+   "points": [
+    [
+     -78,
+     -270
+    ],
+    [
+     -84,
+     -360
+    ],
+    [
+     -70,
+     -408
+    ],
+    [
+     0,
+     -424
+    ],
+    [
+     70,
+     -408
+    ],
+    [
+     84,
+     -360
+    ],
+    [
+     78,
+     -270
+    ]
+   ],
+   "fill": "#7a2222",
+   "width": 5,
+   "color": "#000000",
+   "smooth": true
+  },
+  {
+   "type": "poly",
+   "points": [
+    [
+     -60,
+     -280
+    ],
+    [
+     -64,
+     -356
+    ],
+    [
+     -52,
+     -396
+    ],
+    [
+     0,
+     -406
+    ],
+    [
+     -30,
+     -390
+    ],
+    [
+     -46,
+     -356
+    ],
+    [
+     -44,
+     -280
+    ]
+   ],
+   "fill": "#963030",
+   "width": 0,
+   "color": "#000000",
+   "smooth": true,
+   "outline": false
+  },
+  {
+   "type": "spray",
+   "x": 50,
+   "y": -330,
+   "r": 34,
+   "color": "#4e1414",
+   "density": 0.3
+  },
+  {
+   "type": "ellipse",
+   "x": -36,
+   "y": -370,
+   "rx": 5,
+   "ry": 5,
+   "fill": "#4e1414",
+   "width": 2,
+   "color": "#000000"
+  },
+  {
+   "type": "ellipse",
+   "x": 0,
+   "y": -380,
+   "rx": 5,
+   "ry": 5,
+   "fill": "#4e1414",
+   "width": 2,
+   "color": "#000000"
+  },
+  {
+   "type": "ellipse",
+   "x": 36,
+   "y": -370,
+   "rx": 5,
+   "ry": 5,
+   "fill": "#4e1414",
+   "width": 2,
+   "color": "#000000"
+  },
+  {
+   "type": "ellipse",
+   "x": -36,
+   "y": -320,
+   "rx": 5,
+   "ry": 5,
+   "fill": "#4e1414",
+   "width": 2,
+   "color": "#000000"
+  },
+  {
+   "type": "ellipse",
+   "x": 0,
+   "y": -330,
+   "rx": 5,
+   "ry": 5,
+   "fill": "#4e1414",
+   "width": 2,
+   "color": "#000000"
+  },
+  {
+   "type": "ellipse",
+   "x": 36,
+   "y": -320,
+   "rx": 5,
+   "ry": 5,
+   "fill": "#4e1414",
+   "width": 2,
+   "color": "#000000"
+  },
+  {
+   "type": "poly",
+   "points": [
+    [
+     260,
+     -262
+    ],
+    [
+     306,
+     -290
+    ],
+    [
+     306,
+     -54
+    ],
+    [
+     260,
+     -30
+    ]
+   ],
+   "fill": "#6b4220",
+   "width": 5,
+   "color": "#000000",
+   "smooth": false
+  },
+  {
+   "type": "poly",
+   "points": [
+    [
+     268,
+     -244
+    ],
+    [
+     298,
+     -262
+    ],
+    [
+     298,
+     -70
+    ],
+    [
+     268,
+     -50
+    ]
+   ],
+   "fill": "#5a3618",
+   "width": 3,
+   "color": "#000000",
+   "smooth": false
+  },
+  {
+   "type": "poly",
+   "points": [
+    [
+     280,
+     -30
+    ],
+    [
+     320,
+     -52
+    ],
+    [
+     320,
+     -22
+    ],
+    [
+     280,
+     0
+    ]
+   ],
+   "fill": "#4a2c12",
+   "width": 4,
+   "color": "#000000",
+   "smooth": false
+  },
+  {
+   "type": "rect",
+   "x": -280,
+   "y": -30,
+   "w": 560,
+   "h": 30,
+   "fill": "#6b4220",
+   "width": 5,
+   "color": "#000000"
+  },
+  {
+   "type": "rect",
+   "x": -274,
+   "y": -26,
+   "w": 548,
+   "h": 6,
+   "fill": "#8b5a2b",
+   "width": 0,
+   "color": "#000000",
+   "outline": false
+  },
+  {
+   "type": "rect",
+   "x": -260,
+   "y": -262,
+   "w": 520,
+   "h": 232,
+   "fill": "#8b5a2b",
+   "width": 5,
+   "color": "#000000"
+  },
+  {
+   "type": "spray",
+   "x": -200,
+   "y": -60,
+   "r": 60,
+   "color": "#6b4220",
+   "density": 0.25
+  },
+  {
+   "type": "spray",
+   "x": 200,
+   "y": -60,
+   "r": 60,
+   "color": "#6b4220",
+   "density": 0.25
+  },
+  {
+   "type": "rect",
+   "x": -236,
+   "y": -240,
+   "w": 152,
+   "h": 186,
+   "fill": "#6b4220",
+   "width": 4,
+   "color": "#000000"
+  },
+  {
+   "type": "rect",
+   "x": -222,
+   "y": -226,
+   "w": 124,
+   "h": 158,
+   "fill": "#8b5a2b",
+   "width": 3,
+   "color": "#000000"
+  },
+  {
+   "type": "poly",
+   "points": [
+    [
+     -222,
+     -226
+    ],
+    [
+     -98,
+     -226
+    ],
+    [
+     -110,
+     -214
+    ],
+    [
+     -210,
+     -214
+    ],
+    [
+     -210,
+     -80
+    ],
+    [
+     -222,
+     -68
+    ]
+   ],
+   "fill": "#a8743f",
+   "width": 0,
+   "color": "#000000",
+   "smooth": false,
+   "outline": false
+  },
+  {
+   "type": "curve",
+   "points": [
+    [
+     -192,
+     -200
+    ],
+    [
+     -184,
+     -150
+    ],
+    [
+     -190,
+     -96
+    ]
+   ],
+   "width": 2,
+   "color": "#6b4220"
+  },
+  {
+   "type": "curve",
+   "points": [
+    [
+     -150,
+     -204
+    ],
+    [
+     -144,
+     -160
+    ],
+    [
+     -148,
+     -104
+    ]
+   ],
+   "width": 2,
+   "color": "#6b4220"
+  },
+  {
+   "type": "spray",
+   "x": -126,
+   "y": -90,
+   "r": 30,
+   "color": "#5a3618",
+   "density": 0.25
+  },
+  {
+   "type": "rect",
+   "x": 84,
+   "y": -240,
+   "w": 152,
+   "h": 186,
+   "fill": "#6b4220",
+   "width": 4,
+   "color": "#000000"
+  },
+  {
+   "type": "rect",
+   "x": 98,
+   "y": -226,
+   "w": 124,
+   "h": 158,
+   "fill": "#8b5a2b",
+   "width": 3,
+   "color": "#000000"
+  },
+  {
+   "type": "poly",
+   "points": [
+    [
+     98,
+     -226
+    ],
+    [
+     222,
+     -226
+    ],
+    [
+     210,
+     -214
+    ],
+    [
+     110,
+     -214
+    ],
+    [
+     110,
+     -80
+    ],
+    [
+     98,
+     -68
+    ]
+   ],
+   "fill": "#a8743f",
+   "width": 0,
+   "color": "#000000",
+   "smooth": false,
+   "outline": false
+  },
+  {
+   "type": "curve",
+   "points": [
+    [
+     128,
+     -200
+    ],
+    [
+     136,
+     -150
+    ],
+    [
+     130,
+     -96
+    ]
+   ],
+   "width": 2,
+   "color": "#6b4220"
+  },
+  {
+   "type": "curve",
+   "points": [
+    [
+     170,
+     -204
+    ],
+    [
+     176,
+     -160
+    ],
+    [
+     172,
+     -104
+    ]
+   ],
+   "width": 2,
+   "color": "#6b4220"
+  },
+  {
+   "type": "spray",
+   "x": 194,
+   "y": -90,
+   "r": 30,
+   "color": "#5a3618",
+   "density": 0.25
+  },
+  {
+   "type": "rect",
+   "x": -64,
+   "y": -240,
+   "w": 128,
+   "h": 186,
+   "fill": "#5a3618",
+   "width": 4,
+   "color": "#000000"
+  },
+  {
+   "type": "rect",
+   "x": -52,
+   "y": -228,
+   "w": 104,
+   "h": 162,
+   "fill": "#7a4c24",
+   "width": 3,
+   "color": "#000000"
+  },
+  {
+   "type": "ellipse",
+   "x": 0,
+   "y": -150,
+   "rx": 44,
+   "ry": 44,
+   "fill": "#d4a62a",
+   "width": 5,
+   "color": "#000000"
+  },
+  {
+   "type": "ellipse",
+   "x": 0,
+   "y": -150,
+   "rx": 32,
+   "ry": 32,
+   "fill": "#e8c25a",
+   "width": 3,
+   "color": "#8a6a1a"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     0,
+     -174
+    ],
+    [
+     0,
+     -128
+    ]
+   ],
+   "width": 3,
+   "color": "#5a3a10"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -20,
+     -166
+    ],
+    [
+     20,
+     -166
+    ]
+   ],
+   "width": 3,
+   "color": "#5a3a10"
+  },
+  {
+   "type": "curve",
+   "points": [
+    [
+     -28,
+     -148
+    ],
+    [
+     -20,
+     -140
+    ],
+    [
+     -12,
+     -148
+    ]
+   ],
+   "width": 3,
+   "color": "#5a3a10"
+  },
+  {
+   "type": "curve",
+   "points": [
+    [
+     12,
+     -148
+    ],
+    [
+     20,
+     -140
+    ],
+    [
+     28,
+     -148
+    ]
+   ],
+   "width": 3,
+   "color": "#5a3a10"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -20,
+     -166
+    ],
+    [
+     -28,
+     -148
+    ]
+   ],
+   "width": 2,
+   "color": "#5a3a10"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -20,
+     -166
+    ],
+    [
+     -12,
+     -148
+    ]
+   ],
+   "width": 2,
+   "color": "#5a3a10"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     20,
+     -166
+    ],
+    [
+     12,
+     -148
+    ]
+   ],
+   "width": 2,
+   "color": "#5a3a10"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     20,
+     -166
+    ],
+    [
+     28,
+     -148
+    ]
+   ],
+   "width": 2,
+   "color": "#5a3a10"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -10,
+     -128
+    ],
+    [
+     10,
+     -128
+    ]
+   ],
+   "width": 3,
+   "color": "#5a3a10"
+  },
+  {
+   "type": "spray",
+   "x": -14,
+   "y": -164,
+   "r": 12,
+   "color": "#fff2b0",
+   "density": 0.35
+  },
+  {
+   "type": "rect",
+   "x": -260,
+   "y": -262,
+   "w": 520,
+   "h": 232,
+   "fill": null,
+   "width": 5,
+   "color": "#000000"
+  },
+  {
+   "type": "poly",
+   "points": [
+    [
+     280,
+     -294
+    ],
+    [
+     328,
+     -318
+    ],
+    [
+     328,
+     -292
+    ],
+    [
+     280,
+     -264
+    ]
+   ],
+   "fill": "#4a2c12",
+   "width": 4,
+   "color": "#000000",
+   "smooth": false
+  },
+  {
+   "type": "rect",
+   "x": -280,
+   "y": -294,
+   "w": 560,
+   "h": 32,
+   "fill": "#5a3618",
+   "width": 5,
+   "color": "#000000"
+  },
+  {
+   "type": "rect",
+   "x": -274,
+   "y": -290,
+   "w": 548,
+   "h": 8,
+   "fill": "#8b5a2b",
+   "width": 0,
+   "color": "#000000",
+   "outline": false
+  },
+  {
+   "type": "rect",
+   "x": -50,
+   "y": -288,
+   "w": 100,
+   "h": 20,
+   "fill": "#c9a040",
+   "width": 3,
+   "color": "#000000"
+  },
+  {
+   "type": "ellipse",
+   "x": 176,
+   "y": -300,
+   "rx": 34,
+   "ry": 9,
+   "fill": "#4a2c12",
+   "width": 4,
+   "color": "#000000"
+  },
+  {
+   "type": "poly",
+   "points": [
+    [
+     196,
+     -312
+    ],
+    [
+     262,
+     -322
+    ],
+    [
+     264,
+     -312
+    ],
+    [
+     198,
+     -302
+    ]
+   ],
+   "fill": "#a0522d",
+   "width": 4,
+   "color": "#000000",
+   "smooth": false
+  },
+  {
+   "type": "rect",
+   "x": 140,
+   "y": -334,
+   "w": 46,
+   "h": 30,
+   "fill": "#6b4220",
+   "width": 4,
+   "color": "#000000"
+  },
+  {
+   "type": "rect",
+   "x": 146,
+   "y": -338,
+   "w": 10,
+   "h": 38,
+   "fill": "#5a3618",
+   "width": 3,
+   "color": "#000000"
+  },
+  {
+   "type": "rect",
+   "x": 170,
+   "y": -338,
+   "w": 10,
+   "h": 38,
+   "fill": "#5a3618",
+   "width": 3,
+   "color": "#000000"
+  },
+  {
+   "type": "rect",
+   "x": 150,
+   "y": -330,
+   "w": 6,
+   "h": 20,
+   "fill": "#a8743f",
+   "width": 0,
+   "color": "#000000",
+   "outline": false
+  }
+ ]
+}
