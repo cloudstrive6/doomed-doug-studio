@@ -4267,7 +4267,7 @@
       "text": "30 YEARS",
       "x": 1200,
       "y": 420,
-      "size": 48,
+      "size": 36,
       "color": "#e0201b",
       "bold": true,
       "boil": 0.3,
@@ -4469,7 +4469,7 @@
      },
      {
       "type": "doug",
-      "x": 1240,
+      "x": 1280,
       "y": 869,
       "scale": 0.6,
       "pose": "thumbs_up",
@@ -4478,16 +4478,17 @@
      {
       "type": "asset",
       "name": "sun_hat",
-      "x": 1240,
+      "x": 1280,
       "y": 869,
       "scale": 0.6
      },
      {
       "type": "asset",
       "name": "claw_hammer",
-      "x": 1307,
+      "x": 1347,
       "y": 775,
       "scale": 0.6,
+      "rotate": 25,
       "appear": 0.0
      },
      {
@@ -4763,10 +4764,21 @@
      },
      {
       "type": "text",
-      "text": "HIPPO (COLOMBIA)",
+      "text": "HIPPO",
       "x": 659.0,
-      "y": 523.5,
+      "y": 512.0,
       "size": 34.5,
+      "color": "#2b2b2b",
+      "bold": true,
+      "boil": 0,
+      "appear": 0.2
+     },
+     {
+      "type": "text",
+      "text": "(COLOMBIA)",
+      "x": 659.0,
+      "y": 548.8,
+      "size": 29.9,
       "color": "#2b2b2b",
       "bold": true,
       "boil": 0,
@@ -7866,7 +7878,7 @@
      {
       "type": "wordart",
       "text": "CALMLY",
-      "x": 700,
+      "x": 460,
       "y": 250,
       "size": 90,
       "appear": 0.6
@@ -10038,15 +10050,15 @@
      {
       "type": "asset",
       "name": "field_guide_open",
-      "x": 380,
-      "y": 900,
+      "x": 720,
+      "y": 950,
       "scale": 0.5
      },
      {
       "type": "text",
-      "text": "HIPPO (COLOMBIA)",
-      "x": 310.0,
-      "y": 845.0,
+      "text": "HIPPO",
+      "x": 650.0,
+      "y": 890.0,
       "size": 15.0,
       "color": "#2b2b2b",
       "bold": true,
@@ -10054,9 +10066,19 @@
      },
      {
       "type": "text",
+      "text": "(COLOMBIA)",
+      "x": 650.0,
+      "y": 906.0,
+      "size": 13.0,
+      "color": "#2b2b2b",
+      "bold": true,
+      "boil": 0
+     },
+     {
+      "type": "text",
       "text": "NO",
-      "x": 450.0,
-      "y": 925.0,
+      "x": 790.0,
+      "y": 975.0,
       "size": 55.0,
       "color": "#e0201b",
       "bold": true,
@@ -12444,14 +12466,14 @@
      },
      {
       "type": "speech",
-      "x": 560,
-      "y": 230,
-      "w": 220,
-      "h": 110,
+      "x": 1000,
+      "y": 280,
+      "w": 200,
+      "h": 100,
       "text": "NO!",
       "tail": [
-       700,
-       330
+       1180,
+       560
       ],
       "appear": 0.75
      },
@@ -13016,7 +13038,7 @@
      {
       "type": "wordart",
       "text": "NOBODY LISTENED",
-      "x": 960,
+      "x": 760,
       "y": 260,
       "size": 84,
       "appear": 0.35
@@ -14254,8 +14276,8 @@
       "type": "wordart",
       "text": "WHEN IT GOES RIGHT",
       "x": 760,
-      "y": 160,
-      "size": 70,
+      "y": 810,
+      "size": 64,
       "appear": 0.2
      },
      {
@@ -14977,7 +14999,7 @@
       "type": "wordart",
       "text": "ALREADY",
       "x": 760,
-      "y": 200,
+      "y": 880,
       "size": 80,
       "appear": 0.4
      },
@@ -15240,8 +15262,8 @@
      {
       "type": "label",
       "text": "3 TONNES",
-      "x": 1180,
-      "y": 560,
+      "x": 1240,
+      "y": 450,
       "size": 56,
       "bold": true,
       "boil": 0.3,
@@ -15250,14 +15272,14 @@
      {
       "type": "arrow",
       "from": [
-       1090,
-       590
+       1060,
+       480
       ],
       "to": [
-       900,
-       520
+       880,
+       440
       ],
-      "bend": 60,
+      "bend": 50,
       "color": "#e0201b",
       "width": 8,
       "head": 38,
@@ -17032,7 +17054,7 @@
       "type": "wordart",
       "text": "ASSISTANT",
       "x": 760,
-      "y": 170,
+      "y": 880,
       "size": 80,
       "appear": 0.25
      },
@@ -17358,8 +17380,8 @@
      {
       "type": "label",
       "text": "NEARLY GONE",
-      "x": 1220,
-      "y": 440,
+      "x": 1290,
+      "y": 430,
       "size": 40,
       "bold": true,
       "boil": 0.3,
@@ -20289,17 +20311,17 @@
      {
       "type": "asset",
       "name": "calendar",
-      "x": 1300,
-      "y": 360,
+      "x": 1150,
+      "y": 330,
       "scale": 0.6,
       "appear": 0.45
      },
      {
       "type": "text",
       "text": "YEARS",
-      "x": 1300,
-      "y": 380,
-      "size": 44,
+      "x": 1150,
+      "y": 350,
+      "size": 32,
       "color": "#e0201b",
       "bold": true,
       "boil": 0.3,
@@ -21177,7 +21199,7 @@
       "x": 900,
       "y": 470,
       "scale": 0.6,
-      "pose": "float",
+      "pose": "stand",
       "expression": "flat",
       "appear": 0.15
      },
@@ -21368,7 +21390,7 @@
       "x": 900,
       "y": 470,
       "scale": 0.6,
-      "pose": "float",
+      "pose": "stand",
       "expression": "gritted"
      },
      {
@@ -21564,7 +21586,7 @@
       "x": 900,
       "y": 470,
       "scale": 0.6,
-      "pose": "float",
+      "pose": "stand",
       "expression": "flat"
      },
      {
@@ -21778,7 +21800,7 @@
       "x": 900,
       "y": 470,
       "scale": 0.6,
-      "pose": "float",
+      "pose": "stand",
       "expression": "hopeful"
      },
      {
@@ -24496,11 +24518,19 @@
       "appear": 0.2
      },
      {
-      "type": "asset",
-      "name": "red_x",
-      "x": 760,
-      "y": 430,
-      "scale": 0.9,
+      "type": "line",
+      "points": [
+       [
+        440,
+        420
+       ],
+       [
+        1080,
+        420
+       ]
+      ],
+      "color": "#e0201b",
+      "width": 9,
       "appear": 0.65
      },
      {
@@ -26205,7 +26235,7 @@
      {
       "type": "wordart",
       "text": "COURT",
-      "x": 1060,
+      "x": 700,
       "y": 330,
       "size": 90,
       "appear": 0.6
@@ -26740,7 +26770,7 @@
       "type": "text",
       "text": "THE LAWYERS",
       "x": 960,
-      "y": 390,
+      "y": 900,
       "size": 130,
       "color": "#e0201b",
       "bold": true,
@@ -27486,8 +27516,8 @@
       "type": "text",
       "text": "HIPPOS ARE",
       "x": 960,
-      "y": 520,
-      "size": 44,
+      "y": 495,
+      "size": 40,
       "color": "#000000",
       "bold": true,
       "boil": 0.3,
@@ -27497,8 +27527,8 @@
       "type": "text",
       "text": "PEOPLE?",
       "x": 960,
-      "y": 572,
-      "size": 44,
+      "y": 540,
+      "size": 40,
       "color": "#000000",
       "bold": true,
       "boil": 0.3,
@@ -27632,8 +27662,8 @@
       "type": "text",
       "text": "HIPPOS ARE",
       "x": 960,
-      "y": 520,
-      "size": 44,
+      "y": 495,
+      "size": 40,
       "color": "#000000",
       "bold": true,
       "boil": 0.3
@@ -27642,8 +27672,8 @@
       "type": "text",
       "text": "PEOPLE?",
       "x": 960,
-      "y": 572,
-      "size": 44,
+      "y": 540,
+      "size": 40,
       "color": "#000000",
       "bold": true,
       "boil": 0.3
@@ -29964,10 +29994,21 @@
      },
      {
       "type": "text",
-      "text": "HIPPO (COLOMBIA)",
+      "text": "HIPPO",
       "x": 930.0,
-      "y": 845.0,
+      "y": 840.0,
       "size": 15.0,
+      "color": "#2b2b2b",
+      "bold": true,
+      "boil": 0,
+      "appear": 0.0
+     },
+     {
+      "type": "text",
+      "text": "(COLOMBIA)",
+      "x": 930.0,
+      "y": 856.0,
+      "size": 13.0,
       "color": "#2b2b2b",
       "bold": true,
       "boil": 0,
@@ -32298,8 +32339,8 @@
      {
       "type": "wordart",
       "text": "NOT ONE",
-      "x": 760,
-      "y": 300,
+      "x": 960,
+      "y": 330,
       "size": 110,
       "appear": 0.2
      },
@@ -32911,8 +32952,8 @@
      {
       "type": "wordart",
       "text": "CHECK THE PADDING",
-      "x": 1300,
-      "y": 430,
+      "x": 760,
+      "y": 260,
       "size": 72,
       "appear": 0.45
      },
@@ -33066,8 +33107,8 @@
      {
       "type": "asset",
       "name": "narrator_hand",
-      "x": 1350,
-      "y": 560,
+      "x": 1320,
+      "y": 690,
       "scale": 0.6,
       "appear": 0.35
      },
@@ -33206,7 +33247,7 @@
      {
       "type": "text",
       "text": "THUD",
-      "x": 1300,
+      "x": 1400,
       "y": 420,
       "size": 90,
       "color": "#000000",
@@ -33660,8 +33701,8 @@
      },
      {
       "type": "doug",
-      "x": 560,
-      "y": 330,
+      "x": 1340,
+      "y": 470,
       "scale": 0.4,
       "pose": "float",
       "expression": "dead",
@@ -34185,7 +34226,7 @@
       "text": "FOURTEEN HUNDRED",
       "x": 960,
       "y": 780,
-      "size": 120,
+      "size": 100,
       "color": "#e0201b",
       "bold": true,
       "boil": 0.2,
@@ -34194,7 +34235,7 @@
      },
      {
       "type": "doug",
-      "x": 1560,
+      "x": 1660,
       "y": 824,
       "scale": 0.5,
       "pose": "point",
@@ -34755,8 +34796,8 @@
      {
       "type": "label",
       "text": "1,418",
-      "x": 1380,
-      "y": 300,
+      "x": 1180,
+      "y": 360,
       "size": 44,
       "bold": true,
       "boil": 0.3,
@@ -40859,8 +40900,8 @@
      },
      {
       "type": "doug",
-      "x": 1500,
-      "y": 420,
+      "x": 1650,
+      "y": 560,
       "scale": 0.4,
       "pose": "float",
       "expression": "dead",
@@ -41127,8 +41168,8 @@
      },
      {
       "type": "doug",
-      "x": 1500,
-      "y": 420,
+      "x": 1650,
+      "y": 560,
       "scale": 0.4,
       "pose": "float",
       "expression": "dead",
@@ -41388,7 +41429,7 @@
      {
       "type": "doug",
       "x": 1650,
-      "y": 360,
+      "y": 560,
       "scale": 0.4,
       "pose": "float",
       "expression": "dead",
