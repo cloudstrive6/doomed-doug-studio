@@ -108,3 +108,27 @@ s085, s112 and s151 at full size. I also checked the shotlist geometry for the b
 **Not mine:** s001 is "(thumbnail pending)". That belongs to the graphic designer at the packaging stage.
 
 Re-run `keyframes` on the touched shots after the fixes and I will re-check. K1, K2, K3 and K5 must be fixed before art_approved.
+
+---
+
+## Keyframe review, round 2 (2026-11-30): **PASS**
+
+I re-checked the shots changed in 8fcf8309 at full keyframe size (build/keyframes): s002 s007 s008 s018 s021 s033 s048 s049 s052-s057
+s060-s066 s082 s086 s088 s089 s099 s100 s104 s112 s123 s128 s131 s133 s134 s138 s144 s148-s155 s157 s160 s173-s175.
+
+- **K1 fixed.** The sky now runs to the ground in day, night (s112) and dusk (s173-s175). There is no white strip.
+- **K2 fixed.** In s151 the "NOT ENOUGH!" bubble sits below the HUD and its tail points to the scientist.
+- **K3 fixed.** s061 is a cream `$50,000+` card with a hippo, s062 is a price-tag close-up, s063 is the pond, and s064 is a field desk.
+  The curtain set is now limited to s060, s065 and s066.
+- **K4 fixed.** In s062 the wordart and the tag no longer collide.
+- **K5 fixed.** s048 is a 3-day tracking map, s088 is a farmer, fence and warning triangle, and s148 is a PLAN 2026 / ~80 clipboard.
+  Each one is a different picture from the grey card after it.
+- **K6 and K7 fixed.** s055, s056 and s057 are now a mid shot, a wide follow and a close-up. The two-line placard fits the board.
+- **K8 fixed.** The vet stands on the grass in s099, s100 and s104. **K9 fixed:** in s018 Doug is clear of the map. **K10 fixed:** the s138 title is clear of the crate.
+- **K11 fixed.** The protesters' heads are visible in s052, s150 and s151. **K12 and K13 fixed** (s123 "?", s175 label, s128 hippo photo).
+- Doug is on-model with his cap in every shot I checked, including the new s157 ghost and the s160 repaint. There is no gore.
+
+Optional nits (do not block):
+1. In s007 the "FROM A ZOO IN THE USA, 1981" label still sits on the gate arch. It reads fine, but it could go up to y 380.
+2. In s056 Doug's distant placard is blank. Fine at that scale; it could carry "PLEASE" if the director touches the shot again.
+3. In s002 Doug stands behind the fence rails, which partly cross his body. Acceptable.
