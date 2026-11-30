@@ -1,0 +1,368 @@
+{
+ "name": "paint_roller",
+ "description": "Paint roller: red plastic handle, grey wire frame running up-right to a white roller (nap texture, grey end cap) dripping three little drips of white paint plus one falling drop. Anchor = grip (handle end); roller centred about (+94,-111). Bbox x -20..+142, y -144..+12.",
+ "anchor": [
+  0,
+  0
+ ],
+ "tags": [
+  "prop",
+  "tool",
+  "paint",
+  "roller",
+  "062"
+ ],
+ "elements": [
+  {
+   "type": "line",
+   "points": [
+    [
+     22.0,
+     -50.0
+    ],
+    [
+     24.0,
+     -104.0
+    ],
+    [
+     34.0,
+     -122.0
+    ],
+    [
+     48.0,
+     -112.0
+    ]
+   ],
+   "width": 11,
+   "color": "#000000"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     22.0,
+     -50.0
+    ],
+    [
+     24.0,
+     -104.0
+    ],
+    [
+     34.0,
+     -122.0
+    ],
+    [
+     48.0,
+     -112.0
+    ]
+   ],
+   "width": 5,
+   "color": "#9aa1a8"
+  },
+  {
+   "type": "poly",
+   "points": [
+    [
+     -12.3,
+     3.7
+    ],
+    [
+     6.3,
+     11.2
+    ],
+    [
+     27.8,
+     -44.8
+    ],
+    [
+     11.1,
+     -51.6
+    ]
+   ],
+   "fill": "#e0201b",
+   "width": 5,
+   "color": "#000000",
+   "smooth": false
+  },
+  {
+   "type": "poly",
+   "points": [
+    [
+     0.4,
+     4.5
+    ],
+    [
+     4.1,
+     6.0
+    ],
+    [
+     22.6,
+     -42.6
+    ],
+    [
+     19.8,
+     -43.8
+    ]
+   ],
+   "fill": "#ff7a6e",
+   "width": 0,
+   "color": "#000000",
+   "smooth": false,
+   "outline": false
+  },
+  {
+   "type": "ellipse",
+   "x": 1.0,
+   "y": -8.0,
+   "rx": 4,
+   "ry": 4,
+   "fill": "#7a0d0d",
+   "width": 0,
+   "color": "#000000",
+   "outline": false
+  },
+  {
+   "type": "rect",
+   "x": 48,
+   "y": -140,
+   "w": 92,
+   "h": 58,
+   "fill": "#ffffff",
+   "width": 5,
+   "color": "#000000"
+  },
+  {
+   "type": "rect",
+   "x": 52,
+   "y": -98,
+   "w": 84,
+   "h": 12,
+   "fill": "#d9dde2",
+   "width": 0,
+   "color": "#000000",
+   "outline": false
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     58.0,
+     -132.0
+    ],
+    [
+     61.0,
+     -122.0
+    ]
+   ],
+   "width": 2,
+   "color": "#c3c7cc"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     70.0,
+     -132.0
+    ],
+    [
+     73.0,
+     -122.0
+    ]
+   ],
+   "width": 2,
+   "color": "#c3c7cc"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     82.0,
+     -132.0
+    ],
+    [
+     85.0,
+     -122.0
+    ]
+   ],
+   "width": 2,
+   "color": "#c3c7cc"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     94.0,
+     -132.0
+    ],
+    [
+     97.0,
+     -122.0
+    ]
+   ],
+   "width": 2,
+   "color": "#c3c7cc"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     106.0,
+     -132.0
+    ],
+    [
+     109.0,
+     -122.0
+    ]
+   ],
+   "width": 2,
+   "color": "#c3c7cc"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     118.0,
+     -132.0
+    ],
+    [
+     121.0,
+     -122.0
+    ]
+   ],
+   "width": 2,
+   "color": "#c3c7cc"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     130.0,
+     -132.0
+    ],
+    [
+     133.0,
+     -122.0
+    ]
+   ],
+   "width": 2,
+   "color": "#c3c7cc"
+  },
+  {
+   "type": "rect",
+   "x": 48,
+   "y": -140,
+   "w": 92,
+   "h": 58,
+   "fill": null,
+   "width": 5,
+   "color": "#000000"
+  },
+  {
+   "type": "ellipse",
+   "x": 48.0,
+   "y": -111.0,
+   "rx": 7,
+   "ry": 29,
+   "fill": "#9aa1a8",
+   "width": 4,
+   "color": "#000000"
+  },
+  {
+   "type": "poly",
+   "points": [
+    [
+     65.0,
+     -84.0
+    ],
+    [
+     79.0,
+     -84.0
+    ],
+    [
+     78.0,
+     -58.0
+    ],
+    [
+     72.0,
+     -46.0
+    ],
+    [
+     66.0,
+     -58.0
+    ]
+   ],
+   "fill": "#ffffff",
+   "width": 3,
+   "color": "#000000",
+   "smooth": true
+  },
+  {
+   "type": "poly",
+   "points": [
+    [
+     97.0,
+     -84.0
+    ],
+    [
+     111.0,
+     -84.0
+    ],
+    [
+     110.0,
+     -68.0
+    ],
+    [
+     104.0,
+     -56.0
+    ],
+    [
+     98.0,
+     -68.0
+    ]
+   ],
+   "fill": "#ffffff",
+   "width": 3,
+   "color": "#000000",
+   "smooth": true
+  },
+  {
+   "type": "poly",
+   "points": [
+    [
+     119.0,
+     -84.0
+    ],
+    [
+     133.0,
+     -84.0
+    ],
+    [
+     132.0,
+     -50.0
+    ],
+    [
+     126.0,
+     -38.0
+    ],
+    [
+     120.0,
+     -50.0
+    ]
+   ],
+   "fill": "#ffffff",
+   "width": 3,
+   "color": "#000000",
+   "smooth": true
+  },
+  {
+   "type": "ellipse",
+   "x": 118.0,
+   "y": -38.0,
+   "rx": 6,
+   "ry": 4,
+   "fill": "#ffffff",
+   "width": 3,
+   "color": "#000000"
+  }
+ ]
+}

@@ -1,0 +1,363 @@
+{
+ "name": "tie_and_glasses",
+ "description": "Worn prop for Doug (lawyer look): small white shirt-collar points at the neck, a red-and-navy diagonal-striped necktie from the neck point (0,-150) down to y -40, and small round black-framed reading glasses with clear lenses (r 19, centred on his eyes at (4,-220) and (42,-220), so the eyes and brows still show) with one arm back over the head to x -62. Anchor = Doug's hips at Doug scale 1 (standing rig); list after Doug at the same x/y/scale, flip with facing.",
+ "anchor": [
+  0,
+  0
+ ],
+ "tags": [
+  "prop",
+  "worn",
+  "tie",
+  "glasses",
+  "lawyer",
+  "court",
+  "062"
+ ],
+ "elements": [
+  {
+   "type": "poly",
+   "points": [
+    [
+     -18.0,
+     -152.0
+    ],
+    [
+     -2.0,
+     -150.0
+    ],
+    [
+     -8.0,
+     -132.0
+    ]
+   ],
+   "fill": "#ffffff",
+   "width": 3,
+   "color": "#000000",
+   "smooth": false
+  },
+  {
+   "type": "poly",
+   "points": [
+    [
+     18.0,
+     -152.0
+    ],
+    [
+     2.0,
+     -150.0
+    ],
+    [
+     8.0,
+     -132.0
+    ]
+   ],
+   "fill": "#ffffff",
+   "width": 3,
+   "color": "#000000",
+   "smooth": false
+  },
+  {
+   "type": "poly",
+   "points": [
+    [
+     -7.0,
+     -138.0
+    ],
+    [
+     7.0,
+     -138.0
+    ],
+    [
+     14.0,
+     -62.0
+    ],
+    [
+     0.0,
+     -40.0
+    ],
+    [
+     -14.0,
+     -62.0
+    ]
+   ],
+   "fill": "#1f2f6b",
+   "width": 0,
+   "color": "#000000",
+   "smooth": false,
+   "outline": false
+  },
+  {
+   "type": "poly",
+   "points": [
+    [
+     -7.9,
+     -128.5
+    ],
+    [
+     7.3,
+     -134.3
+    ],
+    [
+     8.1,
+     -125.6
+    ],
+    [
+     -8.7,
+     -119.2
+    ]
+   ],
+   "fill": "#d0282a",
+   "width": 0,
+   "color": "#000000",
+   "smooth": false,
+   "outline": false
+  },
+  {
+   "type": "poly",
+   "points": [
+    [
+     -9.7,
+     -108.9
+    ],
+    [
+     9.0,
+     -115.9
+    ],
+    [
+     9.8,
+     -107.2
+    ],
+    [
+     -10.5,
+     -99.5
+    ]
+   ],
+   "fill": "#d0282a",
+   "width": 0,
+   "color": "#000000",
+   "smooth": false,
+   "outline": false
+  },
+  {
+   "type": "poly",
+   "points": [
+    [
+     -11.5,
+     -89.2
+    ],
+    [
+     10.7,
+     -97.5
+    ],
+    [
+     11.5,
+     -88.8
+    ],
+    [
+     -12.4,
+     -79.9
+    ]
+   ],
+   "fill": "#d0282a",
+   "width": 0,
+   "color": "#000000",
+   "smooth": false,
+   "outline": false
+  },
+  {
+   "type": "poly",
+   "points": [
+    [
+     -14.0,
+     -62.0
+    ],
+    [
+     -13.3,
+     -69.5
+    ],
+    [
+     12.4,
+     -79.2
+    ],
+    [
+     13.2,
+     -70.5
+    ],
+    [
+     -13.1,
+     -60.6
+    ]
+   ],
+   "fill": "#d0282a",
+   "width": 0,
+   "color": "#000000",
+   "smooth": false,
+   "outline": false
+  },
+  {
+   "type": "poly",
+   "points": [
+    [
+     -8.0,
+     -52.5
+    ],
+    [
+     13.0,
+     -60.4
+    ],
+    [
+     5.4,
+     -48.5
+    ],
+    [
+     -3.3,
+     -45.2
+    ]
+   ],
+   "fill": "#d0282a",
+   "width": 0,
+   "color": "#000000",
+   "smooth": false,
+   "outline": false
+  },
+  {
+   "type": "poly",
+   "points": [
+    [
+     -7.0,
+     -138.0
+    ],
+    [
+     7.0,
+     -138.0
+    ],
+    [
+     14.0,
+     -62.0
+    ],
+    [
+     0.0,
+     -40.0
+    ],
+    [
+     -14.0,
+     -62.0
+    ]
+   ],
+   "fill": null,
+   "width": 4,
+   "color": "#000000",
+   "smooth": false
+  },
+  {
+   "type": "poly",
+   "points": [
+    [
+     -10.0,
+     -152.0
+    ],
+    [
+     10.0,
+     -152.0
+    ],
+    [
+     8.0,
+     -136.0
+    ],
+    [
+     -8.0,
+     -136.0
+    ]
+   ],
+   "fill": "#1f2f6b",
+   "width": 4,
+   "color": "#000000",
+   "smooth": false
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -14.0,
+     -224.0
+    ],
+    [
+     -62.0,
+     -232.0
+    ]
+   ],
+   "width": 4,
+   "color": "#000000"
+  },
+  {
+   "type": "ellipse",
+   "x": 4.0,
+   "y": -220.0,
+   "rx": 19,
+   "ry": 19,
+   "fill": null,
+   "width": 4,
+   "color": "#000000"
+  },
+  {
+   "type": "ellipse",
+   "x": 42.0,
+   "y": -220.0,
+   "rx": 19,
+   "ry": 19,
+   "fill": null,
+   "width": 4,
+   "color": "#000000"
+  },
+  {
+   "type": "curve",
+   "points": [
+    [
+     23.0,
+     -222.0
+    ],
+    [
+     24.0,
+     -226.0
+    ],
+    [
+     24.0,
+     -222.0
+    ]
+   ],
+   "width": 4,
+   "color": "#000000"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     -6.0,
+     -232.0
+    ],
+    [
+     2.0,
+     -238.0
+    ]
+   ],
+   "width": 2,
+   "color": "#9fd0f0"
+  },
+  {
+   "type": "line",
+   "points": [
+    [
+     32.0,
+     -232.0
+    ],
+    [
+     40.0,
+     -238.0
+    ]
+   ],
+   "width": 2,
+   "color": "#9fd0f0"
+  }
+ ]
+}
