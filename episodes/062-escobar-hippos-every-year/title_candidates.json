@@ -1,0 +1,73 @@
+{
+  "names": [
+    "hippo",
+    "hippos",
+    "Escobar's hippos",
+    "Colombia's hippos",
+    "Magdalena",
+    "Colombia",
+    "Doug"
+  ],
+  "candidates": [
+    {
+      "title": "Escobar's Hippos and Every Way Doug Died Trying to Stop Them",
+      "thumb_text": "THEY ESCAPED",
+      "concept": "Brief hero (opening image): a brown Colombian river at dusk packed to the horizon with hippo heads, eyes and ears only; tiny Doug on a rubber ring in the foreground, turned round to look, cap on",
+      "formula": "T2"
+    },
+    {
+      "title": "Escobar's Hippos Escaped, and Every Plan to Stop Them Died",
+      "thumb_text": "4 IN 1993",
+      "concept": "Grid of four hippo tiles in a row, each one bigger and labelled 4 / ABOUT 40 / ABOUT 170 / ABOUT 250; tiny Doug under the last tile",
+      "formula": "T9"
+    },
+    {
+      "title": "Escobar's Hippos Get Deadlier the Longer Colombia Waits",
+      "thumb_text": "STILL COUNTING",
+      "concept": "The WELCOME TO PUERTO TRIUNFO sign, HIPPOS: number painted over and over, the latest running off the sign; Doug with a paint pot, ears rising from the river behind",
+      "formula": "T6"
+    },
+    {
+      "title": "Escobar's Hippos Took a Colombian River and Doug Died Trying",
+      "thumb_text": "THEY ESCAPED",
+      "concept": "Doug in a deckchair on the riverbank with a QUIET PLEASE sign while a ring of hippo ears rises around him",
+      "formula": "T2"
+    },
+    {
+      "title": "Colombia's Hippos Started as Four and Killed Every Plan Since",
+      "thumb_text": "ABOUT 250",
+      "concept": "Four hippo silhouettes on the left, an arrow, and a river packed with hippo heads on the right; Doug in the middle holding torn-up plans",
+      "formula": "T9"
+    },
+    {
+      "title": "Escobar's Hippos Have Been Loose Since 1993, and Doug Died Trying",
+      "thumb_text": "GATE OPEN",
+      "concept": "The ranch gate swinging open, hippo tracks leading out, Doug's red cap hanging on the gate post",
+      "formula": "T2"
+    },
+    {
+      "title": "Escobar's Hippos Are Breeding Faster Than Doug Can Die",
+      "thumb_text": "ABOUT 250",
+      "concept": "Doug's death counter next to the HIPPOS sign, the hippo number clearly bigger; hippo ears filling the river behind Doug",
+      "formula": "T9"
+    },
+    {
+      "title": "Escobar's Hippos Are Winning, and Every Fix Has Died Trying",
+      "thumb_text": "PROJECTED 1,400",
+      "concept": "Doug knee-deep in the Magdalena at dusk surrounded by hippo ears to the horizon, cap on",
+      "formula": "T9"
+    },
+    {
+      "title": "Colombia's Hippos Have the Creepiest Math in Any River",
+      "thumb_text": "PROJECTED 1,400",
+      "concept": "A blackboard by the river with a growth curve shooting off the top; Doug holding chalk while ears rise behind him",
+      "formula": "T4"
+    },
+    {
+      "title": "Escobar's Hippos Outbred Every Plan to Kill or Move Them",
+      "thumb_text": "THEY ESCAPED",
+      "concept": "A crude chart pinned to a riverside post: clipboards labelled SNIP, DART, COURT, CRATE all crossed out in red; a hippo head rising beside it; Doug holding the last clipboard",
+      "formula": "T9"
+    }
+  ]
+}
