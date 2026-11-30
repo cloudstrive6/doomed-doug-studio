@@ -31,3 +31,17 @@ I would not click this one at feed size. The four tiles read as blank brown and 
 9. Keep the tally marks running off the right edge of the sign and the frame, and keep the big hippo head bottom-left. Both work at feed size.
 
 Next: the graphic designer applies B 1-4 and C 6-9 (the A nit is optional), the youtube-titler applies 5, the visual-screener screens all three, and then I re-gate B and C only.
+
+## 2026-11-30 CD package re-gate (B/C revised, A ripple fix): A APPROVE, B REVISE (new thumb words), C APPROVE
+I checked all three at 1280x720 and at 168x94. The visual-screener has not re-screened the revised B/C yet (thumbnail_screen.md is still round 1), so C's approval stands only if that re-screen passes.
+
+**A: THEY ESCAPED. APPROVE (unchanged).** The ripple fix works. The waterline now reads as water around the hippo, not as a stray band.
+
+**C: "Escobar's Hippos Are Breeding Faster Than Doug Can Die" + STILL COUNTING. APPROVE.** At feed size it reads in one second: tally marks overflowing the sign, a big hippo head, ears filling the river, and Doug with a dripping roller and a white bucket. The patchy rectangles are gone, both hippo eyes match, the post no longer runs through Doug, and the box that looked like a bandage is now a clear paint bucket. I accept dropping "HIPPOS:" (the packaging check needs the scene text to match the ranked words), because the hippo head, the ears and the title carry the subject. The title is true and pays off the death counter.
+
+**B: "Escobar's Hippos Escaped, and Every Plan to Stop Them Died" + 4 IN 1993. REVISE.** At 168 px it still reads as four brown-and-orange slabs with grey stripes. Heads are almost the same size in every tile, so density never builds, and heads are clipped at the edges of tiles 2-4. Without numbers the growth is the whole curiosity gap, and it doesn't land. The fix is to let the ranked words be the numbers.
+1. (youtube-titler) Change variant B's thumb_text from "4 IN 1993" to exactly **"4 → 250"** (2 words by `thumb_word_count`; `words()` = {4, 250}; no overlap with any title; 250 is sourced: Cornare 250-260, Nov 2026, facts.md item 1). Keep B's title. Re-run `package rank` and `package check --dry-run`.
+2. (graphic designer) Remove the "4 IN 1993" headline. The only text elements in the scene are a huge "4" (white wordart, black outline, same weight as A's headline) above tile 1 and a huge "250" above tile 4. Draw the → as a thick red arrow **shape** from tile 1 to tile 4 above the middle tiles (a shape, not text, so the scene text stays "4 250").
+3. Tile 1: exactly 4 whole, large hippo heads, filling the tile with no empty brown bands. Tile 4: heads at about half that size, packed edge to edge in 5+ rows so it reads as a crowd at 168 px. Tiles 2-3 go in between. No head in tile 1 is clipped; clipping in tile 4 is fine (it reads as overflow).
+4. Keep Doug as he is now (size, feet in frame, overlapping tile 4's corner, mouth open).
+Then the visual-screener re-screens B and C, and I re-gate B only.
