@@ -25,7 +25,7 @@
        },
        {
         "y0": 320,
-        "y1": 640,
+        "y1": 1090,
         "color": "#d9f1ff"
        }
       ]
@@ -118,50 +118,42 @@
      },
      {
       "type": "asset",
-      "name": "hippo",
-      "x": 330,
+      "name": "ranch_fence",
+      "x": 1430,
       "y": 760,
-      "scale": 0.3,
-      "silhouette": true,
-      "glow_r": 0,
-      "appear": 0.0
+      "scale": 0.65
      },
      {
       "type": "asset",
       "name": "hippo",
-      "x": 500,
-      "y": 760,
+      "x": 190,
+      "y": 950,
       "scale": 0.3,
-      "silhouette": true,
-      "glow_r": 0,
-      "appear": 0.0
+      "flip": false
+     },
+     {
+      "type": "asset",
+      "name": "hippo",
+      "x": 430,
+      "y": 950,
+      "scale": 0.3,
+      "flip": true
      },
      {
       "type": "asset",
       "name": "hippo",
       "x": 670,
-      "y": 760,
+      "y": 950,
       "scale": 0.3,
-      "silhouette": true,
-      "glow_r": 0,
-      "appear": 0.0
+      "flip": false
      },
      {
       "type": "asset",
       "name": "hippo",
-      "x": 840,
-      "y": 760,
+      "x": 910,
+      "y": 950,
       "scale": 0.3,
-      "silhouette": true,
-      "glow_r": 0,
-      "appear": 0.0
-     },
-     {
-      "type": "asset",
-      "name": "ranch_fence",
-      "x": 1250,
-      "y": 760,
-      "scale": 0.8
+      "flip": true
      },
      {
       "type": "doug",
@@ -264,7 +256,7 @@
        },
        {
         "y0": 310,
-        "y1": 620,
+        "y1": 1090,
         "color": "#f6c27a"
        }
       ]
@@ -1274,7 +1266,7 @@
        },
        {
         "y0": 320,
-        "y1": 640,
+        "y1": 1090,
         "color": "#d9f1ff"
        }
       ]
@@ -2274,7 +2266,7 @@
        },
        {
         "y0": 320,
-        "y1": 640,
+        "y1": 1090,
         "color": "#d9f1ff"
        }
       ]
@@ -2341,7 +2333,7 @@
       "type": "label",
       "text": "FROM A ZOO IN THE USA, 1981",
       "x": 1100,
-      "y": 520,
+      "y": 440,
       "size": 34,
       "bold": true,
       "boil": 0.3,
@@ -2440,7 +2432,7 @@
        },
        {
         "y0": 320,
-        "y1": 640,
+        "y1": 1090,
         "color": "#d9f1ff"
        }
       ]
@@ -2603,7 +2595,7 @@
        },
        {
         "y0": 320,
-        "y1": 640,
+        "y1": 1090,
         "color": "#dde6ea"
        }
       ]
@@ -2772,7 +2764,7 @@
        },
        {
         "y0": 320,
-        "y1": 640,
+        "y1": 1090,
         "color": "#d9f1ff"
        }
       ]
@@ -3742,7 +3734,7 @@
        },
        {
         "y0": 320,
-        "y1": 640,
+        "y1": 1090,
         "color": "#d9f1ff"
        }
       ]
@@ -3966,7 +3958,7 @@
        },
        {
         "y0": 320,
-        "y1": 640,
+        "y1": 1090,
         "color": "#d9f1ff"
        }
       ]
@@ -4369,7 +4361,7 @@
        },
        {
         "y0": 320,
-        "y1": 640,
+        "y1": 1090,
         "color": "#d9f1ff"
        }
       ]
@@ -4626,13 +4618,13 @@
       "type": "asset",
       "name": "africa_map",
       "x": 1480,
-      "y": 640,
+      "y": 600,
       "scale": 0.36,
       "appear": 0.5
      },
      {
       "type": "doug",
-      "x": 1540,
+      "x": 1720,
       "y": 932,
       "scale": 0.45,
       "pose": "think",
@@ -4886,7 +4878,7 @@
        },
        {
         "y0": 320,
-        "y1": 640,
+        "y1": 1090,
         "color": "#d9f1ff"
        }
       ]
@@ -5091,7 +5083,7 @@
        },
        {
         "y0": 320,
-        "y1": 640,
+        "y1": 1090,
         "color": "#d9f1ff"
        }
       ]
@@ -5192,50 +5184,50 @@
      {
       "type": "asset",
       "name": "hippo",
-      "x": 520,
-      "y": 700,
-      "scale": 0.2,
+      "x": 230,
+      "y": 1010,
+      "scale": 0.32,
       "flip": true,
       "appear": 0.15
      },
      {
       "type": "asset",
       "name": "hippo",
-      "x": 650,
-      "y": 700,
-      "scale": 0.2,
+      "x": 470,
+      "y": 1010,
+      "scale": 0.32,
       "flip": true,
       "appear": 0.25
      },
      {
       "type": "asset",
       "name": "hippo",
-      "x": 780,
-      "y": 700,
-      "scale": 0.2,
+      "x": 710,
+      "y": 1010,
+      "scale": 0.32,
       "flip": true,
       "appear": 0.35
      },
      {
       "type": "asset",
       "name": "hippo",
-      "x": 910,
-      "y": 700,
-      "scale": 0.2,
+      "x": 950,
+      "y": 1010,
+      "scale": 0.32,
       "flip": true,
       "appear": 0.45000000000000007
      },
      {
       "type": "arrow",
       "from": [
-       820,
-       560
+       1000,
+       780
       ],
       "to": [
-       250,
-       590
+       260,
+       800
       ],
-      "bend": 70,
+      "bend": 60,
       "color": "#e0201b",
       "width": 8,
       "head": 38,
@@ -5243,8 +5235,8 @@
      },
      {
       "type": "doug",
-      "x": 1240,
-      "y": 869,
+      "x": 1440,
+      "y": 889,
       "scale": 0.6,
       "pose": "stand",
       "expression": "flat"
@@ -5252,8 +5244,8 @@
      {
       "type": "asset",
       "name": "sun_hat",
-      "x": 1240,
-      "y": 869,
+      "x": 1440,
+      "y": 889,
       "scale": 0.6
      },
      {
@@ -5495,7 +5487,7 @@
        },
        {
         "y0": 330,
-        "y1": 660,
+        "y1": 1090,
         "color": "#e2f4ff"
        }
       ]
@@ -5789,7 +5781,7 @@
        },
        {
         "y0": 330,
-        "y1": 660,
+        "y1": 1090,
         "color": "#e2f4ff"
        }
       ]
@@ -6299,7 +6291,7 @@
        },
        {
         "y0": 320,
-        "y1": 640,
+        "y1": 1090,
         "color": "#d9f1ff"
        }
       ]
@@ -6637,7 +6629,7 @@
        },
        {
         "y0": 320,
-        "y1": 640,
+        "y1": 1090,
         "color": "#d9f1ff"
        }
       ]
@@ -7277,7 +7269,7 @@
        },
        {
         "y0": 320,
-        "y1": 640,
+        "y1": 1090,
         "color": "#2c3a62"
        }
       ]
@@ -7682,7 +7674,7 @@
        },
        {
         "y0": 350,
-        "y1": 700,
+        "y1": 1090,
         "color": "#2c3a62"
        }
       ]
@@ -7976,7 +7968,7 @@
        },
        {
         "y0": 320,
-        "y1": 640,
+        "y1": 1090,
         "color": "#d9f1ff"
        }
       ]
@@ -8152,7 +8144,7 @@
        },
        {
         "y0": 320,
-        "y1": 640,
+        "y1": 1090,
         "color": "#d9f1ff"
        }
       ]
@@ -8330,7 +8322,7 @@
        },
        {
         "y0": 330,
-        "y1": 660,
+        "y1": 1090,
         "color": "#e2f4ff"
        }
       ]
@@ -8823,7 +8815,7 @@
        },
        {
         "y0": 280,
-        "y1": 560,
+        "y1": 1090,
         "color": "#e2f4ff"
        }
       ]
@@ -9096,7 +9088,7 @@
        },
        {
         "y0": 280,
-        "y1": 560,
+        "y1": 1090,
         "color": "#e2f4ff"
        }
       ]
@@ -9390,7 +9382,7 @@
        },
        {
         "y0": 280,
-        "y1": 560,
+        "y1": 1090,
         "color": "#e2f4ff"
        }
       ]
@@ -9866,7 +9858,7 @@
        },
        {
         "y0": 280,
-        "y1": 560,
+        "y1": 1090,
         "color": "#e2f4ff"
        }
       ]
@@ -10180,7 +10172,7 @@
        },
        {
         "y0": 330,
-        "y1": 660,
+        "y1": 1090,
         "color": "#e2f4ff"
        }
       ]
@@ -10474,7 +10466,7 @@
        },
        {
         "y0": 330,
-        "y1": 660,
+        "y1": 1090,
         "color": "#e2f4ff"
        }
       ]
@@ -10898,7 +10890,7 @@
        },
        {
         "y0": 320,
-        "y1": 640,
+        "y1": 1090,
         "color": "#d9f1ff"
        }
       ]
@@ -11471,32 +11463,217 @@
       "y": -10,
       "w": 1940,
       "h": 1100,
-      "fill": "#5f6366",
-      "color": "#5f6366",
+      "fill": "#f4f1dc",
+      "color": "#f4f1dc",
       "width": 0,
       "outline": false,
       "boil": 0
      },
      {
-      "type": "text",
-      "text": "JUNE 2009",
+      "type": "asset",
+      "name": "colombia_magdalena_map",
+      "x": 1113,
+      "y": 1102,
+      "scale": 5.0
+     },
+     {
+      "type": "ellipse",
+      "x": 597,
+      "y": 613,
+      "rx": 14,
+      "ry": 14,
+      "fill": "#e0201b",
+      "color": "#000000",
+      "width": 3
+     },
+     {
+      "type": "line",
+      "points": [
+       [
+        597,
+        612
+       ],
+       [
+        690,
+        720
+       ],
+       [
+        840,
+        680
+       ]
+      ],
+      "color": "#e0201b",
+      "width": 9,
+      "dash": [
+       18,
+       14
+      ],
+      "appear": 0.1
+     },
+     {
+      "type": "line",
+      "points": [
+       [
+        840,
+        680
+       ],
+       [
+        930,
+        560
+       ],
+       [
+        1060,
+        610
+       ]
+      ],
+      "color": "#e0201b",
+      "width": 9,
+      "dash": [
+       18,
+       14
+      ],
+      "appear": 0.35
+     },
+     {
+      "type": "line",
+      "points": [
+       [
+        1060,
+        610
+       ],
+       [
+        1150,
+        500
+       ],
+       [
+        1080,
+        400
+       ],
+       [
+        960,
+        330
+       ]
+      ],
+      "color": "#e0201b",
+      "width": 9,
+      "dash": [
+       18,
+       14
+      ],
+      "appear": 0.6
+     },
+     {
+      "type": "asset",
+      "name": "hippo",
       "x": 960,
-      "y": 470,
-      "size": 96,
+      "y": 330,
+      "scale": 0.16,
+      "appear": 0.6
+     },
+     {
+      "type": "label",
+      "text": "DAY 1",
+      "x": 760,
+      "y": 780,
+      "size": 32,
+      "bold": true,
+      "boil": 0.3,
+      "appear": 0.1
+     },
+     {
+      "type": "label",
+      "text": "DAY 2",
+      "x": 1080,
+      "y": 700,
+      "size": 32,
+      "bold": true,
+      "boil": 0.3,
+      "appear": 0.35
+     },
+     {
+      "type": "label",
+      "text": "DAY 3",
+      "x": 1230,
+      "y": 420,
+      "size": 32,
+      "bold": true,
+      "boil": 0.3,
+      "appear": 0.6
+     },
+     {
+      "type": "label",
+      "text": "JUNE 2009",
+      "x": 1300,
+      "y": 760,
+      "size": 50,
+      "bold": true,
+      "boil": 0.3,
+      "appear": 0.0
+     },
+     {
+      "type": "label",
+      "text": "DOUG DEATHS: 436",
+      "x": 1590,
+      "y": 162,
+      "size": 44,
+      "bold": true,
+      "boil": 0.3,
+      "fill": "#ffffff",
+      "text_color": "#000000"
+     },
+     {
+      "type": "rect",
+      "x": 1345,
+      "y": 212,
+      "w": 490,
+      "h": 86,
+      "fill": "#2f6b3e",
+      "color": "#ffffff",
+      "width": 4,
+      "outline": true,
+      "boil": 0
+     },
+     {
+      "type": "text",
+      "text": "WELCOME TO PUERTO TRIUNFO",
+      "x": 1590,
+      "y": 232,
+      "size": 21,
       "color": "#ffffff",
       "bold": true,
       "boil": 0
      },
      {
       "type": "text",
-      "text": "THREE DAYS",
-      "x": 960,
-      "y": 720,
-      "size": 60,
-      "color": "#e8e8e8",
+      "text": "HIPPOS:",
+      "x": 1440,
+      "y": 272,
+      "size": 26,
+      "color": "#ffffff",
       "bold": true,
-      "boil": 0,
-      "appear": 0.55
+      "boil": 0
+     },
+     {
+      "type": "rect",
+      "x": 1510,
+      "y": 254,
+      "w": 312,
+      "h": 38,
+      "fill": "#f4f1e6",
+      "color": "#c9c9c0",
+      "width": 2,
+      "outline": true,
+      "boil": 0
+     },
+     {
+      "type": "text",
+      "text": "ABOUT 16",
+      "x": 1666,
+      "y": 273,
+      "size": 27,
+      "color": "#1b1b1b",
+      "bold": true,
+      "boil": 0.2
      }
     ]
    }
@@ -12034,14 +12211,14 @@
       "type": "asset",
       "name": "placard",
       "x": 350,
-      "y": 940,
+      "y": 860,
       "scale": 0.5
      },
      {
       "type": "text",
       "text": "NO",
       "x": 350,
-      "y": 800,
+      "y": 720,
       "size": 28,
       "color": "#000000",
       "bold": true,
@@ -12051,14 +12228,14 @@
       "type": "asset",
       "name": "placard",
       "x": 510,
-      "y": 940,
+      "y": 860,
       "scale": 0.5
      },
      {
       "type": "text",
       "text": "STOP",
       "x": 510,
-      "y": 800,
+      "y": 720,
       "size": 28,
       "color": "#000000",
       "bold": true,
@@ -12068,14 +12245,14 @@
       "type": "asset",
       "name": "placard",
       "x": 670,
-      "y": 940,
+      "y": 860,
       "scale": 0.5
      },
      {
       "type": "text",
       "text": "NO",
       "x": 670,
-      "y": 800,
+      "y": 720,
       "size": 28,
       "color": "#000000",
       "bold": true,
@@ -12085,14 +12262,14 @@
       "type": "asset",
       "name": "placard",
       "x": 830,
-      "y": 940,
+      "y": 860,
       "scale": 0.5
      },
      {
       "type": "text",
       "text": "WHY?",
       "x": 830,
-      "y": 800,
+      "y": 720,
       "size": 28,
       "color": "#000000",
       "bold": true,
@@ -12227,31 +12404,67 @@
       "scale": 2.2
      },
      {
+      "type": "rect",
+      "x": 660,
+      "y": 430,
+      "w": 200,
+      "h": 290,
+      "fill": "#ffffff",
+      "color": "#ffffff",
+      "width": 0,
+      "outline": false,
+      "boil": 0
+     },
+     {
       "type": "text",
       "text": "PLAN:",
       "x": 760,
       "y": 500,
-      "size": 48,
+      "size": 52,
       "color": "#2b2b2b",
       "bold": true,
-      "boil": 0.3
+      "boil": 0
      },
      {
       "type": "text",
       "text": "HUNT",
       "x": 760,
-      "y": 580,
-      "size": 56,
+      "y": 590,
+      "size": 64,
       "color": "#2b2b2b",
       "bold": true,
-      "boil": 0.3
+      "boil": 0
      },
      {
-      "type": "asset",
-      "name": "red_x",
-      "x": 760,
-      "y": 560,
-      "scale": 0.9,
+      "type": "line",
+      "points": [
+       [
+        640,
+        410
+       ],
+       [
+        880,
+        720
+       ]
+      ],
+      "color": "#e0201b",
+      "width": 9,
+      "appear": 0.4
+     },
+     {
+      "type": "line",
+      "points": [
+       [
+        880,
+        410
+       ],
+       [
+        640,
+        720
+       ]
+      ],
+      "color": "#e0201b",
+      "width": 9,
       "appear": 0.4
      },
      {
@@ -12362,7 +12575,7 @@
        },
        {
         "y0": 320,
-        "y1": 640,
+        "y1": 1090,
         "color": "#d9f1ff"
        }
       ]
@@ -12569,7 +12782,7 @@
        },
        {
         "y0": 320,
-        "y1": 640,
+        "y1": 1090,
         "color": "#d9f1ff"
        }
       ]
@@ -12656,17 +12869,27 @@
       "name": "placard",
       "x": 630,
       "y": 864,
-      "scale": 0.55
+      "scale": 0.8
      },
      {
       "type": "text",
-      "text": "PLEASE GO HOME",
+      "text": "PLEASE",
       "x": 630,
-      "y": 710,
-      "size": 22,
+      "y": 616,
+      "size": 40,
       "color": "#000000",
       "bold": true,
-      "boil": 0.3
+      "boil": 0
+     },
+     {
+      "type": "text",
+      "text": "GO HOME",
+      "x": 630,
+      "y": 664,
+      "size": 40,
+      "color": "#000000",
+      "bold": true,
+      "boil": 0
      },
      {
       "type": "wordart",
@@ -12760,7 +12983,7 @@
        },
        {
         "y0": 320,
-        "y1": 640,
+        "y1": 1090,
         "color": "#d9f1ff"
        }
       ]
@@ -12816,53 +13039,43 @@
       "scale": 0.45
      },
      {
-      "type": "asset",
-      "name": "hippo",
-      "x": 1700,
-      "y": 700,
-      "scale": 0.16
-     },
-     {
-      "type": "asset",
-      "name": "hippo_calf",
-      "x": 1820,
-      "y": 702,
-      "scale": 0.09
-     },
-     {
       "type": "doug",
-      "x": 760,
-      "y": 904,
-      "scale": 0.5,
+      "x": 330,
+      "y": 722,
+      "scale": 0.25,
       "pose": "stand",
       "expression": "flat"
      },
      {
       "type": "asset",
       "name": "placard",
-      "x": 830,
-      "y": 864,
-      "scale": 0.55
+      "x": 365,
+      "y": 702,
+      "scale": 0.4
      },
      {
-      "type": "text",
-      "text": "PLEASE GO HOME",
-      "x": 830,
-      "y": 710,
-      "size": 22,
-      "color": "#000000",
-      "bold": true,
-      "boil": 0.3
+      "type": "asset",
+      "name": "hippo",
+      "x": 1250,
+      "y": 990,
+      "scale": 0.62
+     },
+     {
+      "type": "asset",
+      "name": "hippo_calf",
+      "x": 1620,
+      "y": 995,
+      "scale": 0.34
      },
      {
       "type": "arrow",
       "from": [
-       1500,
+       1300,
        560
       ],
       "to": [
-       1840,
-       600
+       1780,
+       620
       ],
       "bend": -40,
       "color": "#e0201b",
@@ -12955,7 +13168,7 @@
        },
        {
         "y0": 320,
-        "y1": 640,
+        "y1": 1090,
         "color": "#d9f1ff"
        }
       ]
@@ -13012,34 +13225,52 @@
      },
      {
       "type": "doug",
-      "x": 760,
-      "y": 904,
-      "scale": 0.5,
+      "x": 860,
+      "y": 760,
+      "scale": 1.3,
       "pose": "stand",
       "expression": "sad"
      },
      {
-      "type": "asset",
-      "name": "placard",
-      "x": 830,
-      "y": 864,
-      "scale": 0.55
-     },
-     {
-      "type": "text",
-      "text": "PLEASE GO HOME",
-      "x": 830,
-      "y": 710,
-      "size": 22,
-      "color": "#000000",
-      "bold": true,
-      "boil": 0.3
+      "type": "group",
+      "x": 1080,
+      "y": 1000,
+      "rotate": 16,
+      "elements": [
+       {
+        "type": "asset",
+        "name": "placard",
+        "x": 0,
+        "y": 0,
+        "scale": 1.0
+       },
+       {
+        "type": "text",
+        "text": "PLEASE",
+        "x": 0,
+        "y": -310,
+        "size": 44,
+        "color": "#000000",
+        "bold": true,
+        "boil": 0
+       },
+       {
+        "type": "text",
+        "text": "GO HOME",
+        "x": 0,
+        "y": -252,
+        "size": 44,
+        "color": "#000000",
+        "bold": true,
+        "boil": 0
+       }
+      ]
      },
      {
       "type": "wordart",
       "text": "NOBODY LISTENED",
       "x": 760,
-      "y": 260,
+      "y": 200,
       "size": 84,
       "appear": 0.35
      },
@@ -13815,195 +14046,47 @@
       "x": -10,
       "y": -10,
       "w": 1940,
-      "h": 760,
-      "fill": "#dfeaf2",
-      "color": "#dfeaf2",
+      "h": 1100,
+      "fill": "#f4f1dc",
+      "color": "#f4f1dc",
       "width": 0,
       "outline": false,
       "boil": 0
-     },
-     {
-      "type": "rect",
-      "x": -10,
-      "y": 750,
-      "w": 1940,
-      "h": 340,
-      "fill": "#b9c4cc",
-      "color": "#b9c4cc",
-      "width": 0,
-      "outline": false,
-      "boil": 0
-     },
-     {
-      "type": "line",
-      "points": [
-       [
-        -10,
-        750
-       ],
-       [
-        1930,
-        750
-       ]
-      ],
-      "color": "#7a868e",
-      "width": 4
-     },
-     {
-      "type": "line",
-      "points": [
-       [
-        100,
-        750
-       ],
-       [
-        -100,
-        1090
-       ]
-      ],
-      "color": "#a3aeb6",
-      "width": 3
-     },
-     {
-      "type": "line",
-      "points": [
-       [
-        360,
-        750
-       ],
-       [
-        160,
-        1090
-       ]
-      ],
-      "color": "#a3aeb6",
-      "width": 3
-     },
-     {
-      "type": "line",
-      "points": [
-       [
-        620,
-        750
-       ],
-       [
-        420,
-        1090
-       ]
-      ],
-      "color": "#a3aeb6",
-      "width": 3
-     },
-     {
-      "type": "line",
-      "points": [
-       [
-        880,
-        750
-       ],
-       [
-        680,
-        1090
-       ]
-      ],
-      "color": "#a3aeb6",
-      "width": 3
-     },
-     {
-      "type": "line",
-      "points": [
-       [
-        1140,
-        750
-       ],
-       [
-        940,
-        1090
-       ]
-      ],
-      "color": "#a3aeb6",
-      "width": 3
-     },
-     {
-      "type": "line",
-      "points": [
-       [
-        1400,
-        750
-       ],
-       [
-        1200,
-        1090
-       ]
-      ],
-      "color": "#a3aeb6",
-      "width": 3
-     },
-     {
-      "type": "line",
-      "points": [
-       [
-        1660,
-        750
-       ],
-       [
-        1460,
-        1090
-       ]
-      ],
-      "color": "#a3aeb6",
-      "width": 3
-     },
-     {
-      "type": "line",
-      "points": [
-       [
-        1920,
-        750
-       ],
-       [
-        1720,
-        1090
-       ]
-      ],
-      "color": "#a3aeb6",
-      "width": 3
      },
      {
       "type": "asset",
-      "name": "hospital_curtain",
+      "name": "hippo",
       "x": 760,
-      "y": 750,
-      "scale": 1.0
-     },
-     {
-      "type": "asset",
-      "name": "clock",
-      "x": 1220,
-      "y": 260,
-      "scale": 0.7
-     },
-     {
-      "type": "asset",
-      "name": "clipboard",
-      "x": 1350,
-      "y": 560,
-      "scale": 0.8
+      "y": 900,
+      "scale": 0.6
      },
      {
       "type": "label",
-      "text": "$50,000+",
-      "x": 1060,
-      "y": 900,
-      "size": 64,
+      "text": "1 MALE",
+      "x": 760,
+      "y": 960,
+      "size": 36,
       "bold": true,
       "boil": 0.3,
+      "appear": 0.15
+     },
+     {
+      "type": "text",
+      "text": "$50,000+",
+      "x": 760,
+      "y": 400,
+      "size": 150,
+      "color": "#e0201b",
+      "bold": true,
+      "boil": 0.3,
+      "outline": "#000000",
+      "outline_width": 6,
       "appear": 0.4
      },
      {
       "type": "doug",
       "x": 1650,
-      "y": 674,
+      "y": 924,
       "scale": 0.5,
       "pose": "stand",
       "expression": "shock",
@@ -14088,202 +14171,44 @@
       "x": -10,
       "y": -10,
       "w": 1940,
-      "h": 760,
-      "fill": "#dfeaf2",
-      "color": "#dfeaf2",
+      "h": 1100,
+      "fill": "#e9e2d0",
+      "color": "#e9e2d0",
       "width": 0,
       "outline": false,
       "boil": 0
-     },
-     {
-      "type": "rect",
-      "x": -10,
-      "y": 750,
-      "w": 1940,
-      "h": 340,
-      "fill": "#b9c4cc",
-      "color": "#b9c4cc",
-      "width": 0,
-      "outline": false,
-      "boil": 0
-     },
-     {
-      "type": "line",
-      "points": [
-       [
-        -10,
-        750
-       ],
-       [
-        1930,
-        750
-       ]
-      ],
-      "color": "#7a868e",
-      "width": 4
-     },
-     {
-      "type": "line",
-      "points": [
-       [
-        100,
-        750
-       ],
-       [
-        -100,
-        1090
-       ]
-      ],
-      "color": "#a3aeb6",
-      "width": 3
-     },
-     {
-      "type": "line",
-      "points": [
-       [
-        360,
-        750
-       ],
-       [
-        160,
-        1090
-       ]
-      ],
-      "color": "#a3aeb6",
-      "width": 3
-     },
-     {
-      "type": "line",
-      "points": [
-       [
-        620,
-        750
-       ],
-       [
-        420,
-        1090
-       ]
-      ],
-      "color": "#a3aeb6",
-      "width": 3
-     },
-     {
-      "type": "line",
-      "points": [
-       [
-        880,
-        750
-       ],
-       [
-        680,
-        1090
-       ]
-      ],
-      "color": "#a3aeb6",
-      "width": 3
-     },
-     {
-      "type": "line",
-      "points": [
-       [
-        1140,
-        750
-       ],
-       [
-        940,
-        1090
-       ]
-      ],
-      "color": "#a3aeb6",
-      "width": 3
-     },
-     {
-      "type": "line",
-      "points": [
-       [
-        1400,
-        750
-       ],
-       [
-        1200,
-        1090
-       ]
-      ],
-      "color": "#a3aeb6",
-      "width": 3
-     },
-     {
-      "type": "line",
-      "points": [
-       [
-        1660,
-        750
-       ],
-       [
-        1460,
-        1090
-       ]
-      ],
-      "color": "#a3aeb6",
-      "width": 3
-     },
-     {
-      "type": "line",
-      "points": [
-       [
-        1920,
-        750
-       ],
-       [
-        1720,
-        1090
-       ]
-      ],
-      "color": "#a3aeb6",
-      "width": 3
      },
      {
       "type": "asset",
-      "name": "hospital_curtain",
+      "name": "price_tag",
       "x": 760,
-      "y": 750,
-      "scale": 1.0
-     },
-     {
-      "type": "asset",
-      "name": "clock",
-      "x": 1220,
-      "y": 260,
-      "scale": 0.7
-     },
-     {
-      "type": "asset",
-      "name": "clipboard",
-      "x": 1350,
       "y": 560,
-      "scale": 0.8
+      "scale": 6.0,
+      "rotate": -8
      },
      {
-      "type": "label",
+      "type": "text",
       "text": "$50,000+",
-      "x": 1060,
-      "y": 900,
+      "x": 800,
+      "y": 556,
       "size": 64,
+      "color": "#1b1b1b",
       "bold": true,
-      "boil": 0.3
+      "boil": 0,
+      "rotate": -8
      },
      {
       "type": "wordart",
       "text": "WHEN IT GOES RIGHT",
       "x": 760,
-      "y": 810,
-      "size": 64,
+      "y": 860,
+      "size": 72,
       "appear": 0.2
      },
      {
       "type": "doug",
       "x": 1650,
-      "y": 674,
+      "y": 924,
       "scale": 0.5,
       "pose": "stand",
       "expression": "flat",
@@ -14373,7 +14298,7 @@
        },
        {
         "y0": 320,
-        "y1": 640,
+        "y1": 1090,
         "color": "#d9f1ff"
        }
       ]
@@ -14808,205 +14733,156 @@
     "background": "#ffffff",
     "elements": [
      {
+      "type": "bands",
+      "bands": [
+       {
+        "y0": -10,
+        "y1": 320,
+        "color": "#9fd8ff"
+       },
+       {
+        "y0": 320,
+        "y1": 1090,
+        "color": "#d9f1ff"
+       }
+      ]
+     },
+     {
+      "type": "poly",
+      "points": [
+       [
+        -10,
+        640
+       ],
+       [
+        300,
+        520
+       ],
+       [
+        700,
+        600
+       ],
+       [
+        1100,
+        500
+       ],
+       [
+        1500,
+        590
+       ],
+       [
+        1930,
+        520
+       ],
+       [
+        1930,
+        660
+       ],
+       [
+        -10,
+        660
+       ]
+      ],
+      "fill": "#5f9a3a",
+      "color": "#3f6a26",
+      "width": 4,
+      "smooth": false
+     },
+     {
       "type": "rect",
       "x": -10,
-      "y": -10,
+      "y": 640,
       "w": 1940,
-      "h": 760,
-      "fill": "#dfeaf2",
-      "color": "#dfeaf2",
+      "h": 450,
+      "fill": "#7cae4a",
+      "color": "#7cae4a",
       "width": 0,
       "outline": false,
       "boil": 0
      },
      {
-      "type": "rect",
-      "x": -10,
-      "y": 750,
-      "w": 1940,
-      "h": 340,
-      "fill": "#b9c4cc",
-      "color": "#b9c4cc",
-      "width": 0,
-      "outline": false,
-      "boil": 0
+      "type": "spray",
+      "x": 960,
+      "y": 840,
+      "r": 950,
+      "color": "#93c25c",
+      "density": 0.01
      },
      {
       "type": "line",
       "points": [
        [
         -10,
-        750
+        640
        ],
        [
         1930,
-        750
+        640
        ]
       ],
-      "color": "#7a868e",
+      "color": "#4f7a2e",
       "width": 4
      },
      {
-      "type": "line",
-      "points": [
-       [
-        100,
-        750
-       ],
-       [
-        -100,
-        1090
-       ]
-      ],
-      "color": "#a3aeb6",
-      "width": 3
-     },
-     {
-      "type": "line",
-      "points": [
-       [
-        360,
-        750
-       ],
-       [
-        160,
-        1090
-       ]
-      ],
-      "color": "#a3aeb6",
-      "width": 3
-     },
-     {
-      "type": "line",
-      "points": [
-       [
-        620,
-        750
-       ],
-       [
-        420,
-        1090
-       ]
-      ],
-      "color": "#a3aeb6",
-      "width": 3
-     },
-     {
-      "type": "line",
-      "points": [
-       [
-        880,
-        750
-       ],
-       [
-        680,
-        1090
-       ]
-      ],
-      "color": "#a3aeb6",
-      "width": 3
-     },
-     {
-      "type": "line",
-      "points": [
-       [
-        1140,
-        750
-       ],
-       [
-        940,
-        1090
-       ]
-      ],
-      "color": "#a3aeb6",
-      "width": 3
-     },
-     {
-      "type": "line",
-      "points": [
-       [
-        1400,
-        750
-       ],
-       [
-        1200,
-        1090
-       ]
-      ],
-      "color": "#a3aeb6",
-      "width": 3
-     },
-     {
-      "type": "line",
-      "points": [
-       [
-        1660,
-        750
-       ],
-       [
-        1460,
-        1090
-       ]
-      ],
-      "color": "#a3aeb6",
-      "width": 3
-     },
-     {
-      "type": "line",
-      "points": [
-       [
-        1920,
-        750
-       ],
-       [
-        1720,
-        1090
-       ]
-      ],
-      "color": "#a3aeb6",
-      "width": 3
+      "type": "ellipse",
+      "x": 430,
+      "y": 800,
+      "rx": 380,
+      "ry": 95,
+      "fill": "#5aa0c8",
+      "color": "#2f6a8a",
+      "width": 5
      },
      {
       "type": "asset",
-      "name": "hospital_curtain",
-      "x": 760,
-      "y": 750,
-      "scale": 1.0
+      "name": "hippo_waterline",
+      "x": 330,
+      "y": 790,
+      "scale": 0.35
      },
      {
       "type": "asset",
-      "name": "clock",
-      "x": 1220,
-      "y": 260,
-      "scale": 0.7
+      "name": "hippo_waterline",
+      "x": 560,
+      "y": 820,
+      "scale": 0.3,
+      "flip": true
      },
      {
       "type": "asset",
-      "name": "scientist_woman",
-      "x": 1250,
-      "y": 600,
-      "scale": 0.6,
-      "appear": 0.0
+      "name": "small_table",
+      "x": 1020,
+      "y": 930,
+      "scale": 0.6
      },
      {
       "type": "asset",
       "name": "clipboard",
-      "x": 1340,
-      "y": 560,
-      "scale": 0.5
+      "x": 960,
+      "y": 735,
+      "scale": 0.5,
+      "rotate": -70
+     },
+     {
+      "type": "asset",
+      "name": "scientist_woman",
+      "x": 1230,
+      "y": 930,
+      "scale": 0.6,
+      "flip": true
      },
      {
       "type": "wordart",
       "text": "ALREADY",
       "x": 760,
-      "y": 880,
+      "y": 330,
       "size": 80,
       "appear": 0.4
      },
      {
       "type": "doug",
       "x": 1650,
-      "y": 674,
+      "y": 874,
       "scale": 0.5,
       "pose": "stand",
       "expression": "neutral",
@@ -16594,7 +16470,7 @@
        },
        {
         "y0": 320,
-        "y1": 640,
+        "y1": 1090,
         "color": "#d9f1ff"
        }
       ]
@@ -18137,7 +18013,7 @@
        },
        {
         "y0": 320,
-        "y1": 640,
+        "y1": 1090,
         "color": "#d9f1ff"
        }
       ]
@@ -18345,7 +18221,7 @@
        },
        {
         "y0": 320,
-        "y1": 640,
+        "y1": 1090,
         "color": "#d9f1ff"
        }
       ]
@@ -18542,7 +18418,7 @@
        },
        {
         "y0": 320,
-        "y1": 640,
+        "y1": 1090,
         "color": "#d9f1ff"
        }
       ]
@@ -18768,7 +18644,7 @@
        },
        {
         "y0": 320,
-        "y1": 640,
+        "y1": 1090,
         "color": "#d9f1ff"
        }
       ]
@@ -19442,8 +19318,8 @@
      },
      {
       "type": "doug",
-      "x": 1650,
-      "y": 444,
+      "x": 1700,
+      "y": 524,
       "scale": 0.5,
       "pose": "stand",
       "expression": "flat",
@@ -19533,7 +19409,7 @@
        },
        {
         "y0": 320,
-        "y1": 640,
+        "y1": 1090,
         "color": "#d9f1ff"
        }
       ]
@@ -20178,7 +20054,7 @@
      {
       "type": "doug",
       "x": 1650,
-      "y": 444,
+      "y": 524,
       "scale": 0.5,
       "pose": "stand",
       "expression": "shock",
@@ -20419,26 +20295,206 @@
     "background": "#ffffff",
     "elements": [
      {
+      "type": "bands",
+      "bands": [
+       {
+        "y0": -10,
+        "y1": 320,
+        "color": "#9fd8ff"
+       },
+       {
+        "y0": 320,
+        "y1": 1090,
+        "color": "#d9f1ff"
+       }
+      ]
+     },
+     {
+      "type": "poly",
+      "points": [
+       [
+        -10,
+        640
+       ],
+       [
+        300,
+        520
+       ],
+       [
+        700,
+        600
+       ],
+       [
+        1100,
+        500
+       ],
+       [
+        1500,
+        590
+       ],
+       [
+        1930,
+        520
+       ],
+       [
+        1930,
+        660
+       ],
+       [
+        -10,
+        660
+       ]
+      ],
+      "fill": "#5f9a3a",
+      "color": "#3f6a26",
+      "width": 4,
+      "smooth": false
+     },
+     {
       "type": "rect",
       "x": -10,
-      "y": -10,
+      "y": 640,
       "w": 1940,
-      "h": 1100,
-      "fill": "#5f6366",
-      "color": "#5f6366",
+      "h": 450,
+      "fill": "#7cae4a",
+      "color": "#7cae4a",
       "width": 0,
       "outline": false,
       "boil": 0
      },
      {
-      "type": "text",
-      "text": "PUERTO TRIUNFO, 2020",
+      "type": "spray",
       "x": 960,
-      "y": 470,
-      "size": 96,
+      "y": 840,
+      "r": 950,
+      "color": "#93c25c",
+      "density": 0.01
+     },
+     {
+      "type": "line",
+      "points": [
+       [
+        -10,
+        640
+       ],
+       [
+        1930,
+        640
+       ]
+      ],
+      "color": "#4f7a2e",
+      "width": 4
+     },
+     {
+      "type": "ellipse",
+      "x": 430,
+      "y": 800,
+      "rx": 380,
+      "ry": 95,
+      "fill": "#5aa0c8",
+      "color": "#2f6a8a",
+      "width": 5
+     },
+     {
+      "type": "asset",
+      "name": "ranch_fence",
+      "x": 960,
+      "y": 900,
+      "scale": 0.9
+     },
+     {
+      "type": "asset",
+      "name": "stick_man_plain",
+      "x": 330,
+      "y": 1000,
+      "scale": 0.55,
+      "silhouette": true,
+      "glow_r": 0
+     },
+     {
+      "type": "asset",
+      "name": "hippo",
+      "x": 1660,
+      "y": 930,
+      "scale": 0.36,
+      "flip": true,
+      "silhouette": true,
+      "glow_r": 0,
+      "silhouette_fill": "#3a3540",
+      "appear": 0.3
+     },
+     {
+      "type": "asset",
+      "name": "warning_triangle",
+      "x": 1060,
+      "y": 460,
+      "scale": 0.6,
+      "appear": 0.55
+     },
+     {
+      "type": "label",
+      "text": "DOUG DEATHS: 437",
+      "x": 1590,
+      "y": 162,
+      "size": 44,
+      "bold": true,
+      "boil": 0.3,
+      "fill": "#ffffff",
+      "text_color": "#000000"
+     },
+     {
+      "type": "rect",
+      "x": 1345,
+      "y": 212,
+      "w": 490,
+      "h": 86,
+      "fill": "#2f6b3e",
+      "color": "#ffffff",
+      "width": 4,
+      "outline": true,
+      "boil": 0
+     },
+     {
+      "type": "text",
+      "text": "WELCOME TO PUERTO TRIUNFO",
+      "x": 1590,
+      "y": 232,
+      "size": 21,
       "color": "#ffffff",
       "bold": true,
       "boil": 0
+     },
+     {
+      "type": "text",
+      "text": "HIPPOS:",
+      "x": 1440,
+      "y": 272,
+      "size": 26,
+      "color": "#ffffff",
+      "bold": true,
+      "boil": 0
+     },
+     {
+      "type": "rect",
+      "x": 1510,
+      "y": 254,
+      "w": 312,
+      "h": 38,
+      "fill": "#f7f0f0",
+      "color": "#c9c9c0",
+      "width": 2,
+      "outline": true,
+      "boil": 0
+     },
+     {
+      "type": "text",
+      "text": "ABOUT 80",
+      "x": 1666,
+      "y": 273,
+      "size": 27,
+      "color": "#1b1b1b",
+      "bold": true,
+      "boil": 0.2
      }
     ]
    }
@@ -22193,7 +22249,7 @@
        },
        {
         "y0": 320,
-        "y1": 640,
+        "y1": 1090,
         "color": "#d9f1ff"
        }
       ]
@@ -22390,7 +22446,7 @@
        },
        {
         "y0": 320,
-        "y1": 640,
+        "y1": 1090,
         "color": "#d9f1ff"
        }
       ]
@@ -22484,7 +22540,7 @@
      {
       "type": "asset",
       "name": "vet_dart_tube",
-      "x": 460,
+      "x": 960,
       "y": 900,
       "scale": 0.6
      },
@@ -22618,7 +22674,7 @@
        },
        {
         "y0": 320,
-        "y1": 640,
+        "y1": 1090,
         "color": "#d9f1ff"
        }
       ]
@@ -22712,59 +22768,59 @@
      {
       "type": "asset",
       "name": "vet_dart_tube",
-      "x": 460,
-      "y": 900,
+      "x": 900,
+      "y": 990,
       "scale": 0.6
      },
      {
       "type": "asset",
       "name": "hippo",
-      "x": 800,
+      "x": 1090,
       "y": 790,
-      "scale": 0.25,
+      "scale": 0.22,
       "flip": true,
       "appear": 0.1
      },
      {
       "type": "asset",
       "name": "hippo",
-      "x": 990,
+      "x": 1235,
       "y": 830,
-      "scale": 0.25,
+      "scale": 0.22,
       "flip": true,
       "appear": 0.2
      },
      {
       "type": "asset",
       "name": "hippo",
-      "x": 1180,
+      "x": 1380,
       "y": 790,
-      "scale": 0.25,
+      "scale": 0.22,
       "flip": true,
       "appear": 0.30000000000000004
      },
      {
       "type": "asset",
       "name": "hippo",
-      "x": 1370,
+      "x": 1525,
       "y": 830,
-      "scale": 0.25,
+      "scale": 0.22,
       "flip": true,
       "appear": 0.4
      },
      {
       "type": "asset",
       "name": "hippo",
-      "x": 1560,
+      "x": 1670,
       "y": 790,
-      "scale": 0.25,
+      "scale": 0.22,
       "flip": true,
       "appear": 0.5
      },
      {
       "type": "label",
       "text": "38 HIPPOS, 2022",
-      "x": 1000,
+      "x": 1250,
       "y": 330,
       "size": 52,
       "bold": true,
@@ -22773,7 +22829,7 @@
      },
      {
       "type": "doug",
-      "x": 1720,
+      "x": 1810,
       "y": 916,
       "scale": 0.42,
       "pose": "stand",
@@ -22864,7 +22920,7 @@
        },
        {
         "y0": 320,
-        "y1": 640,
+        "y1": 1090,
         "color": "#d9f1ff"
        }
       ]
@@ -23425,7 +23481,7 @@
        },
        {
         "y0": 320,
-        "y1": 640,
+        "y1": 1090,
         "color": "#d9f1ff"
        }
       ]
@@ -23519,15 +23575,15 @@
      {
       "type": "asset",
       "name": "vet_dart_tube",
-      "x": 460,
-      "y": 900,
+      "x": 960,
+      "y": 960,
       "scale": 0.6
      },
      {
       "type": "asset",
       "name": "hippo",
-      "x": 1050,
-      "y": 900,
+      "x": 1300,
+      "y": 920,
       "scale": 0.5,
       "flip": true
      },
@@ -23544,7 +23600,7 @@
      {
       "type": "asset",
       "name": "exclamation_mark",
-      "x": 1100,
+      "x": 1320,
       "y": 560,
       "scale": 0.35,
       "appear": 0.6
@@ -23642,7 +23698,7 @@
        },
        {
         "y0": 320,
-        "y1": 640,
+        "y1": 1090,
         "color": "#d9f1ff"
        }
       ]
@@ -23854,7 +23910,7 @@
        },
        {
         "y0": 330,
-        "y1": 660,
+        "y1": 1090,
         "color": "#e2f4ff"
        }
       ]
@@ -24168,7 +24224,7 @@
        },
        {
         "y0": 320,
-        "y1": 640,
+        "y1": 1090,
         "color": "#d9f1ff"
        }
       ]
@@ -24990,7 +25046,7 @@
        },
        {
         "y0": 320,
-        "y1": 640,
+        "y1": 1090,
         "color": "#2c3a62"
        }
       ]
@@ -25194,7 +25250,7 @@
        },
        {
         "y0": 320,
-        "y1": 640,
+        "y1": 1090,
         "color": "#d9f1ff"
        }
       ]
@@ -25454,7 +25510,7 @@
        },
        {
         "y0": 320,
-        "y1": 640,
+        "y1": 1090,
         "color": "#d9f1ff"
        }
       ]
@@ -25715,7 +25771,7 @@
        },
        {
         "y0": 320,
-        "y1": 640,
+        "y1": 1090,
         "color": "#d9f1ff"
        }
       ]
@@ -26098,7 +26154,7 @@
        },
        {
         "y0": 320,
-        "y1": 640,
+        "y1": 1090,
         "color": "#d9f1ff"
        }
       ]
@@ -27681,9 +27737,9 @@
      {
       "type": "asset",
       "name": "question_mark",
-      "x": 1180,
-      "y": 600,
-      "scale": 0.8,
+      "x": 1580,
+      "y": 780,
+      "scale": 0.6,
       "appear": 0.15
      },
      {
@@ -28364,7 +28420,7 @@
        },
        {
         "y0": 320,
-        "y1": 640,
+        "y1": 1090,
         "color": "#d9f1ff"
        }
       ]
@@ -28580,6 +28636,25 @@
       "x": 760,
       "y": 560,
       "scale": 1.4
+     },
+     {
+      "type": "rect",
+      "x": 575,
+      "y": 385,
+      "w": 380,
+      "h": 155,
+      "fill": "#efe6cf",
+      "color": "#6b4a2a",
+      "width": 3,
+      "outline": true,
+      "boil": 0
+     },
+     {
+      "type": "asset",
+      "name": "hippo",
+      "x": 765,
+      "y": 525,
+      "scale": 0.3
      },
      {
       "type": "label",
@@ -28965,7 +29040,7 @@
        },
        {
         "y0": 320,
-        "y1": 640,
+        "y1": 1090,
         "color": "#d9f1ff"
        }
       ]
@@ -29632,62 +29707,167 @@
      },
      {
       "type": "asset",
-      "name": "judge_bench",
-      "x": 760,
-      "y": 750,
-      "scale": 1.0
-     },
-     {
-      "type": "doug",
-      "x": 1380,
-      "y": 816,
-      "scale": 0.55,
-      "pose": "stand",
-      "expression": "hopeful",
-      "facing": "left"
-     },
-     {
-      "type": "asset",
-      "name": "tie_and_glasses",
-      "x": 1380,
-      "y": 816,
-      "scale": 0.55,
-      "flip": true
-     },
-     {
-      "type": "asset",
       "name": "hippo_witness_box_asleep",
-      "x": 400,
-      "y": 750,
-      "scale": 0.8
+      "x": 580,
+      "y": 1633,
+      "scale": 2.2
      },
      {
-      "type": "rect",
-      "x": 1230,
+      "type": "group",
+      "x": 1480,
       "y": 640,
-      "w": 70,
-      "h": 270,
-      "fill": "#ffffff",
-      "color": "#000000",
-      "width": 3,
-      "outline": true,
-      "boil": 0
-     },
-     {
-      "type": "label",
-      "text": "PAGE 2",
-      "x": 1260,
-      "y": 560,
-      "size": 36,
-      "bold": true,
-      "boil": 0.3
+      "rotate": 6,
+      "elements": [
+       {
+        "type": "rect",
+        "x": -130,
+        "y": -170,
+        "w": 260,
+        "h": 340,
+        "fill": "#ffffff",
+        "color": "#000000",
+        "width": 4,
+        "outline": true,
+        "boil": 0
+       },
+       {
+        "type": "line",
+        "points": [
+         [
+          -100,
+          -110
+         ],
+         [
+          100,
+          -110
+         ]
+        ],
+        "color": "#9a9a9a",
+        "width": 4
+       },
+       {
+        "type": "line",
+        "points": [
+         [
+          -100,
+          -76
+         ],
+         [
+          75,
+          -76
+         ]
+        ],
+        "color": "#9a9a9a",
+        "width": 4
+       },
+       {
+        "type": "line",
+        "points": [
+         [
+          -100,
+          -42
+         ],
+         [
+          50,
+          -42
+         ]
+        ],
+        "color": "#9a9a9a",
+        "width": 4
+       },
+       {
+        "type": "line",
+        "points": [
+         [
+          -100,
+          -8
+         ],
+         [
+          100,
+          -8
+         ]
+        ],
+        "color": "#9a9a9a",
+        "width": 4
+       },
+       {
+        "type": "line",
+        "points": [
+         [
+          -100,
+          26
+         ],
+         [
+          75,
+          26
+         ]
+        ],
+        "color": "#9a9a9a",
+        "width": 4
+       },
+       {
+        "type": "line",
+        "points": [
+         [
+          -100,
+          60
+         ],
+         [
+          50,
+          60
+         ]
+        ],
+        "color": "#9a9a9a",
+        "width": 4
+       },
+       {
+        "type": "line",
+        "points": [
+         [
+          -100,
+          94
+         ],
+         [
+          100,
+          94
+         ]
+        ],
+        "color": "#9a9a9a",
+        "width": 4
+       },
+       {
+        "type": "line",
+        "points": [
+         [
+          -100,
+          128
+         ],
+         [
+          75,
+          128
+         ]
+        ],
+        "color": "#9a9a9a",
+        "width": 4
+       },
+       {
+        "type": "text",
+        "text": "PAGE 2",
+        "x": 0,
+        "y": -140,
+        "size": 34,
+        "color": "#1b1b1b",
+        "bold": true,
+        "boil": 0
+       }
+      ]
      },
      {
       "type": "text",
       "text": "Z",
-      "x": 520,
-      "y": 300,
-      "size": 56,
+      "x": 1020,
+      "y": 330,
+      "size": 70,
       "color": "#2b2b2b",
       "bold": true,
       "boil": 0.3,
@@ -29696,9 +29876,9 @@
      {
       "type": "text",
       "text": "Z",
-      "x": 580,
-      "y": 250,
-      "size": 72,
+      "x": 1100,
+      "y": 240,
+      "size": 92,
       "color": "#2b2b2b",
       "bold": true,
       "boil": 0.3,
@@ -29987,17 +30167,17 @@
      {
       "type": "asset",
       "name": "field_guide_open",
-      "x": 1000,
-      "y": 900,
-      "scale": 0.5,
+      "x": 980,
+      "y": 860,
+      "scale": 0.7,
       "appear": 0.0
      },
      {
       "type": "text",
       "text": "HIPPO",
-      "x": 930.0,
-      "y": 840.0,
-      "size": 15.0,
+      "x": 882.0,
+      "y": 776.0,
+      "size": 21.0,
       "color": "#2b2b2b",
       "bold": true,
       "boil": 0,
@@ -30006,9 +30186,9 @@
      {
       "type": "text",
       "text": "(COLOMBIA)",
-      "x": 930.0,
-      "y": 856.0,
-      "size": 13.0,
+      "x": 882.0,
+      "y": 798.4,
+      "size": 18.2,
       "color": "#2b2b2b",
       "bold": true,
       "boil": 0,
@@ -30017,25 +30197,25 @@
      {
       "type": "text",
       "text": "NO",
-      "x": 1070.0,
-      "y": 925.0,
-      "size": 55.0,
+      "x": 1078.0,
+      "y": 895.0,
+      "size": 77.0,
       "color": "#e0201b",
       "bold": true,
       "boil": 0,
       "outline": "#000000",
-      "outline_width": 1.5,
+      "outline_width": 2.0999999999999996,
       "appear": 0.0
      },
      {
       "type": "text",
       "text": "MAYBE",
-      "x": 1070,
-      "y": 985,
-      "size": 34,
+      "x": 1078.0,
+      "y": 958.0,
+      "size": 28,
       "color": "#8a8a8a",
       "bold": true,
-      "boil": 0.3,
+      "boil": 0,
       "appear": 0.5
      },
      {
@@ -30570,7 +30750,7 @@
        },
        {
         "y0": 320,
-        "y1": 640,
+        "y1": 1090,
         "color": "#d9f1ff"
        }
       ]
@@ -30716,7 +30896,7 @@
        },
        {
         "y0": 320,
-        "y1": 640,
+        "y1": 1090,
         "color": "#d9f1ff"
        }
       ]
@@ -30780,9 +30960,9 @@
      {
       "type": "text",
       "text": "THE CRATE",
-      "x": 960,
-      "y": 380,
-      "size": 150,
+      "x": 900,
+      "y": 330,
+      "size": 130,
       "color": "#e0201b",
       "bold": true,
       "boil": 0.2,
@@ -31465,7 +31645,7 @@
        },
        {
         "y0": 330,
-        "y1": 660,
+        "y1": 1090,
         "color": "#e2f4ff"
        }
       ]
@@ -31775,7 +31955,7 @@
        },
        {
         "y0": 320,
-        "y1": 640,
+        "y1": 1090,
         "color": "#d9f1ff"
        }
       ]
@@ -31931,7 +32111,7 @@
        },
        {
         "y0": 320,
-        "y1": 640,
+        "y1": 1090,
         "color": "#d9f1ff"
        }
       ]
@@ -32275,7 +32455,7 @@
        },
        {
         "y0": 320,
-        "y1": 640,
+        "y1": 1090,
         "color": "#d9f1ff"
        }
       ]
@@ -32434,21 +32614,295 @@
       "y": -10,
       "w": 1940,
       "h": 1100,
-      "fill": "#5f6366",
-      "color": "#5f6366",
+      "fill": "#e9e2d0",
+      "color": "#e9e2d0",
+      "width": 0,
+      "outline": false,
+      "boil": 0
+     },
+     {
+      "type": "asset",
+      "name": "clipboard",
+      "x": 760,
+      "y": 580,
+      "scale": 2.2
+     },
+     {
+      "type": "rect",
+      "x": 660,
+      "y": 450,
+      "w": 200,
+      "h": 290,
+      "fill": "#ffffff",
+      "color": "#ffffff",
       "width": 0,
       "outline": false,
       "boil": 0
      },
      {
       "type": "text",
-      "text": "2026: UP TO ABOUT 80",
-      "x": 960,
+      "text": "PLAN",
+      "x": 760,
+      "y": 500,
+      "size": 52,
+      "color": "#2b2b2b",
+      "bold": true,
+      "boil": 0
+     },
+     {
+      "type": "text",
+      "text": "2026",
+      "x": 760,
+      "y": 560,
+      "size": 52,
+      "color": "#2b2b2b",
+      "bold": true,
+      "boil": 0
+     },
+     {
+      "type": "text",
+      "text": "~80",
+      "x": 760,
+      "y": 660,
+      "size": 80,
+      "color": "#e0201b",
+      "bold": true,
+      "boil": 0,
+      "appear": 0.35
+     },
+     {
+      "type": "asset",
+      "name": "hippo",
+      "x": 1080,
       "y": 470,
-      "size": 96,
+      "scale": 0.1,
+      "appear": 0.45
+     },
+     {
+      "type": "asset",
+      "name": "hippo",
+      "x": 1160,
+      "y": 470,
+      "scale": 0.1,
+      "appear": 0.45
+     },
+     {
+      "type": "asset",
+      "name": "hippo",
+      "x": 1240,
+      "y": 470,
+      "scale": 0.1,
+      "appear": 0.45
+     },
+     {
+      "type": "asset",
+      "name": "hippo",
+      "x": 1320,
+      "y": 470,
+      "scale": 0.1,
+      "appear": 0.45
+     },
+     {
+      "type": "asset",
+      "name": "hippo",
+      "x": 1400,
+      "y": 470,
+      "scale": 0.1,
+      "appear": 0.45
+     },
+     {
+      "type": "asset",
+      "name": "hippo",
+      "x": 1110,
+      "y": 526,
+      "scale": 0.1,
+      "appear": 0.55
+     },
+     {
+      "type": "asset",
+      "name": "hippo",
+      "x": 1190,
+      "y": 526,
+      "scale": 0.1,
+      "appear": 0.55
+     },
+     {
+      "type": "asset",
+      "name": "hippo",
+      "x": 1270,
+      "y": 526,
+      "scale": 0.1,
+      "appear": 0.55
+     },
+     {
+      "type": "asset",
+      "name": "hippo",
+      "x": 1350,
+      "y": 526,
+      "scale": 0.1,
+      "appear": 0.55
+     },
+     {
+      "type": "asset",
+      "name": "hippo",
+      "x": 1430,
+      "y": 526,
+      "scale": 0.1,
+      "appear": 0.55
+     },
+     {
+      "type": "asset",
+      "name": "hippo",
+      "x": 1080,
+      "y": 582,
+      "scale": 0.1,
+      "appear": 0.65
+     },
+     {
+      "type": "asset",
+      "name": "hippo",
+      "x": 1160,
+      "y": 582,
+      "scale": 0.1,
+      "appear": 0.65
+     },
+     {
+      "type": "asset",
+      "name": "hippo",
+      "x": 1240,
+      "y": 582,
+      "scale": 0.1,
+      "appear": 0.65
+     },
+     {
+      "type": "asset",
+      "name": "hippo",
+      "x": 1320,
+      "y": 582,
+      "scale": 0.1,
+      "appear": 0.65
+     },
+     {
+      "type": "asset",
+      "name": "hippo",
+      "x": 1400,
+      "y": 582,
+      "scale": 0.1,
+      "appear": 0.65
+     },
+     {
+      "type": "asset",
+      "name": "hippo",
+      "x": 1110,
+      "y": 638,
+      "scale": 0.1,
+      "appear": 0.75
+     },
+     {
+      "type": "asset",
+      "name": "hippo",
+      "x": 1190,
+      "y": 638,
+      "scale": 0.1,
+      "appear": 0.75
+     },
+     {
+      "type": "asset",
+      "name": "hippo",
+      "x": 1270,
+      "y": 638,
+      "scale": 0.1,
+      "appear": 0.75
+     },
+     {
+      "type": "asset",
+      "name": "hippo",
+      "x": 1350,
+      "y": 638,
+      "scale": 0.1,
+      "appear": 0.75
+     },
+     {
+      "type": "asset",
+      "name": "hippo",
+      "x": 1430,
+      "y": 638,
+      "scale": 0.1,
+      "appear": 0.75
+     },
+     {
+      "type": "doug",
+      "x": 1650,
+      "y": 924,
+      "scale": 0.5,
+      "pose": "stand",
+      "expression": "flat",
+      "facing": "left"
+     },
+     {
+      "type": "label",
+      "text": "DOUG DEATHS: 438",
+      "x": 1590,
+      "y": 162,
+      "size": 44,
+      "bold": true,
+      "boil": 0.3,
+      "fill": "#ffffff",
+      "text_color": "#000000"
+     },
+     {
+      "type": "rect",
+      "x": 1345,
+      "y": 212,
+      "w": 490,
+      "h": 86,
+      "fill": "#2f6b3e",
+      "color": "#ffffff",
+      "width": 4,
+      "outline": true,
+      "boil": 0
+     },
+     {
+      "type": "text",
+      "text": "WELCOME TO PUERTO TRIUNFO",
+      "x": 1590,
+      "y": 232,
+      "size": 21,
       "color": "#ffffff",
       "bold": true,
       "boil": 0
+     },
+     {
+      "type": "text",
+      "text": "HIPPOS:",
+      "x": 1440,
+      "y": 272,
+      "size": 26,
+      "color": "#ffffff",
+      "bold": true,
+      "boil": 0
+     },
+     {
+      "type": "rect",
+      "x": 1510,
+      "y": 254,
+      "w": 312,
+      "h": 38,
+      "fill": "#eceff4",
+      "color": "#c9c9c0",
+      "width": 2,
+      "outline": true,
+      "boil": 0
+     },
+     {
+      "type": "text",
+      "text": "ABOUT 250",
+      "x": 1666,
+      "y": 273,
+      "size": 27,
+      "color": "#1b1b1b",
+      "bold": true,
+      "boil": 0.2
      }
     ]
    }
@@ -32512,7 +32966,7 @@
        },
        {
         "y0": 320,
-        "y1": 640,
+        "y1": 1090,
         "color": "#d9f1ff"
        }
       ]
@@ -32563,14 +33017,14 @@
       "type": "asset",
       "name": "placard",
       "x": 450,
-      "y": 880,
+      "y": 780,
       "scale": 0.55
      },
      {
       "type": "text",
       "text": "NO",
       "x": 450,
-      "y": 726,
+      "y": 626,
       "size": 40,
       "color": "#000000",
       "bold": true,
@@ -32687,7 +33141,7 @@
        },
        {
         "y0": 320,
-        "y1": 640,
+        "y1": 1090,
         "color": "#d9f1ff"
        }
       ]
@@ -32738,14 +33192,14 @@
       "type": "asset",
       "name": "placard",
       "x": 450,
-      "y": 880,
+      "y": 780,
       "scale": 0.55
      },
      {
       "type": "text",
       "text": "NO",
       "x": 450,
-      "y": 726,
+      "y": 626,
       "size": 40,
       "color": "#000000",
       "bold": true,
@@ -32762,26 +33216,26 @@
      {
       "type": "speech",
       "x": 300,
-      "y": 230,
+      "y": 330,
       "w": 200,
       "h": 110,
       "text": "!!",
       "tail": [
-       380,
-       420
+       400,
+       560
       ],
       "appear": 0.15
      },
      {
       "type": "speech",
-      "x": 1550,
-      "y": 230,
-      "w": 200,
-      "h": 110,
-      "text": "!!",
+      "x": 1180,
+      "y": 420,
+      "w": 440,
+      "h": 120,
+      "text": "NOT ENOUGH!",
       "tail": [
-       1460,
-       450
+       1420,
+       620
       ],
       "appear": 0.45
      },
@@ -32878,7 +33332,7 @@
        },
        {
         "y0": 320,
-        "y1": 640,
+        "y1": 1090,
         "color": "#d9f1ff"
        }
       ]
@@ -33041,7 +33495,7 @@
        },
        {
         "y0": 320,
-        "y1": 640,
+        "y1": 1090,
         "color": "#d9f1ff"
        }
       ]
@@ -33197,7 +33651,7 @@
        },
        {
         "y0": 320,
-        "y1": 640,
+        "y1": 1090,
         "color": "#d9f1ff"
        }
       ]
@@ -33349,7 +33803,7 @@
        },
        {
         "y0": 320,
-        "y1": 640,
+        "y1": 1090,
         "color": "#d9f1ff"
        }
       ]
@@ -33631,7 +34085,7 @@
        },
        {
         "y0": 320,
-        "y1": 640,
+        "y1": 1090,
         "color": "#d9f1ff"
        }
       ]
@@ -33711,10 +34165,38 @@
      {
       "type": "asset",
       "name": "calendar",
-      "x": 1500,
-      "y": 560,
-      "scale": 0.5,
+      "x": 1520,
+      "y": 600,
+      "scale": 0.75,
       "appear": 0.35
+     },
+     {
+      "type": "text",
+      "text": "MONTHS",
+      "x": 1520,
+      "y": 610,
+      "size": 32,
+      "color": "#e0201b",
+      "bold": true,
+      "boil": 0,
+      "appear": 0.35
+     },
+     {
+      "type": "asset",
+      "name": "calendar_page_flying",
+      "x": 1690,
+      "y": 470,
+      "scale": 0.7,
+      "appear": 0.5
+     },
+     {
+      "type": "asset",
+      "name": "calendar_page_flying",
+      "x": 1650,
+      "y": 380,
+      "scale": 0.6,
+      "rotate": 20,
+      "appear": 0.55
      },
      {
       "type": "wordart",
@@ -33809,7 +34291,7 @@
        },
        {
         "y0": 330,
-        "y1": 660,
+        "y1": 1090,
         "color": "#f6c27a"
        }
       ]
@@ -34103,7 +34585,7 @@
        },
        {
         "y0": 450,
-        "y1": 900,
+        "y1": 1090,
         "color": "#f6c27a"
        }
       ]
@@ -34306,70 +34788,6 @@
       "color": "#1b1b1b",
       "bold": true,
       "boil": 0.2
-     },
-     {
-      "type": "rect",
-      "x": 1510,
-      "y": 254,
-      "w": 312,
-      "h": 38,
-      "fill": "#fbfbf6",
-      "color": "#c9c9c0",
-      "width": 2,
-      "outline": true,
-      "boil": 0,
-      "appear": 0.6
-     },
-     {
-      "type": "text",
-      "text": "ABOUT 1,400?",
-      "x": 1666,
-      "y": 273,
-      "size": 27,
-      "color": "#e0201b",
-      "bold": true,
-      "boil": 0.2,
-      "appear": 0.6
-     },
-     {
-      "type": "rect",
-      "x": 1818,
-      "y": 262,
-      "w": 10,
-      "h": 24,
-      "fill": "#e0201b",
-      "color": "#e0201b",
-      "width": 0,
-      "outline": false,
-      "boil": 0,
-      "appear": 0.6
-     },
-     {
-      "type": "line",
-      "points": [
-       [
-        1823,
-        286
-       ],
-       [
-        1824,
-        318
-       ]
-      ],
-      "color": "#e0201b",
-      "width": 6,
-      "appear": 0.6
-     },
-     {
-      "type": "ellipse",
-      "x": 1824,
-      "y": 322,
-      "rx": 6,
-      "ry": 8,
-      "fill": "#e0201b",
-      "color": "#e0201b",
-      "width": 1,
-      "appear": 0.6
      }
     ]
    },
@@ -34391,7 +34809,7 @@
        },
        {
         "y0": 450,
-        "y1": 900,
+        "y1": 1090,
         "color": "#f6c27a"
        }
       ]
@@ -34646,11 +35064,34 @@
       "y": 254,
       "w": 312,
       "h": 38,
-      "fill": "#fbfbf6",
+      "fill": "#eceff4",
       "color": "#c9c9c0",
       "width": 2,
       "outline": true,
       "boil": 0
+     },
+     {
+      "type": "text",
+      "text": "ABOUT 250",
+      "x": 1666,
+      "y": 273,
+      "size": 27,
+      "color": "#1b1b1b",
+      "bold": true,
+      "boil": 0.2
+     },
+     {
+      "type": "rect",
+      "x": 1510,
+      "y": 254,
+      "w": 312,
+      "h": 38,
+      "fill": "#fbfbf6",
+      "color": "#c9c9c0",
+      "width": 2,
+      "outline": true,
+      "boil": 0,
+      "appear": 0.35
      },
      {
       "type": "text",
@@ -34660,7 +35101,8 @@
       "size": 27,
       "color": "#e0201b",
       "bold": true,
-      "boil": 0.2
+      "boil": 0.2,
+      "appear": 0.35
      },
      {
       "type": "rect",
@@ -34672,7 +35114,8 @@
       "color": "#e0201b",
       "width": 0,
       "outline": false,
-      "boil": 0
+      "boil": 0,
+      "appear": 0.35
      },
      {
       "type": "line",
@@ -34687,7 +35130,8 @@
        ]
       ],
       "color": "#e0201b",
-      "width": 6
+      "width": 6,
+      "appear": 0.35
      },
      {
       "type": "ellipse",
@@ -34697,7 +35141,8 @@
       "ry": 8,
       "fill": "#e0201b",
       "color": "#e0201b",
-      "width": 1
+      "width": 1,
+      "appear": 0.35
      }
     ]
    }
@@ -36141,7 +36586,7 @@
        },
        {
         "y0": 320,
-        "y1": 640,
+        "y1": 1090,
         "color": "#d9f1ff"
        }
       ]
@@ -36291,7 +36736,7 @@
        },
        {
         "y0": 320,
-        "y1": 640,
+        "y1": 1090,
         "color": "#d9f1ff"
        }
       ]
@@ -36445,7 +36890,7 @@
        },
        {
         "y0": 300,
-        "y1": 600,
+        "y1": 1090,
         "color": "#f6c27a"
        }
       ]
@@ -36813,7 +37258,7 @@
        },
        {
         "y0": 300,
-        "y1": 600,
+        "y1": 1090,
         "color": "#f6c27a"
        }
       ]
@@ -38214,7 +38659,7 @@
        },
        {
         "y0": 300,
-        "y1": 600,
+        "y1": 1090,
         "color": "#f6c27a"
        }
       ]
@@ -39500,7 +39945,7 @@
        },
        {
         "y0": 300,
-        "y1": 600,
+        "y1": 1090,
         "color": "#f6c27a"
        }
       ]
@@ -40818,7 +41263,7 @@
        },
        {
         "y0": 320,
-        "y1": 640,
+        "y1": 1090,
         "color": "#f8d8a0"
        }
       ]
@@ -41029,7 +41474,7 @@
        },
        {
         "y0": 320,
-        "y1": 640,
+        "y1": 1090,
         "color": "#f8d8a0"
        }
       ]
@@ -41296,7 +41741,7 @@
        },
        {
         "y0": 320,
-        "y1": 640,
+        "y1": 1090,
         "color": "#f8d8a0"
        }
       ]
@@ -41437,7 +41882,7 @@
      },
      {
       "type": "rect",
-      "x": 240,
+      "x": 200,
       "y": 640,
       "w": 220,
       "h": 160,
@@ -41451,7 +41896,7 @@
      {
       "type": "text",
       "text": "STILL",
-      "x": 350,
+      "x": 310,
       "y": 690,
       "size": 40,
       "color": "#2b2b2b",
@@ -41462,7 +41907,7 @@
      {
       "type": "text",
       "text": "COUNTING",
-      "x": 350,
+      "x": 310,
       "y": 745,
       "size": 40,
       "color": "#2b2b2b",
