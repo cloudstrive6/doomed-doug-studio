@@ -19,7 +19,12 @@
       "stage": "shotlisted",
       "at": "2026-11-30T02:42:43+00:00",
       "note": ""
+    },
+    {
+      "stage": "art_approved",
+      "at": "2026-11-30T03:14:59+00:00",
+      "note": "art-director + visual-screener PASS round 2"
     }
   ],
-  "stage": "shotlisted"
+  "stage": "art_approved"
 }
