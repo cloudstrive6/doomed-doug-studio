@@ -1,5 +1,5 @@
 {
- "at": "2026-11-30T00:01:36+00:00",
+ "at": "2026-11-30T01:01:35+00:00",
  "issues": [
   {
    "key": "related_pending",
@@ -32,9 +32,5 @@
    "extra": {}
   }
  ],
- "resolved_since_last": [
-  "queue_low",
-  "produce_failing",
-  "schedule_gap"
- ]
+ "resolved_since_last": []
 }
