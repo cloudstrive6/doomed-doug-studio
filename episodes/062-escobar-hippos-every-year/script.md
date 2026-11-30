@@ -21,7 +21,7 @@
 
 In nineteen ninety-three, four hippos were left behind on a ranch in Colombia, and nobody has stopped them since.
 
-By the end, Doug wades in with all fourteen hundred they are projected to become.
+By the end, Doug wades in with fourteen hundred they are projected to become.
 
 ## The Four
 
@@ -327,4 +327,4 @@ The gate has been open since nineteen ninety-three. The cap is the only thing th
 
 Doug deaths: four hundred and forty. Like the hippos, it only goes up. Subscribe, and you can watch both numbers beat every forecast.
 
-<!-- words: 2005 (spoken, excluding stage directions, headings and comments); ~10.3 min at 195 wpm. Draft 2. "The Four." at words 35-36; first twist marker at word 118. Items (closing and outro in the boss): The Four 254, The River 223, Pepe 202, The Snip 201, The Lake 223, The Dart 210, The Lawyers 221, The Crate 212, Fourteen Hundred 225, Outro 22 words. -->
+<!-- words: 2004 (spoken, excluding stage directions, headings and comments); ~10.3 min at 195 wpm. Draft 3. "The Four." at words 34-35; first twist marker at word 117. Items (closing and outro in the boss): The Four 254, The River 223, Pepe 202, The Snip 201, The Lake 223, The Dart 210, The Lawyers 221, The Crate 212, Fourteen Hundred 225, Outro 22 words. -->
