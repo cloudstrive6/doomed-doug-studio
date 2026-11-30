@@ -45,3 +45,10 @@ I checked all three at 1280x720 and at 168x94. The visual-screener has not re-sc
 3. Tile 1: exactly 4 whole, large hippo heads, filling the tile with no empty brown bands. Tile 4: heads at about half that size, packed edge to edge in 5+ rows so it reads as a crowd at 168 px. Tiles 2-3 go in between. No head in tile 1 is clipped; clipping in tile 4 is fine (it reads as overflow).
 4. Keep Doug as he is now (size, feet in frame, overlapping tile 4's corner, mouth open).
 Then the visual-screener re-screens B and C, and I re-gate B only.
+
+## 2026-11-30 CD package re-gate (B rebuilt as 4 → 250): B APPROVE (conditional on visual-screener re-screen)
+I checked build/thumbnail_b.png at 1280x720 and 168x94. `package check --dry-run` returns OK.
+
+**B: "Escobar's Hippos Escaped, and Every Plan to Stop Them Died" + 4 → 250. APPROVE.** I would click this. At feed size, "4", the red arrow and "250" read in one glance, so the growth is the curiosity gap and the title pays it off with "escaped". Tile 1 shows exactly 4 whole heads, and tile 4 is a packed crowd. At 168 px the crowd reads as texture, which is fine here because the numbers carry the meaning. Doug is on-model: red cap, arms up, mouth open, feet in frame, and his body is over tile 4 and clear of the gutters. Both round-2 screener fails (the tangent and the missing arms) are fixed. Nothing is gory or kid-coded. 250 is sourced (Cornare 250-260, facts.md).
+- Nit, not blocking: the tile 1 heads are a little squashed and wide. Leave them unless the screener flags it.
+- Condition: thumbnail_screen.md has not screened this rebuild yet. The visual-screener must re-screen B. If B passes, A/B/C are all approved and the episode can advance to packaged. If B fails, apply the screener's fixes only, with no CD re-gate unless the concept changes.
