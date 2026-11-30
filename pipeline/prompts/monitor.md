@@ -10,12 +10,11 @@ publishes keep flowing without the channel owner having to step in.
 **Old format retired (owner, 2026-12-01):** only What If episodes are made (`whatif.yml`). Never run `produce.yml` or
 `compile.yml`, never resume or start an old-format episode, never change `production.old_format` in
 `config/channel.yaml`, and never move a scheduled video. Scheduled old-format videos and Shorts stay exactly as they
-are. `settle_frozen()` in `studio/health.py` already handles them by fixed rules, so never re-upload, publish,
-reschedule, edit, remake, hold, release or clear the YouTube id of one, whatever its state. (Fixing a failed cross-post
+are. The YouTube check skips them on purpose, so do not look into them, and never re-upload, publish,
+reschedule, edit, remake, cancel or clear the YouTube id of one, whatever its state. (Fixing a failed cross-post
 of one that is already public is fine.) Never re-run an old `produce.yml`,
 `compile.yml` or `remake_shorts.yml` run. The owner does not review these, so do not send him a message about them.
-The health check starts What If episodes itself, up to its own limit: never start `whatif.yml`, and never weaken its
-gates or limit. This overrides everything below, every `route` in `agent_issues.json`, and any other file you read.
+Never start `whatif.yml`, and never weaken its gates. This overrides everything below, every `route` in `agent_issues.json`, and any other file you read.
 (What If videos, whose `metadata.json` `format` starts with `what-if`, are handled by the normal steps below.)
 
 ## How to work each issue

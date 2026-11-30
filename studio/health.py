@@ -59,74 +59,11 @@ def _episodes():
 
 
 def frozen(meta: dict) -> bool:
-    """An old-format video while the old format is retired (Bryce, 2026-12-01: scheduled ones "stay as is", and he does
-    not want to review their problems). settle_frozen() handles these by fixed rules; no agent ever touches them."""
+    """An old-format video while the old format is retired. Bryce, 2026-12-01: scheduled ones "stay as is", and he does
+    not want to review them. Automatic fixes failed two independent reviews (one wrong YouTube reading could publish
+    early, post early or post twice), so check_youtube skips these videos completely. Keep it that way."""
     from .youtube import old_format_active
     return not old_format_active() and not str(meta.get("format", "")).startswith("what-if")
-
-
-def _edit_record(ep: Path, label: str, change):
-    """Apply change(dict) to the long video's metadata.json or to one entry in shorts.json."""
-    p = ep / ("metadata.json" if label == "long" else "shorts.json")
-    data = json.loads(p.read_text(encoding="utf-8"))
-    change(data if label == "long" else next(s for s in data["shorts"] if s["id"] == label))
-    p.write_text(json.dumps(data, indent=2, ensure_ascii=False), encoding="utf-8")
-
-
-def settle_frozen(api, ep: Path, label: str, vid: str, publish_at: str, st: dict | None, fix: bool,
-                  held: bool = False) -> Issue | None:
-    """The only automatic actions allowed on a scheduled old-format video. YouTube is the truth:
-      different date on YouTube          -> copy YouTube's date into the repo (cross-posts follow it)
-      private with no date, or missing
-        (looked up twice), when due      -> hold: no cross-posts while YouTube shows that. One odd reading must never
-                                            cancel a video, so the hold changes nothing else, frees no slot, and is
-                                            cleared by the first check that shows a date or a public video again
-      date passed, still private, dated  -> make it public, as planned
-    It is never re-uploaded, rescheduled, edited or deleted. Anything else is left alone."""
-    due = _utc(publish_at)
-
-    def issue(kind, summary, act):
-        i = Issue(f"old_{kind}:{vid}", "low", "auto", f"{ep.name} {label}: {summary}", route="fixed rule, no review needed")
-        if fix:
-            act()
-            i.fixed = True
-        return i
-
-    def hold(why):
-        if held or due < NOW() - dt.timedelta(hours=2):    # already held, or long past: nothing to do
-            return None
-        return issue("hold", f"{why}, so it is not cross-posted while that lasts",
-                     lambda: _edit_record(ep, label, lambda r: r.update(
-                         youtube_hold=f"{why} (seen {NOW().isoformat(timespec='seconds')})")))
-
-    if st is None:      # missing from the bulk answer: ask for this one video before believing it
-        found = api.videos().list(part="status", id=vid).execute().get("items")
-        if not found:
-            return hold("YouTube does not show this video")
-        st = found[0]["status"]
-    if st.get("uploadStatus") in ("failed", "rejected", "deleted"):
-        return None
-    if held and (st.get("privacyStatus") != "private" or st.get("publishAt")):
-        def release(r):
-            r.pop("youtube_hold", None)
-            if st.get("publishAt"):
-                r["publish_at"] = st["publishAt"]
-        return issue("release", "YouTube shows it dated or public again, so the hold is cleared",
-                     lambda: _edit_record(ep, label, release))
-    if st.get("privacyStatus") != "private":
-        return None
-    if not st.get("publishAt"):
-        return hold("YouTube shows it private with no date")
-    if _utc(st["publishAt"]) != due:
-        return issue("date", f"date updated to YouTube's {st['publishAt']} (was {publish_at})",
-                     lambda: _edit_record(ep, label, lambda r: r.update(publish_at=st["publishAt"])))
-    if dt.timedelta(minutes=30) < NOW() - due < dt.timedelta(hours=24) and st.get("uploadStatus") == "processed":
-        keep = {k: st[k] for k in ("embeddable", "license", "publicStatsViewable", "selfDeclaredMadeForKids",
-                                   "containsSyntheticMedia") if k in st}
-        return issue("publish", "YouTube missed its publish time, so it was made public as planned",
-                     lambda: api.videos().update(part="status", body={
-                         "id": vid, "status": {**keep, "privacyStatus": "public"}}).execute())
-    return None
 
 
 # ------------------------------------------------------------------ checks
@@ -251,17 +188,13 @@ def check_youtube(fix: bool) -> list[Issue]:
     except Exception as e:
         return [Issue("youtube_auth", "high", "owner", f"YouTube login failed: {str(e)[:150]}",
                       route="owner: python -m studio auth (re-approve), then update YOUTUBE_REFRESH_TOKEN")]
-    want, hands_off, held = {}, {}, set()
+    want = {}
     for ep, meta, shorts in _episodes():
         if frozen(meta):
-            hands_off[ep.name] = ep
+            continue
         for x, label in [(meta, "long")] + [(s, s["id"]) for s in shorts]:
             if x.get("youtube_id") and x.get("publish_at"):
                 want[x["youtube_id"]] = (ep.name, label, x["publish_at"])
-                if x.get("youtube_hold"):
-                    held.add(x["youtube_id"])
-        if ep.name in hands_off:
-            continue   # an old-format Short that was never uploaded would be a new old-format upload
         if meta.get("youtube_id") and meta.get("publish_at"):
             up_at = _utc(meta.get("uploaded_at") or meta["publish_at"])
             missing = [s["id"] for s in shorts if not s.get("youtube_id")]
@@ -280,14 +213,6 @@ def check_youtube(fix: bool) -> list[Issue]:
             seen[v["id"]] = v["status"]
     for vid, (ep, label, publish_at) in want.items():
         st = seen.get(vid)
-        if ep in hands_off:
-            try:
-                i = settle_frozen(api, hands_off[ep], label, vid, publish_at, st, fix, vid in held)
-            except Exception as e:      # one failed call must not stop the checks on the other videos
-                i = Issue(f"old_retry:{vid}", "low", "auto", f"{ep} {label}: will retry next check ({str(e)[:120]})")
-            if i:
-                out.append(i)
-            continue
         if st is None:
             out.append(Issue(f"video_missing:{vid}", "high", "agent",
                              f"{ep} {label}: video {vid} no longer exists on YouTube (deleted or removed)",
@@ -336,8 +261,7 @@ def check_social() -> list[Issue]:
     auth_words = ("OAuthException", "190", "expired", "Invalid OAuth", "permission", "401", "403", "reconnect")
     for ep, meta, shorts in _episodes():
         items = []
-        shorts = [s for s in shorts if not s.get("youtube_hold")]
-        if meta.get("youtube_id") and meta.get("publish_at") and not meta.get("youtube_hold") and cfg.get("facebook_long", True):
+        if meta.get("youtube_id") and meta.get("publish_at") and cfg.get("facebook_long", True):
             items.append((meta, "long", ["facebook_video"], meta.get("social", {})))
         for s in shorts:
             if s.get("youtube_id") and s.get("publish_at"):
