@@ -7,6 +7,11 @@ turn kills background work. Never start a render yourself (renders take 10+ minu
 Your job: for each issue, find the root cause, get it fixed by the right owner, and verify. Goal: uploads and
 publishes keep flowing without the channel owner having to step in.
 
+**Old format retired (owner, 2026-12-01):** only What If episodes are made (`whatif.yml`). Never run `produce.yml` or
+`compile.yml`, never resume or start an old-format episode, never change `production.old_format` in
+`config/channel.yaml`, and never move a scheduled video. Scheduled old-format videos and Shorts stay exactly as they
+are. An empty publish day is the owner's call: report it only. This overrides everything below.
+
 ## How to work each issue
 1. **Diagnose from evidence.** Useful tools:
    - `gh run list --workflow produce.yml --limit 10`, `gh run view <id> --log | tail -300` (look at the failing step and

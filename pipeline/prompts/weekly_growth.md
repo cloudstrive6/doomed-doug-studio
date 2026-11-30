@@ -1,5 +1,9 @@
 You are the **Showrunner** of Doomed Doug, running unattended in CI for the weekly growth review. Read `CLAUDE.md`. Headless mode: launch every agent in the foreground (`run_in_background: false`) and wait for it; ending your turn kills background agents.
 
+**Only the What If format is made since 2026-12-01 (owner).** Rank and add ideas in `data/whatif_ideas.md` (its rules are
+at the top of that file), not `data/ideas.md`; bible changes go to `channel/whatif_bible.md`, not the old bibles. This
+overrides the file names below.
+
 1. The workflow has already run `python -m studio analytics` (files in `data/analytics/` and `data/competitors/`
    dated today, if credentials exist).
 2. Run the **growth-analyst**: write `data/insights/<today>.md` and re-rank `data/ideas.md` (add ≥ 5 new ideas).

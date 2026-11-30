@@ -3,9 +3,9 @@ name: Weekly marathon compilation
 # Long-video watch hours are the bottleneck to monetization: once a week the creative director plans a themed
 # marathon of published episodes (pipeline/prompts/compile_weekly.md); studio/compile.py builds it (trims end slates,
 # matches loudness, cold open, chapters, thumbnail) and uploads it scheduled into "Full Series & Marathons".
+# PAUSED 2026-12-01 (Bryce: only the What If format from now on): marathons re-upload old-format episodes, so the weekly
+# schedule and the tick dispatch are off. Marathons already scheduled stay. Manual runs only, with Bryce's OK.
 on:
-  schedule:
-    - cron: "30 20 * * 2"          # Tue 20:30 UTC; tick.yml also dispatches it
   workflow_dispatch:
 
 concurrency:

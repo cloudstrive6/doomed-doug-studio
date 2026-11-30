@@ -1,17 +1,12 @@
 name: Produce episode
 
+# RETIRED 2026-12-01 (Bryce): old MS Paint format. No schedule, no tick, no force. The queue check below always says
+# "no episode needed" while production.old_format is false in config/channel.yaml. New episodes: whatif.yml.
 on:
-  schedule:
-    - cron: "0 5 * * *"          # twice daily; the queue check decides whether a new episode is needed
-    - cron: "0 17 * * *"         # (launch: 1 video/day for the first 28 uploads, then 1/week on Fridays)
   workflow_dispatch:
     inputs:
       skip_upload:
         description: "Produce + render but don't upload"
-        type: boolean
-        default: false
-      force:
-        description: "Produce even if the queue is full"
         type: boolean
         default: false
 
@@ -42,7 +37,7 @@ jobs:
 
   produce:
     needs: check
-    if: ${{ needs.check.outputs.need == 'true' || inputs.force }}
+    if: ${{ needs.check.outputs.need == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 340
     env:

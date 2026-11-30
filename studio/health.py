@@ -86,13 +86,14 @@ def check_production(fix: bool) -> list[Issue]:
     """Schedule coverage (no empty publish day ahead), queue depth, failing or stuck production runs."""
     from zoneinfo import ZoneInfo
 
-    from .youtube import in_launch_phase, local, queue_status, taken_slots
+    from .youtube import in_launch_phase, local, old_format_active, queue_status, taken_slots
     out: list[Issue] = []
     cfg = load_config()["schedule"]
     tz = ZoneInfo(cfg["timezone"])
     q = queue_status()
+    retired = not old_format_active()   # no old-format dispatches, fixes or moved videos (Bryce, 2026-12-01)
     try:
-        runs = _runs("produce.yml")
+        runs = [] if retired else _runs("produce.yml")
     except Exception as e:
         return [Issue("github_api", "medium", "agent", f"Can't read GitHub Actions runs: {e}")]
     active = [r for r in runs if r["status"] in ("queued", "in_progress", "waiting", "pending", "requested")]
@@ -110,7 +111,12 @@ def check_production(fix: bool) -> list[Issue]:
         slot = dt.datetime(d.year, d.month, d.day, hh, mm, tzinfo=tz)
         if d.weekday() in wanted and slot > NOW() and d not in have:
             gaps.append(slot)
-    if gaps:
+    if gaps and retired:
+        out.append(Issue("schedule_gap", "medium", "owner",
+                         "No long video scheduled for " + ", ".join(local(g.astimezone(dt.timezone.utc)
+                                                                          .isoformat()) for g in gaps[:3]),
+                         route="run a What If episode (whatif.yml); scheduled videos are never moved to fill a gap"))
+    elif gaps:
         soon = (gaps[0] - NOW()) < dt.timedelta(hours=30)
         later = sorted(t for t in taken_slots() if _utc(t) > gaps[0])
         # the owner prefers no empty days over a long review window: if a later episode exists, the agent may pull
@@ -121,6 +127,9 @@ def check_production(fix: bool) -> list[Issue]:
                          detail=json.dumps({**q, "later_scheduled": later}),
                          route="pull the next scheduled episode forward (YouTube publishAt + metadata.json)"
                                if later else "production run"))
+
+    if retired:
+        return out
 
     # 2) consecutive failed production runs
     fails = 0

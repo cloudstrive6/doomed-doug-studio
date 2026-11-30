@@ -89,6 +89,10 @@ style:                       # MS Paint engine
   boil_px: 1.6
   wobble_px: 1.2
 
+production:
+  old_format: false          # Bryce, 2026-12-01: only the 2D toon What If format from now on (whatif.yml). Old MS Paint
+                             # episodes already scheduled stay as they are; no new ones, no marathons. Only Bryce turns it back on.
+
 schedule:
   timezone: "America/New_York"     # publish slots target US viewers (12:00 New York = 05:00 NZDT / 04:00 NZST)
   display_timezone: "Pacific/Auckland"   # every time shown to the owner (Telegram, status, logs) is in NZ time

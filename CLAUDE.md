@@ -1,5 +1,11 @@
 # Doomed Doug studio
 
+> **Only the 2D toon What If format is made since 2026-12-01 (owner: "effective immediately - all scheduled old format
+> will stay as is").** New episodes: `.github/workflows/whatif.yml`, `channel/whatif_bible.md`,
+> `data/whatif_ideas.md`, `studio/whatif*.py`, `studio/toon*.py`. The MS Paint format described below is retired
+> (`production.old_format: false` in `config/channel.yaml`): never start, resume or dispatch an old-format episode or a
+> new marathon, and never move or change one that is already scheduled. Only the owner can turn it back on.
+
 Automated faceless YouTube channel **Doomed Doug** (@DoomedDoug): MS Paint stick-figure videos in the
 disturbing science & nature lane. Every video the narrator sends Doug (stick man, red cap) somewhere nature
 really doesn't want him. Format replicated from The Paint Explainer (structure/hooks/titles, not content).

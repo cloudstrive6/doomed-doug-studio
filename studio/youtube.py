@@ -133,6 +133,11 @@ def next_publish_slot(taken: list[str] | None = None) -> dt.datetime:
     raise RuntimeError("no publish slot found")
 
 
+def old_format_active() -> bool:
+    """False since 2026-12-01 (Bryce): only What If episodes are made; scheduled old-format videos stay."""
+    return bool((load_config().get("production") or {}).get("old_format", False))
+
+
 def queue_status() -> dict:
     """How many episodes are scheduled but not yet public, and whether production should make another."""
     from .__main__ import get_stage
@@ -145,7 +150,8 @@ def queue_status() -> dict:
     launch = in_launch_phase(len(taken))
     target = int(cfg["launch"]["queue_target"]) if launch else int(cfg.get("episodes_ahead", 1))
     return {"uploaded_total": len(taken), "queued": queued, "target": target, "phase": "launch" if launch else "weekly",
-            "in_progress": in_progress, "need_episode": bool(in_progress) or queued < target}
+            "in_progress": in_progress, "old_format_active": old_format_active(),
+            "need_episode": old_format_active() and (bool(in_progress) or queued < target)}
 
 
 def taken_slots() -> list[str]:

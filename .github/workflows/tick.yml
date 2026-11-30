@@ -24,12 +24,9 @@ jobs:
           R="${{ github.repository }}"
           gh workflow run social.yml -R "$R" && echo "-> social"
           if [ "$M" -lt 30 ]; then gh workflow run monitor.yml -R "$R" && echo "-> monitor"; fi   # hourly health check
-          if { [ "$H" = "05" ] || [ "$H" = "17" ]; } && [ "$M" -lt 30 ]; then
-            gh workflow run produce.yml -R "$R" && echo "-> produce"
-          fi
+          # old-format production (produce.yml) and marathons (compile.yml) retired 2026-12-01 (Bryce)
           if [ "$H" = "23" ] && [ "$M" -ge 30 ]; then
             gh workflow run usage.yml -R "$R" && echo "-> usage"
             gh workflow run snapshot.yml -R "$R" && echo "-> snapshot"
           fi
           if [ "$DOW" = "7" ] && [ "$H" = "14" ] && [ "$M" -lt 30 ]; then gh workflow run growth.yml -R "$R" && echo "-> growth"; fi
-          if [ "$DOW" = "2" ] && [ "$H" = "20" ] && [ "$M" -ge 30 ]; then gh workflow run compile.yml -R "$R" && echo "-> compile"; fi
