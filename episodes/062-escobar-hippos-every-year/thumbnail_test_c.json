@@ -468,54 +468,6 @@
    "boil": 0
   },
   {
-   "type": "rect",
-   "x": 150,
-   "y": 240,
-   "w": 260,
-   "h": 160,
-   "fill": "#ffffff",
-   "color": "#000000",
-   "width": 0,
-   "outline": false,
-   "boil": 0
-  },
-  {
-   "type": "rect",
-   "x": 210,
-   "y": 248,
-   "w": 260,
-   "h": 152,
-   "fill": "#f4f1e6",
-   "color": "#000000",
-   "width": 0,
-   "outline": false,
-   "boil": 0
-  },
-  {
-   "type": "rect",
-   "x": 270,
-   "y": 256,
-   "w": 260,
-   "h": 144,
-   "fill": "#eef3f7",
-   "color": "#000000",
-   "width": 0,
-   "outline": false,
-   "boil": 0
-  },
-  {
-   "type": "rect",
-   "x": 330,
-   "y": 264,
-   "w": 260,
-   "h": 136,
-   "fill": "#f7f0f0",
-   "color": "#000000",
-   "width": 0,
-   "outline": false,
-   "boil": 0
-  },
-  {
    "type": "line",
    "points": [
     [
@@ -527,7 +479,7 @@
      380
     ]
    ],
-   "color": "#111111",
+   "color": "#ffffff",
    "width": 11,
    "boil": 0
   },
@@ -543,7 +495,7 @@
      380
     ]
    ],
-   "color": "#111111",
+   "color": "#ffffff",
    "width": 11,
    "boil": 0
   },
@@ -559,7 +511,7 @@
      380
     ]
    ],
-   "color": "#111111",
+   "color": "#ffffff",
    "width": 11,
    "boil": 0
   },
@@ -575,7 +527,7 @@
      380
     ]
    ],
-   "color": "#111111",
+   "color": "#ffffff",
    "width": 11,
    "boil": 0
   },
@@ -607,7 +559,7 @@
      380
     ]
    ],
-   "color": "#111111",
+   "color": "#ffffff",
    "width": 11,
    "boil": 0
   },
@@ -623,7 +575,7 @@
      380
     ]
    ],
-   "color": "#111111",
+   "color": "#ffffff",
    "width": 11,
    "boil": 0
   },
@@ -639,7 +591,7 @@
      380
     ]
    ],
-   "color": "#111111",
+   "color": "#ffffff",
    "width": 11,
    "boil": 0
   },
@@ -655,7 +607,7 @@
      380
     ]
    ],
-   "color": "#111111",
+   "color": "#ffffff",
    "width": 11,
    "boil": 0
   },
@@ -687,7 +639,7 @@
      380
     ]
    ],
-   "color": "#111111",
+   "color": "#ffffff",
    "width": 11,
    "boil": 0
   },
@@ -703,7 +655,7 @@
      380
     ]
    ],
-   "color": "#111111",
+   "color": "#ffffff",
    "width": 11,
    "boil": 0
   },
@@ -719,7 +671,7 @@
      380
     ]
    ],
-   "color": "#111111",
+   "color": "#ffffff",
    "width": 11,
    "boil": 0
   },
@@ -735,7 +687,7 @@
      380
     ]
    ],
-   "color": "#111111",
+   "color": "#ffffff",
    "width": 11,
    "boil": 0
   },
@@ -767,7 +719,7 @@
      380
     ]
    ],
-   "color": "#111111",
+   "color": "#ffffff",
    "width": 11,
    "boil": 0
   },
@@ -783,7 +735,7 @@
      380
     ]
    ],
-   "color": "#111111",
+   "color": "#ffffff",
    "width": 11,
    "boil": 0
   },
@@ -799,7 +751,7 @@
      380
     ]
    ],
-   "color": "#111111",
+   "color": "#ffffff",
    "width": 11,
    "boil": 0
   },
@@ -815,7 +767,7 @@
      380
     ]
    ],
-   "color": "#111111",
+   "color": "#ffffff",
    "width": 11,
    "boil": 0
   },
@@ -847,7 +799,7 @@
      380
     ]
    ],
-   "color": "#111111",
+   "color": "#ffffff",
    "width": 11,
    "boil": 0
   },
@@ -863,7 +815,7 @@
      380
     ]
    ],
-   "color": "#111111",
+   "color": "#ffffff",
    "width": 11,
    "boil": 0
   },
@@ -879,7 +831,7 @@
      380
     ]
    ],
-   "color": "#111111",
+   "color": "#ffffff",
    "width": 11,
    "boil": 0
   },
@@ -895,7 +847,7 @@
      380
     ]
    ],
-   "color": "#111111",
+   "color": "#ffffff",
    "width": 11,
    "boil": 0
   },
@@ -927,7 +879,7 @@
      380
     ]
    ],
-   "color": "#111111",
+   "color": "#ffffff",
    "width": 11,
    "boil": 0
   },
@@ -943,7 +895,7 @@
      380
     ]
    ],
-   "color": "#111111",
+   "color": "#ffffff",
    "width": 11,
    "boil": 0
   },
@@ -959,7 +911,7 @@
      380
     ]
    ],
-   "color": "#111111",
+   "color": "#ffffff",
    "width": 11,
    "boil": 0
   },
@@ -975,7 +927,7 @@
      380
     ]
    ],
-   "color": "#111111",
+   "color": "#ffffff",
    "width": 11,
    "boil": 0
   },
@@ -1007,7 +959,7 @@
      380
     ]
    ],
-   "color": "#111111",
+   "color": "#ffffff",
    "width": 11,
    "boil": 0
   },
@@ -1023,7 +975,7 @@
      380
     ]
    ],
-   "color": "#111111",
+   "color": "#ffffff",
    "width": 11,
    "boil": 0
   },
@@ -1039,7 +991,7 @@
      380
     ]
    ],
-   "color": "#111111",
+   "color": "#ffffff",
    "width": 11,
    "boil": 0
   },
@@ -1055,7 +1007,7 @@
      380
     ]
    ],
-   "color": "#111111",
+   "color": "#ffffff",
    "width": 11,
    "boil": 0
   },
@@ -1087,7 +1039,7 @@
      380
     ]
    ],
-   "color": "#111111",
+   "color": "#ffffff",
    "width": 11,
    "boil": 0
   },
@@ -1103,7 +1055,7 @@
      380
     ]
    ],
-   "color": "#111111",
+   "color": "#ffffff",
    "width": 11,
    "boil": 0
   },
@@ -1119,7 +1071,7 @@
      380
     ]
    ],
-   "color": "#111111",
+   "color": "#ffffff",
    "width": 11,
    "boil": 0
   },
@@ -1135,7 +1087,7 @@
      380
     ]
    ],
-   "color": "#111111",
+   "color": "#ffffff",
    "width": 11,
    "boil": 0
   },
@@ -1167,7 +1119,7 @@
      380
     ]
    ],
-   "color": "#111111",
+   "color": "#ffffff",
    "width": 11,
    "boil": 0
   },
@@ -1183,7 +1135,7 @@
      380
     ]
    ],
-   "color": "#111111",
+   "color": "#ffffff",
    "width": 11,
    "boil": 0
   },
@@ -1199,7 +1151,7 @@
      380
     ]
    ],
-   "color": "#111111",
+   "color": "#ffffff",
    "width": 11,
    "boil": 0
   },
@@ -1215,7 +1167,7 @@
      380
     ]
    ],
-   "color": "#111111",
+   "color": "#ffffff",
    "width": 11,
    "boil": 0
   },
@@ -1240,66 +1192,57 @@
    "x": 1250,
    "y": 330,
    "r": 40,
-   "color": "#111111",
+   "color": "#ffffff",
    "density": 0.05,
    "boil": 0
   },
   {
-   "type": "rect",
-   "x": 1110,
-   "y": 620,
-   "w": 90,
-   "h": 80,
-   "fill": "#e8e8e8",
-   "color": "#000000",
-   "width": 5,
-   "outline": true,
+   "type": "asset",
+   "name": "hippo_waterline_front",
+   "x": 330,
+   "y": 655,
+   "scale": 1.9,
    "boil": 0
   },
   {
-   "type": "rect",
-   "x": 1110,
-   "y": 620,
-   "w": 90,
-   "h": 18,
-   "fill": "#e0201b",
-   "color": "#000000",
-   "width": 5,
-   "outline": true,
-   "boil": 0
-  },
-  {
-   "type": "rect",
+   "type": "asset",
+   "name": "bucket",
    "x": 1150,
-   "y": 638,
-   "w": 12,
-   "h": 34,
-   "fill": "#e0201b",
-   "color": "#e0201b",
-   "width": 0,
-   "outline": false,
+   "y": 700,
+   "scale": 0.55,
+   "boil": 0
+  },
+  {
+   "type": "ellipse",
+   "x": 1150,
+   "y": 618,
+   "rx": 28,
+   "ry": 7,
+   "fill": "#ffffff",
+   "width": 2,
+   "color": "#000000",
    "boil": 0
   },
   {
    "type": "line",
    "points": [
     [
-     1130,
-     640
+     1124,
+     622
     ],
     [
-     1130,
-     668
+     1124,
+     650
     ]
    ],
    "color": "#ffffff",
-   "width": 8,
+   "width": 6,
    "boil": 0
   },
   {
    "type": "doug",
-   "x": 1040,
-   "y": 625,
+   "x": 930,
+   "y": 610,
    "scale": 0.5,
    "pose": "point",
    "expression": "shock",
@@ -1311,11 +1254,12 @@
   },
   {
    "type": "asset",
-   "name": "hippo_waterline_front",
-   "x": 330,
-   "y": 640,
-   "scale": 1.6,
-   "boil": 0
+   "name": "paint_roller",
+   "x": 872,
+   "y": 548,
+   "scale": 0.6,
+   "boil": 0,
+   "flip": true
   },
   {
    "type": "text",
