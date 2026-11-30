@@ -36,3 +36,32 @@ Fixed since round 1: panel 1 shows exactly 4 whole hippos. Heads are about 2x la
   frame edge deliver "still counting" and pair well with "Breeding Faster Than Doug Can Die".
 
 Summary: A PASS, B FAIL (2 fixes + 1 recommended), C PASS. Re-screen B only.
+
+## Round 3 (2026-11-30, visual screener): B only
+
+Checked: build/thumbnail_b.png and thumbnail_b_small.png (168x94), rebuilt as "4 → 250" per the CD re-gate.
+Title: "Escobar's Hippos Escaped, and Every Plan to Stop Them Died".
+
+### B: 4 → 250 (thumbnail_b.png): PASS
+- Round-2 fix 1 is done. Doug now stands over panel 4's lower-left area, clear of every gutter and border. His legs
+  run down onto the blue below the panel, so he reads as a whole stick man and not a head on a pole.
+- Round-2 fix 2 is done. He uses the scared arms-up pose from A, with both arms clearly visible and off the panel
+  borders. He is on-model: red cap, white head, sweat drop, open mouth.
+- The words read at feed size. The huge 4 (left) and 250 (top right) have heavy black outlines, and the red arrow
+  carries the eye from one to the other. At 168x94 the story "4 became 250" lands in under a second. There is one
+  focal path (4, then the arrow, then 250 with Doug under it), and the steps growing in size reinforce it.
+- Claims check out. 4 left after 1993 and about 250 in 2026 are both in facts.md (Cornare: 250-260). The picture
+  pairs with the title's "Escaped" and is not misleading. Policy is clean: no gore, nothing that makes it look like
+  a kids' show, no Escobar, drugs, money or guns.
+
+Non-blocking nits (graphic designer, optional):
+1. At 168x94, panels 2 to 4 still read as grey/brown stripes, not hippos (round-2 recommendation 3 not taken). The
+   numbers carry the meaning, so this does not block. If there is time, try fewer, larger rows in panel 4.
+2. Doug's white torso line partly blends into the busy hippo texture. A 3-4 px dark outline on his body lines would
+   make it crisper.
+3. (titler) metadata.json packaging.variants[B].thumb_idea still describes the old "ABOUT 40 / ABOUT 170" labels.
+   Update the text so it matches the shipped design.
+
+Summary: A PASS, B PASS, C PASS. All three thumbnails cleared.
+
+VERDICT: PASS
