@@ -2,9 +2,9 @@
   "title": "Escobar's Hippos and Every Way Doug Died Trying to Stop Them",
   "alt_titles": [
     "Escobar's Hippos Escaped, and Every Plan to Stop Them Died",
-    "Escobar's Hippos Get Deadlier the Longer Colombia Waits",
+    "Escobar's Hippos Are Breeding Faster Than Doug Can Die",
     "Escobar's Hippos Took a Colombian River and Doug Died Trying",
-    "Escobar's Hippos Are Breeding Faster Than Doug Can Die"
+    "Escobar's Hippos Turned a Colombian River Into Doug's Grave"
   ],
   "title_formula": "T2",
   "thumbnail_brief": "A brown Colombian river at dusk packed to the horizon with hippo heads (eyes and ears only, dozens, crude, heavy and blank-eyed, never cute, pink or smiling), tiny Doug on a rubber ring in the foreground turned round to look, cap on, so the title's 'every way Doug died trying to stop them' gets its twist from THEY ESCAPED (never HIPPOS, ESCOBAR, DOUG, DIED, STOP, a current count without its year, Escobar's face, drugs, money or guns).",
@@ -25,7 +25,7 @@
   "paid_promotion": false,
   "packaging": {
     "gate": "D4 packaging gate v1 (2026-11-09)",
-    "ranked_at": "2026-11-30T02:28:56Z",
+    "ranked_at": "2026-11-30T03:18:45Z",
     "names": [
       "hippo",
       "hippos",
@@ -57,11 +57,11 @@
         "issues": []
       },
       {
-        "title": "Escobar's Hippos Get Deadlier the Longer Colombia Waits",
+        "title": "Escobar's Hippos Are Breeding Faster Than Doug Can Die",
         "thumb_text": "STILL COUNTING",
         "concept": "The WELCOME TO PUERTO TRIUNFO sign, HIPPOS: number painted over and over, the latest running off the sign; Doug with a paint pot, ears rising from the river behind",
-        "formula": "T6",
-        "chars": 55,
+        "formula": "T9",
+        "chars": 54,
         "score": 100,
         "raw": 116,
         "issues": []
@@ -77,11 +77,11 @@
         "issues": []
       },
       {
-        "title": "Escobar's Hippos Are Breeding Faster Than Doug Can Die",
+        "title": "Escobar's Hippos Turned a Colombian River Into Doug's Grave",
         "thumb_text": "ABOUT 250",
         "concept": "Doug's death counter next to the HIPPOS sign, the hippo number clearly bigger; hippo ears filling the river behind Doug",
         "formula": "T9",
-        "chars": 54,
+        "chars": 59,
         "score": 100,
         "raw": 116,
         "issues": []
@@ -170,7 +170,7 @@
         "variant": "C",
         "file": "thumbnail_test_c.json",
         "png": "build/thumbnail_c.png",
-        "title": "Escobar's Hippos Get Deadlier the Longer Colombia Waits",
+        "title": "Escobar's Hippos Are Breeding Faster Than Doug Can Die",
         "thumb_text": "STILL COUNTING",
         "concept": "second shock",
         "thumb_idea": "The WELCOME TO PUERTO TRIUNFO sign, HIPPOS: number painted over and over, the latest running off the sign; Doug with a paint pot, ears rising from the river behind",
