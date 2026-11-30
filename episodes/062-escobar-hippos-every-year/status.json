@@ -24,7 +24,12 @@
       "stage": "art_approved",
       "at": "2026-11-30T03:14:59+00:00",
       "note": "art-director + visual-screener PASS round 2"
+    },
+    {
+      "stage": "packaged",
+      "at": "2026-11-30T03:27:23+00:00",
+      "note": "all gates passed; narration timed"
     }
   ],
-  "stage": "art_approved"
+  "stage": "packaged"
 }
