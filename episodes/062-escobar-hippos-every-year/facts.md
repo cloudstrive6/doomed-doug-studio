@@ -1,4 +1,4 @@
-# 062 Escobar's hippos: facts (draft 1)
+# 062 Escobar's hippos: facts (draft 2: screener fixes F1-F4, V2 applied)
 
 Every spoken claim maps to a source below. "Fetched" means the page text was read on 2026-11-30. "Search" means the claim was confirmed only
 through search-result summaries of the named page, and the screener should re-open it. Spanish-language sources are translated by the writer.
@@ -11,7 +11,7 @@ through search-result summaries of the named page, and the screener should re-op
 2. **Breeding twist.** Female age at first breeding is compared using two sources: Subalusky et al. 2021, *Oryx* (Fetched), which says females at
    Nápoles reportedly become reproductive at 5-6 years, with a calf about every 18 months, and SDZWA (Search), which says wild females mature at
    about 7-15 years. Scientific American (Fetched) frames earlier maturity as "one hypothesis". The script says "researchers reported".
-3. **Euthanasia (new since the brief).** Approved in April 2026 for about 80 animals. On 18 November 2026 Cornare announced a five-month first
+3. **Euthanasia (new since the brief).** A plan to cull about 80 animals was announced in April 2026 (no "last resort" wording used). On 18 November 2026 Cornare announced a five-month first
    phase for ten hippos. RCN says it "will not be immediate", so the script says "a first phase was announced", not that animals have been killed.
 4. **The 2026 count.** Cornare, in November 2026: 250-260, "the inventory needs updating". The script says "about two hundred and fifty" and "estimated".
 5. **Pepe 2009.** The script has no count for that year, so the sign holds ABOUT 16 (c. 2006, *Oryx*) and the year is spoken.
@@ -49,7 +49,7 @@ through search-result summaries of the named page, and the screener should re-op
 | Flows north about 1,500 km to the Caribbean | Smithsonian 2024 (Fetched) |
 | About 40 kg of food a night | San Diego Zoo Wildlife Alliance (Search): https://animals.sandiegozoo.org/animals/hippo |
 | Rest in water by day, graze on land at night | UCSD (Fetched): they eat grass on land and defecate in the water "at night"; SDZWA (Search) |
-| Hippos filmed walking the streets of Doradal | Infobae, 24 Mar 2022 (Search): https://www.infobae.com/en/2022/03/24/once-again-they-capture-a-hippo-on-video-in-the-streets-of-doradal/ |
+| Hippos filmed walking the streets of Doradal (no shops or motorbikes claimed; the motorbike is drawing only) | Infobae, 24 Mar 2022 (Search): https://www.infobae.com/en/2022/03/24/once-again-they-capture-a-hippo-on-video-in-the-streets-of-doradal/ |
 | New lakes and swamps are more breeding habitat (the twist) | Oryx 2021 (Fetched): hippos use the same ciénagas; Castelblanco-Martínez 2021 abstract on dispersion (Fetched): https://www.atmosfera.unam.mx/a-hippo-in-the-room-predicting-the-persistence-and-dispersion-of-an-invasive-mega-vertebrate-in-colombia-south-america |
 
 ## 3. Pepe
@@ -77,10 +77,11 @@ through search-result summaries of the named page, and the screener should re-op
 |---|---|
 | Shurin et al. 2020, *Ecology*: 14 small lakes near Nápoles; more cyanobacteria in hippo lakes | Abstract (Search): https://ui.adsabs.harvard.edu/abs/2020Ecol..101E2991S ; UCSD 2020 (Search): https://today.ucsd.edu/story/drug-lords-hippos-make-their-mark-on-foreign-ecosystem |
 | Cyanobacteria can drive harmful algal blooms (Shurin's warning) | UCSD 2020 (Search) |
-| "measurable, but not dramatic"; range expansion "may pose a threat to water resources" | UCSD 2020 (Search); abstract (Search) |
+| "measurable, but not dramatic" (Shurin, quoted to National Geographic) | Smithsonian 2020: https://www.smithsonianmag.com/smart-news/pablo-escobars-hippos-may-pose-poopy-problem-colombia-180974202/ |
+| Range expansion "may pose a threat to water resources" | Shurin et al. 2020 abstract (ADS, link above) |
 | About 80 hippos in 2020 | UCSD 2020 ("more than 80"; Search); El Espectador: 65-80 for 2020 (Fetched): https://www.elespectador.com/ambiente/castracion-no-sera-suficiente-para-controlar-poblacion-de-hipopotamos-en-colombia-article/ |
 | Graze on land, waste into the water, which fertilizes the lake | UCSD 2020 (Search); UCSD (Fetched) |
-| May 2020: a 44-year-old farmer near Puerto Triunfo seriously injured by a hippo (no name in the script) | Noticias Caracol (Search): https://www.noticiascaracol.com/colombia/hipopotamo-hiere-a-campesino-en-zona-rural-de-puerto-triunfo ; El Espectador (Search): https://www.elespectador.com/colombia/medellin/campesino-fue-atacado-por-hipopotamo-en-puerto-triunfo-antioquia-article-919094/ |
+| May 2020: a farmer near Puerto Triunfo injured by a hippo (script says "injured", not "seriously"; no name) | Noticias Caracol (Search): https://www.noticiascaracol.com/colombia/hipopotamo-hiere-a-campesino-en-zona-rural-de-puerto-triunfo ; El Espectador (Search): https://www.elespectador.com/colombia/medellin/campesino-fue-atacado-por-hipopotamo-en-puerto-triunfo-antioquia-article-919094/ |
 | Antillean manatee is Endangered and uses the same ciénagas; invasive hippos raise competition (a concern, not proven harm) | World Land Trust (Search): https://www.worldlandtrust.org/species/antillean-manatee/ ; Subalusky et al. 2021, Oryx (Fetched): same ciénagas, interactions "could" occur, no research yet; MinAmbiente 2022 cited the manatee (Search) |
 | No natural predator in Colombia | UCSD (Fetched); Al Jazeera 2023 (Search): https://www.aljazeera.com/news/2023/3/30/removing-pablo-escobars-hippos-from-colombia-to-cost-3-5m |
 
@@ -97,24 +98,25 @@ through search-result summaries of the named page, and the screener should re-op
 ## 7. The Lawyers
 | Claim | Source |
 |---|---|
-| Oct 2021: ALDF application in the S.D. Ohio under 28 U.S.C. 1782, hippos as "interested persons"; granted; to depose two US experts on nonsurgical sterilization for the Colombian case | NSGLC, Univ. of Mississippi (Fetched): https://nsglc.olemiss.edu/blog/2021/nov/9/index.html ; ALDF release: https://aldf.org/article/animals-recognized-as-legal-persons-for-the-first-time-in-u-s-court/ |
+| Oct 2021: ALDF, arguing the hippos were "interested persons", applied in the S.D. Ohio under 28 U.S.C. 1782 to depose two US experts on nonsurgical sterilization for the Colombian case; the court granted the discovery request only (no finding on personhood) | NSGLC, Univ. of Mississippi (Fetched): https://nsglc.olemiss.edu/blog/2021/nov/9/index.html ; ALDF release: https://aldf.org/article/animals-recognized-as-legal-persons-for-the-first-time-in-u-s-court/ |
 | The Colombian case challenged the control programme (lethal means and sterilization) | NSGLC (Fetched) |
 | Headlines said the hippos were legal people | Boston.com / AP, 26 Oct 2021 (Search): https://www.boston.com/news/national-news/2021/10/26/pablo-escobars-cocaine-hippos-are-legally-people-u-s-court-rules/ |
 | The court made no finding that they are persons; it only signed a discovery order | NSGLC (Fetched); Law360 / Goldberg (Search): https://www.shb.com/-/media/files/professionals/g/goldbergphil/law360--colombias-cocaine-hippos-are-not-persons-u.pdf?la=en |
 | "no power over a single hippo in Colombia" | NSGLC (Fetched): a discovery order for a foreign proceeding only; writer's summary, flagged |
 | March 2022: MinAmbiente declared the hippo an invasive species; this bans possession and breeding and enables management measures | MinAmbiente (Search): https://www.minambiente.gov.co/el-minambiente-declara-al-hipopotamo-especie-invasora-en-colombia/ ; Infobae (Search): https://infobae.com/en/2022/03/26/these-are-the-species-that-have-been-declared-as-invasive-in-colombia |
-| About 170 in 2022 | Reuters via The Star, Apr 2026: "a 2022 study had estimated about 170" (Search): https://www.thestar.com.my/news/world/2026/04/14/colombia-to-control-hippo-population-through-euthanasia ; ministry census 181-215 for 2021-22 (Scientific American, Fetched) |
+| A government count published the next year (April 2023) found at least 169 (sign: ABOUT 170) | MinAmbiente, 14 Apr 2023 (169 recorded, minimum 181): https://www.minambiente.gov.co/estudio-para-proponer-acciones-sobre-el-manejo-de-los-hipopotamos-en-colombia/ ; NBC News / AP, Nov 2023, using the 169 figure (Fetched, link in item 8) |
 
 ## 8. The Crate
 | Claim | Source |
 |---|---|
 | 2023 plan to send about 70 abroad: 60 to India, 10 to Mexico | Washington Times / AP, 2 Mar 2023 (Search): https://m.washingtontimes.com/news/2023/mar/2/animal-sanctuaries-mexico-india-set-take-70-colomb/ ; Wikipedia (Fetched) |
 | Nov 2023 plan: sterilize about 40 a year; about $9,800 per sterilization; animals hard to find and capture | NBC News / AP (Fetched) |
+| "far below the earlier fifty thousand" (V2 reconciliation: the 2023 per-operation figure vs the earlier >$50,000 quote) | comparison of NBC / AP 2023 ($9,800) with Smithsonian 2021 / Washington Post (>$50,000), item 4 row |
 | A crate, truck and plane are needed (transport logistics; cost estimated at about $3.5m for the operation) | Al Jazeera 2023 (Search); El Heraldo 2026, the "logística millonaria" for India (Search): https://www.elheraldo.co/colombia/2026/05/05/asi-seria-la-logistica-millonaria-para-trasladar-los-hipopotamos-de-escobar-a-la-india/ |
 | By April 2026 the minister said the talks with other countries had come to nothing; no hippo had been transferred | Mongabay, 17 Apr 2026 (Fetched): https://news.mongabay.com/short-article/2026/04/colombia-announces-plan-to-cull-pablo-escobars-feral-hippos/ ; Smithsonian 2024: "not a single transfer" (Fetched) |
-| April 2026: euthanasia approved as a last resort (about 80 animals) | Reuters via The Star (Search); Mongabay (Fetched) |
+| April 2026: the government announced a plan to put down about 80 hippos | Mongabay, 17 Apr 2026 (Fetched, "plan to cull"); Reuters via The Star (Search) |
 | November 2026: first phase announced for ten hippos, chosen by proximity to people and the danger they pose | Primicias / EFE, 18 Nov 2026 (Fetched): https://www.primicias.ec/internacional/colombia-eutanasia-hipopotamos-descendientes-animales-pablo-escobar-137499/ ; El País Cali (Search); RCN, "not immediate" (Search): https://www.noticiasrcn.com/colombia/eutanasia-de-hipopotamos-en-colombia-no-sera-inmediata-autoridades-explican-medida-1011916 |
-| Animal welfare groups object (call it cruel or "murder") | Scientific American (Search): https://www.scientificamerican.com/article/colombia-will-euthanize-pablo-escobars-invasive-cocaine-hippos/ |
+| Some activists oppose it ("divided reactions among scientists and activists") | Scientific American (Search): https://www.scientificamerican.com/article/colombia-will-euthanize-pablo-escobars-invasive-cocaine-hippos/ |
 | Researchers: sterilization alone would not be enough | El Espectador / Castelblanco (Fetched); Scientific American (Search) |
 | About 250 in 2026 (sign) | see item 1 |
 

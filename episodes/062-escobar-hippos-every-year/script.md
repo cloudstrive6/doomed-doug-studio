@@ -1,5 +1,5 @@
-<!-- axis: the number of hippos in Colombia (how many there are to stop), monotonic with time: 4 left at Hacienda Nápoles in 1993, about 16 around 2006, 2009, about 40 by 2016, about 80 in 2020, about 90 in 2021, about 170 in 2022, about 250 in 2026, projected about 1,400 at the boss. Spoken bands: none before item 1, "Left alone." (2-3), "Fixing it." (4-8), "Waiting longer." (9). Most extreme last: Doug in the river with the projected herd. -->
-<!-- Episode 062: Escobar's hippos, harder to stop every year. Draft 1 (2026-11-30, script writer). -->
+<!-- axis: the number of hippos in Colombia (how many there are to stop), monotonic with time: 4 left at Hacienda Nápoles in 1993, about 16 around 2006, 2009, about 40 by 2016, about 80 in 2020, about 90 in 2021, about 170 in 2022 (sign; ministry count of at least 169 published April 2023), about 250 in 2026, projected about 1,400 at the boss. Spoken bands: none before item 1, "Left alone." (2-3), "Fixing it." (4-8), "Waiting longer." (9). Most extreme last: Doug in the river with the projected herd. -->
+<!-- Episode 062: Escobar's hippos, harder to stop every year. Draft 2 (2026-11-30, script writer): screener fixes F1-F4, V1, V2 applied. -->
 <!-- Episode-only device: HIPPOS sign, a crude roadside town-welcome sign "WELCOME TO PUERTO TRIUNFO" beside the death counter, one line "HIPPOS: N" (staging only, never read aloud; art director approves). Each item paints over the old number in a different white. Values: 4 (1, 1993), ABOUT 16 (2, about 2006), ABOUT 16 (3, 2009: no sourced 2009 count, so the last sourced number stays and the year is said aloud), ABOUT 40 (4, 2016), ABOUT 80 (5, 2020), ABOUT 90 (6, 2021), ABOUT 170 (7, 2022), ABOUT 250 (8, 2026), ABOUT 1,400? in red (9, projection; the number runs off the sign and down the post). -->
 <!-- Counter 435 to 440: deaths at items 2 (436), 4 (437), 6 (438), 8 (439), 9 (440), all cut-aways, played flat. Survivals at 1 ("Doug is fine." variant), 3, 5 (manatee costume, "Doug is fine." variant), 7 (narrator quietly disappointed, the only time; field guide MAYBE). "Doug did not agree to this." once (item 8). "excuse me" once (boss). No "hi friend?". One 013 callback (item 1, field guide). -->
 <!-- Notes for the screener / CD:
@@ -11,9 +11,9 @@
 6. Pepe: one plain sentence for his death; the calf drawn far away. "The public turned against it" plus the judge's suspension of the hunt for the female and calf (NYT via Taipei Times).
 7. Ohio order: described as letting two American experts be questioned for the Colombian case; "no power over a single hippo in Colombia" rests on the NSGLC and Law360 analysis (discovery order only).
 8. Words "cocaine", "drug", "cartel", "narco" never spoken. Escobar named once (item 1). -->
-<!-- Pronunciation for the editor: Nápoles = "NAH-po-les"; Puerto Triunfo = "PWER-toh tree-OON-foh"; Magdalena = "mahg-dah-LAY-nah"; Doradal = "doh-rah-DAHL"; Puerto Berrío = "PWER-toh beh-REE-oh"; Barrancabermeja = "bah-RAHN-kah-ber-MAY-hah"; Cornare = "kor-NAH-ray"; GonaCon = "GO-nuh-con"; Antioquia = "ahn-tee-OH-kee-ah". -->
+<!-- Pronunciation for the editor: Nápoles = "NAH-po-les"; Puerto Triunfo = "PWER-toh tree-OON-foh"; Magdalena = "mahg-dah-LAY-nah"; Doradal = "doh-rah-DAHL"; Puerto Berrío = "PWER-toh beh-REE-oh"; Barrancabermeja = "bah-RAHN-kah-ber-MAY-hah"; Cornare = "kor-NAH-ray"; GonaCon = "GO-nuh-con"; Antioquia = "ahn-tee-OH-kee-ah"; Medellín = "meh-deh-YEEN". -->
 
-# Escobar's Hippos Are the Scariest Invasion Colombia Has Ever Had (draft 1)
+# Escobar's Hippos Are the Scariest Invasion Colombia Has Ever Had (draft 2)
 
 [Opening frame: the thumbnail. A brown Colombian river at dusk, packed to the horizon with hippo heads, eyes and ears only. Tiny Doug floats in the foreground on a rubber ring, turned round to look, cap on. Text: THEY ESCAPED. Hold 1.5 to 4 seconds.]
 
@@ -21,7 +21,7 @@
 
 In nineteen ninety-three, four hippos were left behind on a ranch in Colombia, and nobody has stopped them since.
 
-By the end, Doug wades in with the fourteen hundred they are projected to become.
+By the end, Doug wades in with all fourteen hundred they are projected to become.
 
 ## The Four
 
@@ -73,7 +73,7 @@ They followed the streams downhill into the Magdalena, the country's longest riv
 
 A hippo can eat around forty kilograms of food in a single night. It spends the day resting in the water, then walks out after dark to graze on whatever grass it can find.
 
-In the towns near the old ranch, people have filmed hippos walking calmly down the street, past the shops and the parked motorbikes.
+In the towns near the old ranch, people have filmed hippos walking calmly down the street.
 
 It is like one leaking pipe under a house that nobody bothers to fix, until a year later the whole street is wet.
 
@@ -143,7 +143,7 @@ First, you have to find a three-tonne animal that does not want to be found, the
 
 That part is risky. Hippo skin and the fat under it are so thick that the anaesthetic is hard to get in, and the anaesthetic itself can upset a hippo's breathing.
 
-The strangest part is the anatomy: a male's testes are not on the outside, where a vet would like them. They sit inside the body, and they can move further away while the surgeon is looking for them.
+The strangest part is the anatomy: a male's testes are not on the outside. They sit inside the body, and they can move further away while the surgeon is looking for them.
 
 It is like trying to change a car's oil while the car is still driving down the motorway.
 
@@ -177,9 +177,9 @@ Each night, a hippo eats grass on land, and each day its waste ends up in the wa
 
 It is like using the same bath water for years and never once draining it.
 
-[Plain grey card, no drawing: "PUERTO TRIUNFO, 2020: A FARMER SERIOUSLY HURT".]
+[Plain grey card, no drawing: "PUERTO TRIUNFO, 2020: A FARMER HURT".]
 
-People have been hurt too, and in twenty twenty, a farmer near Puerto Triunfo was seriously injured by a hippo.
+People have been hurt too, and in twenty twenty, a farmer near Puerto Triunfo was injured by a hippo.
 
 [A swampy channel. An Antillean manatee grazing. A heavy hippo shape moves in beside it.]
 
@@ -235,17 +235,17 @@ The Lawyers.
 
 [A small courtroom. A judge's bench with a flag. HIPPOS: ABOUT 170.]
 
-In twenty twenty-one, an animal rights group asked a court in Ohio to let the hippos count as interested persons, and the court granted the application.
+In twenty twenty-one, an animal rights group, calling the hippos interested persons, asked a court in Ohio for permission to question two American experts, and the court said yes.
 
 [A newspaper headline: "HIPPOS ARE PEOPLE?" A red "?" stamped over it.]
 
 Around the world, the headlines said the hippos had become legal people. They had not.
 
-The group was backing a lawsuit in Colombia over how the hippos were being controlled, and the Ohio order only let it question two American wildlife experts for that case.
+The group was backing a lawsuit in Colombia over how the hippos were being controlled, and the Ohio order only let it question those two wildlife experts for that case.
 
 The disappointing part is how little it changed: legal experts pointed out that the court never ruled the hippos were persons, and the order had no power over a single hippo in Colombia.
 
-Then, in twenty twenty-two, Colombia's environment ministry formally declared the hippo an invasive species, which made it easier to manage them and banned anyone from keeping or breeding them. By then, there were about one hundred and seventy.
+Then, in twenty twenty-two, Colombia's environment ministry formally declared the hippo an invasive species, which made it easier to manage them and banned anyone from keeping or breeding them. A government count published the next year found at least one hundred and sixty-nine.
 
 It was like getting a parking ticket for a car that had already left the country.
 
@@ -267,7 +267,7 @@ The Crate.
 
 In twenty twenty-three, Colombia planned to send about seventy hippos abroad, with sixty going to India and ten to Mexico.
 
-That same year, the government also planned to sterilize about forty hippos a year, at about ten thousand dollars per operation, once each animal had been found and caught.
+That same year, the government also planned to sterilize about forty hippos a year, at about ten thousand dollars per operation, far below the earlier fifty thousand, once each animal had been found and caught.
 
 Moving a single hippo means a reinforced crate, a truck, and a plane, which is like moving house when the sofa weighs as much as a car, and bites.
 
@@ -275,9 +275,9 @@ Here's the catch: by April twenty twenty-six, the environment minister said the 
 
 [Plain grey card, no drawing: "NOVEMBER 2026: FIRST 10".]
 
-So the government approved euthanasia as a last resort, and in November twenty twenty-six, a first phase was announced for ten hippos, chosen for how close they live to people.
+So the government announced a plan to put down about eighty of them, and in November twenty twenty-six, a first phase was announced for ten hippos, chosen for how close they live to people.
 
-Animal welfare groups call it cruel, while researchers say sterilization alone was never going to be enough. The argument has not stopped.
+Some activists oppose it, while researchers say sterilization alone was never going to be enough. The argument has not stopped.
 
 [Doug, with a clipboard and a torch, climbs into the open crate to check the padding. The door drops shut. The crate rocks once. The cap sits on top of the crate.]
 
@@ -327,4 +327,4 @@ The gate has been open since nineteen ninety-three. The cap is the only thing th
 
 Doug deaths: four hundred and forty. Like the hippos, it only goes up. Subscribe, and you can watch both numbers beat every forecast.
 
-<!-- words: 2003 (spoken, excluding stage directions, headings and comments); ~10.3 min at 195 wpm. Draft 1. "The Four." at words 34-35; first twist marker at word 117; longest sentence 33 words; average 14.4 words per sentence; Flesch 67.3 (textstat). Items (closing and outro in the boss): The Four 254,The River 230,Pepe 202,The Snip 207,The Lake 224,The Dart 210,The Lawyers 213,The Crate 204,Fourteen Hundred 225, Outro 22 words. -->
+<!-- words: 2005 (spoken, excluding stage directions, headings and comments); ~10.3 min at 195 wpm. Draft 2. "The Four." at words 35-36; first twist marker at word 118. Items (closing and outro in the boss): The Four 254, The River 223, Pepe 202, The Snip 201, The Lake 223, The Dart 210, The Lawyers 221, The Crate 212, Fourteen Hundred 225, Outro 22 words. -->
