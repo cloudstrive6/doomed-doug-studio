@@ -15,7 +15,27 @@
       "publish_at": "2026-12-01T19:00:00Z",
       "related_video": "CYWho-4r7sI",
       "related_set": false,
-      "uploaded_at": "2026-11-22T18:44:30+00:00"
+      "uploaded_at": "2026-11-22T18:44:30+00:00",
+      "social": {
+        "instagram": {
+          "id": "17998551756023367",
+          "url": "https://www.instagram.com/reel/DgartqngwjR/"
+        },
+        "facebook": {
+          "id": "1511481557536227",
+          "url": "https://www.facebook.com/reel/1511481557536227"
+        },
+        "tiktok": {
+          "id": "v_pub_file~v2-1.7714413109993293844",
+          "url": "https://www.tiktok.com/@doomeddoug"
+        },
+        "instagram_story": {
+          "id": "18002988150012711"
+        },
+        "facebook_story": {
+          "id": "2023566901649908"
+        }
+      }
     },
     {
       "id": "short02",
