@@ -12,16 +12,16 @@
   "related_pending": {
    "first_seen": "2026-11-26T17:01:43+00:00",
    "agent_attempts": 0,
-   "last_seen": "2026-12-04T20:01:48+00:00",
+   "last_seen": "2026-12-04T21:01:49+00:00",
    "summary": "24 Short(s) need their Related video set in Studio (ask Claude to link them in Chrome)",
    "owner": "owner",
    "severity": "low",
-   "alerted_at": "2026-12-03T20:02:46+00:00"
+   "alerted_at": "2026-12-04T21:01:49+00:00"
   },
   "end_screens_pending": {
    "first_seen": "2026-11-03T20:02:00+00:00",
    "agent_attempts": 0,
-   "last_seen": "2026-12-04T20:01:48+00:00",
+   "last_seen": "2026-12-04T21:01:49+00:00",
    "summary": "27 episode(s) need their end screen in Studio (ask Claude to add them in Chrome)",
    "owner": "owner",
    "severity": "low",
@@ -30,7 +30,7 @@
   "thumb_tests_pending": {
    "first_seen": "2026-11-03T20:02:00+00:00",
    "agent_attempts": 0,
-   "last_seen": "2026-12-04T20:01:48+00:00",
+   "last_seen": "2026-12-04T21:01:49+00:00",
    "summary": "26 episode(s) need their thumbnail Test & compare set in Studio (ask Claude)",
    "owner": "owner",
    "severity": "low",
@@ -49,11 +49,11 @@
   "schedule_gap": {
    "first_seen": "2026-12-01T05:01:43+00:00",
    "agent_attempts": 0,
-   "last_seen": "2026-12-04T20:01:48+00:00",
+   "last_seen": "2026-12-04T21:01:49+00:00",
    "summary": "No long video scheduled for Sun 6 Dec 6:00 AM NZDT, Mon 7 Dec 6:00 AM NZDT, Tue 8 Dec 6:00 AM NZDT",
    "owner": "owner",
    "severity": "medium",
-   "alerted_at": "2026-12-04T08:01:51+00:00"
+   "alerted_at": "2026-12-04T21:01:49+00:00"
   }
  }
 }
