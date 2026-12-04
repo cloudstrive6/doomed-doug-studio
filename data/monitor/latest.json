@@ -1,11 +1,11 @@
 {
- "at": "2026-12-04T16:14:57+00:00",
+ "at": "2026-12-04T17:01:54+00:00",
  "issues": [
   {
    "key": "schedule_gap",
    "severity": "medium",
    "owner": "owner",
-   "summary": "No long video scheduled for Sat 5 Dec 6:00 AM NZDT, Sun 6 Dec 6:00 AM NZDT, Mon 7 Dec 6:00 AM NZDT",
+   "summary": "No long video scheduled for Sun 6 Dec 6:00 AM NZDT, Mon 7 Dec 6:00 AM NZDT, Tue 8 Dec 6:00 AM NZDT",
    "detail": "",
    "route": "run a What If episode (whatif.yml); scheduled videos are never moved to fill a gap",
    "fixed": false,
