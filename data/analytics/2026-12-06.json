@@ -1,0 +1,3228 @@
+{
+ "date": "2026-12-06",
+ "channel": {
+  "viewCount": "78190",
+  "subscriberCount": "75",
+  "hiddenSubscriberCount": false,
+  "videoCount": "254"
+ },
+ "videos": [
+  {
+   "video": "cwAYVjq3DqI",
+   "views": 1451,
+   "estimatedMinutesWatched": 1064,
+   "averageViewDuration": 173,
+   "averageViewPercentage": 24.27,
+   "subscribersGained": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "title": "Why the Sperm Whale Gets Deadlier the Deeper Doug Follows It",
+   "published": "2026-11-08T17:00:34Z",
+   "lifetime_views": 1452,
+   "retention_curve": [
+    [
+     0.01,
+     0.969,
+     0.298
+    ],
+    [
+     0.06,
+     0.523,
+     0.233
+    ],
+    [
+     0.11,
+     0.415,
+     0.282
+    ],
+    [
+     0.16,
+     0.341,
+     0.246
+    ],
+    [
+     0.21,
+     0.318,
+     0.269
+    ],
+    [
+     0.26,
+     0.287,
+     0.254
+    ],
+    [
+     0.31,
+     0.253,
+     0.237
+    ],
+    [
+     0.36,
+     0.224,
+     0.263
+    ],
+    [
+     0.41,
+     0.213,
+     0.313
+    ],
+    [
+     0.46,
+     0.202,
+     0.315
+    ],
+    [
+     0.51,
+     0.207,
+     0.395
+    ],
+    [
+     0.56,
+     0.193,
+     0.368
+    ],
+    [
+     0.61,
+     0.193,
+     0.412
+    ],
+    [
+     0.66,
+     0.185,
+     0.293
+    ],
+    [
+     0.71,
+     0.171,
+     0.254
+    ],
+    [
+     0.76,
+     0.162,
+     0.204
+    ],
+    [
+     0.81,
+     0.145,
+     0.215
+    ],
+    [
+     0.86,
+     0.142,
+     0.286
+    ],
+    [
+     0.91,
+     0.142,
+     0.322
+    ],
+    [
+     0.96,
+     0.139,
+     0.361
+    ]
+   ]
+  },
+  {
+   "video": "0fAK-SGFh-I",
+   "views": 1119,
+   "estimatedMinutesWatched": 157,
+   "averageViewDuration": 15,
+   "averageViewPercentage": 41.25,
+   "subscribersGained": 0,
+   "likes": 17,
+   "comments": 0,
+   "shares": 0,
+   "title": "The Loudest Animal on Earth Clicks Through Its Nose",
+   "published": "2026-11-13T00:00:24Z",
+   "lifetime_views": 1119,
+   "retention_curve": [
+    [
+     0.01,
+     1.109,
+     0.415
+    ],
+    [
+     0.06,
+     1.088,
+     0.282
+    ],
+    [
+     0.11,
+     1.065,
+     0.232
+    ],
+    [
+     0.16,
+     0.861,
+     0.213
+    ],
+    [
+     0.21,
+     0.613,
+     0.211
+    ],
+    [
+     0.26,
+     0.478,
+     0.22
+    ],
+    [
+     0.31,
+     0.401,
+     0.236
+    ],
+    [
+     0.36,
+     0.364,
+     0.254
+    ],
+    [
+     0.41,
+     0.336,
+     0.272
+    ],
+    [
+     0.46,
+     0.32,
+     0.289
+    ],
+    [
+     0.51,
+     0.29,
+     0.304
+    ],
+    [
+     0.56,
+     0.278,
+     0.317
+    ],
+    [
+     0.61,
+     0.262,
+     0.337
+    ],
+    [
+     0.66,
+     0.251,
+     0.383
+    ],
+    [
+     0.71,
+     0.225,
+     0.469
+    ],
+    [
+     0.76,
+     0.207,
+     0.57
+    ],
+    [
+     0.81,
+     0.199,
+     0.644
+    ],
+    [
+     0.86,
+     0.186,
+     0.693
+    ],
+    [
+     0.91,
+     0.181,
+     0.74
+    ],
+    [
+     0.96,
+     0.169,
+     0.797
+    ]
+   ]
+  },
+  {
+   "video": "Fg3gwcKqTlo",
+   "views": 1079,
+   "estimatedMinutesWatched": 624,
+   "averageViewDuration": 42,
+   "averageViewPercentage": 102.12,
+   "subscribersGained": 0,
+   "likes": 13,
+   "comments": 0,
+   "shares": 0,
+   "title": "Tigers in Russia Kill and Eat Brown Bears",
+   "published": "2026-11-17T19:00:18Z",
+   "lifetime_views": 1079,
+   "retention_curve": [
+    [
+     0.01,
+     1.576,
+     0.658
+    ],
+    [
+     0.06,
+     1.518,
+     0.569
+    ],
+    [
+     0.11,
+     1.49,
+     0.56
+    ],
+    [
+     0.16,
+     1.347,
+     0.556
+    ],
+    [
+     0.21,
+     1.248,
+     0.552
+    ],
+    [
+     0.26,
+     1.196,
+     0.55
+    ],
+    [
+     0.31,
+     1.135,
+     0.551
+    ],
+    [
+     0.36,
+     1.087,
+     0.554
+    ],
+    [
+     0.41,
+     1.041,
+     0.559
+    ],
+    [
+     0.46,
+     1.025,
+     0.564
+    ],
+    [
+     0.51,
+     1.015,
+     0.567
+    ],
+    [
+     0.56,
+     0.984,
+     0.568
+    ],
+    [
+     0.61,
+     0.952,
+     0.567
+    ],
+    [
+     0.66,
+     0.934,
+     0.566
+    ],
+    [
+     0.71,
+     0.911,
+     0.571
+    ],
+    [
+     0.76,
+     0.86,
+     0.587
+    ],
+    [
+     0.81,
+     0.817,
+     0.616
+    ],
+    [
+     0.86,
+     0.784,
+     0.638
+    ],
+    [
+     0.91,
+     0.762,
+     0.646
+    ],
+    [
+     0.96,
+     0.648,
+     0.646
+    ]
+   ]
+  },
+  {
+   "video": "qSDrD_uuX64",
+   "views": 952,
+   "estimatedMinutesWatched": 99,
+   "averageViewDuration": 15,
+   "averageViewPercentage": 61.91,
+   "subscribersGained": 1,
+   "likes": 8,
+   "comments": 0,
+   "shares": 0,
+   "title": "A Black Mamba Can Strike Up to a Meter High",
+   "published": "2026-11-22T14:00:01Z",
+   "lifetime_views": 952,
+   "retention_curve": [
+    [
+     0.01,
+     1.243,
+     0.509
+    ],
+    [
+     0.06,
+     1.132,
+     0.4
+    ],
+    [
+     0.11,
+     1.102,
+     0.321
+    ],
+    [
+     0.16,
+     1.084,
+     0.272
+    ],
+    [
+     0.21,
+     0.946,
+     0.242
+    ],
+    [
+     0.26,
+     0.823,
+     0.227
+    ],
+    [
+     0.31,
+     0.751,
+     0.221
+    ],
+    [
+     0.36,
+     0.703,
+     0.221
+    ],
+    [
+     0.41,
+     0.631,
+     0.224
+    ],
+    [
+     0.46,
+     0.562,
+     0.231
+    ],
+    [
+     0.51,
+     0.546,
+     0.245
+    ],
+    [
+     0.56,
+     0.505,
+     0.272
+    ],
+    [
+     0.61,
+     0.477,
+     0.316
+    ],
+    [
+     0.66,
+     0.45,
+     0.369
+    ],
+    [
+     0.71,
+     0.414,
+     0.419
+    ],
+    [
+     0.76,
+     0.399,
+     0.459
+    ],
+    [
+     0.81,
+     0.366,
+     0.493
+    ],
+    [
+     0.86,
+     0.354,
+     0.528
+    ],
+    [
+     0.91,
+     0.345,
+     0.57
+    ],
+    [
+     0.96,
+     0.309,
+     0.618
+    ]
+   ]
+  },
+  {
+   "video": "6trK2fmFRVc",
+   "views": 898,
+   "estimatedMinutesWatched": 79,
+   "averageViewDuration": 13,
+   "averageViewPercentage": 43.89,
+   "subscribersGained": 0,
+   "likes": 8,
+   "comments": 0,
+   "shares": 0,
+   "title": "This Bird Hunts Black Mambas Longer Than a Bed",
+   "published": "2026-11-21T19:00:21Z",
+   "lifetime_views": 898,
+   "retention_curve": [
+    [
+     0.01,
+     1.13,
+     0.443
+    ],
+    [
+     0.06,
+     1.098,
+     0.309
+    ],
+    [
+     0.11,
+     1.074,
+     0.259
+    ],
+    [
+     0.16,
+     0.965,
+     0.242
+    ],
+    [
+     0.21,
+     0.709,
+     0.236
+    ],
+    [
+     0.26,
+     0.519,
+     0.232
+    ],
+    [
+     0.31,
+     0.453,
+     0.232
+    ],
+    [
+     0.36,
+     0.41,
+     0.237
+    ],
+    [
+     0.41,
+     0.368,
+     0.247
+    ],
+    [
+     0.46,
+     0.309,
+     0.259
+    ],
+    [
+     0.51,
+     0.277,
+     0.272
+    ],
+    [
+     0.56,
+     0.263,
+     0.285
+    ],
+    [
+     0.61,
+     0.246,
+     0.301
+    ],
+    [
+     0.66,
+     0.239,
+     0.346
+    ],
+    [
+     0.71,
+     0.225,
+     0.438
+    ],
+    [
+     0.76,
+     0.225,
+     0.55
+    ],
+    [
+     0.81,
+     0.228,
+     0.632
+    ],
+    [
+     0.86,
+     0.214,
+     0.687
+    ],
+    [
+     0.91,
+     0.2,
+     0.734
+    ],
+    [
+     0.96,
+     0.172,
+     0.784
+    ]
+   ]
+  },
+  {
+   "video": "VMfmqMXkoTM",
+   "views": 877,
+   "estimatedMinutesWatched": 221,
+   "averageViewDuration": 32,
+   "averageViewPercentage": 79.46,
+   "subscribersGained": 1,
+   "likes": 22,
+   "comments": 0,
+   "shares": 0,
+   "title": "White Lions Aren't Albino, and They Still Hunt Fine",
+   "published": "2026-11-14T14:00:07Z",
+   "lifetime_views": 877,
+   "retention_curve": [
+    [
+     0.01,
+     1.484,
+     0.633
+    ],
+    [
+     0.06,
+     1.402,
+     0.511
+    ],
+    [
+     0.11,
+     1.36,
+     0.5
+    ],
+    [
+     0.16,
+     1.124,
+     0.5
+    ],
+    [
+     0.21,
+     1.005,
+     0.5
+    ],
+    [
+     0.26,
+     0.943,
+     0.5
+    ],
+    [
+     0.31,
+     0.878,
+     0.5
+    ],
+    [
+     0.36,
+     0.775,
+     0.5
+    ],
+    [
+     0.41,
+     0.743,
+     0.505
+    ],
+    [
+     0.46,
+     0.718,
+     0.516
+    ],
+    [
+     0.51,
+     0.694,
+     0.536
+    ],
+    [
+     0.56,
+     0.687,
+     0.573
+    ],
+    [
+     0.61,
+     0.674,
+     0.634
+    ],
+    [
+     0.66,
+     0.661,
+     0.715
+    ],
+    [
+     0.71,
+     0.653,
+     0.794
+    ],
+    [
+     0.76,
+     0.645,
+     0.839
+    ],
+    [
+     0.81,
+     0.635,
+     0.855
+    ],
+    [
+     0.86,
+     0.63,
+     0.855
+    ],
+    [
+     0.91,
+     0.624,
+     0.846
+    ],
+    [
+     0.96,
+     0.591,
+     0.833
+    ]
+   ]
+  },
+  {
+   "video": "4BAhdETnSVQ",
+   "views": 783,
+   "estimatedMinutesWatched": 100,
+   "averageViewDuration": 16,
+   "averageViewPercentage": 40.22,
+   "subscribersGained": 3,
+   "likes": 6,
+   "comments": 0,
+   "shares": 0,
+   "title": "A King Cobra and a Python Were Found Dead Together",
+   "published": "2026-12-03T00:00:10Z",
+   "lifetime_views": 883,
+   "retention_curve": [
+    [
+     0.01,
+     1.037,
+     0.285
+    ],
+    [
+     0.06,
+     1.018,
+     0.148
+    ],
+    [
+     0.11,
+     1.012,
+     0.129
+    ],
+    [
+     0.16,
+     0.676,
+     0.123
+    ],
+    [
+     0.21,
+     0.59,
+     0.117
+    ],
+    [
+     0.26,
+     0.531,
+     0.119
+    ],
+    [
+     0.31,
+     0.435,
+     0.126
+    ],
+    [
+     0.36,
+     0.407,
+     0.127
+    ],
+    [
+     0.41,
+     0.383,
+     0.128
+    ],
+    [
+     0.46,
+     0.355,
+     0.13
+    ],
+    [
+     0.51,
+     0.278,
+     0.133
+    ],
+    [
+     0.56,
+     0.272,
+     0.144
+    ],
+    [
+     0.61,
+     0.262,
+     0.156
+    ],
+    [
+     0.66,
+     0.253,
+     0.17
+    ],
+    [
+     0.71,
+     0.253,
+     0.18
+    ],
+    [
+     0.76,
+     0.241,
+     0.178
+    ],
+    [
+     0.81,
+     0.225,
+     0.176
+    ],
+    [
+     0.86,
+     0.213,
+     0.188
+    ],
+    [
+     0.91,
+     0.176,
+     0.193
+    ],
+    [
+     0.96,
+     0.108,
+     0.179
+    ]
+   ]
+  },
+  {
+   "video": "73OOMKZmtXg",
+   "views": 713,
+   "estimatedMinutesWatched": 181,
+   "averageViewDuration": 27,
+   "averageViewPercentage": 82.9,
+   "subscribersGained": 1,
+   "likes": 4,
+   "comments": 0,
+   "shares": 0,
+   "title": "A Moose Boxed a Grizzly So Hard It Somersaulted",
+   "published": "2026-11-18T14:00:35Z",
+   "lifetime_views": 713,
+   "retention_curve": [
+    [
+     0.01,
+     1.491,
+     0.629
+    ],
+    [
+     0.06,
+     1.407,
+     0.522
+    ],
+    [
+     0.11,
+     1.381,
+     0.496
+    ],
+    [
+     0.16,
+     1.319,
+     0.493
+    ],
+    [
+     0.21,
+     1.177,
+     0.494
+    ],
+    [
+     0.26,
+     1.013,
+     0.497
+    ],
+    [
+     0.31,
+     0.93,
+     0.499
+    ],
+    [
+     0.36,
+     0.863,
+     0.5
+    ],
+    [
+     0.41,
+     0.815,
+     0.501
+    ],
+    [
+     0.46,
+     0.794,
+     0.505
+    ],
+    [
+     0.51,
+     0.761,
+     0.512
+    ],
+    [
+     0.56,
+     0.724,
+     0.525
+    ],
+    [
+     0.61,
+     0.697,
+     0.552
+    ],
+    [
+     0.66,
+     0.673,
+     0.608
+    ],
+    [
+     0.71,
+     0.659,
+     0.687
+    ],
+    [
+     0.76,
+     0.649,
+     0.753
+    ],
+    [
+     0.81,
+     0.646,
+     0.792
+    ],
+    [
+     0.86,
+     0.635,
+     0.814
+    ],
+    [
+     0.91,
+     0.617,
+     0.827
+    ],
+    [
+     0.96,
+     0.555,
+     0.833
+    ]
+   ]
+  },
+  {
+   "video": "wanAjsm7OuE",
+   "views": 699,
+   "estimatedMinutesWatched": 92,
+   "averageViewDuration": 16,
+   "averageViewPercentage": 55.93,
+   "subscribersGained": 1,
+   "likes": 5,
+   "comments": 0,
+   "shares": 0,
+   "title": "Worms Frozen Since the Neanderthals Are Still Breeding",
+   "published": "2026-11-16T19:00:39Z",
+   "lifetime_views": 699,
+   "retention_curve": [
+    [
+     0.01,
+     1.136,
+     0.436
+    ],
+    [
+     0.06,
+     1.082,
+     0.3
+    ],
+    [
+     0.11,
+     1.061,
+     0.233
+    ],
+    [
+     0.16,
+     0.973,
+     0.2
+    ],
+    [
+     0.21,
+     0.809,
+     0.182
+    ],
+    [
+     0.26,
+     0.748,
+     0.173
+    ],
+    [
+     0.31,
+     0.691,
+     0.167
+    ],
+    [
+     0.36,
+     0.633,
+     0.166
+    ],
+    [
+     0.41,
+     0.585,
+     0.165
+    ],
+    [
+     0.46,
+     0.537,
+     0.165
+    ],
+    [
+     0.51,
+     0.507,
+     0.166
+    ],
+    [
+     0.56,
+     0.493,
+     0.172
+    ],
+    [
+     0.61,
+     0.483,
+     0.187
+    ],
+    [
+     0.66,
+     0.439,
+     0.215
+    ],
+    [
+     0.71,
+     0.412,
+     0.259
+    ],
+    [
+     0.76,
+     0.381,
+     0.312
+    ],
+    [
+     0.81,
+     0.364,
+     0.356
+    ],
+    [
+     0.86,
+     0.337,
+     0.384
+    ],
+    [
+     0.91,
+     0.313,
+     0.409
+    ],
+    [
+     0.96,
+     0.207,
+     0.445
+    ]
+   ]
+  },
+  {
+   "video": "Sw8JGbG4-ew",
+   "views": 670,
+   "estimatedMinutesWatched": 156,
+   "averageViewDuration": 23,
+   "averageViewPercentage": 47.89,
+   "subscribersGained": 1,
+   "likes": 6,
+   "comments": 0,
+   "shares": 0,
+   "title": "A Sperm Whale Got Tangled in a Cable a Kilometer Down",
+   "published": "2026-11-13T19:00:15Z",
+   "lifetime_views": 670,
+   "retention_curve": [
+    [
+     0.01,
+     1.215,
+     0.548
+    ],
+    [
+     0.06,
+     1.094,
+     0.33
+    ],
+    [
+     0.11,
+     1.003,
+     0.248
+    ],
+    [
+     0.16,
+     0.668,
+     0.235
+    ],
+    [
+     0.21,
+     0.539,
+     0.251
+    ],
+    [
+     0.26,
+     0.488,
+     0.271
+    ],
+    [
+     0.31,
+     0.445,
+     0.299
+    ],
+    [
+     0.36,
+     0.437,
+     0.337
+    ],
+    [
+     0.41,
+     0.426,
+     0.388
+    ],
+    [
+     0.46,
+     0.41,
+     0.456
+    ],
+    [
+     0.51,
+     0.4,
+     0.538
+    ],
+    [
+     0.56,
+     0.397,
+     0.619
+    ],
+    [
+     0.61,
+     0.394,
+     0.674
+    ],
+    [
+     0.66,
+     0.381,
+     0.703
+    ],
+    [
+     0.71,
+     0.37,
+     0.721
+    ],
+    [
+     0.76,
+     0.362,
+     0.734
+    ],
+    [
+     0.81,
+     0.351,
+     0.734
+    ],
+    [
+     0.86,
+     0.346,
+     0.72
+    ],
+    [
+     0.91,
+     0.33,
+     0.703
+    ],
+    [
+     0.96,
+     0.287,
+     0.715
+    ]
+   ]
+  },
+  {
+   "video": "Hqp8gL7ZkR8",
+   "views": 562,
+   "estimatedMinutesWatched": 169,
+   "averageViewDuration": 35,
+   "averageViewPercentage": 69.71,
+   "subscribersGained": 0,
+   "likes": 7,
+   "comments": 0,
+   "shares": 0,
+   "title": "Chimpanzees Gang Up to Kill the Smallest Gorilla",
+   "published": "2026-11-15T00:00:21Z",
+   "lifetime_views": 562
+  },
+  {
+   "video": "yNzYPTKf4CE",
+   "views": 495,
+   "estimatedMinutesWatched": 33,
+   "averageViewDuration": 16,
+   "averageViewPercentage": 38.65,
+   "subscribersGained": 1,
+   "likes": 1,
+   "comments": 0,
+   "shares": 0,
+   "title": "This Whale Offered People Salmon, Then Took It Back",
+   "published": "2026-11-25T00:00:06Z",
+   "lifetime_views": 495
+  },
+  {
+   "video": "SVrPCFzjl_A",
+   "views": 416,
+   "estimatedMinutesWatched": 60,
+   "averageViewDuration": 19,
+   "averageViewPercentage": 55.77000000000001,
+   "subscribersGained": 0,
+   "likes": 5,
+   "comments": 0,
+   "shares": 0,
+   "title": "A Swarm of 20 Million Driver Ants Moves 20 Meters an Hour",
+   "published": "2026-11-12T19:00:30Z",
+   "lifetime_views": 416
+  },
+  {
+   "video": "BJjpllOjsW8",
+   "views": 349,
+   "estimatedMinutesWatched": 39,
+   "averageViewDuration": 18,
+   "averageViewPercentage": 54.66,
+   "subscribersGained": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "title": "Microbes Buried 100 Million Years Woke Up for Lunch",
+   "published": "2026-11-16T00:00:08Z",
+   "lifetime_views": 349
+  },
+  {
+   "video": "f4QEm-b5N6I",
+   "views": 348,
+   "estimatedMinutesWatched": 68,
+   "averageViewDuration": 33,
+   "averageViewPercentage": 66.36,
+   "subscribersGained": 0,
+   "likes": 6,
+   "comments": 0,
+   "shares": 0,
+   "title": "Most Albino Alligators Born in the Wild Die Within a Day",
+   "published": "2026-11-14T00:00:18Z",
+   "lifetime_views": 348
+  },
+  {
+   "video": "SpTs-QO7MR4",
+   "views": 337,
+   "estimatedMinutesWatched": 128,
+   "averageViewDuration": 33,
+   "averageViewPercentage": 55.57,
+   "subscribersGained": 1,
+   "likes": 10,
+   "comments": 0,
+   "shares": 0,
+   "title": "A Hyena's Laugh Isn't Laughter, It's a Status Report",
+   "published": "2026-11-17T00:00:34Z",
+   "lifetime_views": 338
+  },
+  {
+   "video": "fFfYcj4BHxU",
+   "views": 282,
+   "estimatedMinutesWatched": 61,
+   "averageViewDuration": 25,
+   "averageViewPercentage": 50.2,
+   "subscribersGained": 0,
+   "likes": 5,
+   "comments": 0,
+   "shares": 0,
+   "title": "47,000 Tree Trunks in Utah Are One Living Thing",
+   "published": "2026-11-22T19:00:20Z",
+   "lifetime_views": 282
+  },
+  {
+   "video": "DVDIk6hWTFU",
+   "views": 276,
+   "estimatedMinutesWatched": 44,
+   "averageViewDuration": 29,
+   "averageViewPercentage": 56.279999999999994,
+   "subscribersGained": 0,
+   "likes": 1,
+   "comments": 0,
+   "shares": 0,
+   "title": "A False Killer Whale Offered a Researcher a 34-Kilo Tuna",
+   "published": "2026-11-24T19:00:07Z",
+   "lifetime_views": 277
+  },
+  {
+   "video": "UREGQMHFQqs",
+   "views": 261,
+   "estimatedMinutesWatched": 258,
+   "averageViewDuration": 81,
+   "averageViewPercentage": 11.71,
+   "subscribersGained": 2,
+   "likes": 5,
+   "comments": 0,
+   "shares": 0,
+   "title": "Why Army Ants Only Kill What Can't Run Away, Like Doug",
+   "published": "2026-11-07T17:00:18Z",
+   "lifetime_views": 277
+  },
+  {
+   "video": "53rLNRsrDk4",
+   "views": 255,
+   "estimatedMinutesWatched": 268,
+   "averageViewDuration": 75,
+   "averageViewPercentage": 10.65,
+   "subscribersGained": 1,
+   "likes": 1,
+   "comments": 0,
+   "shares": 0,
+   "title": "Why King Cobras Hunt the Deadliest Snakes in Asia",
+   "published": "2026-11-27T17:00:34Z",
+   "lifetime_views": 256
+  },
+  {
+   "video": "FfiRsbQpl1s",
+   "views": 253,
+   "estimatedMinutesWatched": 25,
+   "averageViewDuration": 17,
+   "averageViewPercentage": 64.89,
+   "subscribersGained": 0,
+   "likes": 1,
+   "comments": 0,
+   "shares": 0,
+   "title": "This Town Fines You $750 for Harassing a White Squirrel",
+   "published": "2026-11-14T19:00:02Z",
+   "lifetime_views": 253
+  },
+  {
+   "video": "hGkdlMoT2xc",
+   "views": 246,
+   "estimatedMinutesWatched": 46,
+   "averageViewDuration": 27,
+   "averageViewPercentage": 61.27,
+   "subscribersGained": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "title": "The Ice Kept Ötzi 5,000 Years, People Damaged Him in 4 Days",
+   "published": "2026-11-16T14:00:12Z",
+   "lifetime_views": 246
+  },
+  {
+   "video": "Vna7-DZ-xFg",
+   "views": 244,
+   "estimatedMinutesWatched": 29,
+   "averageViewDuration": 18,
+   "averageViewPercentage": 50.63999999999999,
+   "subscribersGained": 0,
+   "likes": 3,
+   "comments": 0,
+   "shares": 0,
+   "title": "The Biggest Fungus Ever Found Covers 1,350 Football Pitches",
+   "published": "2026-11-23T14:00:33Z",
+   "lifetime_views": 244
+  },
+  {
+   "video": "R3YW10Fxqzk",
+   "views": 215,
+   "estimatedMinutesWatched": 16,
+   "averageViewDuration": 18,
+   "averageViewPercentage": 39.98,
+   "subscribersGained": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "title": "Researchers Never Saw a Sperm Whale Strike an Orca",
+   "published": "2026-12-02T00:00:21Z",
+   "lifetime_views": 215
+  },
+  {
+   "video": "Qdfq7UzqDXQ",
+   "views": 214,
+   "estimatedMinutesWatched": 34,
+   "averageViewDuration": 26,
+   "averageViewPercentage": 64.83,
+   "subscribersGained": 2,
+   "likes": 1,
+   "comments": 0,
+   "shares": 0,
+   "title": "Porcupine Quills Have Killed Cougars",
+   "published": "2026-11-18T00:00:26Z",
+   "lifetime_views": 214
+  },
+  {
+   "video": "B03Cnc4RFi0",
+   "views": 212,
+   "estimatedMinutesWatched": 316,
+   "averageViewDuration": 91,
+   "averageViewPercentage": 13.100000000000001,
+   "subscribersGained": 2,
+   "likes": 2,
+   "comments": 0,
+   "shares": 0,
+   "title": "What If a Baby MEGALODON Lived in Your Pool for 30 Days?",
+   "published": "2026-11-30T22:00:07Z",
+   "lifetime_views": 212
+  },
+  {
+   "video": "t_b0IeW9t78",
+   "views": 195,
+   "estimatedMinutesWatched": 47,
+   "averageViewDuration": 24,
+   "averageViewPercentage": 49.21,
+   "subscribersGained": 0,
+   "likes": 5,
+   "comments": 0,
+   "shares": 0,
+   "title": "A Wolverine Climbed 1,500 Meters Up a Peak in 90 Minutes",
+   "published": "2026-11-23T19:00:25Z",
+   "lifetime_views": 195
+  },
+  {
+   "video": "LKdf1LVFtek",
+   "views": 191,
+   "estimatedMinutesWatched": 198,
+   "averageViewDuration": 64,
+   "averageViewPercentage": 9.55,
+   "subscribersGained": 0,
+   "likes": 3,
+   "comments": 0,
+   "shares": 0,
+   "title": "False Killer Whales Hunt Like Orcas, Then Hand Us Their Kill",
+   "published": "2026-11-19T17:00:35Z",
+   "lifetime_views": 194
+  },
+  {
+   "video": "Tl8muB2jCU8",
+   "views": 166,
+   "estimatedMinutesWatched": 19,
+   "averageViewDuration": 18,
+   "averageViewPercentage": 34.21,
+   "subscribersGained": 0,
+   "likes": 1,
+   "comments": 0,
+   "shares": 0,
+   "title": "A Storm Threw a Baby MEGALODON Into His Pool",
+   "published": "2026-12-01T03:00:15Z",
+   "lifetime_views": 168
+  },
+  {
+   "video": "KL9UNkAvPp0",
+   "views": 156,
+   "estimatedMinutesWatched": 12,
+   "averageViewDuration": 13,
+   "averageViewPercentage": 35.94,
+   "subscribersGained": 0,
+   "likes": 3,
+   "comments": 0,
+   "shares": 0,
+   "title": "Shoebills Eat Baby Crocodiles Lighter Than a Bar of Soap",
+   "published": "2026-11-21T00:00:03Z",
+   "lifetime_views": 156
+  },
+  {
+   "video": "M-3xul3nhy4",
+   "views": 126,
+   "estimatedMinutesWatched": 56,
+   "averageViewDuration": 91,
+   "averageViewPercentage": 234.14999999999998,
+   "subscribersGained": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "title": "The Man Swallowed by a Sperm Whale Never Existed",
+   "published": "2026-11-13T14:00:28Z",
+   "lifetime_views": 126
+  },
+  {
+   "video": "ksBAGauecDM",
+   "views": 120,
+   "estimatedMinutesWatched": 15,
+   "averageViewDuration": 30,
+   "averageViewPercentage": 73.6,
+   "subscribersGained": 0,
+   "likes": 1,
+   "comments": 0,
+   "shares": 0,
+   "title": "Orcas Hunt Great White Sharks for Just One Organ",
+   "published": "2026-11-27T19:00:18Z",
+   "lifetime_views": 120
+  },
+  {
+   "video": "P_GUhMDj2fo",
+   "views": 118,
+   "estimatedMinutesWatched": 173,
+   "averageViewDuration": 98,
+   "averageViewPercentage": 13.65,
+   "subscribersGained": 0,
+   "likes": 1,
+   "comments": 0,
+   "shares": 0,
+   "title": "The Creepiest Octopus at Every Depth, Down to 6,957 Meters",
+   "published": "2026-11-21T17:00:27Z",
+   "lifetime_views": 118
+  },
+  {
+   "video": "AKpg4FqlXNc",
+   "views": 115,
+   "estimatedMinutesWatched": 128,
+   "averageViewDuration": 87,
+   "averageViewPercentage": 12.770000000000001,
+   "subscribersGained": 1,
+   "likes": 1,
+   "comments": 0,
+   "shares": 0,
+   "title": "Every Reason the Black Mamba Is Africa's Scariest Snake",
+   "published": "2026-11-16T17:00:26Z",
+   "lifetime_views": 115
+  },
+  {
+   "video": "1RgL3XvtXUI",
+   "views": 112,
+   "estimatedMinutesWatched": 6,
+   "averageViewDuration": 12,
+   "averageViewPercentage": 28.07,
+   "subscribersGained": 0,
+   "likes": 1,
+   "comments": 0,
+   "shares": 0,
+   "title": "One Giant Hornet Can Kill Up to 40 Bees a Minute",
+   "published": "2026-11-26T14:00:09Z",
+   "lifetime_views": 112
+  },
+  {
+   "video": "rz99vfFfLhI",
+   "views": 111,
+   "estimatedMinutesWatched": 7,
+   "averageViewDuration": 15,
+   "averageViewPercentage": 32.45,
+   "subscribersGained": 0,
+   "likes": 1,
+   "comments": 0,
+   "shares": 0,
+   "title": "Lions Caught a Buffalo Calf. Then the Herd Came Back",
+   "published": "2026-12-01T14:00:26Z",
+   "lifetime_views": 114
+  },
+  {
+   "video": "3inoq0SVJb4",
+   "views": 110,
+   "estimatedMinutesWatched": 13,
+   "averageViewDuration": 18,
+   "averageViewPercentage": 56.38000000000001,
+   "subscribersGained": 0,
+   "likes": 6,
+   "comments": 0,
+   "shares": 0,
+   "title": "A Bison Bull Can Lose Nearly 90 kg in One Rut",
+   "published": "2026-11-10T19:00:31Z",
+   "lifetime_views": 111
+  },
+  {
+   "video": "-YmPaRM0u9I",
+   "views": 107,
+   "estimatedMinutesWatched": 11,
+   "averageViewDuration": 20,
+   "averageViewPercentage": 35.53,
+   "subscribersGained": 1,
+   "likes": 2,
+   "comments": 0,
+   "shares": 0,
+   "title": "Japanese Honeybees Can Cook a Giant Hornet Alive",
+   "published": "2026-11-25T19:00:24Z",
+   "lifetime_views": 107
+  },
+  {
+   "video": "zs-MriwEHxo",
+   "views": 91,
+   "estimatedMinutesWatched": 6,
+   "averageViewDuration": 14,
+   "averageViewPercentage": 28.95,
+   "subscribersGained": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "title": "His Pet MEGALODON Ate a Watermelon in One Bite",
+   "published": "2026-12-02T03:00:13Z",
+   "lifetime_views": 92
+  },
+  {
+   "video": "AmHyp5NtrL4",
+   "views": 82,
+   "estimatedMinutesWatched": 14,
+   "averageViewDuration": 32,
+   "averageViewPercentage": 56.31,
+   "subscribersGained": 0,
+   "likes": 1,
+   "comments": 0,
+   "shares": 0,
+   "title": "35,000 Walruses Crowded Onto One Alaska Beach",
+   "published": "2026-11-11T19:00:29Z",
+   "lifetime_views": 82
+  },
+  {
+   "video": "jvQdE78okRw",
+   "views": 82,
+   "estimatedMinutesWatched": 3,
+   "averageViewDuration": 8,
+   "averageViewPercentage": 20.16,
+   "subscribersGained": 0,
+   "likes": 2,
+   "comments": 0,
+   "shares": 0,
+   "title": "King Cobras Eat Other King Cobras, Sometimes Alive",
+   "published": "2026-12-03T14:00:12Z",
+   "lifetime_views": 325
+  },
+  {
+   "video": "36oMURariLA",
+   "views": 78,
+   "estimatedMinutesWatched": 4,
+   "averageViewDuration": 12,
+   "averageViewPercentage": 38.77,
+   "subscribersGained": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "title": "Constrictors Kill by Stopping Your Pulse, Not Your Breath",
+   "published": "2026-11-18T19:00:06Z",
+   "lifetime_views": 78
+  },
+  {
+   "video": "lcLuLW6KI-8",
+   "views": 78,
+   "estimatedMinutesWatched": 6,
+   "averageViewDuration": 11,
+   "averageViewPercentage": 26.56,
+   "subscribersGained": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "title": "A Small Anaconda Fought a Caiman Underwater for 5 Hours",
+   "published": "2026-11-19T14:00:36Z",
+   "lifetime_views": 78
+  },
+  {
+   "video": "xI6z998MBOM",
+   "views": 77,
+   "estimatedMinutesWatched": 56,
+   "averageViewDuration": 111,
+   "averageViewPercentage": 16.16,
+   "subscribersGained": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "title": "Why the 800 kg Cape Buffalo That Kills Lions Only Eats Grass",
+   "published": "2026-11-25T17:00:24Z",
+   "lifetime_views": 77
+  },
+  {
+   "video": "ULjMtf6IkDY",
+   "views": 74,
+   "estimatedMinutesWatched": 25,
+   "averageViewDuration": 73,
+   "averageViewPercentage": 193.4,
+   "subscribersGained": 0,
+   "likes": 2,
+   "comments": 0,
+   "shares": 0,
+   "title": "This Ethiopian City Has 16 Holes in Its Wall for Hyenas",
+   "published": "2026-11-17T14:00:14Z",
+   "lifetime_views": 74
+  },
+  {
+   "video": "WehBm1w1KTM",
+   "views": 74,
+   "estimatedMinutesWatched": 3,
+   "averageViewDuration": 11,
+   "averageViewPercentage": 24.18,
+   "subscribersGained": 1,
+   "likes": 2,
+   "comments": 0,
+   "shares": 0,
+   "title": "A Walrus Mouth Pulls Nearly a Vacuum, With Its Tongue",
+   "published": "2026-11-11T00:00:20Z",
+   "lifetime_views": 74
+  },
+  {
+   "video": "5o49pF0nc3c",
+   "views": 73,
+   "estimatedMinutesWatched": 15,
+   "averageViewDuration": 39,
+   "averageViewPercentage": 71.1,
+   "subscribersGained": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "title": "Sperm Whales Turn Into a Flower When Orcas Attack",
+   "published": "2026-12-01T19:00:09Z",
+   "lifetime_views": 73
+  },
+  {
+   "video": "0DDIDCqYWRE",
+   "views": 68,
+   "estimatedMinutesWatched": 10,
+   "averageViewDuration": 20,
+   "averageViewPercentage": 48.44,
+   "subscribersGained": 0,
+   "likes": 1,
+   "comments": 0,
+   "shares": 0,
+   "title": "This Christmas Tree Cuts Through Underground Phone Cables",
+   "published": "2026-11-23T00:00:39Z",
+   "lifetime_views": 68
+  },
+  {
+   "video": "U75OxglHDJE",
+   "views": 67,
+   "estimatedMinutesWatched": 5,
+   "averageViewDuration": 17,
+   "averageViewPercentage": 36.32,
+   "subscribersGained": 0,
+   "likes": 2,
+   "comments": 0,
+   "shares": 0,
+   "title": "Chimps Killed Their Neighbors, Then Had a Baby Boom",
+   "published": "2026-11-15T14:00:34Z",
+   "lifetime_views": 67
+  },
+  {
+   "video": "3GBvB5IYVuI",
+   "views": 62,
+   "estimatedMinutesWatched": 8,
+   "averageViewDuration": 32,
+   "averageViewPercentage": 82.66,
+   "subscribersGained": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "title": "Nobody Ever Claimed the Reward for a 30-Foot Snake",
+   "published": "2026-11-19T00:00:11Z",
+   "lifetime_views": 62
+  }
+ ],
+ "errors": [],
+ "traffic_sources": {
+  "columns": [
+   "insightTrafficSourceType",
+   "views",
+   "estimatedMinutesWatched"
+  ],
+  "rows": [
+   [
+    "SHORTS",
+    13997,
+    2844
+   ],
+   [
+    "SUBSCRIBER",
+    1910,
+    1196
+   ],
+   [
+    "YT_SEARCH",
+    1573,
+    466
+   ],
+   [
+    "RELATED_VIDEO",
+    1179,
+    3510
+   ],
+   [
+    "YT_OTHER_PAGE",
+    164,
+    198
+   ],
+   [
+    "YT_CHANNEL",
+    82,
+    223
+   ],
+   [
+    "NO_LINK_OTHER",
+    69,
+    338
+   ],
+   [
+    "EXT_URL",
+    40,
+    27
+   ],
+   [
+    "SHORTS_CONTENT_LINKS",
+    12,
+    52
+   ],
+   [
+    "PLAYLIST",
+    6,
+    85
+   ],
+   [
+    "SOUND_PAGE",
+    4,
+    0
+   ],
+   [
+    "END_SCREEN",
+    1,
+    3
+   ]
+  ]
+ },
+ "countries": {
+  "columns": [
+   "country",
+   "views"
+  ],
+  "rows": [
+   [
+    "US",
+    9322
+   ],
+   [
+    "PH",
+    781
+   ],
+   [
+    "IN",
+    650
+   ],
+   [
+    "CA",
+    389
+   ],
+   [
+    "GB",
+    373
+   ],
+   [
+    "ID",
+    225
+   ],
+   [
+    "AU",
+    180
+   ],
+   [
+    "ZA",
+    66
+   ],
+   [
+    "MY",
+    60
+   ],
+   [
+    "VN",
+    50
+   ],
+   [
+    "DE",
+    31
+   ],
+   [
+    "TH",
+    30
+   ],
+   [
+    "BD",
+    0
+   ],
+   [
+    "MX",
+    0
+   ],
+   [
+    "TR",
+    0
+   ]
+  ]
+ },
+ "revenue": {
+  "columns": [
+   "estimatedRevenue",
+   "playbackBasedCpm",
+   "monetizedPlaybacks"
+  ],
+  "rows": []
+ },
+ "reach": {
+  "job": "f14b8539-5e4b-46c3-b6cf-8834b108a384",
+  "days": 96,
+  "videos": {
+   "AnQ1rVTXaHc": {
+    "impressions": 6,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "9eiX84Ik1Sc": {
+    "impressions": 586,
+    "clicks": 28,
+    "ctr": 0.0478
+   },
+   "1jtYu4dak1M": {
+    "impressions": 182,
+    "clicks": 2,
+    "ctr": 0.011
+   },
+   "S_An9KcvvCo": {
+    "impressions": 227,
+    "clicks": 8,
+    "ctr": 0.0352
+   },
+   "gLsAHjg0iEI": {
+    "impressions": 190,
+    "clicks": 1,
+    "ctr": 0.0053
+   },
+   "qw_depGDRzw": {
+    "impressions": 91,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "sWk_a6nsfpw": {
+    "impressions": 355,
+    "clicks": 1,
+    "ctr": 0.0028
+   },
+   "u85gqwGrrZo": {
+    "impressions": 195,
+    "clicks": 7,
+    "ctr": 0.0359
+   },
+   "G9prufp3wZo": {
+    "impressions": 303,
+    "clicks": 5,
+    "ctr": 0.0165
+   },
+   "GLu8XkxtLyw": {
+    "impressions": 374,
+    "clicks": 11,
+    "ctr": 0.0294
+   },
+   "J0xDu3DEv9U": {
+    "impressions": 179,
+    "clicks": 3,
+    "ctr": 0.0168
+   },
+   "RvEDMoP2gUk": {
+    "impressions": 142,
+    "clicks": 1,
+    "ctr": 0.007
+   },
+   "VJKROOcMeaw": {
+    "impressions": 153,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "e_-1ahYxQyM": {
+    "impressions": 171,
+    "clicks": 1,
+    "ctr": 0.0058
+   },
+   "leqH0vEsQ-Q": {
+    "impressions": 186,
+    "clicks": 5,
+    "ctr": 0.0269
+   },
+   "xra1KWBfC7A": {
+    "impressions": 1233,
+    "clicks": 78,
+    "ctr": 0.0633
+   },
+   "AcL4RwsVa_w": {
+    "impressions": 101,
+    "clicks": 4,
+    "ctr": 0.0396
+   },
+   "_fudGWs5yJU": {
+    "impressions": 166,
+    "clicks": 1,
+    "ctr": 0.006
+   },
+   "lgpGaCCrv3Q": {
+    "impressions": 170,
+    "clicks": 8,
+    "ctr": 0.0471
+   },
+   "0rgAYI2OoIw": {
+    "impressions": 136,
+    "clicks": 1,
+    "ctr": 0.0074
+   },
+   "0y7wB9h-A_c": {
+    "impressions": 273,
+    "clicks": 6,
+    "ctr": 0.022
+   },
+   "83c4dAC-nCE": {
+    "impressions": 171,
+    "clicks": 5,
+    "ctr": 0.0292
+   },
+   "H2tbg4COC-g": {
+    "impressions": 213,
+    "clicks": 3,
+    "ctr": 0.0141
+   },
+   "HTmB1van_vg": {
+    "impressions": 390,
+    "clicks": 8,
+    "ctr": 0.0205
+   },
+   "MtIMHQakVEQ": {
+    "impressions": 224,
+    "clicks": 1,
+    "ctr": 0.0045
+   },
+   "ZNoc06L_AUE": {
+    "impressions": 108,
+    "clicks": 1,
+    "ctr": 0.0093
+   },
+   "aNxm5scaTXA": {
+    "impressions": 727,
+    "clicks": 4,
+    "ctr": 0.0055
+   },
+   "mDGjZUoRukw": {
+    "impressions": 152,
+    "clicks": 3,
+    "ctr": 0.0197
+   },
+   "ofRK9sakk9M": {
+    "impressions": 70,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "q_V9vhwK7GA": {
+    "impressions": 324,
+    "clicks": 5,
+    "ctr": 0.0154
+   },
+   "wIjpa2amtsw": {
+    "impressions": 80,
+    "clicks": 2,
+    "ctr": 0.025
+   },
+   "SAcFbGY0KBg": {
+    "impressions": 97,
+    "clicks": 1,
+    "ctr": 0.0103
+   },
+   "1UtG4JqcDFI": {
+    "impressions": 5,
+    "clicks": 5,
+    "ctr": 1.0
+   },
+   "QTOdC67HcZY": {
+    "impressions": 235,
+    "clicks": 10,
+    "ctr": 0.0426
+   },
+   "7d0O3DuX12A": {
+    "impressions": 198,
+    "clicks": 3,
+    "ctr": 0.0152
+   },
+   "9ScCd5vwCFk": {
+    "impressions": 308,
+    "clicks": 6,
+    "ctr": 0.0195
+   },
+   "PM-y-AKni0I": {
+    "impressions": 126,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "X5igW21cD1o": {
+    "impressions": 91,
+    "clicks": 2,
+    "ctr": 0.022
+   },
+   "oKJstGY7LS8": {
+    "impressions": 148,
+    "clicks": 2,
+    "ctr": 0.0135
+   },
+   "r3ppfoUUAr8": {
+    "impressions": 82,
+    "clicks": 1,
+    "ctr": 0.0122
+   },
+   "wbBQSRcTLGU": {
+    "impressions": 251,
+    "clicks": 11,
+    "ctr": 0.0438
+   },
+   "jX15nlPn0WE": {
+    "impressions": 643,
+    "clicks": 26,
+    "ctr": 0.0404
+   },
+   "3jSMcJKlvjc": {
+    "impressions": 252,
+    "clicks": 2,
+    "ctr": 0.0079
+   },
+   "3v4DJFo-Xrk": {
+    "impressions": 155,
+    "clicks": 1,
+    "ctr": 0.0065
+   },
+   "5Hpu61PSLTs": {
+    "impressions": 206,
+    "clicks": 3,
+    "ctr": 0.0146
+   },
+   "9Q3jpjQOS5I": {
+    "impressions": 191,
+    "clicks": 1,
+    "ctr": 0.0052
+   },
+   "Df1Lh4okCsk": {
+    "impressions": 231,
+    "clicks": 8,
+    "ctr": 0.0346
+   },
+   "EPqb4ggbtF4": {
+    "impressions": 323,
+    "clicks": 12,
+    "ctr": 0.0372
+   },
+   "OgBg3YTvOOI": {
+    "impressions": 81,
+    "clicks": 1,
+    "ctr": 0.0123
+   },
+   "TTkj5qWQD8Q": {
+    "impressions": 427,
+    "clicks": 9,
+    "ctr": 0.0211
+   },
+   "YKsKrtAMmGs": {
+    "impressions": 99,
+    "clicks": 1,
+    "ctr": 0.0101
+   },
+   "afhluiiKK80": {
+    "impressions": 308,
+    "clicks": 10,
+    "ctr": 0.0325
+   },
+   "gSeg08704lc": {
+    "impressions": 93,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "gtI0brul9to": {
+    "impressions": 138,
+    "clicks": 3,
+    "ctr": 0.0217
+   },
+   "hDLq6E--yvE": {
+    "impressions": 192,
+    "clicks": 1,
+    "ctr": 0.0052
+   },
+   "hObVyrLD8xA": {
+    "impressions": 162,
+    "clicks": 2,
+    "ctr": 0.0123
+   },
+   "lt8PhrAM4PY": {
+    "impressions": 108,
+    "clicks": 3,
+    "ctr": 0.0278
+   },
+   "qQzKv8adTkI": {
+    "impressions": 165,
+    "clicks": 2,
+    "ctr": 0.0121
+   },
+   "Z4gG-s647Cc": {
+    "impressions": 1104,
+    "clicks": 32,
+    "ctr": 0.029
+   },
+   "pPdj6QsUktw": {
+    "impressions": 150,
+    "clicks": 1,
+    "ctr": 0.0067
+   },
+   "pvgCHlWDY14": {
+    "impressions": 127,
+    "clicks": 1,
+    "ctr": 0.0079
+   },
+   "stnN_nfr0gQ": {
+    "impressions": 113,
+    "clicks": 4,
+    "ctr": 0.0354
+   },
+   "Gt0sd8HsBnQ": {
+    "impressions": 106,
+    "clicks": 2,
+    "ctr": 0.0189
+   },
+   "MaoXYZ5h4-I": {
+    "impressions": 206,
+    "clicks": 5,
+    "ctr": 0.0243
+   },
+   "NyDbJUUWj0M": {
+    "impressions": 164,
+    "clicks": 5,
+    "ctr": 0.0305
+   },
+   "XpUEMCIf9co": {
+    "impressions": 169,
+    "clicks": 2,
+    "ctr": 0.0118
+   },
+   "2JJ-BsuFMHw": {
+    "impressions": 76,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "fBb8dNJZl8s": {
+    "impressions": 481,
+    "clicks": 27,
+    "ctr": 0.0561
+   },
+   "fOoW60awRkQ": {
+    "impressions": 175,
+    "clicks": 6,
+    "ctr": 0.0343
+   },
+   "yyeQu8CGFqU": {
+    "impressions": 281,
+    "clicks": 14,
+    "ctr": 0.0498
+   },
+   "IJUFRcagASE": {
+    "impressions": 91,
+    "clicks": 2,
+    "ctr": 0.022
+   },
+   "Jq-QkuNetWU": {
+    "impressions": 286,
+    "clicks": 4,
+    "ctr": 0.014
+   },
+   "ND56YtfhHS0": {
+    "impressions": 513,
+    "clicks": 8,
+    "ctr": 0.0156
+   },
+   "mXYMF-GCX4A": {
+    "impressions": 363,
+    "clicks": 10,
+    "ctr": 0.0275
+   },
+   "0BLUItULl8I": {
+    "impressions": 245,
+    "clicks": 6,
+    "ctr": 0.0245
+   },
+   "HpdSlKa_-VA": {
+    "impressions": 110,
+    "clicks": 1,
+    "ctr": 0.0091
+   },
+   "RKLHNVqC5OA": {
+    "impressions": 282,
+    "clicks": 11,
+    "ctr": 0.039
+   },
+   "RosRb_tXrNw": {
+    "impressions": 262,
+    "clicks": 7,
+    "ctr": 0.0267
+   },
+   "TwtxGle8pW4": {
+    "impressions": 172,
+    "clicks": 1,
+    "ctr": 0.0058
+   },
+   "V8SXFtqYI5U": {
+    "impressions": 98,
+    "clicks": 1,
+    "ctr": 0.0102
+   },
+   "qvWEWw6UgLo": {
+    "impressions": 228,
+    "clicks": 2,
+    "ctr": 0.0088
+   },
+   "usc6W9TEA-s": {
+    "impressions": 217,
+    "clicks": 4,
+    "ctr": 0.0184
+   },
+   "SfeIb1okSd4": {
+    "impressions": 94,
+    "clicks": 2,
+    "ctr": 0.0213
+   },
+   "WqT0axnzOP4": {
+    "impressions": 5946,
+    "clicks": 162,
+    "ctr": 0.0272
+   },
+   "fqkfumTVFrE": {
+    "impressions": 523,
+    "clicks": 1,
+    "ctr": 0.0019
+   },
+   "l9L0OOBa1m4": {
+    "impressions": 120,
+    "clicks": 1,
+    "ctr": 0.0083
+   },
+   "NAOWqMMqKzQ": {
+    "impressions": 130,
+    "clicks": 2,
+    "ctr": 0.0154
+   },
+   "Y2h1l3ulsGc": {
+    "impressions": 159,
+    "clicks": 2,
+    "ctr": 0.0126
+   },
+   "kyqZYmTBc7g": {
+    "impressions": 104,
+    "clicks": 1,
+    "ctr": 0.0096
+   },
+   "shkSsjg9278": {
+    "impressions": 4477,
+    "clicks": 166,
+    "ctr": 0.0371
+   },
+   "YDF-ckpVZf0": {
+    "impressions": 3114,
+    "clicks": 77,
+    "ctr": 0.0247
+   },
+   "7zCkB19-hjE": {
+    "impressions": 9142,
+    "clicks": 396,
+    "ctr": 0.0433
+   },
+   "9GTxRh8vZ6o": {
+    "impressions": 371,
+    "clicks": 2,
+    "ctr": 0.0054
+   },
+   "9YvQjZp2WIg": {
+    "impressions": 113,
+    "clicks": 2,
+    "ctr": 0.0177
+   },
+   "CJyzthW2MpQ": {
+    "impressions": 202,
+    "clicks": 4,
+    "ctr": 0.0198
+   },
+   "XUyKJ9YWIn0": {
+    "impressions": 138,
+    "clicks": 1,
+    "ctr": 0.0072
+   },
+   "h9FHDgjf8IM": {
+    "impressions": 321,
+    "clicks": 4,
+    "ctr": 0.0125
+   },
+   "Jz_BlDbV4Q0": {
+    "impressions": 893,
+    "clicks": 26,
+    "ctr": 0.0291
+   },
+   "1Kj3sX9415c": {
+    "impressions": 391,
+    "clicks": 25,
+    "ctr": 0.0639
+   },
+   "KPNlvyhM3do": {
+    "impressions": 115,
+    "clicks": 2,
+    "ctr": 0.0174
+   },
+   "SZJwohbobfQ": {
+    "impressions": 87,
+    "clicks": 3,
+    "ctr": 0.0345
+   },
+   "aUgAoa_v0dQ": {
+    "impressions": 3982,
+    "clicks": 72,
+    "ctr": 0.0181
+   },
+   "hFrE7239YX0": {
+    "impressions": 226,
+    "clicks": 10,
+    "ctr": 0.0442
+   },
+   "hms5HzfYnUA": {
+    "impressions": 78,
+    "clicks": 1,
+    "ctr": 0.0128
+   },
+   "i1RowUqFP4k": {
+    "impressions": 84,
+    "clicks": 1,
+    "ctr": 0.0119
+   },
+   "iomplEdF55k": {
+    "impressions": 151,
+    "clicks": 1,
+    "ctr": 0.0066
+   },
+   "q31epmHSl88": {
+    "impressions": 87,
+    "clicks": 1,
+    "ctr": 0.0115
+   },
+   "osK3F3wbkdw": {
+    "impressions": 2587,
+    "clicks": 33,
+    "ctr": 0.0128
+   },
+   "1TZJWbIPfWs": {
+    "impressions": 133,
+    "clicks": 1,
+    "ctr": 0.0075
+   },
+   "3lw__35CRW8": {
+    "impressions": 98,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "YO_MNpmFs1o": {
+    "impressions": 61,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "bACeD2HtavQ": {
+    "impressions": 736,
+    "clicks": 16,
+    "ctr": 0.0217
+   },
+   "gYwB_h0cZ9k": {
+    "impressions": 85,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "2xzJm5sSUuY": {
+    "impressions": 198,
+    "clicks": 3,
+    "ctr": 0.0152
+   },
+   "7Qx7xGE3TSM": {
+    "impressions": 112,
+    "clicks": 1,
+    "ctr": 0.0089
+   },
+   "ApY1YnWUwNo": {
+    "impressions": 58,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "b85fECVktMA": {
+    "impressions": 618,
+    "clicks": 12,
+    "ctr": 0.0194
+   },
+   "fWJZYY_a8kY": {
+    "impressions": 232,
+    "clicks": 2,
+    "ctr": 0.0086
+   },
+   "mx4vx2dv6Fg": {
+    "impressions": 158,
+    "clicks": 1,
+    "ctr": 0.0063
+   },
+   "r1qBS8StPdg": {
+    "impressions": 307,
+    "clicks": 6,
+    "ctr": 0.0195
+   },
+   "2uTf6gb6FF8": {
+    "impressions": 117,
+    "clicks": 3,
+    "ctr": 0.0256
+   },
+   "PZtxJTh4bUQ": {
+    "impressions": 1895,
+    "clicks": 45,
+    "ctr": 0.0237
+   },
+   "R8v2IPNg6O4": {
+    "impressions": 143,
+    "clicks": 4,
+    "ctr": 0.028
+   },
+   "X0a8DLKfHsU": {
+    "impressions": 109,
+    "clicks": 2,
+    "ctr": 0.0183
+   },
+   "KCh-dKve4iM": {
+    "impressions": 10584,
+    "clicks": 336,
+    "ctr": 0.0317
+   },
+   "_gW37yUDsjA": {
+    "impressions": 185,
+    "clicks": 1,
+    "ctr": 0.0054
+   },
+   "cxWCZ_6eDZU": {
+    "impressions": 322,
+    "clicks": 7,
+    "ctr": 0.0217
+   },
+   "ph4D_r6ABaI": {
+    "impressions": 218,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "YogqSPAjkA4": {
+    "impressions": 1697,
+    "clicks": 21,
+    "ctr": 0.0124
+   },
+   "HiXaeCRS0fw": {
+    "impressions": 855,
+    "clicks": 21,
+    "ctr": 0.0246
+   },
+   "aDKHSuBM9UY": {
+    "impressions": 2163,
+    "clicks": 23,
+    "ctr": 0.0106
+   },
+   "BvULKvSDEQE": {
+    "impressions": 125,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "FynWs3j3454": {
+    "impressions": 8,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "I_aTiiUJSAs": {
+    "impressions": 71,
+    "clicks": 1,
+    "ctr": 0.0141
+   },
+   "StupfMPSmTw": {
+    "impressions": 3595,
+    "clicks": 102,
+    "ctr": 0.0284
+   },
+   "VX3AQo0JCZQ": {
+    "impressions": 9,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "ZF8Ie4tU008": {
+    "impressions": 9,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "h6aEzajxdec": {
+    "impressions": 211,
+    "clicks": 2,
+    "ctr": 0.0095
+   },
+   "ok1lLVGIK1k": {
+    "impressions": 111,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "wHlOxxUWh7U": {
+    "impressions": 8,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "x1-di3lSB6U": {
+    "impressions": 8,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "Gv3q0CRIxDQ": {
+    "impressions": 1438,
+    "clicks": 15,
+    "ctr": 0.0104
+   },
+   "Taaa15IoYB8": {
+    "impressions": 8,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "Ux2-Qew9XvE": {
+    "impressions": 8,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "vM2uXH4fhxU": {
+    "impressions": 8,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "Z4iE_cKclmw": {
+    "impressions": 579,
+    "clicks": 12,
+    "ctr": 0.0207
+   },
+   "DipC3jfwExY": {
+    "impressions": 711,
+    "clicks": 7,
+    "ctr": 0.0098
+   },
+   "0fAK-SGFh-I": {
+    "impressions": 142,
+    "clicks": 1,
+    "ctr": 0.007
+   },
+   "FfiRsbQpl1s": {
+    "impressions": 485,
+    "clicks": 5,
+    "ctr": 0.0103
+   },
+   "HqAh11L31SU": {
+    "impressions": 189,
+    "clicks": 1,
+    "ctr": 0.0053
+   },
+   "M-3xul3nhy4": {
+    "impressions": 52,
+    "clicks": 1,
+    "ctr": 0.0192
+   },
+   "NjmOiYydTr0": {
+    "impressions": 258,
+    "clicks": 4,
+    "ctr": 0.0155
+   },
+   "SVrPCFzjl_A": {
+    "impressions": 363,
+    "clicks": 1,
+    "ctr": 0.0028
+   },
+   "Sw8JGbG4-ew": {
+    "impressions": 43,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "VMfmqMXkoTM": {
+    "impressions": 336,
+    "clicks": 5,
+    "ctr": 0.0149
+   },
+   "f4QEm-b5N6I": {
+    "impressions": 131,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "nBsi6g0hgQ4": {
+    "impressions": 1351,
+    "clicks": 24,
+    "ctr": 0.0178
+   },
+   "CTty9H6pwac": {
+    "impressions": 433,
+    "clicks": 7,
+    "ctr": 0.0162
+   },
+   "UREGQMHFQqs": {
+    "impressions": 3669,
+    "clicks": 146,
+    "ctr": 0.0398
+   },
+   "nj1flDjNfoM": {
+    "impressions": 1998,
+    "clicks": 31,
+    "ctr": 0.0155
+   },
+   "cwAYVjq3DqI": {
+    "impressions": 6234,
+    "clicks": 260,
+    "ctr": 0.0417
+   },
+   "0-T703DL8XI": {
+    "impressions": 541,
+    "clicks": 10,
+    "ctr": 0.0185
+   },
+   "3inoq0SVJb4": {
+    "impressions": 193,
+    "clicks": 1,
+    "ctr": 0.0052
+   },
+   "73OOMKZmtXg": {
+    "impressions": 141,
+    "clicks": 3,
+    "ctr": 0.0213
+   },
+   "AmHyp5NtrL4": {
+    "impressions": 194,
+    "clicks": 3,
+    "ctr": 0.0155
+   },
+   "BJjpllOjsW8": {
+    "impressions": 48,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "D3NlJfGXK4c": {
+    "impressions": 170,
+    "clicks": 1,
+    "ctr": 0.0059
+   },
+   "Fg3gwcKqTlo": {
+    "impressions": 631,
+    "clicks": 12,
+    "ctr": 0.019
+   },
+   "Hqp8gL7ZkR8": {
+    "impressions": 253,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "Qdfq7UzqDXQ": {
+    "impressions": 100,
+    "clicks": 1,
+    "ctr": 0.01
+   },
+   "SpTs-QO7MR4": {
+    "impressions": 265,
+    "clicks": 4,
+    "ctr": 0.0151
+   },
+   "U75OxglHDJE": {
+    "impressions": 124,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "ULjMtf6IkDY": {
+    "impressions": 174,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "WehBm1w1KTM": {
+    "impressions": 245,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "cmUyV2XvU_U": {
+    "impressions": 97,
+    "clicks": 2,
+    "ctr": 0.0206
+   },
+   "hGkdlMoT2xc": {
+    "impressions": 138,
+    "clicks": 2,
+    "ctr": 0.0145
+   },
+   "wanAjsm7OuE": {
+    "impressions": 115,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "y3fI3FLKWR8": {
+    "impressions": 35,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "z8KE975_wuQ": {
+    "impressions": 241,
+    "clicks": 1,
+    "ctr": 0.0041
+   },
+   "hLQCTf5pnc4": {
+    "impressions": 967,
+    "clicks": 10,
+    "ctr": 0.0103
+   },
+   "JJHDuDSaRzY": {
+    "impressions": 316,
+    "clicks": 5,
+    "ctr": 0.0158
+   },
+   "27seeP-cW84": {
+    "impressions": 51,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "36oMURariLA": {
+    "impressions": 96,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "3GBvB5IYVuI": {
+    "impressions": 23,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "6bPnV16kQW4": {
+    "impressions": 71,
+    "clicks": 1,
+    "ctr": 0.0141
+   },
+   "6l0vPcKl-dU": {
+    "impressions": 360,
+    "clicks": 2,
+    "ctr": 0.0056
+   },
+   "GZHjfc-RXb8": {
+    "impressions": 253,
+    "clicks": 1,
+    "ctr": 0.004
+   },
+   "KL9UNkAvPp0": {
+    "impressions": 44,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "QqyZGXEV8yI": {
+    "impressions": 64,
+    "clicks": 1,
+    "ctr": 0.0156
+   },
+   "lcLuLW6KI-8": {
+    "impressions": 408,
+    "clicks": 3,
+    "ctr": 0.0074
+   },
+   "ppwCiLkxzcI": {
+    "impressions": 41,
+    "clicks": 1,
+    "ctr": 0.0244
+   },
+   "aypDFxtjAi0": {
+    "impressions": 1156,
+    "clicks": 11,
+    "ctr": 0.0095
+   },
+   "Ku2SyvT4keY": {
+    "impressions": 1493,
+    "clicks": 14,
+    "ctr": 0.0094
+   },
+   "mSKlABKubRU": {
+    "impressions": 1705,
+    "clicks": 20,
+    "ctr": 0.0117
+   },
+   "FLV5sEBx10M": {
+    "impressions": 441,
+    "clicks": 5,
+    "ctr": 0.0113
+   },
+   "0DDIDCqYWRE": {
+    "impressions": 34,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "6trK2fmFRVc": {
+    "impressions": 95,
+    "clicks": 1,
+    "ctr": 0.0105
+   },
+   "9St0mO-AVZY": {
+    "impressions": 49,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "AKpg4FqlXNc": {
+    "impressions": 3457,
+    "clicks": 63,
+    "ctr": 0.0182
+   },
+   "BNQhUVFkdvE": {
+    "impressions": 180,
+    "clicks": 2,
+    "ctr": 0.0111
+   },
+   "DVDIk6hWTFU": {
+    "impressions": 271,
+    "clicks": 5,
+    "ctr": 0.0185
+   },
+   "Uly6oRs0wA4": {
+    "impressions": 61,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "Vna7-DZ-xFg": {
+    "impressions": 261,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "fFfYcj4BHxU": {
+    "impressions": 104,
+    "clicks": 1,
+    "ctr": 0.0096
+   },
+   "h-BVEUzdd1E": {
+    "impressions": 183,
+    "clicks": 2,
+    "ctr": 0.0109
+   },
+   "qSDrD_uuX64": {
+    "impressions": 65,
+    "clicks": 3,
+    "ctr": 0.0462
+   },
+   "t_b0IeW9t78": {
+    "impressions": 104,
+    "clicks": 4,
+    "ctr": 0.0385
+   },
+   "yNzYPTKf4CE": {
+    "impressions": 70,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "-YmPaRM0u9I": {
+    "impressions": 225,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "1RgL3XvtXUI": {
+    "impressions": 249,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "c5JuRQDsnBs": {
+    "impressions": 315,
+    "clicks": 7,
+    "ctr": 0.0222
+   },
+   "mkduv1xSHdg": {
+    "impressions": 133,
+    "clicks": 1,
+    "ctr": 0.0075
+   },
+   "5UiZFKr80zY": {
+    "impressions": 273,
+    "clicks": 5,
+    "ctr": 0.0183
+   },
+   "LKdf1LVFtek": {
+    "impressions": 4121,
+    "clicks": 124,
+    "ctr": 0.0301
+   },
+   "NEjB4-sLdb8": {
+    "impressions": 22,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "XeRvsofaj9o": {
+    "impressions": 142,
+    "clicks": 1,
+    "ctr": 0.007
+   },
+   "ahqYxpqLE9I": {
+    "impressions": 109,
+    "clicks": 2,
+    "ctr": 0.0183
+   },
+   "gHDGs9zQhrk": {
+    "impressions": 150,
+    "clicks": 2,
+    "ctr": 0.0133
+   },
+   "ksBAGauecDM": {
+    "impressions": 170,
+    "clicks": 2,
+    "ctr": 0.0118
+   },
+   "qCWTs7cbMkk": {
+    "impressions": 118,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "0aUfvArLSDo": {
+    "impressions": 494,
+    "clicks": 10,
+    "ctr": 0.0202
+   },
+   "P_GUhMDj2fo": {
+    "impressions": 4221,
+    "clicks": 76,
+    "ctr": 0.018
+   },
+   "pDHqXzku_Fo": {
+    "impressions": 2182,
+    "clicks": 13,
+    "ctr": 0.006
+   },
+   "-meAsRUiaio": {
+    "impressions": 38,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "05H4XgfdSrE": {
+    "impressions": 28,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "3NZeTaQy45E": {
+    "impressions": 28,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "4c5ARduBtzI": {
+    "impressions": 28,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "5o49pF0nc3c": {
+    "impressions": 58,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "9T08wbNdufw": {
+    "impressions": 53,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "DOOHROU_XX0": {
+    "impressions": 108,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "R3YW10Fxqzk": {
+    "impressions": 58,
+    "clicks": 2,
+    "ctr": 0.0345
+   },
+   "X67jp7liY2g": {
+    "impressions": 509,
+    "clicks": 7,
+    "ctr": 0.0138
+   },
+   "cYmp3xm9luo": {
+    "impressions": 34,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "dlpDEXoEB-8": {
+    "impressions": 68,
+    "clicks": 1,
+    "ctr": 0.0147
+   },
+   "kSaV_Hca6eI": {
+    "impressions": 41,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "rz99vfFfLhI": {
+    "impressions": 363,
+    "clicks": 3,
+    "ctr": 0.0083
+   },
+   "OIJdWDNjyJA": {
+    "impressions": 525,
+    "clicks": 9,
+    "ctr": 0.0171
+   },
+   "zkEy-k1iZwI": {
+    "impressions": 1003,
+    "clicks": 15,
+    "ctr": 0.015
+   },
+   "xI6z998MBOM": {
+    "impressions": 1141,
+    "clicks": 20,
+    "ctr": 0.0175
+   },
+   "0rBIlctd7fk": {
+    "impressions": 23,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "4BAhdETnSVQ": {
+    "impressions": 58,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "CYWho-4r7sI": {
+    "impressions": 343,
+    "clicks": 5,
+    "ctr": 0.0146
+   },
+   "HOWoVGmGUVc": {
+    "impressions": 30,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "KvHUBYWgZ44": {
+    "impressions": 28,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "NRZwuvq_2dc": {
+    "impressions": 87,
+    "clicks": 2,
+    "ctr": 0.023
+   },
+   "Tl8muB2jCU8": {
+    "impressions": 228,
+    "clicks": 5,
+    "ctr": 0.0219
+   },
+   "UC8baWWJSpE": {
+    "impressions": 108,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "gBbXM8a6G2w": {
+    "impressions": 9,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "jvQdE78okRw": {
+    "impressions": 292,
+    "clicks": 4,
+    "ctr": 0.0137
+   },
+   "tjjrLcf7JG8": {
+    "impressions": 279,
+    "clicks": 2,
+    "ctr": 0.0072
+   },
+   "vTU8zJp8JfE": {
+    "impressions": 63,
+    "clicks": 2,
+    "ctr": 0.0317
+   },
+   "zs-MriwEHxo": {
+    "impressions": 240,
+    "clicks": 2,
+    "ctr": 0.0083
+   },
+   "53rLNRsrDk4": {
+    "impressions": 3707,
+    "clicks": 146,
+    "ctr": 0.0394
+   },
+   "GkvkWsrskuM": {
+    "impressions": 2508,
+    "clicks": 28,
+    "ctr": 0.0112
+   },
+   "_Chxsmy_gR8": {
+    "impressions": 466,
+    "clicks": 6,
+    "ctr": 0.0129
+   },
+   "stCAUNvpw5M": {
+    "impressions": 5,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "vTdH2HW8FQ4": {
+    "impressions": 5,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "vW5MVM21J7Y": {
+    "impressions": 4,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "J68EwT91q-Y": {
+    "impressions": 280,
+    "clicks": 6,
+    "ctr": 0.0214
+   },
+   "B-xJ3CBtEaQ": {
+    "impressions": 3,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "B03Cnc4RFi0": {
+    "impressions": 4722,
+    "clicks": 146,
+    "ctr": 0.0309
+   },
+   "RJlF85SUah8": {
+    "impressions": 3,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "Rmg03-0DFXA": {
+    "impressions": 3,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "WAySivb2wew": {
+    "impressions": 3,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "XKunjPWUY5w": {
+    "impressions": 3,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "w-ecGPkhaPg": {
+    "impressions": 3,
+    "clicks": 0,
+    "ctr": 0.0
+   },
+   "KRBt30As3gI": {
+    "impressions": 187,
+    "clicks": 3,
+    "ctr": 0.016
+   },
+   "f9t2lyRgBZM": {
+    "impressions": 656,
+    "clicks": 10,
+    "ctr": 0.0152
+   },
+   "SYO6Ur9uqsc": {
+    "impressions": 146,
+    "clicks": 3,
+    "ctr": 0.0205
+   }
+  }
+ }
+}

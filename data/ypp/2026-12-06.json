@@ -1,0 +1,32 @@
+{
+ "date": "2026-12-06",
+ "subscribers": {
+  "have": 75,
+  "need": 1000,
+  "per_day_7d": 0.7,
+  "eta": "~2030-06-23 at the last 7 days' pace"
+ },
+ "long_watch_hours_365d": {
+  "have": 221.9,
+  "need": 4000,
+  "per_day_7d": 4.55,
+  "eta": "~2029-03-16 at the last 7 days' pace"
+ },
+ "shorts_views_90d": {
+  "have": 69422,
+  "need": 10000000,
+  "per_day_7d": 339,
+  "eta": ">10 years at this pace"
+ },
+ "views_per_day_7d": {
+  "long": 100,
+  "shorts": 339
+ },
+ "revenue_if_monetized_usd_per_day": 0.62,
+ "goal_usd_per_day": 1000.0,
+ "long_views_per_day_needed_for_goal": 166667,
+ "assumptions": {
+  "rpm_long": 6.0,
+  "rpm_shorts": 0.06
+ }
+}
