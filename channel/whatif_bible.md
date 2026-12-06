@@ -64,6 +64,15 @@ Timing targets assume 1,800 to 2,000 spoken words, about 12 to 13 minutes with t
 | 8 | Honesty and safety close | last 60 to 75 seconds | What was real, what was made up, one real safety rule with two sources |
 | 9 | Comment question | last 10 seconds | Two options from inside the story: "Comment X or Y" |
 
+**Live experiment: cold open (CD 2026-12-06, memo `data/insights/2026-12-06.md` section 3). Applies to the next What If episode (w02) only.**
+Beat 1 opens on the episode's peak image, already happening: the most extreme moment of the story, which the
+ending delivers, shown in the first shot and told in the present tense, with the counted number in the first
+spoken line. Then the story resets ("Thirty days earlier..."). Everything else stays at the timings above
+(rival by 0:20, tease, title drop at spoken words 72 to 153). Reason: 059 kept .58 of viewers at 0:30 and
+.35 at 1:00 (n=1). Pass bar at publish + 7 days: Ret@1:00 of .45 or more and AVD of 120 s or more (059: .35 and
+91 s). If w02 passes, this becomes the beat 1 rule; if it fails, delete this block. Episodes after w02 keep beat
+1 as written until the CD records the result.
+
 ## Rules
 
 ### Science
@@ -95,4 +104,4 @@ Timing targets assume 1,800 to 2,000 spoken words, about 12 to 13 minutes with t
 
 | id | title | outcome | rival turn | lore added | status |
 |---|---|---|---|---|---|
-| w01 | What If You Had a PET Megalodon? | Rescue and release: Meatball finds Tanner in the dark sea by his electric sense and is released into the Gull Lagoon marine reserve | Tanner confesses to Hobbs that he called her and tried to sell Meatball, with no camera on | Gull Lagoon marine reserve; the tap tap signal; Tanner's crayon contract; Hobbs has no forms for extinct animals | Script draft 2026-11-26 (1,860 spoken words, 27 scenes), not produced |
+| w01 | What If You Had a PET Megalodon? | Rescue and release: Meatball finds Tanner in the dark sea by his electric sense and is released into the Gull Lagoon marine reserve | Tanner confesses to Hobbs that he called her and tried to sell Meatball, with no camera on | Gull Lagoon marine reserve; the tap tap signal; Tanner's crayon contract; Hobbs has no forms for extinct animals | Published as episode 059 (11:39). Days 0 to 4: 213 views, 3.09% CTR, AVD 91 s, Ret@1:00 .35 |

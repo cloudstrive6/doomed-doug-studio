@@ -1,10 +1,10 @@
 {
  "date": "2026-12-06",
  "channel": {
-  "viewCount": "78190",
+  "viewCount": "78339",
   "subscriberCount": "75",
   "hiddenSubscriberCount": false,
-  "videoCount": "254"
+  "videoCount": "255"
  },
  "videos": [
   {
@@ -588,6 +588,122 @@
    ]
   },
   {
+   "video": "4BAhdETnSVQ",
+   "views": 892,
+   "estimatedMinutesWatched": 120,
+   "averageViewDuration": 16,
+   "averageViewPercentage": 41.01,
+   "subscribersGained": 3,
+   "likes": 6,
+   "comments": 0,
+   "shares": 0,
+   "title": "A King Cobra and a Python Were Found Dead Together",
+   "published": "2026-12-03T00:00:10Z",
+   "lifetime_views": 883,
+   "retention_curve": [
+    [
+     0.01,
+     1.037,
+     0.286
+    ],
+    [
+     0.06,
+     1.021,
+     0.15
+    ],
+    [
+     0.11,
+     1.016,
+     0.132
+    ],
+    [
+     0.16,
+     0.686,
+     0.126
+    ],
+    [
+     0.21,
+     0.61,
+     0.12
+    ],
+    [
+     0.26,
+     0.541,
+     0.119
+    ],
+    [
+     0.31,
+     0.449,
+     0.125
+    ],
+    [
+     0.36,
+     0.422,
+     0.126
+    ],
+    [
+     0.41,
+     0.398,
+     0.127
+    ],
+    [
+     0.46,
+     0.372,
+     0.128
+    ],
+    [
+     0.51,
+     0.29,
+     0.131
+    ],
+    [
+     0.56,
+     0.274,
+     0.138
+    ],
+    [
+     0.61,
+     0.264,
+     0.149
+    ],
+    [
+     0.66,
+     0.253,
+     0.161
+    ],
+    [
+     0.71,
+     0.253,
+     0.17
+    ],
+    [
+     0.76,
+     0.243,
+     0.17
+    ],
+    [
+     0.81,
+     0.227,
+     0.171
+    ],
+    [
+     0.86,
+     0.214,
+     0.184
+    ],
+    [
+     0.91,
+     0.177,
+     0.191
+    ],
+    [
+     0.96,
+     0.103,
+     0.178
+    ]
+   ]
+  },
+  {
    "video": "VMfmqMXkoTM",
    "views": 877,
    "estimatedMinutesWatched": 221,
@@ -700,122 +816,6 @@
      0.96,
      0.591,
      0.833
-    ]
-   ]
-  },
-  {
-   "video": "4BAhdETnSVQ",
-   "views": 783,
-   "estimatedMinutesWatched": 100,
-   "averageViewDuration": 16,
-   "averageViewPercentage": 40.22,
-   "subscribersGained": 3,
-   "likes": 6,
-   "comments": 0,
-   "shares": 0,
-   "title": "A King Cobra and a Python Were Found Dead Together",
-   "published": "2026-12-03T00:00:10Z",
-   "lifetime_views": 883,
-   "retention_curve": [
-    [
-     0.01,
-     1.037,
-     0.285
-    ],
-    [
-     0.06,
-     1.018,
-     0.148
-    ],
-    [
-     0.11,
-     1.012,
-     0.129
-    ],
-    [
-     0.16,
-     0.676,
-     0.123
-    ],
-    [
-     0.21,
-     0.59,
-     0.117
-    ],
-    [
-     0.26,
-     0.531,
-     0.119
-    ],
-    [
-     0.31,
-     0.435,
-     0.126
-    ],
-    [
-     0.36,
-     0.407,
-     0.127
-    ],
-    [
-     0.41,
-     0.383,
-     0.128
-    ],
-    [
-     0.46,
-     0.355,
-     0.13
-    ],
-    [
-     0.51,
-     0.278,
-     0.133
-    ],
-    [
-     0.56,
-     0.272,
-     0.144
-    ],
-    [
-     0.61,
-     0.262,
-     0.156
-    ],
-    [
-     0.66,
-     0.253,
-     0.17
-    ],
-    [
-     0.71,
-     0.253,
-     0.18
-    ],
-    [
-     0.76,
-     0.241,
-     0.178
-    ],
-    [
-     0.81,
-     0.225,
-     0.176
-    ],
-    [
-     0.86,
-     0.213,
-     0.188
-    ],
-    [
-     0.91,
-     0.176,
-     0.193
-    ],
-    [
-     0.96,
-     0.108,
-     0.179
     ]
    ]
   },
@@ -1267,10 +1267,10 @@
   },
   {
    "video": "DVDIk6hWTFU",
-   "views": 276,
-   "estimatedMinutesWatched": 44,
+   "views": 277,
+   "estimatedMinutesWatched": 45,
    "averageViewDuration": 29,
-   "averageViewPercentage": 56.279999999999994,
+   "averageViewPercentage": 55.720000000000006,
    "subscribersGained": 0,
    "likes": 1,
    "comments": 0,
@@ -1294,11 +1294,25 @@
    "lifetime_views": 277
   },
   {
+   "video": "jvQdE78okRw",
+   "views": 259,
+   "estimatedMinutesWatched": 15,
+   "averageViewDuration": 10,
+   "averageViewPercentage": 24.82,
+   "subscribersGained": 0,
+   "likes": 4,
+   "comments": 0,
+   "shares": 0,
+   "title": "King Cobras Eat Other King Cobras, Sometimes Alive",
+   "published": "2026-12-03T14:00:12Z",
+   "lifetime_views": 324
+  },
+  {
    "video": "53rLNRsrDk4",
-   "views": 255,
-   "estimatedMinutesWatched": 268,
-   "averageViewDuration": 75,
-   "averageViewPercentage": 10.65,
+   "views": 257,
+   "estimatedMinutesWatched": 269,
+   "averageViewDuration": 74,
+   "averageViewPercentage": 10.57,
    "subscribersGained": 1,
    "likes": 1,
    "comments": 0,
@@ -1364,6 +1378,20 @@
    "lifetime_views": 215
   },
   {
+   "video": "B03Cnc4RFi0",
+   "views": 214,
+   "estimatedMinutesWatched": 318,
+   "averageViewDuration": 91,
+   "averageViewPercentage": 13.04,
+   "subscribersGained": 2,
+   "likes": 2,
+   "comments": 0,
+   "shares": 0,
+   "title": "What If a Baby MEGALODON Lived in Your Pool for 30 Days?",
+   "published": "2026-11-30T22:00:07Z",
+   "lifetime_views": 212
+  },
+  {
    "video": "Qdfq7UzqDXQ",
    "views": 214,
    "estimatedMinutesWatched": 34,
@@ -1378,20 +1406,6 @@
    "lifetime_views": 214
   },
   {
-   "video": "B03Cnc4RFi0",
-   "views": 212,
-   "estimatedMinutesWatched": 316,
-   "averageViewDuration": 91,
-   "averageViewPercentage": 13.100000000000001,
-   "subscribersGained": 2,
-   "likes": 2,
-   "comments": 0,
-   "shares": 0,
-   "title": "What If a Baby MEGALODON Lived in Your Pool for 30 Days?",
-   "published": "2026-11-30T22:00:07Z",
-   "lifetime_views": 212
-  },
-  {
    "video": "t_b0IeW9t78",
    "views": 195,
    "estimatedMinutesWatched": 47,
@@ -1403,11 +1417,11 @@
    "shares": 0,
    "title": "A Wolverine Climbed 1,500 Meters Up a Peak in 90 Minutes",
    "published": "2026-11-23T19:00:25Z",
-   "lifetime_views": 195
+   "lifetime_views": 196
   },
   {
    "video": "LKdf1LVFtek",
-   "views": 191,
+   "views": 194,
    "estimatedMinutesWatched": 198,
    "averageViewDuration": 64,
    "averageViewPercentage": 9.55,
@@ -1448,6 +1462,20 @@
    "lifetime_views": 156
   },
   {
+   "video": "HOWoVGmGUVc",
+   "views": 131,
+   "estimatedMinutesWatched": 8,
+   "averageViewDuration": 25,
+   "averageViewPercentage": 49.64,
+   "subscribersGained": 0,
+   "likes": 0,
+   "comments": 0,
+   "shares": 0,
+   "title": "A Greenland Shark Was Reportedly Found With a Whole Reindeer",
+   "published": "2026-12-04T14:00:06Z",
+   "lifetime_views": 132
+  },
+  {
    "video": "M-3xul3nhy4",
    "views": 126,
    "estimatedMinutesWatched": 56,
@@ -1463,7 +1491,7 @@
   },
   {
    "video": "ksBAGauecDM",
-   "views": 120,
+   "views": 121,
    "estimatedMinutesWatched": 15,
    "averageViewDuration": 30,
    "averageViewPercentage": 73.6,
@@ -1504,6 +1532,20 @@
    "lifetime_views": 115
   },
   {
+   "video": "rz99vfFfLhI",
+   "views": 114,
+   "estimatedMinutesWatched": 7,
+   "averageViewDuration": 15,
+   "averageViewPercentage": 32.45,
+   "subscribersGained": 0,
+   "likes": 1,
+   "comments": 0,
+   "shares": 0,
+   "title": "Lions Caught a Buffalo Calf. Then the Herd Came Back",
+   "published": "2026-12-01T14:00:26Z",
+   "lifetime_views": 114
+  },
+  {
    "video": "1RgL3XvtXUI",
    "views": 112,
    "estimatedMinutesWatched": 6,
@@ -1518,22 +1560,8 @@
    "lifetime_views": 112
   },
   {
-   "video": "rz99vfFfLhI",
-   "views": 111,
-   "estimatedMinutesWatched": 7,
-   "averageViewDuration": 15,
-   "averageViewPercentage": 32.45,
-   "subscribersGained": 0,
-   "likes": 1,
-   "comments": 0,
-   "shares": 0,
-   "title": "Lions Caught a Buffalo Calf. Then the Herd Came Back",
-   "published": "2026-12-01T14:00:26Z",
-   "lifetime_views": 114
-  },
-  {
    "video": "3inoq0SVJb4",
-   "views": 110,
+   "views": 111,
    "estimatedMinutesWatched": 13,
    "averageViewDuration": 18,
    "averageViewPercentage": 56.38000000000001,
@@ -1561,10 +1589,10 @@
   },
   {
    "video": "zs-MriwEHxo",
-   "views": 91,
-   "estimatedMinutesWatched": 6,
-   "averageViewDuration": 14,
-   "averageViewPercentage": 28.95,
+   "views": 94,
+   "estimatedMinutesWatched": 7,
+   "averageViewDuration": 15,
+   "averageViewPercentage": 31.78,
    "subscribersGained": 0,
    "likes": 0,
    "comments": 0,
@@ -1586,20 +1614,6 @@
    "title": "35,000 Walruses Crowded Onto One Alaska Beach",
    "published": "2026-11-11T19:00:29Z",
    "lifetime_views": 82
-  },
-  {
-   "video": "jvQdE78okRw",
-   "views": 82,
-   "estimatedMinutesWatched": 3,
-   "averageViewDuration": 8,
-   "averageViewPercentage": 20.16,
-   "subscribersGained": 0,
-   "likes": 2,
-   "comments": 0,
-   "shares": 0,
-   "title": "King Cobras Eat Other King Cobras, Sometimes Alive",
-   "published": "2026-12-03T14:00:12Z",
-   "lifetime_views": 325
   },
   {
    "video": "36oMURariLA",
@@ -1686,46 +1700,32 @@
    "lifetime_views": 73
   },
   {
-   "video": "0DDIDCqYWRE",
-   "views": 68,
-   "estimatedMinutesWatched": 10,
-   "averageViewDuration": 20,
-   "averageViewPercentage": 48.44,
+   "video": "NRZwuvq_2dc",
+   "views": 72,
+   "estimatedMinutesWatched": 4,
+   "averageViewDuration": 22,
+   "averageViewPercentage": 56.06,
    "subscribersGained": 0,
    "likes": 1,
    "comments": 0,
    "shares": 0,
-   "title": "This Christmas Tree Cuts Through Underground Phone Cables",
-   "published": "2026-11-23T00:00:39Z",
-   "lifetime_views": 68
+   "title": "An Orca Was Seen Swimming With a Newborn Pilot Whale",
+   "published": "2026-12-05T00:00:08Z",
+   "lifetime_views": 190
   },
   {
-   "video": "U75OxglHDJE",
-   "views": 67,
-   "estimatedMinutesWatched": 5,
+   "video": "UC8baWWJSpE",
+   "views": 71,
+   "estimatedMinutesWatched": 4,
    "averageViewDuration": 17,
-   "averageViewPercentage": 36.32,
+   "averageViewPercentage": 31.790000000000003,
    "subscribersGained": 0,
    "likes": 2,
    "comments": 0,
    "shares": 0,
-   "title": "Chimps Killed Their Neighbors, Then Had a Baby Boom",
-   "published": "2026-11-15T14:00:34Z",
-   "lifetime_views": 67
-  },
-  {
-   "video": "3GBvB5IYVuI",
-   "views": 62,
-   "estimatedMinutesWatched": 8,
-   "averageViewDuration": 32,
-   "averageViewPercentage": 82.66,
-   "subscribersGained": 0,
-   "likes": 0,
-   "comments": 0,
-   "shares": 0,
-   "title": "Nobody Ever Claimed the Reward for a 30-Foot Snake",
-   "published": "2026-11-19T00:00:11Z",
-   "lifetime_views": 62
+   "title": "He Tried to Sell the MEGALODON. It Saved Him",
+   "published": "2026-12-03T03:00:39Z",
+   "lifetime_views": 72
   }
  ],
  "errors": [],
@@ -1738,27 +1738,27 @@
   "rows": [
    [
     "SHORTS",
-    13997,
-    2844
+    14470,
+    2884
    ],
    [
     "SUBSCRIBER",
-    1910,
-    1196
+    1917,
+    1197
    ],
    [
     "YT_SEARCH",
-    1573,
-    466
+    1661,
+    488
    ],
    [
     "RELATED_VIDEO",
-    1179,
-    3510
+    1182,
+    3512
    ],
    [
     "YT_OTHER_PAGE",
-    164,
+    166,
     198
    ],
    [
@@ -1768,12 +1768,12 @@
    ],
    [
     "NO_LINK_OTHER",
-    69,
+    70,
     338
    ],
    [
     "EXT_URL",
-    40,
+    42,
     27
    ],
    [
@@ -1806,15 +1806,15 @@
   "rows": [
    [
     "US",
-    9322
+    9381
    ],
    [
     "PH",
-    781
+    833
    ],
    [
     "IN",
-    650
+    706
    ],
    [
     "CA",
@@ -1857,11 +1857,11 @@
     0
    ],
    [
-    "MX",
+    "IT",
     0
    ],
    [
-    "TR",
+    "KR",
     0
    ]
   ]

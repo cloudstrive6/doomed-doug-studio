@@ -839,39 +839,48 @@
   }
  },
  "orca": {
-  "at": "2026-11-22T14:06:27.752125+00:00",
+  "at": "2026-12-06T21:41:42.194290+00:00",
   "data": {
    "demand": {
     "score": 10,
     "suggestions": [
      "orca",
      "orca whales",
-     "orcas island",
-     "orca hunting",
-     "orcas island aliens",
+     "orcas hunting",
      "orca documentary",
      "orca attack",
      "orca sounds",
      "orcas hunting seals",
      "orca rams sunfish",
-     "orca movie",
-     "orca vs great white"
+     "orcas island",
+     "orca gta 6",
+     "orca hunting",
+     "orca encounter"
     ]
    },
    "saturation": {
-    "copies_100k": 1,
+    "copies_100k": 2,
     "channels": [
-     "AJ+ كبريت"
+     "AJ+ كبريت",
+     "LAREX"
     ],
-    "vph_median": 2240.9,
-    "vph_best": 2240.9,
+    "vph_median": 7308.1,
+    "vph_best": 12707.0,
     "top": [
+     {
+      "title": "Чому навіть косатки бояться цих трьох тварин?",
+      "channel": "LAREX",
+      "views": 6562399,
+      "age_days": 21.5,
+      "vph": 12707.0,
+      "id": "QyZKqp8S5gM"
+     },
      {
       "title": "الدحيح | انتقام الحوت القاتل",
       "channel": "AJ+ كبريت",
-      "views": 3863478,
-      "age_days": 71.8,
-      "vph": 2240.9,
+      "views": 3947723,
+      "age_days": 86.2,
+      "vph": 1909.2,
       "id": "BCoyfKHVy8Y"
      }
     ]
@@ -3262,21 +3271,21 @@
   }
  },
  "hippo": {
-  "at": "2026-11-29T14:04:51.948627+00:00",
+  "at": "2026-12-06T21:41:42.194290+00:00",
   "data": {
    "demand": {
     "score": 10,
     "suggestions": [
      "hippopotamus for christmas",
      "hippo",
-     "hippo pathway",
-     "hippopotamus",
      "hippo attack",
+     "hippopotamus",
      "hippo vs crocodile",
      "hippo eating watermelon",
      "hippo poop",
+     "hippo pathway",
      "hippo sounds",
-     "hippo chases boat",
+     "hippopotamus song",
      "hippo fart",
      "hippo bites crocodile"
     ]
@@ -3284,36 +3293,36 @@
    "saturation": {
     "copies_100k": 3,
     "channels": [
-     "Baby Xavi - Kids Songs",
      "Hippo Battle Simulator",
+     "Hippo Happo",
      "KPassionate"
     ],
-    "vph_median": 2836.8,
-    "vph_best": 7761.7,
+    "vph_median": 1567.3,
+    "vph_best": 2596.5,
     "top": [
-     {
-      "title": "It's Mine Song (Sharing is Hard) + My Little Star Sponge | Nursery Rhymes & Kids Songs | Baby Hippo",
-      "channel": "Baby Xavi - Kids Songs",
-      "views": 15811841,
-      "age_days": 84.9,
-      "vph": 7761.7,
-      "id": "VimjnrMizvw"
-     },
      {
       "title": "Colombia’s Cocaine Hippo Problem Is Worse Than You Think",
       "channel": "KPassionate",
-      "views": 5301946,
-      "age_days": 77.9,
-      "vph": 2836.8,
+      "views": 5308969,
+      "age_days": 85.2,
+      "vph": 2596.5,
       "id": "NJxU0YQmzsU"
      },
      {
       "title": "Captain America Colossal Titan vs 10 Levels of Spider-Man Colossal Titan - ARBS",
       "channel": "Hippo Battle Simulator",
-      "views": 3341408,
-      "age_days": 82.1,
-      "vph": 1696.1,
+      "views": 3362934,
+      "age_days": 89.4,
+      "vph": 1567.3,
       "id": "On5Z0OlglF0"
+     },
+     {
+      "title": "Long Slide Game with Dinosaur Lion Cow Hippopotamus Gorilla 3d Animal Game Funny 3d Animals",
+      "channel": "Hippo Happo",
+      "views": 1861561,
+      "age_days": 87.5,
+      "vph": 886.6,
+      "id": "UD_v5lGQc3k"
      }
     ]
    }
@@ -5894,58 +5903,40 @@
   }
  },
  "mosquito": {
-  "at": "2026-10-17T16:05:15.414262+00:00",
+  "at": "2026-12-06T21:41:42.194290+00:00",
   "data": {
    "demand": {
     "score": 10,
     "suggestions": [
+     "mosquito bowl",
      "mosquito",
      "mosquito sound",
+     "mosquito trap",
      "mosquito bowl trailer",
      "mosquito bite",
-     "mosquito trap",
-     "mosquito song",
-     "mosquito burger",
-     "mosquito pinkpantheress",
      "mosquito repellent",
      "mosquito snapper",
-     "mosquito bowl",
-     "every mosquito story"
+     "mosquito song",
+     "mosquito dunks",
+     "mosquito pinkpantheress",
+     "every mosquitoes nightmare"
     ]
    },
    "saturation": {
-    "copies_100k": 3,
+    "copies_100k": 1,
     "channels": [
-     "Macaquinho RooRoo – Músicas Infantis",
-     "Monito y Canciones",
-     "Yes! Neo – Kids Songs and Cartoons"
+     "Maya Kids"
     ],
-    "vph_median": 7573.8,
-    "vph_best": 12339.9,
+    "vph_median": 2430.0,
+    "vph_best": 2430.0,
     "top": [
      {
-      "title": "Canção Boo Boo | Oh Não, Os Mosquitos Estão Chegando! | RooRoo em Português - Canções Infantis",
-      "channel": "Macaquinho RooRoo – Músicas Infantis",
-      "views": 13870985,
-      "age_days": 46.8,
-      "vph": 12339.9,
-      "id": "pW_4if0ozz8"
-     },
-     {
-      "title": "¡Mosquito, Vete! 🦟 | Canción del Picor | Bebé Mono un Bu Bu | Canciones Infantiles",
-      "channel": "Monito y Canciones",
-      "views": 9301280,
-      "age_days": 51.2,
-      "vph": 7573.8,
-      "id": "WRfq28tg2CU"
-     },
-     {
-      "title": "I Lost My Colors | Mosquitoes Go Away | Nursery Rhyme & Kids Song | Yes! Neo",
-      "channel": "Yes! Neo – Kids Songs and Cartoons",
-      "views": 4186309,
-      "age_days": 72.2,
-      "vph": 2415.5,
-      "id": "Pwkab8LNn38"
+      "title": "XÔ, XÔ MOSQUITINHO! 🦟🎵 (Clipe Oficial Maya Kids)",
+      "channel": "Maya Kids",
+      "views": 2701607,
+      "age_days": 46.3,
+      "vph": 2430.0,
+      "id": "5cZMKaI6qm8"
      }
     ]
    }
@@ -6765,7 +6756,7 @@
   }
  },
  "komodo dragon": {
-  "at": "2026-11-29T21:38:50.590393+00:00",
+  "at": "2026-12-06T21:41:42.194290+00:00",
   "data": {
    "demand": {
     "score": 7,
@@ -6773,14 +6764,14 @@
      "komodo dragon",
      "komodo dragon eating",
      "komodo dragon eating goat",
+     "komodo dragon eating deer",
      "komodo dragon attack",
      "komodo dragon hunting",
-     "komodo dragon eating deer",
      "komodo dragon vs crocodile",
-     "komodo dragon fight",
      "komodo dragon eating monkey",
+     "komodo dragon fight",
      "komodo dragon running",
-     "komodo dragon for kids"
+     "komodo dragon block tales ost"
     ]
    },
    "saturation": {
@@ -6788,15 +6779,15 @@
     "channels": [
      "Daiichi-TV NEWS"
     ],
-    "vph_median": 1266.3,
-    "vph_best": 1266.3,
+    "vph_median": 1174.2,
+    "vph_best": 1174.2,
     "top": [
      {
       "title": "【世界最大のトカゲ】インドネシア国獣･絶滅危惧種｢コモドドラゴン｣ペアが｢iZoo｣に到着！(静岡･河津町)",
       "channel": "Daiichi-TV NEWS",
-      "views": 988790,
-      "age_days": 32.5,
-      "vph": 1266.3,
+      "views": 1114170,
+      "age_days": 39.5,
+      "vph": 1174.2,
       "id": "-qmfUi1xOKU"
      }
     ]
@@ -8068,67 +8059,49 @@
   }
  },
  "saltwater crocodile": {
-  "at": "2026-10-25T14:05:47.715236+00:00",
+  "at": "2026-12-06T21:41:42.194290+00:00",
   "data": {
    "demand": {
     "score": 9,
     "suggestions": [
      "saltwater crocodile",
      "saltwater crocodile attack",
-     "saltwater crocodile florida",
      "saltwater crocodile documentary",
      "saltwater crocodile vs shark",
      "saltwater crocodile vs great white shark",
-     "saltwater crocodile australia",
-     "saltwater crocodile vs nile crocodile",
      "saltwater crocodile hunting",
+     "saltwater crocodile australia",
+     "saltwater crocodile florida",
      "saltwater crocodile in ocean",
-     "saltwater crocodile hunter call of the wild",
+     "saltwater crocodile vs nile crocodile",
+     "saltwater crocodile eating",
      "every deadly saltwater crocodile"
     ]
    },
    "saturation": {
-    "copies_100k": 4,
+    "copies_100k": 2,
     "channels": [
-     "B2B Castaways (Strick and Fran)",
-     "Back 2 Basics Adventures",
-     "GatorJake456",
-     "YBS Youngbloods"
+     "BeyondTheGreen",
+     "Spanian"
     ],
-    "vph_median": 1548.9,
-    "vph_best": 1872.8,
+    "vph_median": 2152.8,
+    "vph_best": 3303.4,
     "top": [
      {
-      "title": "24 Foot Crocodile Seen in Australia, Big Ben",
-      "channel": "GatorJake456",
-      "views": 674359,
-      "age_days": 15.0,
-      "vph": 1872.8,
-      "id": "fxkJIUUXwo0"
+      "title": "The Only Four Animals That Hunt Humans",
+      "channel": "BeyondTheGreen",
+      "views": 4461845,
+      "age_days": 56.3,
+      "vph": 3303.4,
+      "id": "JF2Ty1IOYWA"
      },
      {
-      "title": "7 Days Survival On Crocodile Islands Until It All Went Wrong..",
-      "channel": "YBS Youngbloods",
-      "views": 2706449,
-      "age_days": 70.1,
-      "vph": 1607.6,
-      "id": "NYeInpruYEE"
-     },
-     {
-      "title": "DAY 90 AT SEA: Giant Crocodile & Giant Mudcrab",
-      "channel": "B2B Castaways (Strick and Fran)",
-      "views": 1278953,
-      "age_days": 35.8,
-      "vph": 1490.2,
-      "id": "lxAPSF9dfNU"
-     },
-     {
-      "title": "SURVIVAL CHALLENGE: The Real Crocodile Dundee!",
-      "channel": "Back 2 Basics Adventures",
-      "views": 1639114,
-      "age_days": 85.7,
-      "vph": 796.8,
-      "id": "vgNJZCwXSMA"
+      "title": "I Went Deep Into Australia’s Crocodile Country",
+      "channel": "Spanian",
+      "views": 1025568,
+      "age_days": 42.6,
+      "vph": 1002.3,
+      "id": "U-JJrAUN-0U"
      }
     ]
    }
@@ -16693,77 +16666,74 @@
   }
  },
  "giant hornet": {
-  "at": "2026-11-15T14:04:59.188766+00:00",
+  "at": "2026-12-06T21:42:11.741922+00:00",
   "data": {
    "demand": {
     "score": 7,
     "suggestions": [
      "giant hornet",
-     "giant hornet nest removal",
      "giant hornet vs bees",
      "giant hornet sting",
      "giant hornet nest",
      "giant hornet vs praying mantis",
-     "giant hornet coyote peterson",
-     "giant hornet glue trap",
-     "giant hornet vs scorpion",
+     "giant hornet sting coyote peterson",
+     "giant hornet sound",
      "giant hornet vs",
+     "giant hornet vs scorpion",
+     "giant hornet attack",
      "giant hornet queen"
     ]
    },
    "saturation": {
-    "copies_100k": 7,
+    "copies_100k": 4,
     "channels": [
-     "Bruno&Joel RANDOM",
-     "May Man",
+     "Fresh Tech",
      "Nomadic Honey Hunters",
-     "O Troi",
-     "Shawn Woods ",
-     "おーちゃんねる",
-     "프응TV Honeybeefather"
+     "Vekuto Vlogs",
+     "おーちゃんねる"
     ],
-    "vph_median": 3375.9,
-    "vph_best": 65306.7,
+    "vph_median": 1945.8,
+    "vph_best": 4272.8,
     "top": [
      {
-      "title": "Asian giant hornet",
-      "channel": "May Man",
-      "views": 1866808,
-      "age_days": 1.2,
-      "vph": 65306.7,
-      "id": "QFiZrpGyMI0"
+      "title": "怒れるミツバチの巣にオオスズメバチの女王を差し出すと…",
+      "channel": "おーちゃんねる",
+      "views": 1588191,
+      "age_days": 15.5,
+      "vph": 4272.8,
+      "id": "UM8mnxAshXM"
      },
      {
-      "title": "🐝Tumbo Peligrosas Avispas Gigantes🐝",
-      "channel": "Bruno&Joel RANDOM",
-      "views": 6794262,
-      "age_days": 45.8,
-      "vph": 6187.8,
-      "id": "RIu3CiWkV_M"
-     },
-     {
-      "title": "Harvesting Asian giant hornets",
-      "channel": "O Troi",
-      "views": 994091,
-      "age_days": 7.9,
-      "vph": 5214.4,
-      "id": "c_Leuv4vVro"
+      "title": "​Found the Biggest Murder Hornet Nest Ever: Tense Showdown for Larvae",
+      "channel": "Nomadic Honey Hunters",
+      "views": 1727285,
+      "age_days": 19.4,
+      "vph": 3703.7,
+      "id": "3swUmbCDgb0"
      },
      {
       "title": "Harvesting giant hornet larvae - Terrifying beyond imagination",
       "channel": "Nomadic Honey Hunters",
-      "views": 6967416,
-      "age_days": 61.2,
-      "vph": 4746.7,
+      "views": 7055967,
+      "age_days": 82.5,
+      "vph": 3564.6,
       "id": "i39lYHIbJnw"
      },
      {
-      "title": "アメリカのスズメバチ捕獲器を改造してオオスズメバチを大量捕獲",
-      "channel": "おーちゃんねる",
-      "views": 443287,
-      "age_days": 9.2,
-      "vph": 2005.1,
-      "id": "WAlMOSp-iOs"
+      "title": "​Giant Hornet Larvae Harvesting Is So Dangerous That One Small Mistake Costs Dearly",
+      "channel": "Nomadic Honey Hunters",
+      "views": 427931,
+      "age_days": 54.5,
+      "vph": 327.1,
+      "id": "aXqxuf4ReBs"
+     },
+     {
+      "title": "I Tried My Dream Hornet Harvest... It Wasn't Easy! ",
+      "channel": "Vekuto Vlogs",
+      "views": 569497,
+      "age_days": 77.4,
+      "vph": 306.8,
+      "id": "co-8FivxsmE"
      }
     ]
    }
@@ -18544,7 +18514,7 @@
   }
  },
  "king cobra": {
-  "at": "2026-11-22T14:05:51.131780+00:00",
+  "at": "2026-12-06T21:41:42.194290+00:00",
   "data": {
    "demand": {
     "score": 9,
@@ -18554,48 +18524,57 @@
      "king cobra growl",
      "king cobra snake",
      "king cobra bite",
-     "king cobra vs black mamba",
      "king cobra vs python",
+     "king cobra vs black mamba",
      "king cobra kings island",
      "king cobra documentary",
+     "king cobra vs mongoose",
      "king cobra firework",
-     "king cobra attack",
      "every king cobra in cobra kai"
     ]
    },
    "saturation": {
-    "copies_100k": 3,
+    "copies_100k": 4,
     "channels": [
+     "Cobra Prince",
      "MithunBhaiii",
      "Snake Trapped",
      "world snake USA"
     ],
-    "vph_median": 21587.6,
-    "vph_best": 23016.6,
+    "vph_median": 10879.8,
+    "vph_best": 11209.6,
     "top": [
-     {
-      "title": "King cobra  Live",
-      "channel": "Snake Trapped",
-      "views": 6782697,
-      "age_days": 12.3,
-      "vph": 23016.6,
-      "id": "vdB9ag1OENw"
-     },
      {
       "title": "king Cobra live in punjab",
       "channel": "world snake USA",
-      "views": 8011531,
-      "age_days": 15.5,
-      "vph": 21587.6,
+      "views": 8011638,
+      "age_days": 29.8,
+      "vph": 11209.6,
       "id": "feB6zTKf68U"
      },
      {
       "title": "**HONEY BADGER VS KING COBRA**#shorts",
       "channel": "MithunBhaiii",
-      "views": 4310334,
-      "age_days": 27.4,
-      "vph": 6547.6,
+      "views": 11154192,
+      "age_days": 41.7,
+      "vph": 11133.0,
       "id": "MCKXv6-tDT4"
+     },
+     {
+      "title": "King cobra  Live",
+      "channel": "Snake Trapped",
+      "views": 6782722,
+      "age_days": 26.6,
+      "vph": 10626.5,
+      "id": "vdB9ag1OENw"
+     },
+     {
+      "title": "Part 2. NAPALABAN ANG GRUPO NI COBRA PRINCE SA MONSTER PHYTON ",
+      "channel": "Cobra Prince",
+      "views": 1709973,
+      "age_days": 11.4,
+      "vph": 6235.0,
+      "id": "E3q178HKhbs"
      }
     ]
    }
@@ -19149,7 +19128,7 @@
   }
  },
  "giant squid": {
-  "at": "2026-11-22T14:06:27.752125+00:00",
+  "at": "2026-12-06T21:41:42.194290+00:00",
   "data": {
    "demand": {
     "score": 9,
@@ -19164,61 +19143,62 @@
      "giant squid vs colossal squid",
      "giant squid documentary",
      "giant squid video",
-     "giant squid caught",
-     "giant squid read aloud"
+     "giant squid read aloud",
+     "giant squid 2012"
     ]
    },
    "saturation": {
-    "copies_100k": 6,
+    "copies_100k": 7,
     "channels": [
      "Abbasssain Gaming 2.0",
-     "Anna Altamirano",
      "BVIANS",
+     "Barbascura eXtra",
      "BeyondTheBlue",
+     "Depth Theory",
      "Mundo Ganadero",
-     "NewsNation"
+     "Squidium"
     ],
-    "vph_median": 1139.8,
-    "vph_best": 4541.4,
+    "vph_median": 946.8,
+    "vph_best": 11308.4,
     "top": [
      {
-      "title": "Tentacled UFO? Experts have explanation for bizarre Alaskan sight",
-      "channel": "NewsNation",
-      "views": 1115356,
-      "age_days": 10.2,
-      "vph": 4541.4,
-      "id": "5l5sAAzoh18"
+      "title": "why sperm whales get deadlier the deeper you go",
+      "channel": "Squidium",
+      "views": 4666096,
+      "age_days": 17.2,
+      "vph": 11308.4,
+      "id": "Gg3UcmFSpME"
      },
      {
-      "title": "How to Make every Viral GIANT Squishy! ",
-      "channel": "Anna Altamirano",
-      "views": 4197187,
-      "age_days": 89.7,
-      "vph": 1949.0,
-      "id": "0IpX81iZOxw"
-     },
-     {
-      "title": "There's Millions of Colossal Squids. So Why Can't We Find Any?",
+      "title": "Why Does Every Colossal Squid Live in One Spot in the Ocean?",
       "channel": "BeyondTheBlue",
-      "views": 936165,
-      "age_days": 34.0,
-      "vph": 1148.5,
-      "id": "jkD5rb0Eyxk"
+      "views": 962951,
+      "age_days": 39.3,
+      "vph": 1021.5,
+      "id": "z-SpYWHIW_k"
      },
      {
       "title": "I Made a GIANT Squishy Dumpling to Surprise My Brother!",
       "channel": "BVIANS",
-      "views": 1174158,
-      "age_days": 43.3,
-      "vph": 1131.1,
+      "views": 1362430,
+      "age_days": 57.6,
+      "vph": 986.1,
       "id": "GTH0W7MLeCU"
+     },
+     {
+      "title": "Why You Never Want to Meet a Colossal Squid",
+      "channel": "Depth Theory",
+      "views": 949278,
+      "age_days": 41.5,
+      "vph": 953.4,
+      "id": "2819-mQEA9M"
      },
      {
       "title": "Franklin Find Squid Doll Babies From Horror Tung Tung Sahur In Indian Bike Driving 3D:",
       "channel": "Abbasssain Gaming 2.0",
-      "views": 1861706,
-      "age_days": 72.3,
-      "vph": 1073.5,
+      "views": 1953369,
+      "age_days": 86.6,
+      "vph": 940.1,
       "id": "Nb9HTabU0l4"
      }
     ]
@@ -23342,6 +23322,1638 @@
       "id": "Vn5VvrRTFnU"
      }
     ]
+   }
+  }
+ },
+ "pet megalodon": {
+  "at": "2026-12-06T21:41:42.194290+00:00",
+  "data": {
+   "demand": {
+    "score": 7,
+    "suggestions": [
+     "pet megalodon",
+     "pet megalodon fisch",
+     "megalodon pet fish",
+     "megalodon pet hypixel skyblock",
+     "megalodon pet grow a garden",
+     "roblox fisch pet megalodon",
+     "cách lấy pet megalodon",
+     "cách lấy pet megalodon trong fisch",
+     "cara mendapatkan pet megalodon",
+     "cara dapat pet megalodon"
+    ]
+   },
+   "saturation": {
+    "copies_100k": 3,
+    "channels": [
+     "Daaash",
+     "EYstreem",
+     "WasimByte"
+    ],
+    "vph_median": 402.3,
+    "vph_best": 2622.8,
+    "top": [
+     {
+      "title": "How Big Can Megalodon Get?",
+      "channel": "EYstreem",
+      "views": 1816729,
+      "age_days": 28.9,
+      "vph": 2622.8,
+      "id": "YWwzVMnaFcM"
+     },
+     {
+      "title": "Franklin & Shinchan Trapped By The Biggest Megalodon In A Tsunami 🦈🌊 | GTA 5",
+      "channel": "WasimByte",
+      "views": 553358,
+      "age_days": 37.4,
+      "vph": 616.1,
+      "id": "o-5_QNM9xUs"
+     },
+     {
+      "title": "I Became BABY MEGALODON SHARK on a One Raft (GTA 5)",
+      "channel": "Daaash",
+      "views": 290109,
+      "age_days": 64.1,
+      "vph": 188.5,
+      "id": "iFxw9ifjkVE"
+     },
+     {
+      "title": "Level 1 to 100 MEGALODON SHARK in Minecraft!",
+      "channel": "Drift",
+      "views": 85453,
+      "age_days": 39.1,
+      "vph": 91.0,
+      "id": "fTKk0C4vams"
+     }
+    ]
+   }
+  }
+ },
+ "ant colony": {
+  "at": "2026-12-06T21:41:42.194290+00:00",
+  "data": {
+   "demand": {
+    "score": 9,
+    "suggestions": [
+     "ant colony",
+     "ant colony war",
+     "ant colony game",
+     "ant colony experiment",
+     "ant colony simulation",
+     "ant colony behavior",
+     "ant colony vs ant colony",
+     "ant colony 100 days",
+     "ant colony war san diego",
+     "ant colony cement",
+     "ant colony time lapse",
+     "every ant colony"
+    ]
+   },
+   "saturation": {
+    "copies_100k": 10,
+    "channels": [
+     "Dr. Ants",
+     "Dr. Wild",
+     "Foltyn",
+     "Multi DO Smile Russian",
+     "Peppa Pig's Big Adventures",
+     "Taylor Mason",
+     "Temponaut Timelapse",
+     "Wild Experiments",
+     "Wild Front",
+     "टेरा ग्रीन हिन्दी"
+    ],
+    "vph_median": 2055.5,
+    "vph_best": 6199.7,
+    "top": [
+     {
+      "title": "2 Ant Colonies Race Through Obstacles & Meet After 30 Days (1,000 Red vs Black Ants) - [REUPLOAD]",
+      "channel": "Wild Experiments",
+      "views": 8484883,
+      "age_days": 57.0,
+      "vph": 6199.7,
+      "id": "u7IKFWsLC_U"
+     },
+     {
+      "title": "How Fast Can Ants Break Down a Giant Grub?",
+      "channel": "Temponaut Timelapse",
+      "views": 7188527,
+      "age_days": 71.3,
+      "vph": 4199.7,
+      "id": "Y5y7L3EQ0D0"
+     },
+     {
+      "title": "1000 Red Ants vs 1000 Black Ants",
+      "channel": "Wild Front",
+      "views": 5576908,
+      "age_days": 63.2,
+      "vph": 3677.4,
+      "id": "Us0h-qt_L2Y"
+     },
+     {
+      "title": "1,000 Муравьев vs 1,000 Муравьев | Богатый vs Бедный Дом для Муравьев от Multi DO Smile",
+      "channel": "Multi DO Smile Russian",
+      "views": 3899161,
+      "age_days": 60.3,
+      "vph": 2693.5,
+      "id": "Vt9fhy0CdaU"
+     },
+     {
+      "title": "Ants vs Obstacles",
+      "channel": "Dr. Wild",
+      "views": 3962215,
+      "age_days": 71.5,
+      "vph": 2310.4,
+      "id": "3gn0d9QiOXs"
+     }
+    ]
+   }
+  }
+ },
+ "cordyceps": {
+  "at": "2026-12-06T21:41:42.194290+00:00",
+  "data": {
+   "demand": {
+    "score": 10,
+    "suggestions": [
+     "cordyceps fungus",
+     "cordyceps",
+     "cordyceps fnf",
+     "cordyceps corpse",
+     "cordyceps ants",
+     "cordyceps fnf lyrics",
+     "cordyceps mushroom",
+     "cordyceps fungus spider",
+     "cordyceps lyrics",
+     "cordyceps last of us",
+     "cordyceps national geographic",
+     "cordyceps peter"
+    ]
+   },
+   "saturation": {
+    "copies_100k": 4,
+    "channels": [
+     "Cordiseps V2",
+     "JDead",
+     "Miller Parker",
+     "Pasteldepapas_"
+    ],
+    "vph_median": 378.9,
+    "vph_best": 787.6,
+    "top": [
+     {
+      "title": "ZENGİN OLABİLECEK MİYİZ? | Rob Run | BÖLÜM 1",
+      "channel": "Cordiseps V2",
+      "views": 421542,
+      "age_days": 22.3,
+      "vph": 787.6,
+      "id": "HPhLAyFfXCY"
+     },
+     {
+      "title": "ORDU İÇİN PATATES SOYMAK! | Potato Please | BÖLÜM 1",
+      "channel": "Cordiseps V2",
+      "views": 538826,
+      "age_days": 29.3,
+      "vph": 766.3,
+      "id": "fdGHAkXsyvQ"
+     },
+     {
+      "title": "¿Cómo El Cordyceps Destruyó La Humanidad En Un Solo Desayuno?",
+      "channel": "Miller Parker",
+      "views": 884109,
+      "age_days": 81.9,
+      "vph": 449.8,
+      "id": "GxMmF54YKXs"
+     },
+     {
+      "title": "Así el CORDYCEPS DESTRUYÓ el MUNDO de THE LAST OF US en SOLO 48 HORAS",
+      "channel": "JDead",
+      "views": 192724,
+      "age_days": 21.2,
+      "vph": 378.9,
+      "id": "SqE9ZwulA6M"
+     },
+     {
+      "title": "Creé el virus Cordyceps de The Last of Us y destruí el mundo en días...",
+      "channel": "Pasteldepapas_",
+      "views": 161845,
+      "age_days": 50.0,
+      "vph": 134.8,
+      "id": "u-xoegEwAik"
+     }
+    ]
+   }
+  }
+ },
+ "volcano": {
+  "at": "2026-12-06T21:41:42.194290+00:00",
+  "data": {
+   "demand": {
+    "score": 10,
+    "suggestions": [
+     "volcano eruption",
+     "volcano",
+     "volcano live cam",
+     "volcano live",
+     "volcanoes for kids",
+     "volcano movie",
+     "volcano documentary",
+     "volcano bay",
+     "volcano song",
+     "volcano jimmy buffett",
+     "volcano bay orlando",
+     "volcano girls"
+    ]
+   },
+   "saturation": {
+    "copies_100k": 1,
+    "channels": [
+     "Ujjwal"
+    ],
+    "vph_median": 7639.9,
+    "vph_best": 7639.9,
+    "top": [
+     {
+      "title": "WE FELL INTO THE VOLCANO",
+      "channel": "Ujjwal",
+      "views": 6923180,
+      "age_days": 37.8,
+      "vph": 7639.9,
+      "id": "soTifahQC7o"
+     }
+    ]
+   }
+  }
+ },
+ "mosasaur": {
+  "at": "2026-12-06T21:41:42.194290+00:00",
+  "data": {
+   "demand": {
+    "score": 10,
+    "suggestions": [
+     "mosasaurus",
+     "mosasaurus song",
+     "mosasaurus toy",
+     "mosasaurus vs megalodon",
+     "mosasaurus jurassic world",
+     "mosasaurus sounds",
+     "mosasaurus sings a song",
+     "mosasaurus ug",
+     "mosasaurus eats indominus rex",
+     "mosasaurus jurassic world rebirth",
+     "mosasaur jurassic world",
+     "mosasaur vs megalodon"
+    ]
+   },
+   "saturation": {
+    "copies_100k": 3,
+    "channels": [
+     "Bubbabop",
+     "Peanut Builder",
+     "TCF CREATOR"
+    ],
+    "vph_median": 288.2,
+    "vph_best": 584.5,
+    "top": [
+     {
+      "title": "We're Going on a Mosasaurus Hunt! 🌊 Underwater Adventure with Explorer Riley!",
+      "channel": "Bubbabop",
+      "views": 357660,
+      "age_days": 25.5,
+      "vph": 584.5,
+      "id": "hdzeWMFyf90"
+     },
+     {
+      "title": "D-Rex Vs Spinosaurus & Mosasaurus🦖Dinosaur Toy Movie | Jurassic World",
+      "channel": "TCF CREATOR",
+      "views": 355265,
+      "age_days": 51.4,
+      "vph": 288.2,
+      "id": "lGUimGpuitQ"
+     },
+     {
+      "title": "DIY Mini Tractor Builds Dinosaur Mosasaurus Pond & Waterfall with Real Bricks | Science Project",
+      "channel": "Peanut Builder",
+      "views": 149759,
+      "age_days": 37.4,
+      "vph": 166.9,
+      "id": "eYItdZmfzwI"
+     }
+    ]
+   }
+  }
+ },
+ "amazon rainforest": {
+  "at": "2026-12-06T21:41:42.194290+00:00",
+  "data": {
+   "demand": {
+    "score": 8,
+    "suggestions": [
+     "amazon rainforest",
+     "amazon rainforest sounds",
+     "amazon rainforest tribes",
+     "amazon rainforest survival",
+     "amazon rainforest documentary",
+     "amazon rainforest at night",
+     "amazon rainforest animals",
+     "amazon rainforest for kids",
+     "amazon rainforest scary",
+     "amazon rainforest stories",
+     "amazon rainforest facts",
+     "all amazon rainforest animals"
+    ]
+   },
+   "saturation": {
+    "copies_100k": 6,
+    "channels": [
+     "GaiaDocs",
+     "Gaurav Katare",
+     "Lazarus Films",
+     "Md Waqif Travels",
+     "Planet Between",
+     "SupremeSpecies"
+    ],
+    "vph_median": 2819.2,
+    "vph_best": 9619.2,
+    "top": [
+     {
+      "title": "The Congo Is Hiding Something Worse Than the Amazon",
+      "channel": "Gaurav Katare",
+      "views": 8227200,
+      "age_days": 35.6,
+      "vph": 9619.2,
+      "id": "Si4LaYXaYRA"
+     },
+     {
+      "title": "One Rope Into the Amazon, Where the Hunter Became the Hunted",
+      "channel": "Lazarus Films",
+      "views": 13496725,
+      "age_days": 68.3,
+      "vph": 8233.6,
+      "id": "_QTMqsyDcg0"
+     },
+     {
+      "title": "কুমির, বানর, ইঁদুরের মাংস! World's largest illegal Animal market: Belen, Amazon Jungle's wildest!",
+      "channel": "Md Waqif Travels",
+      "views": 5608100,
+      "age_days": 79.7,
+      "vph": 2930.7,
+      "id": "uHiLOqNqec8"
+     },
+     {
+      "title": "Unseen Amazon | The Amazon Rainforest Is Hiding Secrets You Won’t Believe | Nature Documentary",
+      "channel": "Planet Between",
+      "views": 2870462,
+      "age_days": 42.4,
+      "vph": 2819.2,
+      "id": "kAt1WUWB5Z4"
+     },
+     {
+      "title": "Why The Congo Basin is More Dangerous Than The Amazon",
+      "channel": "SupremeSpecies",
+      "views": 3058478,
+      "age_days": 72.2,
+      "vph": 1765.4,
+      "id": "yY-quzdfiaU"
+     }
+    ]
+   }
+  }
+ },
+ "talk to animals": {
+  "at": "2026-12-06T21:41:42.194290+00:00",
+  "data": {
+   "demand": {
+    "score": 7,
+    "suggestions": [
+     "talk to animals",
+     "talk to animals chinese drama",
+     "talk to animals subliminal",
+     "talk to animals drama",
+     "talk to animals movie",
+     "talk to animals app",
+     "talk to animals wolves",
+     "talk to animals band",
+     "talk to animals song",
+     "talk to animals spell",
+     "talk to animals computers"
+    ]
+   },
+   "saturation": {
+    "copies_100k": 4,
+    "channels": [
+     "Emir",
+     "Maya",
+     "Rosalie Drama",
+     "The Well"
+    ],
+    "vph_median": 3036.6,
+    "vph_best": 6787.1,
+    "top": [
+     {
+      "title": "we need to talk about animals in GTA 6",
+      "channel": "Maya",
+      "views": 2548125,
+      "age_days": 15.6,
+      "vph": 6787.1,
+      "id": "Is0geNyXdRc"
+     },
+     {
+      "title": "An AI Talked to a Bird. The Bird Talked Back.",
+      "channel": "Emir",
+      "views": 1787347,
+      "age_days": 17.2,
+      "vph": 4331.0,
+      "id": "TCTKx5gwj88"
+     },
+     {
+      "title": "We tried speaking to dolphins – and they spoke back | Diana Reiss",
+      "channel": "The Well",
+      "views": 2218089,
+      "age_days": 53.0,
+      "vph": 1742.2,
+      "id": "W6ZffgqeQGU"
+     },
+     {
+      "title": "She Can Hear Animals' Thoughts—And This Tiger Refuses a Bath Without Strawberry Shampoo!",
+      "channel": "Rosalie Drama",
+      "views": 1282195,
+      "age_days": 66.3,
+      "vph": 805.6,
+      "id": "7rn7sQeKLv8"
+     }
+    ]
+   }
+  }
+ },
+ "what if you had a pet": {
+  "at": "2026-12-06T21:41:42.194290+00:00",
+  "data": {
+   "demand": {
+    "score": 7,
+    "suggestions": [
+     "what if you had a pet tornado",
+     "what if you had a pet dinosaur",
+     "what if you had a pet t rex",
+     "what if you had a pet velociraptor",
+     "what if you had a animal tail",
+     "what if you had a animal tongue",
+     "what if you had a animal home",
+     "what if you had a animal nose",
+     "what if you had animal teeth read aloud",
+     "what if you had animal eyes",
+     "what if we had a pet shark read aloud"
+    ]
+   },
+   "saturation": {
+    "copies_100k": 6,
+    "channels": [
+     "Aquarium Info",
+     "DOOMPERK",
+     "Final Sight",
+     "Native Elder",
+     "TerraGreen",
+     "What IF Lab"
+    ],
+    "vph_median": 319.4,
+    "vph_best": 29050.8,
+    "top": [
+     {
+      "title": "I Got a Pet Spider Worm... (spits webs)",
+      "channel": "TerraGreen",
+      "views": 10710860,
+      "age_days": 15.4,
+      "vph": 29050.8,
+      "id": "7O3Dm1YCCq0"
+     },
+     {
+      "title": "I Got a Pet Dinosaur...",
+      "channel": "Aquarium Info",
+      "views": 4050525,
+      "age_days": 64.1,
+      "vph": 2633.3,
+      "id": "aCpfkML-P8o"
+     },
+     {
+      "title": "If Your Class Pet Ever Starts Screaming... LEAVE NOW",
+      "channel": "Final Sight",
+      "views": 671843,
+      "age_days": 23.9,
+      "vph": 1170.6,
+      "id": "XMR8Jgb0CeQ"
+     },
+     {
+      "title": "What If You Had a PET Tornado?",
+      "channel": "DOOMPERK",
+      "views": 698498,
+      "age_days": 25.3,
+      "vph": 1149.4,
+      "id": "cOhgKbcx1FA"
+     },
+     {
+      "title": "What IF We Were All Born With a Pet Dragon?",
+      "channel": "What IF Lab",
+      "views": 284823,
+      "age_days": 15.0,
+      "vph": 793.6,
+      "id": "7oN-TfoTmsA"
+     }
+    ]
+   }
+  }
+ },
+ "what if you had a pet megalodon": {
+  "at": "2026-12-06T21:41:42.194290+00:00",
+  "data": {
+   "demand": {
+    "score": 1,
+    "suggestions": [
+     "what if you got eaten by a megalodon"
+    ]
+   },
+   "saturation": {
+    "copies_100k": 0,
+    "channels": [],
+    "vph_median": 0.1,
+    "vph_best": 0.8,
+    "top": [
+     {
+      "title": "What If a Megalodon Was Your Pet for 5 Years? ",
+      "channel": "AnshAdox ",
+      "views": 59,
+      "age_days": 3.1,
+      "vph": 0.8,
+      "id": "Aze_m8fpXqo"
+     },
+     {
+      "title": "WHAT IF you had a pet Megalodon",
+      "channel": "FanZERO",
+      "views": 29,
+      "age_days": 9.9,
+      "vph": 0.1,
+      "id": "l_8rlQct58A"
+     },
+     {
+      "title": "What If You Kept a Megalodon as a Pet? Tank Size & Monthly Food Cost",
+      "channel": "Wonder Voyage",
+      "views": 5,
+      "age_days": 9.3,
+      "vph": 0.0,
+      "id": "We_VcFCALbk"
+     }
+    ]
+   }
+  }
+ },
+ "what if you had a pet king cobra": {
+  "at": "2026-12-06T21:41:42.194290+00:00",
+  "data": {
+   "demand": {
+    "score": 1,
+    "suggestions": [
+     "what happens if you get bit by a king cobra"
+    ]
+   },
+   "saturation": {
+    "copies_100k": 0,
+    "channels": [],
+    "vph_median": 0,
+    "vph_best": 0,
+    "top": []
+   }
+  }
+ },
+ "what if you had a pet orca": {
+  "at": "2026-12-06T21:41:42.194290+00:00",
+  "data": {
+   "demand": {
+    "score": 0,
+    "suggestions": []
+   },
+   "saturation": {
+    "copies_100k": 1,
+    "channels": [
+     "Mark Rober"
+    ],
+    "vph_median": 92894.0,
+    "vph_best": 92894.0,
+    "top": [
+     {
+      "title": "I Tested The World's Most Dangerous Animals",
+      "channel": "Mark Rober",
+      "views": 34156564,
+      "age_days": 15.3,
+      "vph": 92894.0,
+      "id": "gicEOsFtMxw"
+     }
+    ]
+   }
+  }
+ },
+ "what if you had a pet giant squid": {
+  "at": "2026-12-06T21:41:42.194290+00:00",
+  "data": {
+   "demand": {
+    "score": 1,
+    "suggestions": [
+     "what if your attacked by a giant squid",
+     "what if giant squid"
+    ]
+   },
+   "saturation": {
+    "copies_100k": 0,
+    "channels": [],
+    "vph_median": 1.1,
+    "vph_best": 1.1,
+    "top": [
+     {
+      "title": "Could You Keep a Colossal Squid as a Pet?",
+      "channel": "Wild Legends",
+      "views": 433,
+      "age_days": 16.2,
+      "vph": 1.1,
+      "id": "KKFxtZyNcqw"
+     }
+    ]
+   }
+  }
+ },
+ "what if a hippo lived in your backyard": {
+  "at": "2026-12-06T21:41:42.194290+00:00",
+  "data": {
+   "demand": {
+    "score": 0,
+    "suggestions": []
+   },
+   "saturation": {
+    "copies_100k": 0,
+    "channels": [],
+    "vph_median": 0,
+    "vph_best": 0,
+    "top": []
+   }
+  }
+ },
+ "what if you had a pet crocodile": {
+  "at": "2026-12-06T21:41:42.194290+00:00",
+  "data": {
+   "demand": {
+    "score": 1,
+    "suggestions": [
+     "what if you were eaten by a crocodile"
+    ]
+   },
+   "saturation": {
+    "copies_100k": 1,
+    "channels": [
+     "Professor Of Pc Gaming"
+    ],
+    "vph_median": 11.9,
+    "vph_best": 263.6,
+    "top": [
+     {
+      "title": "GTA V : Franklin & Shinchan Got a DANGEROUS Pet Crocodile! 😨💀",
+      "channel": "Professor Of Pc Gaming",
+      "views": 206827,
+      "age_days": 32.7,
+      "vph": 263.6,
+      "id": "FV1S9M8nUfw"
+     },
+     {
+      "title": "Millionaire Bought A Pet Crocodile. Feeding Time Turned Fatal.",
+      "channel": " Fatal Files",
+      "views": 8048,
+      "age_days": 28.1,
+      "vph": 11.9,
+      "id": "1cM0OhH8TSw"
+     },
+     {
+      "title": "Franklin & Shinchan Got a DANGEROUS PET CROCODILE in GTA 5!",
+      "channel": "Shamim Plays",
+      "views": 2313,
+      "age_days": 31.8,
+      "vph": 3.0,
+      "id": "hwN8nURLvXc"
+     }
+    ]
+   }
+  }
+ },
+ "what if you had a pet komodo dragon": {
+  "at": "2026-12-06T21:41:42.194290+00:00",
+  "data": {
+   "demand": {
+    "score": 0,
+    "suggestions": []
+   },
+   "saturation": {
+    "copies_100k": 2,
+    "channels": [
+     "Aquarium Info",
+     "EYstreem"
+    ],
+    "vph_median": 2623.7,
+    "vph_best": 2633.3,
+    "top": [
+     {
+      "title": "I Got a Pet Dinosaur...",
+      "channel": "Aquarium Info",
+      "views": 4050525,
+      "age_days": 64.1,
+      "vph": 2633.3,
+      "id": "aCpfkML-P8o"
+     },
+     {
+      "title": "Can You Keep DRAGON as a Pet?",
+      "channel": "EYstreem",
+      "views": 4081675,
+      "age_days": 64.8,
+      "vph": 2623.7,
+      "id": "0acMGORyiA8"
+     },
+     {
+      "title": "What If You Had To Take Care Of A Baby Dragon?",
+      "channel": "Ifora",
+      "views": 2934,
+      "age_days": 20.1,
+      "vph": 6.1,
+      "id": "U7bBErfPfdI"
+     }
+    ]
+   }
+  }
+ },
+ "what if mosquitoes only bit you": {
+  "at": "2026-12-06T21:41:42.194290+00:00",
+  "data": {
+   "demand": {
+    "score": 0,
+    "suggestions": []
+   },
+   "saturation": {
+    "copies_100k": 0,
+    "channels": [],
+    "vph_median": 45.7,
+    "vph_best": 90.4,
+    "top": [
+     {
+      "title": "Your Organs When a Mosquito Bites You",
+      "channel": "Organ Drama",
+      "views": 65992,
+      "age_days": 30.4,
+      "vph": 90.4,
+      "id": "BVtd6w-LGAg"
+     },
+     {
+      "title": "What If Mosquitoes Only Bite Liars?",
+      "channel": "If You",
+      "views": 854,
+      "age_days": 39.9,
+      "vph": 0.9,
+      "id": "H6ZiOv8I67c"
+     }
+    ]
+   }
+  }
+ },
+ "what if you were shrunk to the size of an ant": {
+  "at": "2026-12-06T21:41:42.194290+00:00",
+  "data": {
+   "demand": {
+    "score": 0,
+    "suggestions": []
+   },
+   "saturation": {
+    "copies_100k": 3,
+    "channels": [
+     "IFOLOGY",
+     "IfLore",
+     "Rudy Finch"
+    ],
+    "vph_median": 203.0,
+    "vph_best": 364.2,
+    "top": [
+     {
+      "title": "What If You Shrunk to the Size of an Ant?",
+      "channel": "Rudy Finch",
+      "views": 143733,
+      "age_days": 16.4,
+      "vph": 364.2,
+      "id": "HV6moatYaQ0"
+     },
+     {
+      "title": "What If You Were Shrunk to 1 Inch in Your Crush's Backpack?",
+      "channel": "IfLore",
+      "views": 110796,
+      "age_days": 17.2,
+      "vph": 267.9,
+      "id": "BJVC98WgAJI"
+     },
+     {
+      "title": "What IF You Could Shrink 100X?",
+      "channel": "IFOLOGY",
+      "views": 211034,
+      "age_days": 43.3,
+      "vph": 203.0,
+      "id": "fTquTRoe4eQ"
+     },
+     {
+      "title": "What If Your Crush Could Control Your Size?",
+      "channel": "OtherLing",
+      "views": 46187,
+      "age_days": 21.9,
+      "vph": 87.9,
+      "id": "gyY9CcDAt54"
+     },
+     {
+      "title": "What If You Were Shrunk to the Size of an Ant? Shrunk Ep 01",
+      "channel": "SHRUNKK..",
+      "views": 809,
+      "age_days": 29.1,
+      "vph": 1.2,
+      "id": "IJ-7aUBC1a8"
+     }
+    ]
+   }
+  }
+ },
+ "what if you got infected by cordyceps": {
+  "at": "2026-12-06T21:41:42.194290+00:00",
+  "data": {
+   "demand": {
+    "score": 1,
+    "suggestions": [
+     "what if you were infected by the cordyceps fungus"
+    ]
+   },
+   "saturation": {
+    "copies_100k": 0,
+    "channels": [],
+    "vph_median": 0.1,
+    "vph_best": 11.4,
+    "top": [
+     {
+      "title": "What If You Were Immune in The Last of Us?",
+      "channel": "Game If",
+      "views": 5201,
+      "age_days": 19.1,
+      "vph": 11.4,
+      "id": "mqSNyxJzOCA"
+     },
+     {
+      "title": "What If Cordyceps Grew Inside You?",
+      "channel": "Hostjacked",
+      "views": 81,
+      "age_days": 15.9,
+      "vph": 0.2,
+      "id": "J9DgxVngcMc"
+     },
+     {
+      "title": "What if cordyceps infected the whole world?",
+      "channel": "AlterLife",
+      "views": 67,
+      "age_days": 18.2,
+      "vph": 0.2,
+      "id": "-KqW3ueQcAk"
+     },
+     {
+      "title": "What If Cordyceps Infected 2,400 Giant Goliath Spiders? #WhatIf #Ecology",
+      "channel": "Bbari OMaiGo",
+      "views": 33,
+      "age_days": 14.3,
+      "vph": 0.1,
+      "id": "7DSEJ9_0yoo"
+     },
+     {
+      "title": "Could a Cordyceps Infection Really Turn Humans Into Infected?",
+      "channel": "SPIDEY BRAINIAC",
+      "views": 24,
+      "age_days": 73.3,
+      "vph": 0.0,
+      "id": "jrad_RkbNSk"
+     }
+    ]
+   }
+  }
+ },
+ "what if you lived on a volcano": {
+  "at": "2026-12-06T21:41:42.194290+00:00",
+  "data": {
+   "demand": {
+    "score": 1,
+    "suggestions": [
+     "what if we lived near a volcano"
+    ]
+   },
+   "saturation": {
+    "copies_100k": 3,
+    "channels": [
+     "Jack Stone",
+     "PlanetIF",
+     "Questionverse"
+    ],
+    "vph_median": 186.4,
+    "vph_best": 1933.9,
+    "top": [
+     {
+      "title": "What If You Were Stuck in a Bunker With Your Crush?",
+      "channel": "Questionverse",
+      "views": 1359511,
+      "age_days": 29.3,
+      "vph": 1933.9,
+      "id": "a4IxwLQNj-k"
+     },
+     {
+      "title": "What If You Lived 1 Trillion Years?",
+      "channel": "Jack Stone",
+      "views": 1586736,
+      "age_days": 57.4,
+      "vph": 1152.5,
+      "id": "G8MSG1hx8tc"
+     },
+     {
+      "title": "What If You Were Stuck on an Island for 30 Days With Your Crush?",
+      "channel": "PlanetIF",
+      "views": 372403,
+      "age_days": 27.0,
+      "vph": 574.3,
+      "id": "ACYLPE3zBaE"
+     },
+     {
+      "title": "Hoşlandığın Kişiyle Sığınakta Mahsur Kalsaydın?",
+      "channel": "Roblox Tayfa",
+      "views": 33326,
+      "age_days": 7.4,
+      "vph": 186.4,
+      "id": "9ixYEEHEWVQ"
+     },
+     {
+      "title": "What If You Were There When Krakatoa Exploded? (1883)",
+      "channel": "What If Land",
+      "views": 27195,
+      "age_days": 28.3,
+      "vph": 40.1,
+      "id": "zqiJp6r9zNg"
+     }
+    ]
+   }
+  }
+ },
+ "what if you had a pet mosasaur": {
+  "at": "2026-12-06T21:41:42.194290+00:00",
+  "data": {
+   "demand": {
+    "score": 1,
+    "suggestions": [
+     "what if you were swallowed by a mosasaurus"
+    ]
+   },
+   "saturation": {
+    "copies_100k": 0,
+    "channels": [],
+    "vph_median": 0,
+    "vph_best": 0,
+    "top": []
+   }
+  }
+ },
+ "what if you were stranded in the amazon": {
+  "at": "2026-12-06T21:41:42.194290+00:00",
+  "data": {
+   "demand": {
+    "score": 0,
+    "suggestions": []
+   },
+   "saturation": {
+    "copies_100k": 6,
+    "channels": [
+     "DOOMPERK",
+     "Darkmere",
+     "Hypo Room",
+     "Nearside",
+     "One Year Inside",
+     "What If Effect"
+    ],
+    "vph_median": 162.9,
+    "vph_best": 5931.4,
+    "top": [
+     {
+      "title": "Trapped In Walmart After Closing 1 Year (Full Story)",
+      "channel": "One Year Inside",
+      "views": 4962746,
+      "age_days": 34.9,
+      "vph": 5931.4,
+      "id": "3pkkFlH7-pU"
+     },
+     {
+      "title": "What If You Were Born With Infinite IQ?",
+      "channel": "What If Effect",
+      "views": 2000374,
+      "age_days": 21.2,
+      "vph": 3926.1,
+      "id": "_4UaoCZFXsQ"
+     },
+     {
+      "title": "What If You Had Infinite IQ on a Deserted ISLAND?",
+      "channel": "DOOMPERK",
+      "views": 1992866,
+      "age_days": 23.3,
+      "vph": 3567.0,
+      "id": "FXJO5fIHidQ"
+     },
+     {
+      "title": "What If You Were the Only Man on an Island of 100 Amazons?",
+      "channel": "Hypo Room",
+      "views": 1022589,
+      "age_days": 27.1,
+      "vph": 1571.5,
+      "id": "UtXsABU4Cek"
+     },
+     {
+      "title": "What if you had Infinite IQ in the AMAZON RAINFOREST?",
+      "channel": "Darkmere",
+      "views": 264608,
+      "age_days": 21.2,
+      "vph": 518.9,
+      "id": "p2JN2nUWFsI"
+     }
+    ]
+   }
+  }
+ },
+ "what if you could talk to animals": {
+  "at": "2026-12-06T21:41:42.194290+00:00",
+  "data": {
+   "demand": {
+    "score": 2,
+    "suggestions": [
+     "what if you could talk to animals",
+     "what if you could talk to animals part 2",
+     "what if we could talk to animals"
+    ]
+   },
+   "saturation": {
+    "copies_100k": 13,
+    "channels": [
+     "Emir",
+     "IFOLOGY",
+     "Joshyy",
+     "Maybeverse",
+     "Murzil",
+     "PrestonPlayz 2",
+     "Questionverse",
+     "Rosalie Drama",
+     "Rudy Finch",
+     "Skip the Tutorial"
+    ],
+    "vph_median": 386.9,
+    "vph_best": 4331.0,
+    "top": [
+     {
+      "title": "An AI Talked to a Bird. The Bird Talked Back.",
+      "channel": "Emir",
+      "views": 1787347,
+      "age_days": 17.2,
+      "vph": 4331.0,
+      "id": "TCTKx5gwj88"
+     },
+     {
+      "title": "他趕走狼群救下乞丐女孩，沒想到女孩精通動物語言自帶好運體質，帶來財富報恩幸福一生！#短劇 #逆襲 #親情",
+      "channel": "破繭短劇ShortTV",
+      "views": 618017,
+      "age_days": 9.5,
+      "vph": 2715.4,
+      "id": "itpSZ7LfDU8"
+     },
+     {
+      "title": "FNAF BUT YOU CAN TALK TO THE ANIMATRONICS",
+      "channel": "Murzil",
+      "views": 2263070,
+      "age_days": 59.9,
+      "vph": 1573.8,
+      "id": "6KecT5eu74k"
+     },
+     {
+      "title": "We Can Finally Talk To Animals",
+      "channel": "There's An AI For That",
+      "views": 1217186,
+      "age_days": 51.0,
+      "vph": 994.4,
+      "id": "bs0qWWztyP8"
+     },
+     {
+      "title": "She Can Hear Animals' Thoughts—And This Tiger Refuses a Bath Without Strawberry Shampoo!",
+      "channel": "Rosalie Drama",
+      "views": 1282195,
+      "age_days": 66.3,
+      "vph": 805.6,
+      "id": "7rn7sQeKLv8"
+     }
+    ]
+   }
+  }
+ },
+ "what if you had a pet anaconda": {
+  "at": "2026-12-06T21:41:42.194290+00:00",
+  "data": {
+   "demand": {
+    "score": 0,
+    "suggestions": []
+   },
+   "saturation": {
+    "copies_100k": 0,
+    "channels": [],
+    "vph_median": 0,
+    "vph_best": 0,
+    "top": []
+   }
+  }
+ },
+ "doomperk what if": {
+  "at": "2026-12-06T21:42:11.741922+00:00",
+  "data": {
+   "demand": {
+    "score": 1,
+    "suggestions": [
+     "doomperk what if"
+    ]
+   },
+   "saturation": {
+    "copies_100k": 1,
+    "channels": [
+     "DOOMPERK"
+    ],
+    "vph_median": 384.6,
+    "vph_best": 3567.0,
+    "top": [
+     {
+      "title": "What If You Had Infinite IQ on a Deserted ISLAND?",
+      "channel": "DOOMPERK",
+      "views": 1992866,
+      "age_days": 23.3,
+      "vph": 3567.0,
+      "id": "FXJO5fIHidQ"
+     },
+     {
+      "title": "What If You Had Infinite IQ in PRISON?",
+      "channel": "DOOMPERK",
+      "views": 1883714,
+      "age_days": 28.2,
+      "vph": 2783.1,
+      "id": "X_wiaDTxSho"
+     },
+     {
+      "title": "What If SAITAMA Trained You for 100 Days?",
+      "channel": "DOOMPERK",
+      "views": 604936,
+      "age_days": 19.0,
+      "vph": 1326.0,
+      "id": "GMNV1_L73Z8"
+     },
+     {
+      "title": "What If You NEVER Needed to BREATHE?",
+      "channel": "DOOMPERK",
+      "views": 112591,
+      "age_days": 4.0,
+      "vph": 1177.5,
+      "id": "iKwQ7jFyg28"
+     },
+     {
+      "title": "What If You Had Infinite IQ in AREA 51?",
+      "channel": "DOOMPERK",
+      "views": 204232,
+      "age_days": 7.4,
+      "vph": 1154.2,
+      "id": "CGEHrPEYL6U"
+     }
+    ]
+   }
+  }
+ },
+ "what if you had infinite iq": {
+  "at": "2026-12-06T21:42:11.741922+00:00",
+  "data": {
+   "demand": {
+    "score": 7,
+    "suggestions": [
+     "what if you had infinite iq",
+     "what if you had infinite iq in squid games",
+     "what if you had infinite iq in the hunger games",
+     "what if you had infinite iq against anime villains",
+     "what if you had infinite iq in a doomsday bunker",
+     "what if you had infinite iq in a mental hospital",
+     "what if you had infinite iq on a deserted island",
+     "what if you had infinite iq during your own execution",
+     "what if you had infinite iq when dinosaurs came back",
+     "what if you had infinite iq at your own execution",
+     "what if you had infinite iq at school"
+    ]
+   },
+   "saturation": {
+    "copies_100k": 10,
+    "channels": [
+     " Jeremy Bearimy",
+     "BrainBracket",
+     "ConChaser",
+     "DOOMPERK",
+     "IFNation",
+     "IFOLOGY",
+     "IFopposite ",
+     "Ifverse",
+     "Ifvincible",
+     "What If Effect"
+    ],
+    "vph_median": 1665.1,
+    "vph_best": 11288.5,
+    "top": [
+     {
+      "title": "What If You Had Infinite IQ in a Doomsday Bunker?",
+      "channel": "IFNation",
+      "views": 2561943,
+      "age_days": 9.5,
+      "vph": 11288.5,
+      "id": "cPw3qkLoPjQ"
+     },
+     {
+      "title": "What If You Were Born With Infinite Aura?",
+      "channel": "IFNation",
+      "views": 1502733,
+      "age_days": 13.4,
+      "vph": 4667.7,
+      "id": "kuxFWTbfpso"
+     },
+     {
+      "title": "What If You Could See Everyone's IQ?",
+      "channel": "ConChaser",
+      "views": 3639707,
+      "age_days": 37.1,
+      "vph": 4091.6,
+      "id": "2TsZSQ77E9o"
+     },
+     {
+      "title": "What If You Were Born With Infinite IQ?",
+      "channel": "What If Effect",
+      "views": 2000374,
+      "age_days": 21.2,
+      "vph": 3926.0,
+      "id": "_4UaoCZFXsQ"
+     },
+     {
+      "title": "What If You Had Infinite IQ on a Deserted ISLAND?",
+      "channel": "DOOMPERK",
+      "views": 1992866,
+      "age_days": 23.3,
+      "vph": 3567.0,
+      "id": "FXJO5fIHidQ"
+     }
+    ]
+   }
+  }
+ },
+ "i got a pet": {
+  "at": "2026-12-06T21:42:11.741922+00:00",
+  "data": {
+   "demand": {
+    "score": 9,
+    "suggestions": [
+     "i got a pet",
+     "i got a pet sea monster",
+     "i got a pet alien",
+     "i got a pet leech",
+     "i got a pet alien worm",
+     "i got a pet dinosaur",
+     "i got a pet dragon",
+     "i got a pet bloodworm",
+     "i got a pet cow killer",
+     "i got a pet godzilla",
+     "i got a pet toe biter",
+     "i got a new pet"
+    ]
+   },
+   "saturation": {
+    "copies_100k": 8,
+    "channels": [
+     "Aquarium Info",
+     "EYstreem",
+     "FishTales",
+     "Foltyn",
+     "Gabes Tanks ",
+     "LawBlox",
+     "Techys",
+     "TerraGreen"
+    ],
+    "vph_median": 4564.7,
+    "vph_best": 29050.3,
+    "top": [
+     {
+      "title": "I Got a Pet Spider Worm... (spits webs)",
+      "channel": "TerraGreen",
+      "views": 10710860,
+      "age_days": 15.4,
+      "vph": 29050.3,
+      "id": "7O3Dm1YCCq0"
+     },
+     {
+      "title": "Black Widow vs. Tarantula",
+      "channel": "TerraGreen",
+      "views": 10545499,
+      "age_days": 26.4,
+      "vph": 16667.5,
+      "id": "Y9Ai6TRbeU0"
+     },
+     {
+      "title": "Alien Fungus vs. Obstacles",
+      "channel": "TerraGreen",
+      "views": 15773209,
+      "age_days": 68.4,
+      "vph": 9607.8,
+      "id": "GY6Tuwivu9E"
+     },
+     {
+      "title": "I Got My OWN PET In Steal An Egg..",
+      "channel": "Foltyn",
+      "views": 2053811,
+      "age_days": 10.3,
+      "vph": 8289.8,
+      "id": "4gSd6drqsoQ"
+     },
+     {
+      "title": "I Raised Venom as a Pet… (yes, really)",
+      "channel": "Gabes Tanks ",
+      "views": 3778765,
+      "age_days": 24.2,
+      "vph": 6496.1,
+      "id": "hDEXGdVTKDM"
+     }
+    ]
+   }
+  }
+ },
+ "what if you had a pet shark": {
+  "at": "2026-12-06T21:42:11.741922+00:00",
+  "data": {
+   "demand": {
+    "score": 1,
+    "suggestions": [
+     "what if we had a pet shark read aloud",
+     "what if we had a pet shark"
+    ]
+   },
+   "saturation": {
+    "copies_100k": 0,
+    "channels": [],
+    "vph_median": 0,
+    "vph_best": 0,
+    "top": []
+   }
+  }
+ },
+ "what if you had a pet hippo": {
+  "at": "2026-12-06T21:42:11.741922+00:00",
+  "data": {
+   "demand": {
+    "score": 0,
+    "suggestions": []
+   },
+   "saturation": {
+    "copies_100k": 0,
+    "channels": [],
+    "vph_median": 0.2,
+    "vph_best": 0.2,
+    "top": [
+     {
+      "title": "Can You Ever Trust a Wild Hippo? This Story Says No!",
+      "channel": "ABYSS FILES",
+      "views": 94,
+      "age_days": 19.3,
+      "vph": 0.2,
+      "id": "A_0OLZvLacE"
+     },
+     {
+      "title": "Why even a Millionaire can't pet a Hippo ?",
+      "channel": "BruceLovesPetz",
+      "views": 191,
+      "age_days": 85.1,
+      "vph": 0.1,
+      "id": "5cYnbAuuE-c"
+     }
+    ]
+   }
+  }
+ },
+ "what if you swallowed a parasite": {
+  "at": "2026-12-06T21:42:11.741922+00:00",
+  "data": {
+   "demand": {
+    "score": 0,
+    "suggestions": []
+   },
+   "saturation": {
+    "copies_100k": 2,
+    "channels": [
+     "Peekaboo Kidz",
+     "Tyler & Snowi"
+    ],
+    "vph_median": 527.1,
+    "vph_best": 7742.0,
+    "top": [
+     {
+      "title": "HE WOULDN'T STOP GROWING..",
+      "channel": "Tyler & Snowi",
+      "views": 2004755,
+      "age_days": 10.8,
+      "vph": 7742.0,
+      "id": "juCpZrMBtAU"
+     },
+     {
+      "title": "Deadliest Parasite Loa Loa 🪱 What if You Caught an Eye infection Worm? | African Eye Worm | Binocs",
+      "channel": "Peekaboo Kidz",
+      "views": 770025,
+      "age_days": 26.4,
+      "vph": 1216.1,
+      "id": "Xg95tKe6v9k"
+     },
+     {
+      "title": "What If You Accidentally Swallowed a Maggot? 🐛 | Maggots Inside Human Body | Learn with Dr. Binocs",
+      "channel": "Peekaboo Kidz",
+      "views": 2082214,
+      "age_days": 82.4,
+      "vph": 1053.3,
+      "id": "hNzQXn4ujm0"
+     },
+     {
+      "title": "POV:What Happens When a Chicken Swallows a LIVE Leech?",
+      "channel": "Preterra Why",
+      "views": 176,
+      "age_days": 8.4,
+      "vph": 0.9,
+      "id": "hDdNjLzYUE8"
+     },
+     {
+      "title": "What If a Worm Made You Want to Jump Into Water?",
+      "channel": "Hostjacked",
+      "views": 100,
+      "age_days": 37.9,
+      "vph": 0.1,
+      "id": "IekHr48LMk0"
+     }
+    ]
+   }
+  }
+ },
+ "what if you had a pet snake": {
+  "at": "2026-12-06T21:42:11.741922+00:00",
+  "data": {
+   "demand": {
+    "score": 1,
+    "suggestions": [
+     "what happens if you have a pet snake"
+    ]
+   },
+   "saturation": {
+    "copies_100k": 1,
+    "channels": [
+     "Xixi Drama Studio"
+    ],
+    "vph_median": 5.1,
+    "vph_best": 1771.0,
+    "top": [
+     {
+      "title": "【DUB】Awaken SSS Blood-Steal Talent! Steal Bloodlines, Turn F-Rank Snake Into Divine Dragon! #anime",
+      "channel": "Xixi Drama Studio",
+      "views": 401490,
+      "age_days": 9.4,
+      "vph": 1771.0,
+      "id": "68y7nUo8qes"
+     },
+     {
+      "title": "The Scary Reality of New Pet Snake Paranoia: What You Need to Know",
+      "channel": "Liverpool Reptiles",
+      "views": 2021,
+      "age_days": 10.6,
+      "vph": 7.9,
+      "id": "u3dZkQqmhJk"
+     },
+     {
+      "title": "What Happens to a Pet Snake Released in a Neighborhood?",
+      "channel": "Eclectic",
+      "views": 105,
+      "age_days": 2.0,
+      "vph": 2.2,
+      "id": "4NdH4BE9TNw"
+     },
+     {
+      "title": "This Pet Snake Killed Its Owner. 5 More Animals You Should Never Touch",
+      "channel": "FERAL SECONDS",
+      "views": 49,
+      "age_days": 2.1,
+      "vph": 1.0,
+      "id": "49Nmce1rMYo"
+     }
+    ]
+   }
+  }
+ },
+ "what if a giant squid lived in your pool": {
+  "at": "2026-12-06T21:42:11.741922+00:00",
+  "data": {
+   "demand": {
+    "score": 0,
+    "suggestions": []
+   },
+   "saturation": {
+    "copies_100k": 0,
+    "channels": [],
+    "vph_median": 0,
+    "vph_best": 0,
+    "top": []
+   }
+  }
+ },
+ "what if you had a pet hornet": {
+  "at": "2026-12-06T21:42:11.741922+00:00",
+  "data": {
+   "demand": {
+    "score": 0,
+    "suggestions": []
+   },
+   "saturation": {
+    "copies_100k": 1,
+    "channels": [
+     "EYstreem"
+    ],
+    "vph_median": 6509.3,
+    "vph_best": 6509.3,
+    "top": [
+     {
+      "title": "Can You Keep MUTANT WASP as a Pet?",
+      "channel": "EYstreem",
+      "views": 2321832,
+      "age_days": 14.9,
+      "vph": 6509.3,
+      "id": "bp2r52GlcT8"
+     }
+    ]
+   }
+  }
+ },
+ "what if you had a pet great white shark": {
+  "at": "2026-12-06T21:42:11.741922+00:00",
+  "data": {
+   "demand": {
+    "score": 0,
+    "suggestions": []
+   },
+   "saturation": {
+    "copies_100k": 2,
+    "channels": [
+     "Depth Theory",
+     "Mark Rober"
+    ],
+    "vph_median": 1041.9,
+    "vph_best": 92892.1,
+    "top": [
+     {
+      "title": "I Tested The World's Most Dangerous Animals",
+      "channel": "Mark Rober",
+      "views": 34156564,
+      "age_days": 15.3,
+      "vph": 92892.1,
+      "id": "gicEOsFtMxw"
+     },
+     {
+      "title": "Would A Great White Survive Every Prehistoric Ocean?",
+      "channel": "Depth Theory",
+      "views": 970382,
+      "age_days": 38.8,
+      "vph": 1041.9,
+      "id": "mg2YJ04Hl9k"
+     },
+     {
+      "title": "WHAT IF you had a pet Megalodon",
+      "channel": "FanZERO",
+      "views": 29,
+      "age_days": 9.9,
+      "vph": 0.1,
+      "id": "l_8rlQct58A"
+     }
+    ]
+   }
+  }
+ },
+ "what if you raised a baby orca": {
+  "at": "2026-12-06T21:42:11.741922+00:00",
+  "data": {
+   "demand": {
+    "score": 0,
+    "suggestions": []
+   },
+   "saturation": {
+    "copies_100k": 0,
+    "channels": [],
+    "vph_median": 0,
+    "vph_best": 0,
+    "top": []
    }
   }
  }
