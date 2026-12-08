@@ -87,7 +87,24 @@
       "publish_at": "2026-12-08T14:00:00Z",
       "related_video": "SYO6Ur9uqsc",
       "related_set": false,
-      "uploaded_at": "2026-11-30T03:44:22+00:00"
+      "uploaded_at": "2026-11-30T03:44:22+00:00",
+      "social": {
+        "instagram": {
+          "id": "18106146962455831",
+          "url": "https://www.instagram.com/reel/DgsK94th5Lr/"
+        },
+        "facebook": {
+          "id": "1128995483258656",
+          "url": "https://www.facebook.com/reel/1128995483258656"
+        },
+        "tiktok_error": "TikTok (Post for Me) failed: \"Failed to post to TikTok\"",
+        "instagram_story": {
+          "id": "18048020256040738"
+        },
+        "facebook_story": {
+          "id": "2417038112459529"
+        }
+      }
     }
   ]
 }
