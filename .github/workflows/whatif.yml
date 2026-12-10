@@ -26,7 +26,6 @@ permissions:
 env:
   GH_TOKEN: ${{ github.token }}
   CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-  ANTHROPIC_API_KEY_BACKUP: ${{ secrets.ANTHROPIC_API_KEY }}
   GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
   YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
   YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
@@ -38,7 +37,7 @@ env:
 
 jobs:
   create:
-    if: ${{ inputs.slug == '' }}
+    if: ${{ github.repository == 'cloudstrive6/doomed-doug-studio' && github.ref == 'refs/heads/main' && inputs.slug == '' }}
     runs-on: ubuntu-latest
     timeout-minutes: 330
     outputs:
@@ -49,10 +48,14 @@ jobs:
       - uses: ./.github/actions/whatif-setup
       - id: a
         name: "Agents write, stage and check the episode"
+        env:
+          SUBSCRIPTION_DISPATCH_TOKEN: ${{ secrets.SUBSCRIPTION_DISPATCH_TOKEN }}
         run: |
           rm -f .current_whatif
-          bash pipeline/claude_run.sh claude_create.jsonl 700 "$(cat pipeline/prompts/produce_whatif.md)"
+          python -I pipeline/subscription.py create claude_create.jsonl 700 "$(cat pipeline/prompts/produce_whatif.md)"
           test -s .current_whatif || { echo "the showrunner did not hand over a folder"; exit 1; }
+          grep -Eq '^[a-z0-9]+(-[a-z0-9]+)+$' .current_whatif
+          test "$(awk 'END {print NR}' .current_whatif)" = 1
           echo "slug=$(cat .current_whatif)" >> "$GITHUB_OUTPUT"
       - name: Save progress
         if: always()
@@ -67,7 +70,7 @@ jobs:
 
   round1:
     needs: create
-    if: ${{ always() && (needs.create.result == 'success' || inputs.slug != '') }}
+    if: ${{ always() && github.repository == 'cloudstrive6/doomed-doug-studio' && github.ref == 'refs/heads/main' && (needs.create.result == 'success' || inputs.slug != '') }}
     runs-on: ubuntu-latest
     timeout-minutes: 330
     outputs:
@@ -79,9 +82,15 @@ jobs:
         with: { fetch-depth: 0, ref: main }
       - uses: ./.github/actions/whatif-setup
       - id: s
-        run: echo "slug=${{ inputs.slug || needs.create.outputs.slug }}" >> "$GITHUB_OUTPUT"
+        env:
+          SLUG: ${{ inputs.slug || needs.create.outputs.slug }}
+        run: |
+          [[ "$SLUG" =~ ^[a-z0-9]+(-[a-z0-9]+)+$ ]] || exit 1
+          echo "slug=$SLUG" >> "$GITHUB_OUTPUT"
       - id: r
         name: "Round 1: render, review, gate"
+        env:
+          SUBSCRIPTION_DISPATCH_TOKEN: ${{ secrets.SUBSCRIPTION_DISPATCH_TOKEN }}
         run: SLUG=${{ steps.s.outputs.slug }} ROUND=1 bash pipeline/whatif_round.sh
       - name: Upload
         if: ${{ steps.r.outputs.passed == 'true' && !inputs.skip_upload }}
@@ -99,7 +108,7 @@ jobs:
 
   round2:
     needs: round1
-    if: ${{ always() && needs.round1.result == 'success' && needs.round1.outputs.passed == 'false' }}
+    if: ${{ always() && github.repository == 'cloudstrive6/doomed-doug-studio' && github.ref == 'refs/heads/main' && needs.round1.result == 'success' && needs.round1.outputs.passed == 'false' }}
     runs-on: ubuntu-latest
     timeout-minutes: 330
     outputs:
@@ -110,6 +119,8 @@ jobs:
       - uses: ./.github/actions/whatif-setup
       - id: r
         name: "Round 2: fix, render, review, gate"
+        env:
+          SUBSCRIPTION_DISPATCH_TOKEN: ${{ secrets.SUBSCRIPTION_DISPATCH_TOKEN }}
         run: SLUG=${{ needs.round1.outputs.slug }} ROUND=2 bash pipeline/whatif_round.sh
       - name: Upload
         if: ${{ steps.r.outputs.passed == 'true' && !inputs.skip_upload }}
@@ -127,7 +138,7 @@ jobs:
 
   round3:
     needs: [round1, round2]
-    if: ${{ always() && needs.round2.result == 'success' && needs.round2.outputs.passed == 'false' }}
+    if: ${{ always() && github.repository == 'cloudstrive6/doomed-doug-studio' && github.ref == 'refs/heads/main' && needs.round2.result == 'success' && needs.round2.outputs.passed == 'false' }}
     runs-on: ubuntu-latest
     timeout-minutes: 330
     steps:
@@ -136,6 +147,8 @@ jobs:
       - uses: ./.github/actions/whatif-setup
       - id: r
         name: "Round 3 (last): fix, render, review, gate"
+        env:
+          SUBSCRIPTION_DISPATCH_TOKEN: ${{ secrets.SUBSCRIPTION_DISPATCH_TOKEN }}
         run: SLUG=${{ needs.round1.outputs.slug }} ROUND=3 bash pipeline/whatif_round.sh
       - name: Upload
         if: ${{ steps.r.outputs.passed == 'true' && !inputs.skip_upload }}

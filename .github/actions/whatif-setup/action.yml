@@ -16,6 +16,7 @@ runs:
         sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
         pip install -q -r requirements.txt
         npm install -g @anthropic-ai/claude-code
+        python -m pip install -q cryptography
         git config user.name "doomed-doug-bot"
         git config user.email "${{ github.repository_owner_id }}+${{ github.repository_owner }}@users.noreply.github.com"
     - name: Restore narration cache

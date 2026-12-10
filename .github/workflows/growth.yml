@@ -14,11 +14,11 @@ permissions:
 
 jobs:
   growth:
+    if: github.repository == 'cloudstrive6/doomed-doug-studio' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 90
     env:
       CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
-      ANTHROPIC_API_KEY_BACKUP: ${{ secrets.ANTHROPIC_API_KEY }}  # only used after the subscription limit is hit
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
       YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
       YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
@@ -40,6 +40,7 @@ jobs:
         run: |
           pip install -r requirements.txt
           npm install -g @anthropic-ai/claude-code
+          python -m pip install -q cryptography
           git config user.name "doomed-doug-bot"
           git config user.email "${{ github.repository_owner_id }}+${{ github.repository_owner }}@users.noreply.github.com"
       - name: Pull analytics + competitor data
@@ -49,8 +50,11 @@ jobs:
         continue-on-error: true
         run: python -m studio ypp --notify
       - name: Growth analyst + creative director
+        env:
+          SUBSCRIPTION_DISPATCH_TOKEN: ${{ secrets.SUBSCRIPTION_DISPATCH_TOKEN }}
+          RELAY_SOURCE_TOKEN: ${{ github.token }}
         run: |
-          bash pipeline/claude_run.sh claude_growth.jsonl 200 "$(cat pipeline/prompts/weekly_growth.md)"
+          python -I pipeline/subscription.py growth claude_growth.jsonl 200 "$(cat pipeline/prompts/weekly_growth.md)"
       - name: Save
         if: always()
         run: git add -A data channel && (git commit -m "weekly growth review" || true) && git pull --rebase -X theirs && git push
