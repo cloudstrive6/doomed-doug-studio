@@ -8,7 +8,13 @@ import subprocess
 import sys
 
 
-def classify(lines, rc):
+# Only explicit usage-limit wording is a subscription quota: "You've hit your ... limit", "usage limit reached"
+# (also "Claude AI usage limit reached"), "weekly/session/subscription limit reached", "limit · resets ...".
+# A plain `rate_limit`, an HTTP 429, "context limit reached" or a timeout is NOT quota (owner rule, 2026-12-10).
+LIMIT = re.compile(r"hit your (?:[\w -]{0,35})limit\b|usage limit (?:hit|reached|exceeded)|(?:weekly|session|subscription) limit (?:reached|hit|exceeded)|limit [·•] resets", re.I)
+
+
+def final_result(lines):
     last = {}
     for line in lines:
         try:
@@ -17,12 +23,24 @@ def classify(lines, rc):
             continue
         if isinstance(event, dict) and event.get("type") == "result":
             last = event
+    return last
+
+
+def classify(lines, rc):
+    last = final_result(lines)
     if not last.get("is_error"):
         return 0 if last and rc == 0 else 1
     msg = str(last.get("result", "")) + " " + str(last.get("errors", ""))
-    if re.search(r"hit your (?:[\w -]{0,35})limit\b|usage limit (?:hit|reached|exceeded)|(?:weekly|session|subscription) limit (?:reached|hit|exceeded)|limit [·•] resets", msg, re.I):
+    if LIMIT.search(msg):
         return 75
     return 1
+
+
+def limit_hit(lines):
+    """True when the stream ended on a confirmed usage limit (used by claude_run.sh)."""
+    last = final_result(lines)
+    text = str(last.get("result", "")) + " " + str(last.get("errors", ""))
+    return bool((last.get("is_error") or not last) and LIMIT.search(text))
 
 
 def read(path):
@@ -69,6 +87,8 @@ def route(rc, stage):
 
 if __name__ == "__main__":
     stage = sys.argv[1]
+    if stage == "is-limit":                       # exit 0 only on a confirmed usage limit in a stream-json file
+        sys.exit(0 if limit_hit(read(sys.argv[2]).splitlines()) else 1)
     if stage == "smoke":
         rc = classify(['{"type":"result","is_error":true,"result":"Usage limit reached"}'], 1)
         if rc != 75:

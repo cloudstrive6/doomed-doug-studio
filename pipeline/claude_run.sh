@@ -14,21 +14,9 @@ run() {
     --output-format stream-json --verbose < /dev/null > "$out"
 }
 
-limit_hit() {  # the final stream-json "result" line says the run ended on a usage limit
-  python - "$out" <<'EOF'
-import json, re, sys
-last = {}
-for line in open(sys.argv[1], encoding="utf-8", errors="replace"):
-    try:
-        d = json.loads(line)
-    except ValueError:
-        continue
-    if d.get("type") == "result":
-        last = d
-text = str(last.get("result", "")) + " " + str(last.get("errors", ""))
-hit = re.search(r"hit your .{0,30}limit|usage limit|limit reached|limit · resets|rate_limit", text, re.I)
-sys.exit(0 if (last.get("is_error") or not last) and hit else 1)
-EOF
+limit_hit() {  # the final stream-json "result" line says the run ended on a confirmed usage limit
+  # Explicit wording only (pipeline/subscription.py LIMIT). A plain rate_limit or 429 is not quota.
+  python -I pipeline/subscription.py is-limit "$out"
 }
 
 if [ -n "${CLAUDE_CODE_OAUTH_TOKEN:-}" ]; then
