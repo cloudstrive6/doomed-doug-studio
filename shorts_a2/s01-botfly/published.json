@@ -15,5 +15,11 @@
   "tiktok": {
     "id": "v_pub_file~v2-1.7721654060641863700",
     "url": "https://www.tiktok.com/@doomeddoug"
+  },
+  "b2": {
+    "bucket": "doomed-doug-finals",
+    "key": "shorts/2026-12/a2-s01-botfly.mp4",
+    "sha1": "58d7823dc690db8d3e7073ac3109a8fdd8013aa5",
+    "bytes": 8043777
   }
 }

@@ -1,7 +1,9 @@
 """Publish one A2 Modern Pop Short now: YouTube (public), Instagram Reel, Facebook Reel, TikTok.
 
 Saves every platform ID to <dir>/published.json the moment it exists and skips platforms already done
-(no automatic retry of a publishing POST). Usage: py shorts_a2/publish_now.py shorts_a2/s01-botfly
+(no automatic retry of a publishing POST). Once YouTube has it, a uniquely named copy goes to the private B2
+bucket doomed-doug-finals (never blocks a post). Usage: py shorts_a2/publish_now.py shorts_a2/s01-botfly [platforms]
+(platforms: youtube instagram facebook tiktok b2; none means all; `b2` alone retries a failed archive).
 """
 from __future__ import annotations
 
@@ -41,6 +43,35 @@ caption = (f"A mosquito bit Doug. It was carrying botfly eggs. 5 to 10 weeks lat
            f"(Sources: CDC, University of Florida. AI narration.)\n\n{TAGS5}")
 assert len(re.findall(r"#\w+", caption)) <= 5
 
+B2_HELPER = Path("D:/AI-Video/archive")  # shared PC helper; bucket and key per channel in its .env (never in this repo)
+
+
+def archive_b2():
+    """Keep a copy of the published render in the channel's private B2 bucket (Bryce, 2026-11-24, every channel).
+    Runs once the Short is live on YouTube; never blocks or fails publishing; a rerun never uploads twice (the
+    helper skips a file whose SHA-1 is already archived). The bucket key is the file name, so a uniquely named
+    copy is archived, never build/final.mp4 (lesson 2026-12-21)."""
+    if "b2" in pub or "youtube" not in pub:
+        return
+    try:
+        sys.path.insert(0, str(B2_HELPER))
+        from b2_archive import archive
+        named = video.parent / f"a2-{d.name}.mp4"
+        if not named.exists() or named.stat().st_size != video.stat().st_size:
+            named.write_bytes(video.read_bytes())
+        extras = [d / "script.json", pub_path]
+        r = archive(named, channel="doomed-doug", kind="shorts",
+                    meta={"title": title, "youtube": pub["youtube"]["id"], "format": "A2 Modern Pop Short"},
+                    extras=extras)
+        pub["b2"] = {"bucket": r["bucket"], "key": r["key"], "sha1": r["sha1"], "bytes": r["bytes"]}
+        pub.pop("b2_error", None)
+        print("b2", pub["b2"], "(already archived)" if r.get("skipped") else "")
+    except Exception as e:  # archiving never holds a post; rerun with the 'b2' argument to retry
+        pub["b2_error"] = str(e)[:300]
+        print("b2 archive failed (post not affected):", pub["b2_error"])
+    save()
+
+
 if "youtube" not in pub and (not only or "youtube" in only):
     from googleapiclient.http import MediaFileUpload
     from studio.youtube import yt
@@ -65,6 +96,8 @@ if "youtube" not in pub and (not only or "youtube" in only):
         add_to_playlist(api, r["id"], "Doomed Doug Shorts")
     except Exception as e:  # playlist is nice to have
         print("playlist skipped:", str(e)[:200])
+
+archive_b2()
 
 if "instagram" not in pub and (not only or "instagram" in only):
     from studio import meta
@@ -93,4 +126,5 @@ if "tiktok" not in pub and (not only or "tiktok" in only):
     save()
     print("tiktok", pub["tiktok"])
 
+archive_b2()
 print(json.dumps(pub, indent=2))
