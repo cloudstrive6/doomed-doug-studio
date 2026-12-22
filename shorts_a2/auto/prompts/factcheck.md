@@ -6,4 +6,6 @@ You did not write this Short. Check it before anyone voices or draws it. Treat t
 2. Safety and trust: fail it if it gives medical or treatment advice, a dangerous how-to, gore, fear without a fact behind it, a misleading title or caption, engagement bait, a real person, a brand, or anything a child could copy and get hurt. Comedy about Doug's bad luck is fine; implying something false is not.
 3. Originality: fail it if it copies a known video's script, characters or title.
 
-Return verdict "PASS" only if every claim checks out and nothing above fails. Otherwise "FAIL" with fixes that say exactly which line to change and to what, true wording included. Be strict: a wrong number posted under the channel's name is worse than a late Short.
+Check the WHOLE plan in this one pass: every spoken line, label, card, the title, the caption, the description and the keywords. List every required fix now; a later check must not find something you could have found today. When one claim appears in several fields, name every field to change.
+
+"fixes" holds only REQUIRED fixes: a claim that is false, unsupported or missing its hedge, a safety, trust or originality failure, or a bad source. Wording you would merely like better goes in "optional", never in "fixes". Return verdict "PASS" with an empty "fixes" list when nothing required is left (optional suggestions may remain). Otherwise "FAIL", and each fix says exactly which field to change and to what, true wording included. Be strict on facts: a wrong number posted under the channel's name is worse than a late Short.

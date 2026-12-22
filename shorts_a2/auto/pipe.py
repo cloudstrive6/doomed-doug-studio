@@ -50,8 +50,8 @@ READY_MAX = 3          # never more than one day of approved Shorts waiting
 DAILY_STARTS = 4       # new Shorts started per UTC day, at most (3 a day plus one spare for a skip)
 ATTEMPTS = 2           # failed tries per step, then the Short is skipped (lesson: render loops need an attempt cap)
 XPOST_TRIES = 3        # tries per cross-post platform
-WRITE_ROUNDS = 3       # writer answers per Short, at most (first draft plus two fix rounds)
-CHECK_ROUNDS = 2       # fact-check answers per Short, at most
+WRITE_ROUNDS = 4       # writer answers per Short, at most (first draft plus three fix rounds)
+CHECK_ROUNDS = 3       # fact-check answers per Short, at most
 VIEWERS = 5
 SLOT_ZONE = "America/New_York"
 SLOTS = ("09:00", "14:00", "19:00")   # config/channel.yaml shorts.publish_times
@@ -206,11 +206,13 @@ def _prompt(name, **kw):
     return t
 
 
-FACT_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["verdict", "report", "fixes"],
+FACT_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["verdict", "report", "fixes", "optional"],
                "properties": {"verdict": {"type": "string", "enum": ["PASS", "FAIL"]},
                               "report": {"type": "string", "minLength": 80, "maxLength": 8000},
                               "fixes": {"type": "array", "items": {"type": "string", "minLength": 5, "maxLength": 800},
-                                        "maxItems": 20}}}
+                                        "maxItems": 20},
+                              "optional": {"type": "array", "items": {"type": "string", "minLength": 5, "maxLength": 800},
+                                           "maxItems": 10}}}
 
 
 def cmd_write(a):
@@ -246,14 +248,17 @@ def cmd_write(a):
                                  FACT_SCHEMA, tools=("WebSearch", "WebFetch"), search=True, turns=80, timeout=2700,
                                  logdir=logs)
             providers.append(prov)
-            if fc["verdict"] == "PASS" and not fc["fixes"]:
+            if fc["verdict"] == "PASS" and not fc["fixes"]:   # "optional" suggestions never hold a plan
                 wj(out / "plan.json", plan)
                 wj(out / "factcheck.json", {**fc, "plan_sha256": sha_obj(plan), "providers": providers})
                 wj(out / "status.json", {"stage": "write", "result": "ok"})
                 print("written:", plan["id"], plan["title"])
                 return 0
-            note = "The fact checker failed it. Make every fix:\n" + "\n".join("- " + x for x in fc["fixes"]) + \
-                   "\n\nReport:\n" + fc["report"][:3000]
+            note = ("The fact checker failed it. Make every required fix, and carry the same true wording into EVERY "
+                    "field that states that claim (spoken lines, labels, cards, title, caption, description). Change "
+                    "nothing else.\nRequired:\n" + "\n".join("- " + x for x in fc["fixes"]) +
+                    ("\nOptional (use if they help):\n" + "\n".join("- " + x for x in fc["optional"]) if fc["optional"] else "") +
+                    "\n\nReport:\n" + fc["report"][:3000])
         raise agent.Failed(f"no checked plan after {writes} drafts and {checks} fact checks; last: {note[:400]}")
     except agent.Paused as e:
         wj(out / "status.json", {"stage": "write", "result": "paused", "reason": str(e)[:500]})
@@ -603,7 +608,7 @@ def cmd_score(a):
             if done_row:   # a rerun after the ledger was saved: never score (or add a ledger row) twice
                 row, result = done_row, done_row["result"]
             else:
-                row, result = _score_rows(tool, last, before, card, gates, s, tech, review, kit, ledger, st)
+                row, result = _score_rows(tool, last, before, tmp / "card.json", gates, s, tech, review, kit, ledger, st)
             chk = tool("check", "--channel", CHANNEL, "--video", s["id"], "--version", VERSION, "--file", str(final))
             if chk.returncode:
                 _private_error(st, s, "check", chk.stderr or chk.stdout)
@@ -636,7 +641,9 @@ def cmd_score(a):
 
 def _private_error(st, s, step, text):
     """Kit output carries private marks and weights: keep it in the private store and Telegram, never in logs."""
-    S.put_json(st, wk(s, f"score/error-{step}.json"), {"at": now().isoformat(), "text": str(text)[-4000:]})
+    text = str(text)
+    S.put_json(st, wk(s, f"score/error-{step}.json"), {"at": now().isoformat(),
+                                                       "text": text if len(text) < 20000 else text[:10000] + "\n...\n" + text[-10000:]})
     notify(f"Doomed Doug A2 {s.get('id')}: scoring step '{step}' stopped. Private details: "
            f"{str(text).strip()[-600:]}")
 
@@ -644,9 +651,12 @@ def _private_error(st, s, step, text):
 def _score_rows(tool, last, before, card, gates, s, tech, review, kit, ledger, st):
     ran = tool("score", str(card), "--record", "--gates-json", str(gates))
     row, n = last()
-    if n != len([r for r in before if r.strip()]) + 1 or row.get("video") != s["id"] or \
-            row.get("gates", {}).get("sha256") != tech["sha256"] or (ran.returncode == 0) != (row.get("result") == "PASS"):
-        _private_error(st, s, "score", ran.stderr or ran.stdout)
+    why = [m for m, bad in (("row count", n != len([r for r in before if r.strip()]) + 1),
+                            ("video", row.get("video") != s["id"]),
+                            ("file hash", (row.get("gates") or {}).get("sha256") != tech["sha256"]),
+                            ("exit code", (ran.returncode == 0) != (row.get("result") == "PASS"))) if bad]
+    if why:
+        _private_error(st, s, "score", f"mismatch: {why}\nSTDOUT:\n{ran.stdout}\nSTDERR:\n{ran.stderr}")
         raise agent.Failed("the scoring record isn't for this exact video (details in the private store)")
     result = row["result"]
     if result != "PASS":

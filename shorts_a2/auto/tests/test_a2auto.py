@@ -175,8 +175,8 @@ class Steps(Env):
         c = self.ctx(out)
         plan = json.loads(BOX.read_text(encoding="utf-8"))
         plan["id"] = c["prefix"] + "-box-jellyfish"
-        answers = iter([plan, {"verdict": "FAIL", "report": "x" * 90, "fixes": ["line 3: say about three metres"]},
-                        plan, {"verdict": "PASS", "report": "y" * 90, "fixes": []}])
+        answers = iter([plan, {"verdict": "FAIL", "report": "x" * 90, "fixes": ["line 3: say about three metres"], "optional": []},
+                        plan, {"verdict": "PASS", "report": "y" * 90, "fixes": [], "optional": ["nicer word"]}])
         real = agent.run
         agent.run = lambda name, *a, **k: (next(answers), "claude")
         try:
@@ -355,3 +355,86 @@ class Posting(Env):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+VAULT = Path(os.environ.get("A2_VAULT", "Z:/Bryce-Brain"))
+
+
+@unittest.skipUnless((VAULT / "tools/virality_score.py").is_file(), "needs the vault's private scoring kit")
+class RealKitScore(Env):
+    """cmd_score against the REAL scoring kit: the gates report names another job's path (review C1), kit output
+    stays out of public text (review H1), and a rerun after the ledger was saved adds no second row."""
+
+    def setUp(self):
+        super().setUp()
+        t = Path(self.tmp.name)
+        pipe.cmd_kit_push(SimpleNamespace(vault=str(VAULT), words="Build it, 3 Shorts a day (test words)",
+                                          seed_ledger=True))
+        os.environ["A2_KIT_SHA"] = [k for k in self.st.list("kit/")][0].split("/")[-1][:-4]
+        plan = json.loads(BOX.read_text(encoding="utf-8"))
+        plan["id"] = "a2-0002-box-jellyfish"
+        final = t / "final.mp4"
+        final.write_bytes(b"\x00" * 4096)
+        s = {"num": 2, "prefix": "a2-0002", "id": plan["id"], "step": "built", "attempts": {},
+             "created": pipe.now().isoformat(), "log": []}
+        pipe.save_state(self.st, s)
+        S.put_json(self.st, "work/0002/plan.json", plan)
+        self.st.upload(final, "work/0002/final.mp4")
+        S.put_json(self.st, "work/0002/technical.json", {"sha256": S.sha256(final), "duration": 42.0})
+        S.put_json(self.st, "work/0002/gates.json", {"file": "/home/runner/work/build/final.mp4",  # the build job's path
+                                                     "sha256": S.sha256(final), "errors": [], "warnings": []})
+        (t / "ctx").mkdir()
+        (t / "ctx/ctx.json").write_text(json.dumps({"num": 2, "prefix": "a2-0002"}))
+        (t / "look/frames").mkdir(parents=True)
+        (t / "look/frames/f00.jpg").write_bytes(b"jpg")
+        (t / "look/seen.json").write_text(json.dumps({
+            "title": plan["title"], "length_seconds": 42.0, "on_screen_words": ["UP TO 3 M"],
+            "transcript": [{"start": 0.0, "end": 2.0, "text": "A box jellyfish."}],
+            "frames": [{"t": 0.4, "what": "opening frame", "file": "f00.jpg"}]}))
+        (t / "judged").mkdir()
+        (t / "judged/prediction.json").write_text(json.dumps(
+            {"band": "median", "p": {"under": .3, "median": .4, "over": .2, "breakout": .1}, "bet": "about usual"}))
+        (t / "judged/panel.json").write_text(json.dumps({"viewers": [
+            {"profile": "p", "watching": "w", "feeling": "f", "share": "s", "comment": "c", "confused_or_misread": "nothing"}]}))
+        self._run = agent.run
+
+        def fake_run(name, prompt, schema, **k):
+            assert "w1" not in prompt and "pass_score" not in prompt, "weights or marks reached an AI"
+            areas = schema["properties"]["scores"]["required"]
+            return {"scores": {a: 3 for a in areas}, "notes": {a: "fine" for a in areas}, "trust_issues": [],
+                    "lessons": [{"change": "open on the creature"}]}, "claude"
+        agent.run = fake_run
+
+    def tearDown(self):
+        agent.run = self._run
+        os.environ.pop("A2_KIT_SHA", None)
+        super().tearDown()
+
+    def score(self):
+        t = Path(self.tmp.name)
+        out = t / "scored"
+        import contextlib
+        import io
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = pipe.cmd_score(SimpleNamespace(ctx=str(t / "ctx"), look=str(t / "look"), judged=str(t / "judged"),
+                                                out=str(out)))
+        return rc, buf.getvalue() + (out / "status.json").read_text()
+
+    def test_scores_with_real_kit_and_keeps_marks_private(self):
+        before = len(self.st.get("ledger.jsonl").decode().splitlines())
+        rc, public = self.score()
+        self.assertEqual(rc, 0, public)
+        s = S.get_json(self.st, "work/0002/state.json")
+        self.assertEqual(s["step"], "ready")
+        self.assertEqual(len(self.st.get("ledger.jsonl").decode().splitlines()), before + 1)  # one row: FAIL, then marked OVERRIDE in place
+        appr = S.get_json(self.st, "work/0002/approval.json")
+        self.assertEqual(appr["result"], "OVERRIDE")
+        for secret in ("pass 80", "floor", "w1", "brain systems"):
+            self.assertNotIn(secret, public)
+        # a rerun after the ledger was saved must not record the Short again
+        s["step"] = "built"
+        pipe.save_state(self.st, s)
+        rc, _ = self.score()
+        self.assertEqual(rc, 0)
+        self.assertEqual(len(self.st.get("ledger.jsonl").decode().splitlines()), before + 1)

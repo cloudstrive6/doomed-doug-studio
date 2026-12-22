@@ -513,6 +513,18 @@ def card(d, c, lt, D):
             label(d, 540, 540, val, 48, fill=WHITE, bg=col)
 
 
+DOUG_TALL = 492   # Doug's height in frame pixels at scale 1 (measured from doug(), 2026-12-22)
+
+
+def top_band(sc):
+    """Lowest pixel row used by the top label and card, or 0 when neither is shown."""
+    if sc.get("card") and sc.get("label"):
+        return 690
+    if sc.get("card"):
+        return 600
+    return 400 if sc.get("label") else 0
+
+
 def draw_scene(img, sc, lt, D):
     d = ImageDraw.Draw(img)
     z = sc.get("zoom", 1.0)
@@ -539,7 +551,12 @@ def draw_scene(img, sc, lt, D):
         if dg.get("pose") == "scratch":
             p["arm_l"] = (150, 20 + math.sin(lt * 14) * 18)
         bob = abs(math.sin((walk or 0) * 2 * math.pi)) * 6 if walk else 0
-        doug(d, x * W, dg.get("y", GROUND) * H, dg.get("scale", 1.1), walk=walk, bob=bob,
+        y, scale = dg.get("y", GROUND) * H, dg.get("scale", 1.1)
+        top = top_band(sc)
+        if top:  # a label or card is on screen: Doug's head must clear it (the label once sat on his face)
+            scale = min(scale, (GROUND * H - top - 10) / DOUG_TALL)
+            y = max(y, top + DOUG_TALL * scale + 10)
+        doug(d, x * W, y, scale, walk=walk, bob=bob,
              look=math.sin(lt * 2) * 0.4 if p["face"] in ("worry", "shock") else 0.0, **p)
     for i, a in enumerate(front):
         draw_actor(d, a, lt, D, i + len(behind))
