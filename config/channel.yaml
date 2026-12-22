@@ -92,6 +92,8 @@ style:                       # MS Paint engine
 production:
   old_format: false          # Bryce, 2026-12-01: only the 2D toon What If format from now on (whatif.yml). Old MS Paint
                              # episodes already scheduled stay as they are; no new ones, no marathons. Only Bryce turns it back on.
+  longform_style: a2_modern_pop   # Bryce, 2026-12-22: A2 Modern Pop is also the default look for automated long-form
+                                  # videos (16:9), replacing the 2D toon look of w01; What If stays the format.
 
 schedule:
   timezone: "America/New_York"     # publish slots target US viewers (12:00 New York = 05:00 NZDT / 04:00 NZST)
