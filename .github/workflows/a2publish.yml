@@ -1,0 +1,60 @@
+name: A2 Shorts (post)
+
+# Posts the oldest approved A2 Short at each slot (09:00, 14:00, 19:00 New York time; tick.yml dispatches it).
+# No AI in this workflow. Before posting it checks the file's SHA-256 against the approval written by a2shorts.yml.
+# Every platform ID is saved the moment it exists; a lost YouTube ID is found again by title, never re-uploaded blind;
+# a cross-post that stopped before its ID was saved is flagged, never repeated. One Short per slot, however often
+# this is triggered. Off switch: config/channel.yaml shorts.a2_auto.
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Post the next approved Short now, outside a slot (watched test runs)"
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: a2publish
+  cancel-in-progress: false
+
+jobs:
+  post:
+    if: ${{ github.repository == 'cloudstrive6/doomed-doug-studio' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions: { contents: write }   # the public post record and the public-media release (Instagram's video URL)
+    env:
+      GH_TOKEN: ${{ github.token }}
+      A2_B2_BUCKET: ${{ vars.A2_B2_BUCKET }}
+      A2_B2_KEY_ID: ${{ secrets.A2_B2_KEY_ID }}
+      A2_B2_APP_KEY: ${{ secrets.A2_B2_APP_KEY }}
+      A2_FORCE: ${{ inputs.force && '1' || '' }}
+      YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+      YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+      YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+      META_PAGE_ACCESS_TOKEN: ${{ secrets.META_PAGE_ACCESS_TOKEN }}
+      META_PAGE_ID: ${{ secrets.META_PAGE_ID }}
+      META_IG_USER_ID: ${{ secrets.META_IG_USER_ID }}
+      POSTFORME_API_KEY: ${{ secrets.POSTFORME_API_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q -r requirements.txt "b2sdk>=2,<3"
+      - name: Post the slot's Short
+        run: python -I shorts_a2/auto/pipe.py publish ${{ inputs.force && '--force' || '' }}
+      - name: Save the public post record (IDs only)
+        if: always()
+        run: |
+          git config user.name "doomed-doug-bot"
+          git config user.email "${{ github.repository_owner_id }}+${{ github.repository_owner }}@users.noreply.github.com"
+          git add shorts_a2/posted || true
+          git diff --cached --quiet && exit 0
+          git commit -q -m "a2: posted record"
+          for i in 1 2 3; do git pull -q --rebase && git push -q && exit 0; sleep 5; done
+          exit 1

@@ -123,7 +123,7 @@ def label(d, x, y, text, size=70, fill=WHITE, bg=INK, pad=22, path=FONT2):
 
 # ----------------------------------------------------------------- characters
 def doug(d, x, y, k=1.0, walk=None, arm_l=(200, 250), arm_r=(-20, 70), face="calm", look=0.0, lean=0.0,
-         bob=0.0):
+         bob=0.0, hat=None, shirt=None):
     """Beanie stick figure. (x, y) = feet. Arm angles in degrees (0 = right, 90 = down)."""
     y = y - bob
     hip = (x + lean * 0.3 * k, y - 170 * k)
@@ -154,18 +154,23 @@ def doug(d, x, y, k=1.0, walk=None, arm_l=(200, 250), arm_r=(-20, 70), face="cal
              (neck[0] + 46 * k, neck[1] + 66 * k), (hip[0] + 42 * k, hip[1] + 4 * k),
              (hip[0] - 42 * k, hip[1] + 4 * k), (neck[0] - 46 * k, neck[1] + 66 * k),
              (neck[0] - 72 * k, neck[1] + 60 * k), (neck[0] - 62 * k, neck[1] + 18 * k)],
-         fill=YEL, width=6 * k)
+         fill=shirt or YEL, width=6 * k)
     # head
     hx, hy, r = head[0], head[1], 74 * k
     circle(d, hx, hy, r, fill=WHITE, width=7 * k)
     # beanie: dome + band
     dome = [(hx + math.cos(math.radians(a)) * r * 1.02, hy - 8 * k + math.sin(math.radians(a)) * r * 0.98)
             for a in range(180, 361, 10)]
-    poly(d, dome + [(hx + r * 1.02, hy - 4 * k), (hx - r * 1.02, hy - 4 * k)], fill=RED, width=7 * k)
-    rrect(d, hx - r * 1.08, hy - 22 * k, hx + r * 1.08, hy + 4 * k, 12 * k, fill=RED_D, width=6 * k)
+    poly(d, dome + [(hx + r * 1.02, hy - 4 * k), (hx - r * 1.02, hy - 4 * k)], fill=hat or RED, width=7 * k)
+    rrect(d, hx - r * 1.08, hy - 22 * k, hx + r * 1.08, hy + 4 * k, 12 * k,
+          fill=tuple(int(c * 0.78) for c in hat) if hat else RED_D, width=6 * k)
     # face
     ex = look * 10 * k
-    if face == "shock":
+    if face == "sleep":
+        for s_ in (-1, 1):
+            line(d, [(hx + s_ * 24 * k - 9 * k, hy + 30 * k), (hx + s_ * 24 * k + 9 * k, hy + 30 * k)], width=5 * k)
+        line(d, [(hx - 10 * k, hy + 56 * k), (hx + 10 * k, hy + 56 * k)], width=5 * k)
+    elif face == "shock":
         for s in (-1, 1):
             circle(d, hx + s * 24 * k + ex, hy + 30 * k, 11 * k, fill=WHITE, width=5 * k)
             circle(d, hx + s * 24 * k + ex, hy + 30 * k, 4 * k, fill=INK, width=0)

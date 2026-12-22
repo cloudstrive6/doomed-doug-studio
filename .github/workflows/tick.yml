@@ -30,3 +30,9 @@ jobs:
             gh workflow run snapshot.yml -R "$R" && echo "-> snapshot"
           fi
           if [ "$DOW" = "7" ] && [ "$H" = "14" ] && [ "$M" -lt 30 ]; then gh workflow run growth.yml -R "$R" && echo "-> growth"; fi
+          # A2 Modern Pop Shorts (Bryce, 2026-12-22: "Build it, 3 Shorts a day"). Make: every 4 h (each run makes at
+          # most one, only while fewer than 3 approved wait). Post: at 09:00, 14:00, 19:00 New York time. Both do
+          # nothing while config/channel.yaml shorts.a2_auto is false.
+          if [ $((10#$H % 4)) = 1 ] && [ "$M" -lt 30 ]; then gh workflow run a2shorts.yml -R "$R" && echo "-> a2shorts"; fi
+          NYH=$(TZ=America/New_York date +%H)
+          case "$NYH" in 09|14|19) if [ "$M" -lt 30 ]; then gh workflow run a2publish.yml -R "$R" && echo "-> a2publish"; fi;; esac

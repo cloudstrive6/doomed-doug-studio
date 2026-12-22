@@ -1,0 +1,215 @@
+"""Validate an A2 Short plan (written by an agent) before anything is voiced or drawn.
+
+The plan is untrusted data. Only names from kit.py and numbers inside fixed ranges pass; everything else is refused
+with a list of reasons, so the planner can fix it. Usage: py shorts_a2/plan.py <plan.json>  (exit 1 on any problem)
+"""
+from __future__ import annotations
+
+import json
+import re
+import sys
+from pathlib import Path
+from urllib.parse import urlsplit
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from kit import CREATURES, LABEL_COLORS, POSES, SETS  # noqa: E402
+
+MOTIONS = {"still", "fly", "crawl", "swim", "drop", "grow", "wiggle", "orbit", "pounce"}
+CARDS = {"calendar", "counter", "meter", "check", "cross"}
+HEX = re.compile(r"#[0-9a-fA-F]{6}")
+TEXT_OK = re.compile(r"[A-Za-z0-9 .,!?'%:;()&+/\-\"$]+")  # no em or en dashes, no markup
+SLUG = re.compile(r"a2-\d{4}-[a-z0-9]+(?:-[a-z0-9]+){0,6}")
+
+
+def _num(v, lo, hi):
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and lo <= v <= hi
+
+
+def _pt(v):
+    return isinstance(v, list) and len(v) == 2 and _num(v[0], -0.2, 1.2) and _num(v[1], -0.2, 1.2)
+
+
+def _txt(v, n):
+    return isinstance(v, str) and 0 < len(v) <= n and TEXT_OK.fullmatch(v) is not None
+
+
+def check(p: dict, prefix: str | None = None) -> list[str]:
+    e = []
+    if not isinstance(p, dict):
+        return ["plan is not an object"]
+    if not (isinstance(p.get("id"), str) and SLUG.fullmatch(p["id"])):
+        e.append("id must look like a2-0002-topic-words")
+    elif prefix and not p["id"].startswith(prefix + "-"):
+        e.append(f"id must start with {prefix}-")
+    if "keywords" in p and not (isinstance(p["keywords"], list) and len(p["keywords"]) <= 8 and
+                                all(isinstance(k, str) and re.fullmatch(r"[A-Za-z]{2,20}", k) for k in p["keywords"])):
+        e.append("keywords: up to 8 single words")
+    extra_top = set(p) - {"id", "title", "description", "caption", "hashtags", "keywords", "facts", "lines"}
+    if extra_top:
+        e.append(f"unknown keys {sorted(extra_top)}")
+    t = p.get("title")
+    if not (isinstance(t, str) and len(t) <= 95 and t.endswith(" #shorts") and _txt(t[:-8], 87)):
+        e.append("title: up to 95 plain characters, ending with #shorts")
+    for k, n in (("description", 600), ("caption", 400)):
+        if not (isinstance(p.get(k), str) and 20 <= len(p[k]) <= n and not re.search(r"[\u2013\u2014<>]", p[k])):
+            e.append(f"{k}: 20 to {n} characters, no dashes or markup")
+    tags = p.get("hashtags")
+    if not (isinstance(tags, list) and 1 <= len(tags) <= 5 and all(isinstance(t, str) and re.fullmatch(r"#[A-Za-z0-9]{2,30}", t)
+                                                                    for t in tags) and "#shorts" in tags):
+        e.append("hashtags: 1 to 5 tags including #shorts (Bryce's 5-hashtag rule)")
+    for k in ("description", "caption"):
+        if isinstance(p.get(k), str) and re.search(r"#\w", p[k]):
+            e.append(f"{k}: no hashtags inside (they are added from the hashtags list)")
+    facts = p.get("facts")
+    if not (isinstance(facts, list) and 4 <= len(facts) <= 20):
+        e.append("facts: 4 to 20 facts")
+    else:
+        for i, f in enumerate(facts):
+            urls = f.get("urls") if isinstance(f, dict) else None
+            ok = isinstance(f, dict) and isinstance(f.get("claim"), str) and len(f["claim"]) >= 12 and \
+                isinstance(urls, list) and len(urls) == 2
+            if ok:
+                parts = [urlsplit(u) for u in urls if isinstance(u, str)]
+                ok = len(parts) == 2 and all(u.scheme == "https" and u.hostname and "." in u.hostname and
+                                             not u.fragment and "#" not in u.geturl() for u in parts) \
+                    and len({u.hostname.removeprefix("www.") for u in parts}) == 2
+            if not ok:
+                e.append(f"facts[{i}]: a claim and two https sources on two different sites")
+    lines = p.get("lines")
+    if not (isinstance(lines, list) and 8 <= len(lines) <= 14):
+        return e + ["lines: 8 to 14 lines"]
+    words = 0
+    ids = set()
+    for i, ln in enumerate(lines):
+        w = f"lines[{i}]"
+        if not isinstance(ln, dict):
+            e.append(f"{w}: not an object")
+            continue
+        if not (isinstance(ln.get("id"), str) and re.fullmatch(r"[a-z0-9_]{1,20}", ln["id"])) or ln["id"] in ids:
+            e.append(f"{w}.id: unique, a-z 0-9 _")
+        ids.add(ln.get("id"))
+        if not _txt(ln.get("text"), 160):
+            e.append(f"{w}.text: 1 to 160 plain characters (no dashes)")
+        else:
+            words += len(ln["text"].split())
+        sc = ln.get("scene")
+        if not isinstance(sc, dict):
+            e.append(f"{w}.scene missing")
+            continue
+        if sc.get("set") not in SETS:
+            e.append(f"{w}.scene.set: one of {sorted(SETS)}")
+        if "zoom" in sc and not _num(sc["zoom"], 1.0, 1.8):
+            e.append(f"{w}.scene.zoom: 1.0 to 1.8")
+        if "focus" in sc and not _pt(sc["focus"]):
+            e.append(f"{w}.scene.focus: [x, y] fractions")
+        if "shake" in sc and not isinstance(sc["shake"], bool):
+            e.append(f"{w}.scene.shake: true or false")
+        dg = sc.get("doug")
+        if dg is not None:
+            if not isinstance(dg, dict) or dg.get("pose") not in POSES:
+                e.append(f"{w}.scene.doug.pose: one of {sorted(POSES)}")
+            else:
+                for k, lo, hi in (("x", 0.05, 0.95), ("to_x", 0.0, 1.0), ("y", 0.3, 0.95), ("scale", 0.5, 1.8)):
+                    if k in dg and not _num(dg[k], lo, hi):
+                        e.append(f"{w}.scene.doug.{k}: {lo} to {hi}")
+        acts = sc.get("actors", [])
+        if not (isinstance(acts, list) and len(acts) <= 4):
+            e.append(f"{w}.scene.actors: up to 4")
+            acts = []
+        for j, a in enumerate(acts):
+            aw = f"{w}.scene.actors[{j}]"
+            if not isinstance(a, dict) or a.get("kind") not in CREATURES:
+                e.append(f"{aw}.kind: one of {sorted(CREATURES)}")
+                continue
+            if not _pt(a.get("from")) or ("to" in a and not _pt(a["to"])):
+                e.append(f"{aw}.from/to: [x, y] fractions")
+            if a.get("motion", "still") not in MOTIONS:
+                e.append(f"{aw}.motion: one of {sorted(MOTIONS)}")
+            if "size" in a and not _num(a["size"], 0.2, 3.5):
+                e.append(f"{aw}.size: 0.2 to 3.5")
+            if "count" in a and not (isinstance(a["count"], int) and 1 <= a["count"] <= 12):
+                e.append(f"{aw}.count: 1 to 12")
+            for k in ("color", "color2"):
+                if k in a and not (isinstance(a[k], str) and HEX.fullmatch(a[k])):
+                    e.append(f"{aw}.{k}: #rrggbb")
+            if "label" in a and not _txt(a["label"], 16):
+                e.append(f"{aw}.label: up to 16 plain characters")
+            if "layer" in a and a["layer"] not in ("back", "front"):
+                e.append(f"{aw}.layer: back or front")
+        if "label" in sc and not _txt(sc["label"], 18):
+            e.append(f"{w}.scene.label: up to 18 plain characters")
+        if "label_color" in sc and sc["label_color"] not in LABEL_COLORS:
+            e.append(f"{w}.scene.label_color: one of {sorted(LABEL_COLORS)}")
+        if "big" in sc and not _txt(sc["big"], 10):
+            e.append(f"{w}.scene.big: up to 10 plain characters")
+        c = sc.get("card")
+        if c is not None and not (isinstance(c, dict) and c.get("type") in CARDS and
+                                  (c.get("value") is None or _txt(str(c["value"]), 14))):
+            e.append(f"{w}.scene.card: type one of {sorted(CARDS)}, value up to 14 characters")
+        extra = set(sc) - {"set", "zoom", "focus", "shake", "doug", "actors", "label", "label_color", "big", "card"}
+        if extra:
+            e.append(f"{w}.scene: unknown keys {sorted(extra)}")
+    if not 95 <= words <= 165:
+        e.append(f"narration has {words} words; aim for 110 to 150 (35 to 50 s)")
+    first = lines[0].get("scene", {}) if isinstance(lines[0], dict) else {}
+    if isinstance(first, dict) and first.get("set") == "studio" and not first.get("actors"):
+        e.append("lines[0]: open in the story world with the creature on screen (lesson 2026-12-21: no empty studio opener)")
+    return e
+
+
+def schema() -> dict:
+    """JSON schema for the writer's structured answer, built from the kit's own name lists so they never drift."""
+    S_ = lambda n=None, x=None: {"type": "string", **({"minLength": n} if n else {}), **({"maxLength": x} if x else {})}
+    N = lambda lo, hi: {"type": "number", "minimum": lo, "maximum": hi}
+    pt = {"type": "array", "items": N(-0.2, 1.2), "minItems": 2, "maxItems": 2}
+    actor = {"type": "object", "additionalProperties": False, "required": ["kind", "from"], "properties": {
+        "kind": {"type": "string", "enum": sorted(CREATURES)}, "from": pt, "to": pt,
+        "motion": {"type": "string", "enum": sorted(MOTIONS)}, "size": N(0.2, 3.5), "count": {"type": "integer", "minimum": 1, "maximum": 12},
+        "color": S_(7, 7), "color2": S_(7, 7), "label": S_(1, 16), "layer": {"type": "string", "enum": ["back", "front"]}}}
+    scene = {"type": "object", "additionalProperties": False, "required": ["set"], "properties": {
+        "set": {"type": "string", "enum": sorted(SETS)}, "zoom": N(1.0, 1.8), "focus": pt, "shake": {"type": "boolean"},
+        "doug": {"type": "object", "additionalProperties": False, "required": ["pose"], "properties": {
+            "pose": {"type": "string", "enum": sorted(POSES)}, "x": N(0.05, 0.95), "to_x": N(0.0, 1.0), "y": N(0.3, 0.95),
+            "scale": N(0.5, 1.8)}},
+        "actors": {"type": "array", "items": actor, "maxItems": 4}, "label": S_(1, 18),
+        "label_color": {"type": "string", "enum": sorted(LABEL_COLORS)}, "big": S_(1, 10),
+        "card": {"type": "object", "additionalProperties": False, "required": ["type"], "properties": {
+            "type": {"type": "string", "enum": sorted(CARDS)}, "value": S_(1, 14)}}}}
+    return {"type": "object", "additionalProperties": False,
+            "required": ["id", "title", "description", "caption", "hashtags", "keywords", "facts", "lines"],
+            "properties": {
+                "id": S_(8, 60), "title": S_(10, 95), "description": S_(20, 600), "caption": S_(20, 400),
+                "hashtags": {"type": "array", "items": S_(3, 31), "minItems": 1, "maxItems": 5},
+                "keywords": {"type": "array", "items": S_(2, 20), "maxItems": 8},
+                "facts": {"type": "array", "minItems": 4, "maxItems": 20, "items": {
+                    "type": "object", "additionalProperties": False, "required": ["claim", "urls"], "properties": {
+                        "claim": S_(12, 400), "urls": {"type": "array", "items": S_(10, 500), "minItems": 2, "maxItems": 2}}}},
+                "lines": {"type": "array", "minItems": 8, "maxItems": 14, "items": {
+                    "type": "object", "additionalProperties": False, "required": ["id", "text", "scene"], "properties": {
+                        "id": S_(1, 20), "text": S_(1, 160), "scene": scene}}}}}
+
+
+def kit_text() -> str:
+    """The kit's vocabulary for the writer's brief."""
+    return "\n".join([
+        "- set (the background): " + ", ".join(sorted(SETS)),
+        "- doug.pose: " + ", ".join(sorted(POSES)) + " (walk and run move Doug from x to to_x)",
+        "- actors[].kind: " + ", ".join(sorted(CREATURES)) +
+        " (beast is a generic four-legged animal coloured to suit; blob is a microbe or cell; person is another stick person;"
+        " snake has a forked tongue, so use it only for real snakes; eel is any eel, electric eels included)",
+        "- actors[].motion: " + ", ".join(sorted(MOTIONS)) + " (fly, crawl, swim, drop and pounce move from 'from' to 'to'; "
+        "orbit circles near 'from'; grow scales up; wiggle shakes)",
+        "- scene.card.type: " + ", ".join(sorted(CARDS)) + " (calendar shows value; counter counts up to the number in value; "
+        "meter fills to a percent value like 80%; check and cross show a big tick or cross with value under it)",
+        "- scene.label: 1 to 3 words in a chip at the top; label_color: " + ", ".join(sorted(LABEL_COLORS)),
+        "- scene.big: one shouty word (max 2 per Short); scene.shake: camera shake; scene.zoom 1.0 to 1.8 slow push-in toward focus [x, y]",
+    ])
+
+
+if __name__ == "__main__":
+    plan = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
+    errs = check(plan)
+    for x in errs:
+        print("PLAN:", x)
+    print("SUMMARY:", "PASS" if not errs else f"FAIL {len(errs)} problem(s)")
+    sys.exit(1 if errs else 0)

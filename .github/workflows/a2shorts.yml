@@ -1,0 +1,201 @@
+name: A2 Shorts (make)
+
+# Makes ONE A2 Modern Pop Short in the cloud and approves it for posting; it never posts (a2publish.yml does).
+# tick.yml dispatches it every 4 hours. `reserve` decides: resume unfinished work, or start a new Short only when fewer
+# than 3 approved Shorts wait and today's cap (4) allows. Off switch: config/channel.yaml shorts.a2_auto.
+#
+# AI and keys never share a job:
+#   write, judge : AI only (Claude subscription, else the private worker on a confirmed limit). No store, voice or
+#                  posting keys, read-only repo token not kept. Their answers are JSON data, checked by trusted code.
+#   build        : no AI. Voice key + private store. Re-checks the plan, voices, draws, masters, technical checks.
+#   score        : private store + kit. Its AI reviewer and trust checker run with NO tools (cannot open any file),
+#                  get only an allow-listed environment (no store or Telegram keys), and the kit is deleted from disk
+#                  while they run. Kit output (marks, weights) goes only to the private store and Telegram, never logs.
+#   fail         : no AI. Counts a failed try (a usage limit is not counted); 2 failures at one step skip the Short.
+# No Actions caches anywhere (a shared cache could carry bad files into a job that holds keys).
+on:
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Run even if shorts.a2_auto is off (watched test runs)"
+        type: boolean
+        default: false
+
+permissions: {}
+
+concurrency:
+  group: a2shorts
+  cancel-in-progress: false
+
+env:
+  A2_KIT_SHA: ${{ vars.A2_KIT_SHA }}
+  A2_B2_BUCKET: ${{ vars.A2_B2_BUCKET }}
+  A2_FORCE: ${{ inputs.force && '1' || '' }}
+  RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+  CLAUDE_CODE_VERSION: "2.1.168"
+
+jobs:
+  reserve:
+    if: ${{ github.repository == 'cloudstrive6/doomed-doug-studio' && github.ref == 'refs/heads/main' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { contents: read }
+    outputs:
+      stage: ${{ steps.r.outputs.stage }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q "b2sdk>=2,<3" PyYAML
+      - id: r
+        name: Decide what to make (private store)
+        env:
+          A2_B2_KEY_ID: ${{ secrets.A2_B2_KEY_ID }}
+          A2_B2_APP_KEY: ${{ secrets.A2_B2_APP_KEY }}
+        run: python -I shorts_a2/auto/pipe.py reserve --out ctx
+      - uses: actions/upload-artifact@v4
+        if: steps.r.outputs.stage != 'none'
+        with: { name: ctx, path: ctx, retention-days: 1 }
+
+  write:
+    needs: reserve
+    if: ${{ needs.reserve.outputs.stage == 'write' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 240   # up to 3 drafts and 2 fact checks of 45 min each
+    permissions: { contents: read }
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: |
+          pip install -q PyYAML Pillow cryptography
+          npm install -g "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
+      - uses: actions/download-artifact@v4
+        with: { name: ctx, path: ctx }
+      - name: Write and fact-check the Short (AI, web only, no keys)
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          SUBSCRIPTION_DISPATCH_TOKEN: ${{ secrets.SUBSCRIPTION_DISPATCH_TOKEN }}
+        run: python -I shorts_a2/auto/pipe.py write --ctx ctx --out written
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: written, path: "written/*.json", retention-days: 1, if-no-files-found: ignore }
+
+  build:
+    needs: [reserve, write]
+    if: ${{ always() && contains(fromJSON('["write","build","judge"]'), needs.reserve.outputs.stage) && (needs.write.result == 'success' || needs.write.result == 'skipped') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions: { contents: read }
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q -r requirements.txt "b2sdk>=2,<3"
+      - uses: actions/download-artifact@v4
+        with: { name: ctx, path: ctx }
+      - uses: actions/download-artifact@v4
+        if: needs.write.result == 'success'
+        with: { name: written, path: written }
+      - name: Voice, draw, master and check (no AI)
+        env:
+          GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
+          A2_B2_KEY_ID: ${{ secrets.A2_B2_KEY_ID }}
+          A2_B2_APP_KEY: ${{ secrets.A2_B2_APP_KEY }}
+        run: python -I shorts_a2/auto/pipe.py build --ctx ctx --written written --out look
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: look, path: look, retention-days: 1, if-no-files-found: ignore }
+
+  judge:
+    needs: build
+    if: ${{ !cancelled() && needs.build.result == 'success' }}   # !cancelled(): a skipped write must not skip this
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions: { contents: read }
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: |
+          pip install -q cryptography
+          npm install -g "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
+      - uses: actions/download-artifact@v4
+        with: { name: look, path: look }
+      - name: Prediction, then the viewer panel (AI with no tools)
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          SUBSCRIPTION_DISPATCH_TOKEN: ${{ secrets.SUBSCRIPTION_DISPATCH_TOKEN }}
+        run: python -I shorts_a2/auto/pipe.py judge --look look --out judged
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: judged, path: "judged/*.json", retention-days: 1, if-no-files-found: ignore }
+
+  score:
+    needs: [reserve, build, judge]
+    if: ${{ !cancelled() && needs.judge.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    permissions: { contents: read }
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "22" }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q -r requirements.txt "b2sdk>=2,<3" cryptography
+          npm install -g "@anthropic-ai/claude-code@${CLAUDE_CODE_VERSION}"
+      - uses: actions/download-artifact@v4
+        with: { name: ctx, path: ctx }
+      - uses: actions/download-artifact@v4
+        with: { name: look, path: look }
+      - uses: actions/download-artifact@v4
+        with: { name: judged, path: judged }
+      - name: Score with the private kit, trust check, approve (reviewers have no tools)
+        env:
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          SUBSCRIPTION_DISPATCH_TOKEN: ${{ secrets.SUBSCRIPTION_DISPATCH_TOKEN }}
+          A2_B2_KEY_ID: ${{ secrets.A2_B2_KEY_ID }}
+          A2_B2_APP_KEY: ${{ secrets.A2_B2_APP_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: python -I shorts_a2/auto/pipe.py score --ctx ctx --look look --judged judged --out scored
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: scored, path: "scored/*.json", retention-days: 1, if-no-files-found: ignore }
+
+  fail:
+    needs: [reserve, write, build, judge, score]
+    if: ${{ always() && needs.reserve.result == 'success' && needs.reserve.outputs.stage != 'none' && (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')) }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions: { contents: read }
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -q -r requirements.txt "b2sdk>=2,<3"
+      - uses: actions/download-artifact@v4
+        with: { path: statuses }
+      - name: Count the failed try (a usage limit is not counted)
+        env:
+          A2_B2_KEY_ID: ${{ secrets.A2_B2_KEY_ID }}
+          A2_B2_APP_KEY: ${{ secrets.A2_B2_APP_KEY }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          FIRST_FAILED: ${{ (needs.write.result == 'failure' || needs.write.result == 'cancelled') && 'write' || (needs.build.result == 'failure' || needs.build.result == 'cancelled') && 'build' || (needs.judge.result == 'failure' || needs.judge.result == 'cancelled') && 'judge' || (needs.score.result == 'failure' || needs.score.result == 'cancelled') && 'score' || 'unknown' }}
+        run: python -I shorts_a2/auto/pipe.py fail --ctx statuses/ctx --statuses statuses --stage "$FIRST_FAILED"
