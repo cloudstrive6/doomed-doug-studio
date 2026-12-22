@@ -87,6 +87,12 @@ def _claude_cmd():
     return [b]
 
 
+# Built-in tools the cloud login switches on even with --tools set (seen 2026-12-23 on the first cloud run; the local
+# login does not show them). Denied by name; the tool lock below still throws away any answer if another one appears.
+DENY = ("Monitor", "PushNotification", "RemoteTrigger", "DesignSync", "Bash", "PowerShell", "Write", "Edit",
+        "NotebookEdit", "Agent", "Task", "CronCreate", "ScheduleWakeup")
+
+
 def claude(prompt, schema, images=(), tools=(), turns=12, timeout=1800, log=None):
     """Returns ("ok", obj) | ("quota", None) | ("error", reason)."""
     if not os.environ.get("CLAUDE_CODE_OAUTH_TOKEN") and not os.environ.get("A2_LOCAL_LOGIN"):
@@ -101,6 +107,9 @@ def claude(prompt, schema, images=(), tools=(), turns=12, timeout=1800, log=None
     cmd = [*_claude_cmd(), "-p", "--input-format", "stream-json", "--output-format", "stream-json", "--verbose",
            "--model", MODEL, "--tools", ",".join(tools), "--json-schema", json.dumps(schema), "--max-turns",
            str(turns), "--setting-sources", "", "--strict-mcp-config", "--disable-slash-commands"]
+    deny = [x for x in DENY if x not in tools]
+    if deny:
+        cmd += ["--disallowedTools", *deny]
     if tools:
         cmd += ["--allowedTools", *tools]
     env = {k: v for k, v in os.environ.items() if k in KEEP_ENV}

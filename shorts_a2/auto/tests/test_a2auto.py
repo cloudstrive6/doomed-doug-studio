@@ -115,6 +115,24 @@ class Providers(Env):
             with self.assertRaises(agent.Failed, msg=mode):
                 agent.run("t", "hi", SCHEMA)
 
+    def test_cloud_only_tools_are_denied_by_name(self):
+        seen = {}
+        real = agent.subprocess.run
+        def spy(cmd, **kw):
+            seen["cmd"] = cmd
+            raise agent.subprocess.TimeoutExpired(cmd, 1)
+        agent.subprocess.run = spy
+        try:
+            agent.claude("hi", SCHEMA, tools=("WebSearch", "WebFetch"))
+        finally:
+            agent.subprocess.run = real
+        cmd = seen["cmd"]
+        deny = cmd[cmd.index("--disallowedTools") + 1:cmd.index("--allowedTools")]
+        for name in ("Monitor", "PushNotification", "RemoteTrigger", "DesignSync", "Bash"):
+            self.assertIn(name, deny)
+        self.assertNotIn("WebSearch", deny)
+        self.assertEqual(cmd[cmd.index("--allowedTools") + 1:], ["WebSearch", "WebFetch"])
+
     def test_claude_answer_that_does_not_fit_is_a_failure_not_quota(self):
         fake("ok")
         with self.assertRaises(agent.Failed):
