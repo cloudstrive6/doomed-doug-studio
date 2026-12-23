@@ -170,7 +170,7 @@ def chip(d, x, y, text, size=46, fg=WHITE, bg=RED, k=1.0):
 # ----------------------------------------------------------------- characters (flat, no outlines)
 def person(d, x, y, k=1.0, face="calm", look=0.0, hat=True, shirt=YEL, hair=None, skin=SKIN, bob=0.0,
            bumps=0, blink=False):
-    """Bust: (x, y) = bottom centre of the shirt. Doug = beanie + yellow shirt."""
+    """Bust: (x, y) = bottom centre of the shirt. Doug = red baseball cap + brown hair + yellow shirt."""
     y -= bob
     ellipse(d, x + 10 * k, y - 10 * k, 230 * k, 40 * k, shade(NAVY, 0.6) if False else (0, 0, 0)) if False else None
     # shirt (shoulders)
@@ -192,14 +192,23 @@ def person(d, x, y, k=1.0, face="calm", look=0.0, hat=True, shirt=YEL, hair=None
                  for a in range(180, 361, 10)] + [(hx + r * 0.9, hy - 30 * k), (hx - r * 0.9, hy - 30 * k)], hair)
         poly(d, [(hx - r * 1.0, hy - 40 * k), (hx - r * 0.2, hy - 80 * k), (hx + r * 0.5, hy - 50 * k),
                  (hx + r * 1.0, hy - 40 * k), (hx + r, hy - 90 * k), (hx - r, hy - 90 * k)], hair)
-    if hat:  # red beanie: dome + folded band + tiny pom
-        dome = [(hx + math.cos(math.radians(a)) * r * 1.04, hy - 22 * k + math.sin(math.radians(a)) * r * 0.98)
+    if hat:  # Doug's red baseball cap over brown hair (whatif_bible: "red baseball cap (always on)")
+        for sd in (-1, 1):  # brown hair showing at the sides under the cap
+            poly(d, [(hx + sd * r * 0.99, hy - 30 * k), (hx + sd * r * 1.0, hy + 14 * k), (hx + sd * r * 0.80, hy - 6 * k),
+                     (hx + sd * r * 0.72, hy - 30 * k)], BROWN)
+        cy0 = hy - 30 * k
+        dome = [(hx + math.cos(math.radians(a)) * r * 1.0, cy0 + math.sin(math.radians(a)) * r * 0.86)
                 for a in range(180, 361, 8)]
         poly(d, dome, RED)
-        rrect(d, hx - r * 1.1, hy - 62 * k, hx + r * 1.1, hy - 8 * k, 22 * k, RED_D)
-        for i in range(-4, 5):
-            line(d, [(hx + i * 30 * k, hy - 54 * k), (hx + i * 30 * k, hy - 16 * k)], shade(RED_D, 0.85), 5 * k)
-        circle(d, hx, hy - r * 1.0 - 18 * k, 26 * k, RED)
+        for sd in (-1, 1):  # panel seams
+            line(d, [(hx + sd * r * 0.42, cy0 - r * 0.78), (hx + sd * r * 0.62, cy0 - 4 * k)], RED_D, 5 * k)
+        circle(d, hx, cy0 - r * 0.86, 13 * k, RED_D)  # top button
+        # peak: rounded bill sticking out to Doug's left, darker underside first
+        sd = 1 if look >= 0 else -1
+        bx = hx + sd * r * 0.62
+        ellipse(d, bx, cy0 + 8 * k, r * 0.92, 30 * k, RED_D)
+        ellipse(d, bx, cy0 + 1 * k, r * 0.90, 25 * k, RED)
+        rrect(d, hx - r * 1.0, cy0 - 14 * k, hx + r * 1.0, cy0 + 6 * k, 8 * k, RED_D)  # band
     # face
     ex = look * 16 * k
     for s in (-1, 1):
