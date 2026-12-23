@@ -19,3 +19,4 @@ whatif/*/thumbs/
 .current_whatif
 claude_*.jsonl
 shorts_a2/*/build/
+shorts_wf/*/build/

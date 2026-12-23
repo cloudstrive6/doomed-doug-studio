@@ -1,0 +1,215 @@
+{
+ "title": "Why Do Mosquitoes Bite YOU and Not Your Friend? #shorts",
+ "style": "wf_flat_explainer",
+ "keywords": [
+  "mosquitoes",
+  "friend",
+  "skin",
+  "breath",
+  "carbon",
+  "dioxide",
+  "heat",
+  "land",
+  "rockefeller",
+  "dengue",
+  "carboxylic",
+  "bacteria",
+  "hundred",
+  "years",
+  "red",
+  "orange",
+  "black",
+  "cyan",
+  "ignore",
+  "females",
+  "blood",
+  "eggs",
+  "magnet",
+  "bitten",
+  "white",
+  "hide"
+ ],
+ "hashtags": [
+  "#shorts",
+  "#mosquito",
+  "#science",
+  "#doomeddoug",
+  "#didyouknow"
+ ],
+ "facts": [
+  {
+   "claim": "Attraction linked to skin carboxylic acids; top subject over 100x the least attractive; stable over years; Aedes aegypti",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10069481"
+  },
+  {
+   "claim": "Rockefeller University study, females need blood to reproduce",
+   "url": "https://www.rockefeller.edu/news/33019-why-mosquitoes-bite-some-people-more/"
+  },
+  {
+   "claim": "After CO2, fly to red, orange, black, cyan; ignore green, purple, blue, white; choosing colours they ignore may help (UW release)",
+   "url": "https://www.washington.edu/news/2022/02/04/mosquitoes-red"
+  },
+  {
+   "claim": "CO2 from a distance, heat under a metre",
+   "url": "https://experts.caltech.edu/news/mosquitoes-use-smell-see-their-hosts-47338"
+  }
+ ],
+ "lines": [
+  {
+   "id": "l01",
+   "scene": "hook",
+   "text": "Do mosquitoes always bite you, and never your friend?",
+   "cuts": [
+    5
+   ],
+   "pops": [
+    5
+   ]
+  },
+  {
+   "id": "l02",
+   "scene": "calling",
+   "text": "It's not bad luck. Your skin is calling them.",
+   "cuts": [],
+   "pops": [
+    4,
+    7
+   ]
+  },
+  {
+   "id": "l03",
+   "scene": "breath",
+   "text": "First, they smell your breath. Every time you breathe out, you leave a trail of carbon dioxide they can follow from metres away.",
+   "cuts": [
+    5
+   ],
+   "pops": [
+    2,
+    15,
+    21
+   ]
+  },
+  {
+   "id": "l04",
+   "scene": "heat",
+   "text": "Up close, they feel your body heat.",
+   "cuts": [],
+   "pops": [
+    5
+   ]
+  },
+  {
+   "id": "l05",
+   "scene": "land",
+   "text": "Then they land and check your skin.",
+   "cuts": [],
+   "pops": [
+    2,
+    4
+   ]
+  },
+  {
+   "id": "l06",
+   "scene": "lab",
+   "text": "Scientists at Rockefeller University tested who dengue mosquitoes love most.",
+   "cuts": [],
+   "pops": [
+    2,
+    6
+   ]
+  },
+  {
+   "id": "l07",
+   "scene": "acids",
+   "text": "The winners' skin made more fatty acids called carboxylic acids, likely from your skin oil and the bacteria living on it.",
+   "cuts": [],
+   "pops": [
+    5,
+    8,
+    14,
+    17
+   ]
+  },
+  {
+   "id": "l08",
+   "scene": "x100",
+   "text": "The top person was over a hundred times more attractive than the lowest.",
+   "cuts": [],
+   "pops": [
+    1,
+    6,
+    12
+   ],
+   "hits": [
+    6
+   ]
+  },
+  {
+   "id": "l09",
+   "scene": "years",
+   "text": "And it stayed that way for years.",
+   "cuts": [],
+   "pops": [
+    2
+   ]
+  },
+  {
+   "id": "l10",
+   "scene": "colours",
+   "text": "Your clothes matter too. After they smell your breath, they head for red, orange, black and cyan, and ignore green, blue and white.",
+   "cuts": [
+    4
+   ],
+   "pops": [
+    10,
+    12,
+    13,
+    14,
+    16,
+    18,
+    19,
+    20,
+    22
+   ]
+  },
+  {
+   "id": "l11",
+   "scene": "female",
+   "text": "Only the females bite. They need your blood to make eggs.",
+   "cuts": [],
+   "pops": [
+    2,
+    7,
+    10
+   ]
+  },
+  {
+   "id": "l12",
+   "scene": "magnet",
+   "text": "So if you're the mosquito magnet, it's not in your head. It's on your skin.",
+   "cuts": [],
+   "pops": [
+    5
+   ]
+  },
+  {
+   "id": "l13",
+   "scene": "hide",
+   "text": "White or green clothes may help you hide.",
+   "cuts": [],
+   "pops": [
+    0,
+    6
+   ]
+  },
+  {
+   "id": "l14",
+   "scene": "send",
+   "text": "Send this to the friend who never gets bitten.",
+   "cuts": [],
+   "pops": [
+    4
+   ]
+  }
+ ]
+}

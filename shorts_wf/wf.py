@@ -1,0 +1,907 @@
+"""WF Flat Explainer renderer for Doomed Doug, drawn in code (no AI video, no GPU).
+
+Style studied from top "you vs your friend" science reels (2026-12-23 teardown, vault page
+doomed-doug-wf-flat-explainer-style): flat vector shapes with no ink outlines and soft drop shadows,
+one new picture for every phrase, HARD CUTS ONLY (no whips, wipes, zooms or whooshes between shots),
+a slow push-in inside every shot, elements popping in on the word that names them, word-by-word
+captions in a pill near the top with one keyword chip, voice from frame 0, no music, soft pops.
+Doug is "you": round head, red beanie, yellow shirt.
+
+    py shorts_wf/wf.py <short-dir> voice          # Charon 1.15 narration + word times
+    py shorts_wf/wf.py <short-dir> preview 1.0 4.5 # still frames
+    py shorts_wf/wf.py <short-dir> render          # video + sound + master -> build/final.mp4
+"""
+from __future__ import annotations
+
+import json
+import math
+import random
+import re
+import subprocess
+import sys
+import wave
+from multiprocessing import Pool
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFont
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "shorts_a2"))
+
+W, H, FPS, SS = 1080, 1920, 60, 2
+FONT = str(ROOT / "assets" / "fonts" / "Quicksand-Bold.ttf")
+
+# palette: flat, warm, no ink lines
+NAVY = (22, 30, 48)
+NAVY2 = (32, 44, 70)
+SKIN = (240, 190, 150)
+SKIN_D = (214, 158, 120)
+RED = (226, 58, 48)
+RED_D = (178, 38, 34)
+YEL = (250, 200, 60)
+YEL_D = (222, 168, 40)
+GRN = (70, 170, 110)
+GRN_D = (48, 132, 84)
+BROWN = (92, 62, 44)
+WHITE = (255, 255, 255)
+CREAM = (250, 244, 230)
+GREY = (120, 128, 140)
+DARK = (40, 42, 52)
+BLUE = (80, 160, 230)
+ORANGE = (245, 140, 50)
+PURPLE = (120, 86, 170)
+SHADOW = (0, 0, 0)
+
+
+class Cam:
+    z = 1.0
+    cx = W / 2
+    cy = H / 2
+
+
+def T(x, y):
+    return (((x - Cam.cx) * Cam.z + W / 2) * SS, ((y - Cam.cy) * Cam.z + H / 2) * SS)
+
+
+def S(v):
+    return v * Cam.z * SS
+
+
+def poly(d, pts, fill):
+    d.polygon([T(*p) for p in pts], fill=fill)
+
+
+def circle(d, x, y, r, fill):
+    X, Y = T(x, y)
+    R = S(r)
+    d.ellipse([X - R, Y - R, X + R, Y + R], fill=fill)
+
+
+def ellipse(d, x, y, rx, ry, fill, rot=0.0, n=44):
+    c, s = math.cos(rot), math.sin(rot)
+    pts = []
+    for i in range(n):
+        a = 2 * math.pi * i / n
+        px, py = rx * math.cos(a), ry * math.sin(a)
+        pts.append((x + px * c - py * s, y + px * s + py * c))
+    poly(d, pts, fill)
+
+
+def rrect(d, x0, y0, x1, y1, r, fill):
+    a, b = T(x0, y0), T(x1, y1)
+    d.rounded_rectangle([a, b], radius=S(r), fill=fill)
+
+
+def line(d, pts, col, width):
+    q = [T(*p) for p in pts]
+    w = max(1, int(S(width)))
+    d.line(q, fill=col, width=w, joint="curve")
+    r = w / 2
+    for x, y in (q[0], q[-1]):
+        d.ellipse([x - r, y - r, x + r, y + r], fill=col)
+
+
+def mix(a, b, k):
+    return tuple(int(a[i] + (b[i] - a[i]) * k) for i in range(3))
+
+
+def shade(c, k=0.8):
+    return tuple(int(v * k) for v in c)
+
+
+def ease(t):
+    t = max(0.0, min(1.0, t))
+    return t * t * (3 - 2 * t)
+
+
+def pop(lt, t0, dur=0.28):
+    """Scale for an element that pops in at local time t0: 0 -> 1.12 -> 1 (back-out)."""
+    u = (lt - t0) / dur
+    if u <= 0:
+        return 0.0
+    if u >= 1:
+        return 1.0
+    c = 2.2
+    u -= 1
+    return 1 + (c + 1) * u ** 3 + c * u ** 2
+
+
+def font(size):
+    return ImageFont.truetype(FONT, max(8, int(size * SS)))
+
+
+def vgrad(img, c0, c1, y0=0, y1=H):
+    d = ImageDraw.Draw(img)
+    a, b = int(y0 * SS), int(y1 * SS)
+    for y in range(a, b, 2):
+        d.line([(0, y), (W * SS, y)], fill=mix(c0, c1, (y - a) / max(1, b - a)), width=2)
+
+
+def rays(d, cx, cy, c, n=18, r=2600, spin=0.0):
+    for i in range(n):
+        if i % 2:
+            continue
+        a0 = 2 * math.pi * i / n + spin
+        a1 = 2 * math.pi * (i + 1) / n + spin
+        poly(d, [(cx, cy), (cx + math.cos(a0) * r, cy + math.sin(a0) * r), (cx + math.cos(a1) * r, cy + math.sin(a1) * r)], c)
+
+
+CHIPS = []  # output-space boxes of chips drawn this frame (caption collision check)
+
+
+def chip(d, x, y, text, size=46, fg=WHITE, bg=RED, k=1.0):
+    """Rounded label chip at camera-space (x, y), scaled by pop factor k."""
+    if k <= 0:
+        return
+    f = font(size * Cam.z * k)
+    X, Y = T(x, y)
+    bb = d.textbbox((0, 0), text, font=f)
+    w, h = bb[2] - bb[0], bb[3] - bb[1]
+    p = S(18 * k)
+    d.rounded_rectangle([X - w / 2 - p, Y - h / 2 - p + S(8 * k), X + w / 2 + p, Y + h / 2 + p + S(8 * k)],
+                        radius=p, fill=shade(bg, 0.7))
+    d.rounded_rectangle([X - w / 2 - p, Y - h / 2 - p, X + w / 2 + p, Y + h / 2 + p], radius=p, fill=bg)
+    CHIPS.append((X - w / 2 - p, Y - h / 2 - p, X + w / 2 + p, Y + h / 2 + p + S(8 * k), text))
+    d.text((X - w / 2 - bb[0], Y - h / 2 - bb[1]), text, font=f, fill=fg)
+
+
+# ----------------------------------------------------------------- characters (flat, no outlines)
+def person(d, x, y, k=1.0, face="calm", look=0.0, hat=True, shirt=YEL, hair=None, skin=SKIN, bob=0.0,
+           bumps=0, blink=False):
+    """Bust: (x, y) = bottom centre of the shirt. Doug = beanie + yellow shirt."""
+    y -= bob
+    ellipse(d, x + 10 * k, y - 10 * k, 230 * k, 40 * k, shade(NAVY, 0.6) if False else (0, 0, 0)) if False else None
+    # shirt (shoulders)
+    poly(d, [(x - 230 * k, y), (x - 215 * k, y - 140 * k), (x - 150 * k, y - 205 * k), (x + 150 * k, y - 205 * k),
+             (x + 215 * k, y - 140 * k), (x + 230 * k, y)], shade(shirt, 0.82))
+    poly(d, [(x - 215 * k, y), (x - 200 * k, y - 140 * k), (x - 140 * k, y - 195 * k), (x + 140 * k, y - 195 * k),
+             (x + 200 * k, y - 140 * k), (x + 215 * k, y)], shirt)
+    # neck
+    rrect(d, x - 42 * k, y - 250 * k, x + 42 * k, y - 175 * k, 20 * k, shade(skin, 0.86))
+    ellipse(d, x, y - 192 * k, 70 * k, 22 * k, shade(shirt, 0.7))
+    hx, hy, r = x, y - 370 * k, 150 * k
+    # ears
+    for s in (-1, 1):
+        circle(d, hx + s * 146 * k, hy + 18 * k, 30 * k, shade(skin, 0.9))
+    circle(d, hx, hy + 8 * k, r, shade(skin, 0.9))
+    circle(d, hx, hy, r, skin)
+    if hair:
+        poly(d, [(hx + math.cos(math.radians(a)) * r * 1.03, hy - 12 * k + math.sin(math.radians(a)) * r * 0.95)
+                 for a in range(180, 361, 10)] + [(hx + r * 0.9, hy - 30 * k), (hx - r * 0.9, hy - 30 * k)], hair)
+        poly(d, [(hx - r * 1.0, hy - 40 * k), (hx - r * 0.2, hy - 80 * k), (hx + r * 0.5, hy - 50 * k),
+                 (hx + r * 1.0, hy - 40 * k), (hx + r, hy - 90 * k), (hx - r, hy - 90 * k)], hair)
+    if hat:  # red beanie: dome + folded band + tiny pom
+        dome = [(hx + math.cos(math.radians(a)) * r * 1.04, hy - 22 * k + math.sin(math.radians(a)) * r * 0.98)
+                for a in range(180, 361, 8)]
+        poly(d, dome, RED)
+        rrect(d, hx - r * 1.1, hy - 62 * k, hx + r * 1.1, hy - 8 * k, 22 * k, RED_D)
+        for i in range(-4, 5):
+            line(d, [(hx + i * 30 * k, hy - 54 * k), (hx + i * 30 * k, hy - 16 * k)], shade(RED_D, 0.85), 5 * k)
+        circle(d, hx, hy - r * 1.0 - 18 * k, 26 * k, RED)
+    # face
+    ex = look * 16 * k
+    for s in (-1, 1):
+        cx_, cy_ = hx + s * 52 * k + ex, hy + 36 * k
+        if blink:
+            line(d, [(cx_ - 18 * k, cy_), (cx_ + 18 * k, cy_)], DARK, 7 * k)
+        elif face == "shock":
+            circle(d, cx_, cy_, 26 * k, WHITE)
+            circle(d, cx_ + ex * 0.3, cy_, 12 * k, DARK)
+        else:
+            ellipse(d, cx_, cy_, 16 * k, 21 * k, DARK)
+            circle(d, cx_ + 5 * k, cy_ - 7 * k, 6 * k, WHITE)
+        # brows
+        if face in ("worry", "shock"):
+            line(d, [(cx_ - 22 * k, cy_ - 40 * k - s * 0 * k), (cx_ + 22 * k, cy_ - 50 * k if s < 0 else cy_ - 40 * k)]
+                 if s < 0 else [(cx_ - 22 * k, cy_ - 50 * k), (cx_ + 22 * k, cy_ - 40 * k)], shade(skin, 0.55), 7 * k)
+        else:
+            line(d, [(cx_ - 20 * k, cy_ - 44 * k), (cx_ + 20 * k, cy_ - 46 * k)], shade(skin, 0.55), 7 * k)
+    # cheeks
+    for s in (-1, 1):
+        circle(d, hx + s * 92 * k + ex, hy + 80 * k, 20 * k, mix(skin, RED, 0.28))
+    mx, my = hx + ex, hy + 100 * k
+    if face == "smile":
+        poly(d, [(mx - 40 * k, my - 6 * k)] + [(mx + math.cos(math.radians(a)) * 40 * k, my - 6 * k + math.sin(math.radians(a)) * 30 * k)
+                                             for a in range(0, 181, 15)], (150, 60, 60))
+    elif face == "shock":
+        ellipse(d, mx, my + 6 * k, 20 * k, 26 * k, (120, 40, 40))
+    elif face == "worry":
+        line(d, [(mx - 30 * k, my + 10 * k), (mx, my - 2 * k), (mx + 30 * k, my + 10 * k)], (140, 70, 60), 7 * k)
+    else:
+        line(d, [(mx - 26 * k, my), (mx + 26 * k, my + 2 * k)], (140, 70, 60), 7 * k)
+    rnd = random.Random(7)
+    for i in range(bumps):  # red bite bumps on the face
+        bx = hx + rnd.uniform(-110, 110) * k
+        by = hy + rnd.uniform(-10, 120) * k
+        circle(d, bx, by, 15 * k, (232, 110, 100))
+        circle(d, bx - 3 * k, by - 3 * k, 6 * k, (245, 150, 140))
+    return hx, hy, r
+
+
+def mosquito(d, x, y, k=1.0, t=0.0, flip=False, female=True, eggs=0, body=(64, 66, 78)):
+    s = -1 if flip else 1
+    flap = math.sin(t * 70) * 0.5 + 0.5
+    ellipse(d, x - 18 * k * s, y - 40 * k, 62 * k, (16 + 14 * flap) * k, (205, 228, 240), rot=s * (-0.55 - 0.35 * flap))
+    ellipse(d, x - 6 * k * s, y - 34 * k, 52 * k, (12 + 12 * flap) * k, (228, 242, 250), rot=s * (-0.25 - 0.3 * flap))
+    for i in range(3):
+        bx = x + (i - 1) * 18 * k
+        line(d, [(bx, y + 8 * k), (bx + (i - 1) * 34 * k, y + 46 * k), (bx + (i - 1) * 54 * k, y + 84 * k)], body, 4 * k)
+    ellipse(d, x - 44 * k * s, y + 6 * k, 50 * k, 15 * k, body, rot=s * 0.18)
+    for i in range(4):
+        line(d, [(x - (22 + i * 17) * k * s, y - 4 * k), (x - (24 + i * 17) * k * s, y + 18 * k)], (190, 192, 200), 4 * k)
+    for i in range(eggs):
+        ellipse(d, x - (26 + i * 15) * k * s, y + 8 * k, 7 * k, 9 * k, (255, 248, 220))
+    circle(d, x + 4 * k * s, y - 2 * k, 18 * k, shade(body, 0.9))
+    circle(d, x + 26 * k * s, y - 6 * k, 12 * k, shade(body, 0.8))
+    circle(d, x + 29 * k * s, y - 9 * k, 4 * k, (230, 80, 70))
+    line(d, [(x + 34 * k * s, y - 2 * k), (x + 78 * k * s, y + 14 * k)], shade(body, 0.8), 4 * k)
+    if not female:
+        for j in (-1, 1):
+            line(d, [(x + 32 * k * s, y - 8 * k), (x + 60 * k * s, y - 8 * k + j * 16 * k)], shade(body, 0.8), 3 * k)
+
+
+def swarm(d, cx, cy, n, t, rad=220, k=0.7, seed=1, appear=None, lt=0.0):
+    rnd = random.Random(seed)
+    for i in range(n):
+        a0 = rnd.uniform(0, 2 * math.pi)
+        sp = rnd.uniform(0.9, 1.6) * (1 if i % 2 else -1)
+        rr = rad * rnd.uniform(0.6, 1.1)
+        a = a0 + t * sp
+        x = cx + math.cos(a) * rr
+        y = cy + math.sin(a) * rr * 0.6 + math.sin(t * 3 + i) * 14
+        kk = k
+        if appear is not None:
+            kk = k * pop(lt, appear + i * 0.06)
+            if kk <= 0:
+                continue
+        mosquito(d, x, y, kk, t + i, flip=math.cos(a) * sp > 0)
+
+
+# ----------------------------------------------------------------- backgrounds
+def bg_dusk(img, d, lt):
+    vgrad(img, (252, 168, 108), (122, 84, 160), 0, 1300)
+    circle(d, 760, 900, 150, (255, 214, 140))
+    poly(d, [(-400, 1180), (1480, 1180), (1480, 2600), (-400, 2600)], (82, 150, 92))
+    for i in range(-3, 14):  # fence
+        x = i * 110
+        poly(d, [(x, 1200), (x + 80, 1200), (x + 80, 980), (x + 40, 940), (x, 980)], (196, 140, 96))
+    rrect(d, -400, 1020, 1480, 1050, 8, (170, 118, 78))
+    for i in range(12):  # string lights
+        x = -100 + i * 120
+        y = 600 + math.sin(i * 0.9) * 30
+        circle(d, x, y, 14, (255, 230, 140) if (i + int(lt * 3)) % 3 else (255, 250, 210))
+
+
+def bg_navy(img, d, lt, cx=540, cy=900):
+    img.paste(NAVY, (0, 0, W * SS, H * SS))
+    rays(d, cx, cy, NAVY2, spin=lt * 0.05)
+
+
+def bg_sun(img, d, lt, c0=(255, 222, 150), c1=(250, 180, 110), cx=540, cy=1000):
+    img.paste(c1, (0, 0, W * SS, H * SS))
+    rays(d, cx, cy, c0, spin=lt * 0.06)
+
+
+# ----------------------------------------------------------------- scenes
+# each: (img, d, lt, D, wt) -> camera focus (cx, cy).  wt = local start time of each word in the line.
+def w(wt, i):
+    return wt[min(i, len(wt) - 1)] if wt else 0.0
+
+
+def sc_hook(img, d, lt, D, wt):
+    t_cut = w(wt, 5)  # "and never your friend?" -> hard cut to the two-shot
+    bg_dusk(img, d, lt)
+    if lt < t_cut - 0.04:
+        Cam.cx, Cam.cy = 540, 1150
+        person(d, 540, 2000, 1.55, face="worry", look=0.3, bumps=2, bob=math.sin(lt * 8) * 4)
+        swarm(d, 540, 1150, 7, lt * 1.6, rad=420, k=1.1, seed=3)
+        return "close"
+    person(d, 300, 1900, 1.0, face="worry", bumps=3, look=0.2)
+    person(d, 790, 1900, 1.0, face="smile", hat=False, shirt=GRN, hair=BROWN, skin=(200, 150, 110), look=-0.4)
+    swarm(d, 300, 1300, 8, lt * 1.5, rad=260, k=0.8, seed=5)
+    return "two"
+
+
+def sc_calling(img, d, lt, D, wt):
+    bg_navy(img, d, lt, 540, 1150)
+    for i in range(4):  # signal rings off the skin
+        u = ((lt * 0.8) + i * 0.25) % 1.0
+        r = 200 + u * 700
+        c = mix(YEL, NAVY, u)
+        for a in range(0, 360, 4):
+            a0, a1 = math.radians(a), math.radians(a + 2)
+            line(d, [(540 + math.cos(a0) * r, 1150 + math.sin(a0) * r), (540 + math.cos(a1) * r, 1150 + math.sin(a1) * r)], c, 10)
+    person(d, 540, 1800, 1.25, face="worry", bumps=4 if lt > w(wt, 0) else 2)
+    k = pop(lt, w(wt, 6))
+    swarm(d, 540, 1050, 6, lt * 1.4, rad=480, k=0.9, seed=9, appear=w(wt, 7), lt=lt)
+    chip(d, 540, 640, "YOUR SKIN", 52, k=pop(lt, w(wt, 4)))
+    return 540, 1150
+
+
+def sc_breath(img, d, lt, D, wt):
+    t_cut = w(wt, 5)  # "Every time you breathe out..." -> trail shot
+    if lt < t_cut - 0.04:
+        bg_sun(img, d, lt)
+        person(d, 540, 1900, 1.35, face="calm", look=0.2)
+        mosquito(d, 540 + 260 + math.sin(lt * 3) * 20, 900, 1.6, lt, flip=True)
+        for i in range(3):  # sniff lines near the mosquito
+            k = pop(lt, w(wt, 2) + i * 0.08)
+            if k:
+                line(d, [(640 - i * 40, 860 + i * 30), (600 - i * 40, 870 + i * 30)], WHITE, 10 * k)
+        return 540, 1150
+    bg_navy(img, d, lt, 200, 1300)
+    person(d, 320, 1950, 0.9, face="calm", look=0.6)
+    tb = w(wt, 9)  # "trail"
+    for i in range(9):  # CO2 puffs drifting right
+        u = (lt * 0.25 + i / 9) % 1.0
+        x = 380 + u * 640
+        y = 1330 - u * 260 + math.sin(u * 9 + i) * 30
+        r = 34 + u * 40
+        k = pop(lt, t_cut + i * 0.07)
+        if k:
+            circle(d, x, y, r * k, mix((170, 200, 220), NAVY, u * 0.6))
+    chip(d, 640, 1080, "CO\u2082", 64, bg=BLUE, k=pop(lt, w(wt, 15)))
+    mx = 980 - ease((lt - w(wt, 19)) / 1.8) * 260
+    mosquito(d, mx, 1000 + math.sin(lt * 4) * 16, 1.1, lt, flip=True)
+    k = pop(lt, w(wt, 21))
+    if k:
+        line(d, [(380, 820), (960, 820)], WHITE, 6 * k)
+        for s, xx in ((1, 380), (-1, 960)):
+            poly(d, [(xx, 820), (xx + s * 34, 800), (xx + s * 34, 840)], WHITE)
+        chip(d, 670, 900, "METRES AWAY", 44, fg=NAVY, bg=WHITE, k=k)
+    return 540, 1250
+
+
+def sc_heat(img, d, lt, D, wt):
+    img.paste((60, 30, 90), (0, 0, W * SS, H * SS))
+    rays(d, 540, 1150, (76, 40, 110), spin=lt * 0.05)
+    k = ease((lt - w(wt, 3)) / 0.5)
+    for i in range(5, 0, -1):  # thermal glow halo
+        circle(d, 540, 1330, (180 + i * 70) * (0.6 + 0.4 * k), mix((80, 30, 100), (250, 120, 50), (1 - i / 6) * k))
+    person(d, 540, 1900, 1.2, face="calm", skin=mix(SKIN, (255, 150, 60), k * 0.6), shirt=mix(YEL, (255, 90, 40), k * 0.5))
+    for i in range(4):  # heat waves
+        x0 = 300 + i * 160
+        pts = [(x0 + math.sin((lt * 4) + j * 0.7 + i) * 18, 860 - j * 40) for j in range(9)]
+        if k > 0.2:
+            line(d, pts, (255, 190, 120), 9)
+    mosquito(d, 860 + math.sin(lt * 5) * 10, 760 + math.cos(lt * 4) * 10, 1.3, lt, flip=True)
+    chip(d, 540, 680, "BODY HEAT", 54, bg=ORANGE, k=pop(lt, w(wt, 5)))
+    return 540, 1150
+
+
+def sc_land(img, d, lt, D, wt):
+    vgrad(img, (255, 236, 214), (250, 214, 186), 0, H)
+    poly(d, [(-300, 1300), (1400, 1250), (1400, 2600), (-300, 2600)], SKIN)  # skin surface, macro
+    rnd = random.Random(4)
+    for i in range(40):
+        circle(d, rnd.uniform(-100, 1180), rnd.uniform(1330, 1950), rnd.uniform(5, 10), SKIN_D)
+    for i in range(14):  # hairs
+        x = rnd.uniform(0, 1080)
+        y = rnd.uniform(1300, 1900)
+        line(d, [(x, y), (x + 20, y - 70)], shade(SKIN_D, 0.85), 5)
+    tl_ = w(wt, 2)  # "land"
+    u = ease((lt - 0.0) / max(0.3, tl_ + 0.3))
+    y = 500 + u * 680
+    mosquito(d, 540, y, 3.0, lt if u < 1 else lt * 0.15, flip=True)
+    k = pop(lt, w(wt, 4))  # "taste"
+    if k:
+        for i in range(6):
+            a = math.radians(200 + i * 28)
+            line(d, [(780 + math.cos(a) * 60, 1270 + math.sin(a) * 60), (780 + math.cos(a) * (60 + 50 * k), 1270 + math.sin(a) * (60 + 50 * k))], RED, 9)
+        chip(d, 540, 760, "SKIN CHECK", 56, k=k)
+    return 540, 1150
+
+
+def lab_box(d, x, y, lt, lean=0.0, n=8, wt0=0.0):
+    rrect(d, x - 330, y - 230, x + 330, y + 230, 30, (196, 226, 240))
+    rrect(d, x - 310, y - 210, x + 310, y + 210, 24, (226, 242, 250))
+    for s, lab in ((-1, "A"), (1, "B")):
+        rrect(d, x + s * 250 - 50, y - 120, x + s * 250 + 50, y + 120, 20, (160, 200, 220))
+        chip(d, x + s * 250, y - 170, lab, 40, bg=DARK)
+        # nylon sock in each port
+        poly(d, [(x + s * 250 - 30, y - 70), (x + s * 250 + 30, y - 70), (x + s * 250 + 26, y + 60),
+                 (x + s * 250 + 50, y + 90), (x + s * 250 - 10, y + 96), (x + s * 250 - 30, y + 60)], (236, 210, 196))
+    rnd = random.Random(2)
+    for i in range(n):
+        bx = rnd.uniform(-180, 180)
+        by = rnd.uniform(-140, 140)
+        tx = -200 + rnd.uniform(-40, 40)
+        u = lean * rnd.uniform(0.7, 1.0)
+        mosquito(d, x + bx + (tx - bx) * u + math.sin(lt * 5 + i) * 10, y + by + math.cos(lt * 4 + i) * 10, 0.45, lt + i,
+                 flip=(tx - bx) < 0)
+
+
+def sc_lab(img, d, lt, D, wt):
+    vgrad(img, (214, 238, 250), (170, 214, 236), 0, H)
+    poly(d, [(-300, 1500), (1400, 1500), (1400, 2600), (-300, 2600)], (120, 150, 175))
+    rrect(d, -300, 1480, 1400, 1530, 10, (150, 180, 205))
+    # scientist: grey hair, lab coat, glasses (own character)
+    hx, hy, r = person(d, 250, 1520, 0.85, face="calm", hat=False, shirt=WHITE, hair=(200, 200, 206), look=0.8)
+    for s in (-1, 1):
+        cx_ = hx + s * 52 * 0.85 + 0.8 * 16 * 0.85
+        X, Y = T(cx_, hy + 36 * 0.85)
+        R = S(30 * 0.85)
+        d.ellipse([X - R, Y - R, X + R, Y + R], outline=DARK, width=int(S(6)))
+    lab_box(d, 680, 1250, lt, lean=ease((lt - w(wt, 8)) / 1.2), n=9)
+    chip(d, 540, 760, "ROCKEFELLER UNIVERSITY", 46, bg=DARK, k=pop(lt, w(wt, 2)))
+    chip(d, 540, 880, "DENGUE MOSQUITOES", 40, fg=DARK, bg=YEL, k=pop(lt, w(wt, 6)))
+    return 540, 1150
+
+
+def molecule(d, x, y, k, lt, i):
+    pts = [(x + math.cos(j * 1.05 + i) * 36 * k * (1 + (j % 2) * 0.2), y + math.sin(j * 1.05 + i) * 36 * k) for j in range(5)]
+    line(d, pts, (240, 240, 250), 6 * k)
+    for j, (px, py) in enumerate(pts):
+        circle(d, px, py, (11 if j % 2 else 9) * k, (250, 90, 80) if j == 4 else (230, 232, 240))
+
+
+def sc_acids(img, d, lt, D, wt):
+    bg_navy(img, d, lt, 540, 1300)
+    circle(d, 540, 1300, 520, (46, 60, 92))
+    circle(d, 540, 1300, 480, SKIN)
+    rnd = random.Random(11)
+    for i in range(22):
+        circle(d, 540 + rnd.uniform(-380, 380), 1300 + rnd.uniform(-380, 380), rnd.uniform(6, 12), SKIN_D)
+    t_b = w(wt, 17)  # "bacteria"
+    for i in range(7):
+        a = i * 0.9
+        bx, by = 540 + math.cos(a) * 260, 1360 + math.sin(a) * 200
+        k = pop(lt, t_b + i * 0.05)
+        if k:
+            ellipse(d, bx + math.sin(lt * 3 + i) * 8, by, 46 * k, 26 * k, GRN if i % 2 else PURPLE, rot=a)
+            for s in (-1, 1):
+                circle(d, bx + s * 14 * k, by - 4 * k, 5 * k, WHITE)
+    t_a = w(wt, 5)  # "fatty acids"
+    for i in range(6):
+        u = ((lt - t_a) * 0.35 + i / 6) % 1.0 if lt > t_a else 0
+        k = pop(lt, t_a + i * 0.08)
+        if k:
+            molecule(d, 380 + i * 64, 1250 - u * 520, k, lt, i)
+    for i in range(5):  # skin oil droplets on "oil"
+        k = pop(lt, w(wt, 14) + i * 0.06)
+        if k:
+            ox, oy = 300 + i * 120, 1560 + (i % 2) * 40
+            poly(d, [(ox, oy - 40 * k)] + [(ox + math.cos(math.radians(a_)) * 24 * k, oy + math.sin(math.radians(a_)) * 24 * k)
+                                          for a_ in range(-30, 211, 15)], YEL)
+    chip(d, 540, 770, "CARBOXYLIC ACIDS", 52, k=pop(lt, w(wt, 8)))
+    return 540, 1200
+
+
+def sc_x100(img, d, lt, D, wt):
+    bg_sun(img, d, lt, (255, 234, 190), (252, 206, 150), 540, 1400)
+    base = 1700
+    hl = 620 * ease((lt - w(wt, 4)) / 0.9)
+    rrect(d, 170, base - 60, 450, base, 16, BLUE)
+    rrect(d, 630, base - max(60, hl), 910, base, 16, RED)
+    person(d, 310, base + 380, 0.55, face="smile", hat=False, shirt=GRN, hair=BROWN, skin=(200, 150, 110))
+    person(d, 770, base + 380, 0.55, face="worry", bumps=3)
+    mosquito(d, 310, base - 130, 0.8, lt, flip=True)
+    swarm(d, 770, base - max(60, hl) - 130, 10, lt * 1.4, rad=200, k=0.55, seed=8, appear=w(wt, 4), lt=lt)
+    chip(d, 770, base - max(60, hl) - 260, "\u00d7 100+", 74, k=pop(lt, w(wt, 6)))
+    chip(d, 310, base - 260, "LOWEST", 36, fg=DARK, bg=WHITE, k=pop(lt, w(wt, 12)))
+    chip(d, 770, base + 70, "TOP", 36, fg=DARK, bg=WHITE, k=pop(lt, w(wt, 1)))
+    return 540, 1250
+
+
+def sc_years(img, d, lt, D, wt):
+    bg_navy(img, d, lt, 540, 1100)
+    rrect(d, 290, 760, 790, 1300, 40, shade(WHITE, 0.82))
+    rrect(d, 290, 740, 790, 1280, 40, WHITE)
+    rrect(d, 290, 740, 790, 880, 40, RED)
+    rrect(d, 290, 830, 790, 880, 0, RED)
+    for s in (-1, 1):
+        rrect(d, 540 + s * 140 - 14, 700, 540 + s * 140 + 14, 790, 12, GREY)
+    n = "LATER"
+    f = font(120 * Cam.z)
+    X, Y = T(540, 1080)
+    txt = n
+    bb = d.textbbox((0, 0), txt, font=f)
+    d.text((X - (bb[2] - bb[0]) / 2 - bb[0], Y - (bb[3] - bb[1]) / 2 - bb[1]), txt, font=f, fill=DARK)
+    u = (lt * 2) % 1.0  # a page flips over every half second: time passing
+    if u < 0.5:
+        rrect(d, 290, 880, 790, 880 + 400 * (1 - u * 2), 20, (236, 236, 240))
+    chip(d, 540, 810, "YEARS", 46, bg=RED)
+    person(d, 540, 2050, 0.75, face="worry", bumps=4)
+    swarm(d, 540, 1500, 9, lt * 1.5, rad=260, k=0.6, seed=12)
+    chip(d, 540, 1390, "YEARS LATER: SAME", 50, fg=DARK, bg=YEL, k=pop(lt, w(wt, 2)))
+    return 540, 1150
+
+
+def shirt_icon(d, x, y, c, k):
+    if k <= 0:
+        return
+    s = 1.0 * k
+    poly(d, [(x - 120 * s, y - 100 * s), (x - 40 * s, y - 130 * s), (x + 40 * s, y - 130 * s), (x + 120 * s, y - 100 * s),
+             (x + 160 * s, y - 30 * s), (x + 100 * s, y - 5 * s), (x + 90 * s, y + 130 * s), (x - 90 * s, y + 130 * s),
+             (x - 100 * s, y - 5 * s), (x - 160 * s, y - 30 * s)], c if c != WHITE else (244, 244, 248))
+    ellipse(d, x, y - 128 * s, 40 * s, 16 * s, shade(c, 0.7) if c != WHITE else (210, 210, 216))
+
+
+def sc_colours(img, d, lt, D, wt):
+    t_cut = w(wt, 4)  # after "Your clothes matter too." -> the colour board
+    vgrad(img, (236, 244, 250), (210, 226, 238), 0, H)
+    if lt < t_cut - 0.04:
+        rrect(d, 140, 700, 940, 1700, 40, (200, 214, 226))
+        for i, c in enumerate((RED, GRN, DARK, BLUE)):  # wardrobe rail
+            shirt_icon(d, 270 + i * 180, 1100, c, 0.7)
+        line(d, [(170, 930), (910, 930)], GREY, 12)
+        return 540, 1150
+    if lt < w(wt, 12) - 0.04:  # "After they smell your breath": small Doug breathes, a mosquito turns to him
+        person(d, 540, 1900, 0.8, face="calm")
+        for i in range(6):
+            u = (lt * 0.3 + i / 6) % 1.0
+            circle(d, 540 + u * 380, 1500 - u * 420, 26 + u * 30, mix((170, 200, 220), (230, 238, 246), u))
+        mosquito(d, 920 - ease((lt - w(wt, 9)) / 1.0) * 160, 1000, 1.2, lt, flip=True)
+        chip(d, 540, 700, "THEY FLY TO", 44, bg=DARK, k=pop(lt, w(wt, 10)))
+        return 540, 1150
+    top = [(RED, "red", 12), (ORANGE, "orange", 13), (DARK, "black", 14), ((60, 210, 220), "cyan", 16)]
+    bot = [(GRN, "green", 19), (BLUE, "blue", 20), (WHITE, "white", 22)]
+    for i, (c, _n, wi) in enumerate(top):
+        x = 195 + i * 230
+        k = pop(lt, w(wt, wi))
+        shirt_icon(d, x, 950, c, k * 0.72)
+        if k:
+            swarm(d, x, 880, 3, lt * 1.6, rad=120, k=0.4, seed=20 + i)
+    for i, (c, _n, wi) in enumerate(bot):
+        x = 220 + i * 320
+        k = pop(lt, w(wt, wi) - 0.25)
+        shirt_icon(d, x, 1500, c, k)
+        if k and lt > w(wt, wi) + 0.05:
+            line(d, [(x - 90, 1410), (x + 90, 1590)], RED, 18)
+            line(d, [(x + 90, 1410), (x - 90, 1590)], RED, 18)
+    chip(d, 540, 690, "THEY FLY TO", 44, bg=DARK, k=pop(lt, w(wt, 10)))
+    chip(d, 540, 1240, "IGNORED", 44, fg=DARK, bg=WHITE, k=pop(lt, w(wt, 18)))
+    return 540, 1150
+
+
+def sc_female(img, d, lt, D, wt):
+    bg_sun(img, d, lt, (255, 226, 226), (246, 186, 190), 540, 1100)
+    mosquito(d, 560 + math.sin(lt * 3) * 14, 1080, 3.2, lt, flip=True, eggs=5 if lt > w(wt, 10) else 0)
+    chip(d, 360, 760, "FEMALE", 54, k=pop(lt, w(wt, 2)))
+    k = pop(lt, w(wt, 7))  # "blood"
+    if k:
+        x, y = 860, 1460
+        poly(d, [(x, y - 120 * k)] + [(x + math.cos(math.radians(a)) * 70 * k, y + math.sin(math.radians(a)) * 70 * k)
+                                     for a in range(-30, 211, 10)], RED)
+        circle(d, x - 22 * k, y - 10 * k, 16 * k, (255, 140, 130))
+    chip(d, 330, 1500, "EGGS", 50, fg=DARK, bg=CREAM, k=pop(lt, w(wt, 10)))
+    return 540, 1150
+
+
+def sc_magnet(img, d, lt, D, wt):
+    bg_dusk(img, d, lt)
+    person(d, 300, 1900, 1.0, face="worry", bumps=5)
+    person(d, 790, 1900, 1.0, face="smile", hat=False, shirt=GRN, hair=BROWN, skin=(200, 150, 110), look=-0.3)
+    swarm(d, 300, 1300, 10, lt * 1.6, rad=260, k=0.75, seed=31)
+    chip(d, 300, 840, "MOSQUITO MAGNET", 46, k=pop(lt, w(wt, 5)))
+    k = ease((lt - w(wt, 14)) / 0.4)  # "skin": Doug glows
+    if k:
+        for i in range(3):
+            r = 200 + i * 60 + (lt * 120) % 60
+            for a in range(0, 360, 6):
+                a0, a1 = math.radians(a), math.radians(a + 3)
+                line(d, [(300 + math.cos(a0) * r, 1530 + math.sin(a0) * r), (300 + math.cos(a1) * r, 1530 + math.sin(a1) * r)],
+                     (255, 236, 150), 7 * k)
+    return 540, 1200
+
+
+def sc_hide(img, d, lt, D, wt):
+    vgrad(img, (236, 244, 250), (206, 224, 236), 0, H)
+    rays(d, 540, 1150, (226, 236, 246), spin=lt * 0.05)
+    white = lt > w(wt, 0) - 0.04
+    shirt = (246, 246, 250) if white else YEL
+    if lt > w(wt, 2):
+        shirt = GRN if int((lt - w(wt, 2)) * 1.2) % 2 else (246, 246, 250)
+    person(d, 540, 1900, 1.2, face="smile" if lt > w(wt, 5) else "calm", shirt=shirt)
+    u = ease((lt - w(wt, 4)) / 0.8)
+    rnd = random.Random(41)
+    for i in range(7):
+        a0 = rnd.uniform(0, 2 * math.pi)
+        x = 540 + math.cos(a0 + lt) * 300 + (1 if i % 2 else -1) * u * 800
+        y = 1150 + math.sin(a0 + lt) * 200 - u * 500
+        mosquito(d, x, y, 0.8, lt + i, flip=(i % 2 == 0))
+    chip(d, 540, 760, "HARDER TO SPOT", 50, fg=DARK, bg=WHITE, k=pop(lt, w(wt, 6)))
+    return 540, 1150
+
+
+def sc_send(img, d, lt, D, wt):
+    bg_sun(img, d, lt, (255, 230, 170), (250, 196, 120), 540, 1000)
+    person(d, 540, 2250, 1.1, face="smile", look=0.0)
+    rrect(d, 330, 700, 750, 1560, 60, DARK)  # phone, own design
+    rrect(d, 350, 720, 730, 1540, 48, CREAM)
+    f = font(40 * Cam.z)
+    X, Y = T(540, 790)
+    d.text((X, Y), "Share", font=f, fill=DARK, anchor="mm")
+    names = [("YOUR FRIEND", GRN), ("MUM", BLUE), ("GROUP CHAT", PURPLE)]
+    for i, (n, c) in enumerate(names):
+        y = 900 + i * 150
+        circle(d, 430, y, 46, c)
+        X, Y = T(500, y)
+        d.text((X, Y), n, font=font(34 * Cam.z), fill=DARK, anchor="lm")
+    k = pop(lt, w(wt, 4))  # "friend": the friend's row lights up
+    if k:
+        rrect(d, 370, 840, 710, 960, 30, mix(CREAM, GRN, 0.25 * k))
+        circle(d, 430, 900, 46, GRN)
+        X, Y = T(500, 900)
+        d.text((X, Y), "YOUR FRIEND", font=font(34 * Cam.z), fill=DARK, anchor="lm")
+    mosquito(d, 860 + math.sin(lt * 4) * 20, 640, 1.0, lt, flip=True)
+    return 540, 1150
+
+
+SCENES = {"hook": sc_hook, "calling": sc_calling, "breath": sc_breath, "heat": sc_heat, "land": sc_land,
+          "lab": sc_lab, "acids": sc_acids, "x100": sc_x100, "years": sc_years, "colours": sc_colours,
+          "female": sc_female, "magnet": sc_magnet, "hide": sc_hide, "send": sc_send}
+
+# ----------------------------------------------------------------- captions (word by word, top pill)
+KEY = set()
+COLLIDE = []
+
+
+def caption(img, words, t):
+    """words: [{w, s, e}] for the current line. Shows a chunk of up to 3 words; spoken words white,
+    the next ones dim; keywords sit on a red chip."""
+    if not words:
+        return
+    chunks, cur = [], []
+    for x in words:
+        cur.append(x)
+        if len(cur) == 3 or x["w"].endswith((".", ",", "?", "!")):
+            chunks.append(cur)
+            cur = []
+    if cur:
+        chunks.append(cur)
+    ch = chunks[0]
+    for c in chunks:
+        if t >= c[0]["s"] - 0.05:
+            ch = c
+    d = ImageDraw.Draw(img)
+    f = font(62)
+    gap = 18 * SS
+    ws = [d.textlength(x["w"], font=f) for x in ch]
+    total = sum(ws) + gap * (len(ws) - 1)
+    pad = 30 * SS
+    y = 300 * SS
+    x0 = (W * SS - total) / 2
+    box = (int(x0 - pad), int(y - 22 * SS), int(x0 + total + pad), int(y + 82 * SS))
+    for c in CHIPS:  # a chip under the caption pill is a layout bug
+        if c[0] < box[2] and c[2] > box[0] and c[1] < box[3] and c[3] > box[1]:
+            COLLIDE.append((round(t, 2), c[4]))
+    region = img.crop(box)
+    img.paste(Image.blend(region, Image.new("RGB", region.size, (30, 30, 36)), 0.55), box[:2])
+    x = x0
+    for xw, wd in zip(ch, ws):
+        spoken = t >= xw["s"] - 0.02
+        key = re.sub(r"[^a-z0-9]", "", xw["w"].lower()) in KEY
+        if key and spoken:
+            d.rounded_rectangle([x - 10 * SS, y - 10 * SS, x + wd + 10 * SS, y + 74 * SS], radius=14 * SS, fill=RED)
+        d.text((x, y), xw["w"], font=f, fill=WHITE if spoken else (150, 150, 158))
+        x += wd + gap
+
+
+# ----------------------------------------------------------------- timeline + frames
+TL = None
+PLAN = None
+
+
+def _init(tl, plan):
+    global TL, PLAN, KEY
+    TL, PLAN = tl, plan
+    KEY = {k.lower() for k in plan.get("keywords", [])}
+
+
+def shot_bounds(i):
+    lines = TL["lines"]
+    s0 = 0.0 if i == 0 else lines[i]["start"] - 0.05
+    s1 = lines[i + 1]["start"] - 0.05 if i + 1 < len(lines) else TL["total"]
+    return s0, s1
+
+
+def frame(n):
+    t = n / FPS
+    lines = TL["lines"]
+    i = 0
+    for j in range(len(lines)):
+        if t >= shot_bounds(j)[0]:
+            i = j
+    s0, s1 = shot_bounds(i)
+    lt = t - s0
+    ln = lines[i]
+    wt = [x["s"] - s0 for x in ln["words"]]
+    img = Image.new("RGB", (W * SS, H * SS), WHITE)
+    d = ImageDraw.Draw(img)
+    CHIPS.clear()
+    Cam.z, Cam.cx, Cam.cy = 1.0, W / 2, H / 2
+    fn = SCENES[PLAN["lines"][i]["scene"]]
+    # draw once to learn the focus/sub-shot, then push in toward it (slow, linear, 1.00 -> 1.07 per sub-shot)
+    probe = fn(Image.new("RGB", (8, 8)), ImageDraw.Draw(Image.new("RGB", (8, 8))), lt, s1 - s0, wt)
+    sub0 = 0.0
+    for cut_word in PLAN["lines"][i].get("cuts", []):
+        if lt >= wt[min(cut_word, len(wt) - 1)] - 0.04:
+            sub0 = wt[min(cut_word, len(wt) - 1)] - 0.04
+    Cam.z = 1.0 + 0.07 * min(1.0, (lt - sub0) / 4.0)
+    if isinstance(probe, tuple):
+        Cam.cx, Cam.cy = probe
+    elif probe == "close":
+        Cam.cx, Cam.cy = 540, 1150
+    CHIPS.clear()
+    fn(img, d, lt, s1 - s0, wt)
+    caption(img, ln["words"], t)
+    return img.resize((W, H), Image.LANCZOS).tobytes()
+
+
+# ----------------------------------------------------------------- voice + word times
+def voice(dirp: Path):
+    from studio.config import load_dotenv, load_config
+    from studio import tts
+    load_dotenv()
+    plan = json.loads((dirp / "plan.json").read_text(encoding="utf-8"))
+    b = dirp / "build"
+    b.mkdir(exist_ok=True)
+    v = load_config()["voice"]
+    lead, gap = 0.05, 0.14
+    pcm, t, lines = tts._silence(lead), lead, []
+    for ln in plan["lines"]:
+        a, real = tts.synthesize(ln["text"], v, b / "tts_cache")
+        assert real, "no real voice (key missing)"
+        dur = len(a) / 2 / tts.SAMPLE_RATE
+        lines.append({"id": ln["id"], "text": ln["text"], "start": round(t, 3), "end": round(t + dur, 3)})
+        pcm += a + tts._silence(gap)
+        t += dur + gap
+    pcm += tts._silence(0.5)
+    with wave.open(str(b / "narration.wav"), "wb") as wv:
+        wv.setnchannels(1); wv.setsampwidth(2); wv.setframerate(tts.SAMPLE_RATE); wv.writeframes(pcm)
+    total = len(pcm) / 2 / tts.SAMPLE_RATE
+    # word times: whisper words inside each line, matched by order; proportional fallback
+    try:
+        import numpy as np
+        from faster_whisper import WhisperModel
+        audio = np.frombuffer(pcm, dtype=np.int16).astype(np.float32) / 32768
+        import scipy.signal as sg  # noqa: F401
+    except Exception:
+        audio = None
+    hw = []
+    if audio is not None:
+        import numpy as np
+        a16 = np.interp(np.arange(0, len(audio), 1.5), np.arange(len(audio)), audio).astype(np.float32)
+        m = WhisperModel("small.en", device="cpu", compute_type="int8")
+        segs, _ = m.transcribe(a16, word_timestamps=True)
+        hw = [(x.start, x.end) for s in segs for x in s.words]
+    for ln in lines:
+        toks = ln["text"].split()
+        inside = [x for x in hw if ln["start"] - 0.1 <= x[0] < ln["end"] + 0.05]
+        if len(inside) == len(toks):
+            ln["words"] = [{"w": tk, "s": round(max(ln["start"], a), 3), "e": round(e, 3)} for tk, (a, e) in zip(toks, inside)]
+            ln["align"] = "whisper"
+        else:
+            L = sum(len(tk) + 2 for tk in toks)
+            acc, ws = 0, []
+            for tk in toks:
+                s = ln["start"] + (ln["end"] - ln["start"]) * acc / L
+                acc += len(tk) + 2
+                ws.append({"w": tk, "s": round(s, 3), "e": round(ln["start"] + (ln["end"] - ln["start"]) * acc / L, 3)})
+            ln["words"] = ws
+            ln["align"] = f"proportional ({len(inside)} heard vs {len(toks)})"
+    (b / "timeline.json").write_text(json.dumps({"total": total, "lines": lines}, indent=1), encoding="utf-8", newline="\n")
+    n = sum(len(x["text"].split()) for x in lines)
+    print(f"total {total:.1f}s, {n} words, {n / total:.2f} words/s;",
+          sum(1 for x in lines if x["align"] == "whisper"), "of", len(lines), "lines whisper-aligned")
+
+
+def loudness(f):
+    o = subprocess.run(["ffmpeg", "-i", str(f), "-af", "ebur128=peak=true", "-f", "null", "-"],
+                       capture_output=True, text=True).stderr
+    return float(re.findall(r" I:\s+(-?[\d.]+) LUFS", o)[-1]), float(re.findall(r"Peak:\s+(-?[\d.]+) dBFS", o)[-1])
+
+
+def run(cmd):
+    subprocess.run(cmd, check=True)
+
+
+def pop_times(tl, plan):
+    """Soft pop under every chip/element entrance: the word indexes listed per line in plan 'pops'."""
+    out = []
+    for ln, pl in zip(tl["lines"], plan["lines"]):
+        for wi in pl.get("pops", []):
+            out.append(ln["words"][min(wi, len(ln["words"]) - 1)]["s"])
+    return out
+
+
+def render(dirp: Path):
+    b = dirp / "build"
+    tl = json.loads((b / "timeline.json").read_text(encoding="utf-8"))
+    plan = json.loads((dirp / "plan.json").read_text(encoding="utf-8"))
+    _init(tl, plan)
+    vid = b / "video_noaudio.mp4"
+    n = int(tl["total"] * FPS)
+    ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
+                           "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt",
+                           "yuv420p", str(vid)], stdin=subprocess.PIPE)
+    with Pool(initializer=_init, initargs=(tl, plan)) as p:
+        for k, fb in enumerate(p.imap(frame, range(n), chunksize=8)):
+            ff.stdin.write(fb)
+            if k % 600 == 0:
+                print(f"frame {k}/{n}", flush=True)
+    ff.stdin.close()
+    if ff.wait():
+        sys.exit("ffmpeg encode failed")
+    # sound: narration + soft pops (no whooshes, no music), compress, gain to -14 LUFS, limit
+    popf = b / "pop.wav"
+    run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "sine=f=880:d=0.09", "-af",
+         "afade=t=in:d=0.005,afade=t=out:st=0.02:d=0.07,asetrate=48000*0.9,aresample=48000,volume=0.22", str(popf)])
+    hitf = b / "hit.wav"
+    run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "sine=f=150:d=0.35", "-af",
+         "afade=t=in:d=0.005,afade=t=out:st=0.05:d=0.3,volume=0.5", "-ar", "48000", str(hitf)])
+    pts = pop_times(tl, plan)
+    hits = [ln["words"][min(wi, len(ln["words"]) - 1)]["s"] for ln, pl in zip(tl["lines"], plan["lines"]) for wi in pl.get("hits", [])]
+    inp = ["-i", str(b / "narration.wav")] + sum([["-i", str(popf)] for _ in pts], []) + sum([["-i", str(hitf)] for _ in hits], [])
+    pts = pts + hits
+    if pts:
+        fc = ";".join(f"[{i + 1}:a]adelay={int(s * 1000)}|{int(s * 1000)}[p{i}]" for i, s in enumerate(pts))
+        fc += (f";[0:a]aresample=48000[n];{''.join(f'[p{i}]' for i in range(len(pts)))}amix=inputs={len(pts)}:normalize=0[ps];"
+               "[n][ps]amix=inputs=2:normalize=0:duration=first[a]")
+        run(["ffmpeg", "-y", "-loglevel", "error"] + inp + ["-filter_complex", fc, "-map", "[a]", str(b / "mix.wav")])
+    else:
+        run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(b / "narration.wav"), "-ar", "48000", str(b / "mix.wav")])
+    g = 15.0
+    for _ in range(5):
+        run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(b / "mix.wav"), "-af",
+             f"acompressor=threshold=-24dB:ratio=3:attack=5:release=80,volume={g}dB,"
+             "alimiter=limit=0.82:level=false:attack=2:release=40", "-ar", "48000", str(b / "master.wav")])
+        I, _ = loudness(b / "master.wav")
+        if abs(I + 14) < 0.4:
+            break
+        g += -14 - I
+    run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(vid), "-i", str(b / "master.wav"), "-map", "0:v", "-map", "1:a",
+         "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(b / "final.mp4")])
+    I, pk = loudness(b / "final.mp4")
+    print(f"final {b / 'final.mp4'}  {tl['total']:.1f}s  {I} LUFS  peak {pk} dBFS")
+
+
+def main():
+    dirp = Path(sys.argv[1]).resolve()
+    cmd = sys.argv[2]
+    if cmd == "voice":
+        voice(dirp)
+    elif cmd == "preview":
+        tl = json.loads((dirp / "build" / "timeline.json").read_text(encoding="utf-8"))
+        plan = json.loads((dirp / "plan.json").read_text(encoding="utf-8"))
+        _init(tl, plan)
+        for s in sys.argv[3:]:
+            Image.frombytes("RGB", (W, H), frame(int(float(s) * FPS))).save(dirp / "build" / f"prev_{s}.png")
+    elif cmd == "check":
+        tl = json.loads((dirp / "build" / "timeline.json").read_text(encoding="utf-8"))
+        plan = json.loads((dirp / "plan.json").read_text(encoding="utf-8"))
+        _init(tl, plan)
+        for n in range(0, int(tl["total"] * FPS), 15):
+            frame(n)
+        bad = sorted(set(c[1] for c in COLLIDE))
+        print("caption collisions:", len(COLLIDE), bad)
+        sys.exit(1 if COLLIDE else 0)
+    elif cmd == "render":
+        render(dirp)
+
+
+if __name__ == "__main__":
+    main()
