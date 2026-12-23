@@ -115,6 +115,11 @@ class Providers(Env):
             with self.assertRaises(agent.Failed, msg=mode):
                 agent.run("t", "hi", SCHEMA)
 
+    def test_pictures_must_match_their_lines_in_plan_and_check(self):
+        here = Path(agent.__file__).parent / "prompts"
+        self.assertIn("Every line's picture shows what that line says", (here / "plan.md").read_text(encoding="utf-8"))
+        self.assertIn("Fail it if a scene shows something the line does not say", (here / "factcheck.md").read_text(encoding="utf-8"))
+
     def test_cloud_only_tools_are_denied_by_name(self):
         seen = {}
         real = agent.subprocess.run
@@ -221,11 +226,21 @@ class Steps(Env):
         self.assertEqual(json.loads((Path(self.tmp.name) / "w/status.json").read_text())["result"], "paused")
 
     def test_off_switch(self):
+        fake_repo = Path(self.tmp.name) / "repo"
+        (fake_repo / "config").mkdir(parents=True)
+        real = pipe.REPO
         os.environ["A2_FORCE"] = ""
         try:
+            pipe.REPO = fake_repo
+            (fake_repo / "config/channel.yaml").write_text("shorts:\n  a2_auto: false\n", encoding="utf-8")
             pipe.cmd_reserve(SimpleNamespace(out=self.tmp.name + "/c"))
-            self.assertFalse((Path(self.tmp.name) / "c/ctx.json").exists(), "a2_auto is false in the config")
+            self.assertFalse((Path(self.tmp.name) / "c/ctx.json").exists(), "a2_auto false must stop it")
+            (fake_repo / "config/channel.yaml").write_text("shorts: [broken\n", encoding="utf-8")
+            self.assertFalse(pipe.enabled(), "an unreadable switch stays off")
+            (fake_repo / "config/channel.yaml").write_text("shorts:\n  a2_auto: true\n", encoding="utf-8")
+            self.assertTrue(pipe.enabled())
         finally:
+            pipe.REPO = real
             os.environ["A2_FORCE"] = "1"
 
     def test_score_only(self):

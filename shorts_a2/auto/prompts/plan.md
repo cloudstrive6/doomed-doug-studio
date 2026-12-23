@@ -23,6 +23,8 @@ You write one original "What If" YouTube Short (35 to 50 seconds) for the Doomed
 
 Frame coordinates are fractions: x 0 is the left edge, 1 the right; y 0 is the top, 1 the bottom. The ground is about y 0.69. The caption sits at y 0.72 to 0.82, so keep labels and actors out of that band (actors' feet may stand on the ground line). Labels and cards draw at the top (about y 0.17 to 0.32), so keep the main actor below y 0.3 when a scene has a label or card. Doug's x is where he stands (0.2 to 0.8 looks best). Doug's y defaults to the ground; use y 0.5 to 0.6 only when he is swimming or flying.
 
+Every line's picture shows what that line says, and nothing the line does not say. If the line names something the kit cannot draw (a submarine, a whale's skin, a building), put it on a card with its name rather than drawing something else, and never show Doug hurt or attacked on a line that does not say so. (2026-12-23: "It has even left bite marks on submarines!" was drawn as the shark lunging at Doug.)
+
 Draw every animal as the kind it really is. Never stand one animal in for a different kind (a snake for an eel, an insect for a spider): a factual Short must not show a false body. If no kind is true to your animal, pick another topic. (A trust check blocked a Short on 2026-12-22 because an electric eel was drawn as a snake with a forked tongue.)
 
 Colours are "#rrggbb". Use natural colours for real animals. "count" draws a small swarm (up to 12). "size" 1 is about Doug's head; 2 to 3 for close-ups.
