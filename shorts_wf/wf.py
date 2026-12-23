@@ -709,6 +709,11 @@ def _init(tl, plan):
     global TL, PLAN, KEY
     TL, PLAN = tl, plan
     KEY = {k.lower() for k in plan.get("keywords", [])}
+    mod = plan.get("scenes_module")  # per-reel scenes: shorts_wf/<module>.py with register(M) adding to M.SCENES
+    if mod:
+        import importlib
+        sys.path.insert(0, str(HERE))
+        importlib.import_module(mod).register(sys.modules[__name__])
 
 
 def shot_bounds(i):

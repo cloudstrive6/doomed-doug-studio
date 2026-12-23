@@ -1,0 +1,206 @@
+{
+ "title": "Should You PEE on a Jellyfish Sting? #shorts",
+ "style": "wf_flat_explainer",
+ "scenes_module": "wf02_scenes",
+ "keywords": [
+  "pee",
+  "jellyfish",
+  "worse",
+  "thousands",
+  "stinging",
+  "harpoon",
+  "fires",
+  "millionth",
+  "fastest",
+  "stabs",
+  "venom",
+  "still",
+  "fresh",
+  "helps",
+  "seawater",
+  "tweezers",
+  "card",
+  "tropical",
+  "emergency",
+  "vinegar",
+  "hot",
+  "scalding",
+  "twenty",
+  "friend"
+ ],
+ "hashtags": [
+  "#shorts",
+  "#jellyfish",
+  "#firstaid",
+  "#doomeddoug",
+  "#didyouknow"
+ ],
+ "facts": [
+  {
+   "claim": "Urine can increase pain and make cells release more venom; seawater rinse; tweezers or a card; hot water 40 to 45 C about 20 min",
+   "url": "https://health.clevelandclinic.org/pee-jellyfish-sting"
+  },
+  {
+   "claim": "Urine fired about half the cells in lion's mane tests, seawater none",
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5535162"
+  },
+  {
+   "claim": "Nematocyst discharge as short as 700 ns (Hydra), among the fastest in nature",
+   "url": "https://www.biophysik.physik.lmu.de/publications/pdf/2006nanosecond.pdf"
+  },
+  {
+   "claim": "Hot water 43 to 45 C for 20 to 45 min",
+   "url": "https://www.mayoclinic.org/diseases-conditions/jellyfish-stings/diagnosis-treatment/drc-20353290"
+  },
+  {
+   "claim": "Tropical/box jellyfish: vinegar and call an ambulance; avoid fresh water",
+   "url": "https://www.healthdirect.gov.au/jellyfish-stings"
+  }
+ ],
+ "lines": [
+  {
+   "id": "l01",
+   "scene": "j_hook",
+   "text": "Has your friend ever said to pee on a jellyfish sting?",
+   "cuts": [
+    2
+   ],
+   "pops": [
+    6
+   ]
+  },
+  {
+   "id": "l02",
+   "scene": "j_nope",
+   "text": "Please don't. It can make it worse.",
+   "cuts": [],
+   "pops": [
+    1,
+    3
+   ]
+  },
+  {
+   "id": "l03",
+   "scene": "j_tentacle",
+   "text": "A jellyfish tentacle is covered in thousands of tiny stinging cells.",
+   "cuts": [],
+   "pops": [
+    6,
+    9
+   ]
+  },
+  {
+   "id": "l04",
+   "scene": "j_harpoon",
+   "text": "Each one hides a coiled harpoon.",
+   "cuts": [],
+   "pops": [
+    4
+   ]
+  },
+  {
+   "id": "l05",
+   "scene": "j_fire",
+   "text": "Touch it, and the harpoon fires in about a millionth of a second, one of the fastest movements in nature.",
+   "cuts": [],
+   "pops": [
+    9,
+    16
+   ],
+   "hits": [
+    5
+   ]
+  },
+  {
+   "id": "l06",
+   "scene": "j_stab",
+   "text": "It stabs into your skin and pumps in venom.",
+   "cuts": [],
+   "pops": [
+    1,
+    8
+   ]
+  },
+  {
+   "id": "l07",
+   "scene": "j_stuck",
+   "text": "And the cells stuck on your skin can still fire.",
+   "cuts": [],
+   "pops": [
+    8
+   ]
+  },
+  {
+   "id": "l08",
+   "scene": "j_trigger",
+   "text": "Pee and fresh water can set off the ones that haven't fired yet.",
+   "cuts": [],
+   "pops": [
+    0,
+    2
+   ],
+   "hits": [
+    6
+   ]
+  },
+  {
+   "id": "l09",
+   "scene": "j_helps",
+   "text": "So here's what helps.",
+   "cuts": [],
+   "pops": [
+    3
+   ]
+  },
+  {
+   "id": "l10",
+   "scene": "j_rinse",
+   "text": "Get out of the water and rinse it with seawater.",
+   "cuts": [],
+   "pops": [
+    9
+   ]
+  },
+  {
+   "id": "l11",
+   "scene": "j_lift",
+   "text": "Lift off any tentacles with tweezers or the edge of a card.",
+   "cuts": [],
+   "pops": [
+    5,
+    8
+   ]
+  },
+  {
+   "id": "l12",
+   "scene": "j_box",
+   "text": "In tropical waters, or if breathing gets hard, call emergency services and pour on vinegar.",
+   "cuts": [],
+   "pops": [
+    1,
+    8,
+    14
+   ]
+  },
+  {
+   "id": "l13",
+   "scene": "j_soak",
+   "text": "Everywhere else, soak it in hot water, hot but not scalding, for about twenty minutes.",
+   "cuts": [],
+   "pops": [
+    5,
+    8,
+    13
+   ]
+  },
+  {
+   "id": "l14",
+   "scene": "j_send",
+   "text": "Send this to the friend who offered to pee on you.",
+   "cuts": [],
+   "pops": [
+    4
+   ]
+  }
+ ]
+}
