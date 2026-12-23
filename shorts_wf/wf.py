@@ -192,6 +192,8 @@ def person(d, x, y, k=1.0, face="calm", look=0.0, hat=True, shirt=YEL, hair=None
                  for a in range(180, 361, 10)] + [(hx + r * 0.9, hy - 30 * k), (hx - r * 0.9, hy - 30 * k)], hair)
         poly(d, [(hx - r * 1.0, hy - 40 * k), (hx - r * 0.2, hy - 80 * k), (hx + r * 0.5, hy - 50 * k),
                  (hx + r * 1.0, hy - 40 * k), (hx + r, hy - 90 * k), (hx - r, hy - 90 * k)], hair)
+    if hat:
+        DOUG[0] = True
     if hat:  # Doug's red baseball cap over brown hair (whatif_bible: "red baseball cap (always on)")
         for sd in (-1, 1):  # brown hair showing at the sides under the cap
             poly(d, [(hx + sd * r * 0.99, hy - 30 * k), (hx + sd * r * 1.0, hy + 14 * k), (hx + sd * r * 0.80, hy - 6 * k),
@@ -666,6 +668,8 @@ SCENES = {"hook": sc_hook, "calling": sc_calling, "breath": sc_breath, "heat": s
 # ----------------------------------------------------------------- captions (word by word, top pill)
 KEY = set()
 COLLIDE = []
+DOUG = [False]   # set by person() when Doug (the cap) is drawn in this frame
+DOUG_SEEN = {}   # line index -> [frames with Doug, frames sampled]
 
 
 def caption(img, words, t):
@@ -760,7 +764,20 @@ def frame(n):
     elif probe == "close":
         Cam.cx, Cam.cy = 540, 1150
     CHIPS.clear()
+    DOUG[0] = False
     fn(img, d, lt, s1 - s0, wt)
+    pl = PLAN["lines"][i]
+    if not DOUG[0] and PLAN.get("doug_always", True):
+        # Bryce, 2026-12-24: Doug stays in danger through every reel. Shots without him get him reacting
+        # in the bottom-left corner (face from the line's "react", shock on its "hits" words).
+        face = pl.get("react", "worry")
+        for h in pl.get("hits", []):
+            if 0 <= lt - wt[min(h, len(wt) - 1)] < 0.8:
+                face = "shock"
+        person(d, 165, 1975, 0.52, face=face, bob=math.sin(lt * 5) * 4)
+    seen = DOUG_SEEN.setdefault(i, [0, 0])
+    seen[0] += DOUG[0]
+    seen[1] += 1
     caption(img, ln["words"], t)
     return img.resize((W, H), Image.LANCZOS).tobytes()
 
@@ -914,7 +931,11 @@ def main():
         print("caption collisions:", len(COLLIDE), bad)
         peaks = sum(len(x.get("hits", [])) for x in plan["lines"])
         print("emotional peaks marked (plan 'hits'):", peaks)  # panel scored emotion 60 on wf01 and wf02 (2026-12-24)
-        sys.exit(1 if COLLIDE or peaks < 1 else 0)
+        n = len(plan["lines"])
+        on = [k for k in range(n) if DOUG_SEEN.get(k, [0, 1])[0] >= 0.6 * DOUG_SEEN.get(k, [0, 1])[1]]
+        doug_ok = len(on) >= 0.8 * n and 0 in on and n - 1 in on  # Doug in danger through the reel (Bryce, 2026-12-24)
+        print(f"Doug on screen in {len(on)} of {n} lines (needs 80%, first and last):", "ok" if doug_ok else "FAIL")
+        sys.exit(1 if COLLIDE or peaks < 1 or not doug_ok else 0)
     elif cmd == "render":
         render(dirp)
 

@@ -100,6 +100,14 @@ spoken line. Then the story resets ("Thirty days earlier..."). Everything else s
 - Numbers as words in spoken lines ("eighteen centimetres"); digits are fine on CARD lines.
 - No abbreviations, emojis or parentheses in spoken lines. No em dashes or en dashes anywhere; use commas, full stops or "to".
 
+## Shorts: Doug in danger in every reel
+
+Bryce, 2026-12-24 ("Yes, do that", to keeping Doug in danger through every reel). Every Short and reel, in any style (WF flat explainers in `shorts_wf/`, A2, toon):
+- Frame 1 shows Doug already in trouble with the thing the reel is about.
+- Doug stays on screen through the science part, reacting to each beat (worried, shocked on the peak). A shot about something else (a cell, a chart) keeps him as a small reacting bust in a corner.
+- He gets out of it with the real fix, which is the real safety rule. He never dies (Rules above).
+- `shorts_wf/wf.py check` fails a reel unless Doug is on screen in 80% of its lines, including the first and last.
+
 ## Episode log
 
 | id | title | outcome | rival turn | lore added | status |
