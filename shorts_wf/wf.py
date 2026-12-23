@@ -696,7 +696,7 @@ def caption(img, words, t):
         key = re.sub(r"[^a-z0-9]", "", xw["w"].lower()) in KEY
         if key and spoken:
             d.rounded_rectangle([x - 10 * SS, y - 10 * SS, x + wd + 10 * SS, y + 74 * SS], radius=14 * SS, fill=RED)
-        d.text((x, y), xw["w"], font=f, fill=WHITE if spoken else (150, 150, 158))
+        d.text((x, y), xw["w"], font=f, fill=WHITE if spoken else (196, 198, 206))
         x += wd + gap
 
 
@@ -774,7 +774,7 @@ def voice(dirp: Path):
         lines.append({"id": ln["id"], "text": ln["text"], "start": round(t, 3), "end": round(t + dur, 3)})
         pcm += a + tts._silence(gap)
         t += dur + gap
-    pcm += tts._silence(0.5)
+    pcm += tts._silence(0.3)
     with wave.open(str(b / "narration.wav"), "wb") as wv:
         wv.setnchannels(1); wv.setsampwidth(2); wv.setframerate(tts.SAMPLE_RATE); wv.writeframes(pcm)
     total = len(pcm) / 2 / tts.SAMPLE_RATE
@@ -856,8 +856,8 @@ def render(dirp: Path):
     run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "sine=f=880:d=0.09", "-af",
          "afade=t=in:d=0.005,afade=t=out:st=0.02:d=0.07,asetrate=48000*0.9,aresample=48000,volume=0.22", str(popf)])
     hitf = b / "hit.wav"
-    run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "sine=f=150:d=0.35", "-af",
-         "afade=t=in:d=0.005,afade=t=out:st=0.05:d=0.3,volume=0.5", "-ar", "48000", str(hitf)])
+    run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "sine=f=120:d=0.45", "-af",
+         "afade=t=in:d=0.004,afade=t=out:st=0.05:d=0.4,volume=0.9", "-ar", "48000", str(hitf)])
     pts = pop_times(tl, plan)
     hits = [ln["words"][min(wi, len(ln["words"]) - 1)]["s"] for ln, pl in zip(tl["lines"], plan["lines"]) for wi in pl.get("hits", [])]
     inp = ["-i", str(b / "narration.wav")] + sum([["-i", str(popf)] for _ in pts], []) + sum([["-i", str(hitf)] for _ in hits], [])
@@ -903,7 +903,9 @@ def main():
             frame(n)
         bad = sorted(set(c[1] for c in COLLIDE))
         print("caption collisions:", len(COLLIDE), bad)
-        sys.exit(1 if COLLIDE else 0)
+        peaks = sum(len(x.get("hits", [])) for x in plan["lines"])
+        print("emotional peaks marked (plan 'hits'):", peaks)  # panel scored emotion 60 on wf01 and wf02 (2026-12-24)
+        sys.exit(1 if COLLIDE or peaks < 1 else 0)
     elif cmd == "render":
         render(dirp)
 

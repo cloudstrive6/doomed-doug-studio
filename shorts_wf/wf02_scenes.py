@@ -104,7 +104,7 @@ def cell(d, x, y, k, fired=0.0, lt=0.0):
 # ----------------------------------------------------------------- scenes
 def sc_hook(img, d, lt, D, wt):
     bg_beach(img, d, lt)
-    jellyfish(d, 820, 1120, 0.6, lt)
+    jellyfish(d, 820, 1110, 0.9 if lt < w(wt, 2) - 0.04 else 0.6, lt)
     if lt < w(wt, 2) - 0.04:  # Doug alone, stung: welts on his cheek
         M.person(d, 540, 2000, 1.5, face="shock", bumps=0)
         for i in range(3):
@@ -168,6 +168,8 @@ def sc_fire(img, d, lt, D, wt):
             a = i * 0.628
             M.line(d, [(470 + math.cos(a) * 200, 1240 + math.sin(a) * 200), (470 + math.cos(a) * 320, 1240 + math.sin(a) * 320)],
                    (255, 240, 160), 10)
+    if 0 < lt - tf < 0.35:
+        M.Cam.cx += math.sin(lt * 90) * 18 * (1 - (lt - tf) / 0.35)
     M.chip(d, 540, 760, "ABOUT 0.000001 s", 54, fg=M.DARK, bg=M.YEL, k=M.pop(lt, w(wt, 9)))
     M.chip(d, 540, 880, "ONE OF THE FASTEST IN NATURE", 40, bg=M.DARK, k=M.pop(lt, w(wt, 16)))
     return 540, 1250
@@ -180,6 +182,9 @@ def sc_stab(img, d, lt, D, wt):
     for i in range(3):  # threads stab down through the skin surface
         x = 300 + i * 240
         u = M.ease((lt - w(wt, 1) - i * 0.08) / 0.25)
+        if not u:
+            M.line(d, [(x, 600), (x, 1020)], (120, 90, 180), 12)
+            M.poly(d, [(x - 18, 1020), (x + 18, 1020), (x, 1060)], (120, 90, 180))
         if u:
             M.line(d, [(x, 600), (x, 1100 + 400 * u)], (120, 90, 180), 12)
             for j in range(6):
@@ -222,9 +227,13 @@ def sc_trigger(img, d, lt, D, wt):
             y = 500 + u * 700
             M.poly(d, [(x, y - 70)] + [(x + math.cos(math.radians(a)) * 46, y + math.sin(math.radians(a)) * 46)
                                        for a in range(-30, 211, 12)], col)
-            M.chip(d, x, 420, lab, 40, fg=M.DARK, bg=col)
+            M.chip(d, x, 780, lab, 40, fg=M.DARK, bg=col)
         if u >= 1:
             burst = max(burst, lt - t0 - 0.45)
+    M.person(d, 540, 2100, 0.75, face="shock" if burst > 0 else "worry")
+    if 0 < burst < 0.4:
+        M.Cam.cx += math.sin(lt * 90) * 20 * (1 - burst / 0.4)
+        M.Cam.cy += math.cos(lt * 80) * 12 * (1 - burst / 0.4)
     if burst > 0:  # the peak: dozens of harpoons fire out of the arm
         rnd = random.Random(21)
         for i in range(40):
@@ -233,7 +242,7 @@ def sc_trigger(img, d, lt, D, wt):
             L = min(1.0, (burst - rnd.uniform(0, 0.4)) / 0.1) * rnd.uniform(140, 300)
             if L > 0:
                 M.line(d, [(x, 1260), (x + math.cos(a) * L, 1260 + math.sin(a) * L)], (190, 150, 250), 7)
-    M.chip(d, 540, 1720, "MORE STINGS", 60, k=M.pop(lt, w(wt, 6)))
+    M.chip(d, 540, 1620, "MORE STINGS", 60, k=M.pop(lt, w(wt, 6)))
     return 540, 1250
 
 
@@ -311,22 +320,25 @@ def sc_soak(img, d, lt, D, wt):
 def sc_box(img, d, lt, D, wt):
     M.img_fill(img, (20, 60, 90))
     M.rays(d, 540, 1000, (30, 76, 110), spin=lt * 0.05)
-    jellyfish(d, 540, 980, 1.6, lt, box=True)
-    M.chip(d, 540, 790, "TROPICAL WATERS", 52, bg=M.RED, k=M.pop(lt, w(wt, 1)))
-    kp = M.pop(lt, w(wt, 8))  # "call emergency services": phone
-    if kp:
-        M.rrect(d, 380, 1380, 700, 1840, 50, M.DARK)
-        M.rrect(d, 400, 1400, 680, 1820, 40, (250, 244, 230))
-        M.circle(d, 540, 1600, 80 * kp, M.GRN)
-        M.rrect(d, 505, 1560, 575, 1640, 20, (255, 255, 255))
-    M.chip(d, 540, 1300, "CALL EMERGENCY", 54, k=M.pop(lt, w(wt, 8)))
-    kv = M.pop(lt, w(wt, 14))  # "vinegar": a bottle beside the phone
+    if lt < w(wt, 7) - 0.04:  # "If breathing gets hard, call emergency services."
+        M.person(d, 540, 2050, 0.9, face="shock")
+        kp = M.pop(lt, w(wt, 4))
+        if kp:
+            M.rrect(d, 380, 700, 700, 1160, 50, M.DARK)
+            M.rrect(d, 400, 720, 680, 1140, 40, (250, 244, 230))
+            M.circle(d, 540, 920, 80 * kp, M.GRN)
+            M.rrect(d, 505, 880, 575, 960, 20, (255, 255, 255))
+        M.chip(d, 540, 1290, "CALL EMERGENCY", 54, k=M.pop(lt, w(wt, 4)))
+        return 540, 1150
+    jellyfish(d, 420, 1000, 1.5, lt, box=True)  # "In tropical waters, also pour on vinegar."
+    M.chip(d, 540, 760, "TROPICAL WATERS", 52, bg=M.RED, k=M.pop(lt, w(wt, 8)))
+    kv = M.pop(lt, w(wt, 13))
     if kv:
-        x, y = 860, 1620
-        M.rrect(d, x - 70 * kv, y - 160 * kv, x + 70 * kv, y + 200 * kv, 30 * kv, (240, 236, 220))
-        M.rrect(d, x - 26 * kv, y - 230 * kv, x + 26 * kv, y - 150 * kv, 10 * kv, (200, 60, 50))
-        M.chip(d, x, y + 20, "VINEGAR", 34, fg=M.DARK, bg=M.YEL, k=kv)
-    return 540, 1000
+        x, y = 820, 1500
+        M.rrect(d, x - 80 * kv, y - 180 * kv, x + 80 * kv, y + 220 * kv, 34 * kv, (240, 236, 220))
+        M.rrect(d, x - 30 * kv, y - 260 * kv, x + 30 * kv, y - 170 * kv, 10 * kv, (200, 60, 50))
+        M.chip(d, x, y + 20, "VINEGAR", 38, fg=M.DARK, bg=M.YEL, k=kv)
+    return 540, 1100
 
 
 def sc_send(img, d, lt, D, wt):

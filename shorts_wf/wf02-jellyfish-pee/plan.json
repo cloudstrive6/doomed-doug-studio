@@ -140,7 +140,7 @@
     2
    ],
    "hits": [
-    6
+    4
    ]
   },
   {
@@ -174,12 +174,14 @@
   {
    "id": "l12",
    "scene": "j_box",
-   "text": "In tropical waters, or if breathing gets hard, call emergency services and pour on vinegar.",
-   "cuts": [],
+   "text": "If breathing gets hard, call emergency services. In tropical waters, also pour on vinegar.",
+   "cuts": [
+    7
+   ],
    "pops": [
-    1,
+    4,
     8,
-    14
+    13
    ]
   },
   {
@@ -202,5 +204,6 @@
     4
    ]
   }
- ]
+ ],
+ "version": "v2"
 }
