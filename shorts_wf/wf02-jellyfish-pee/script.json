@@ -7,7 +7,7 @@
   },
   {
    "id": "l02",
-   "text": "Please don't. It can make it worse."
+   "text": "Before you do, look at what stung you."
   },
   {
    "id": "l03",
@@ -35,23 +35,23 @@
   },
   {
    "id": "l09",
-   "text": "So here's what helps."
+   "text": "So please don't pee on it. Here's what helps."
   },
   {
    "id": "l10",
-   "text": "If breathing gets hard, or you're in tropical waters, call an ambulance straight away."
+   "text": "In tropical waters, call an ambulance first."
   },
   {
    "id": "l11",
-   "text": "In tropical waters, pour vinegar on it first, then lift off the tentacles."
+   "text": "Pick off the tentacles or wash them off with seawater, then pour on vinegar."
   },
   {
    "id": "l12",
-   "text": "Everywhere else, lift them off with tweezers or the edge of a card."
+   "text": "Then hold an ice pack on it, and get to hospital."
   },
   {
    "id": "l13",
-   "text": "Rinse with seawater, never fresh water."
+   "text": "Everywhere else, wash it with seawater and pick off the tentacles."
   },
   {
    "id": "l14",
@@ -80,7 +80,7 @@
    "url": "https://www.mayoclinic.org/diseases-conditions/jellyfish-stings/diagnosis-treatment/drc-20353290"
   },
   {
-   "claim": "Tropical/box jellyfish: vinegar and call an ambulance; avoid fresh water",
+   "claim": "Tropical: call 000 for an ambulance; tentacles off by hand or washed off with seawater; then vinegar; ice packs; hospital. Bluebottle: seawater wash; tentacles off; hot water 45 C for 20 min; no vinegar on bluebottles",
    "url": "https://www.healthdirect.gov.au/jellyfish-stings"
   }
  ]

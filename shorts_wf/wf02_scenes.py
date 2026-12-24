@@ -115,17 +115,12 @@ def sc_hook(img, d, lt, D, wt):
 
 
 def sc_nope(img, d, lt, D, wt):
-    M.bg_sun(img, d, lt, (255, 220, 220), (246, 180, 180), 540, 1100)
-    k = M.pop(lt, 0.05)
-    bubble(d, 540, 1000, "PEE?", k)
-    kx = M.pop(lt, w(wt, 1))
-    if kx:
-        M.line(d, [(540 - 220 * kx, 820), (540 + 220 * kx, 1180)], M.RED, 34)
-        M.line(d, [(540 + 220 * kx, 820), (540 - 220 * kx, 1180)], M.RED, 34)
-    M.person(d, 540, 2050, 0.95, face="shock")
-    M.chip(d, 540, 1330, "IT CAN MAKE IT WORSE", 46, k=M.pop(lt, w(wt, 3)))
+    # v7: "Before you do, look at what stung you." The answer waits for the reveal (panels v5 and v6).
+    M.bg_sun(img, d, lt, (255, 230, 220), (246, 196, 180), 540, 1100)
+    bubble(d, 540, 1000, "PEE?", M.pop(lt, 0.05))
+    M.person(d, 540, 2050, 0.95, face="worry")
+    M.chip(d, 540, 1330, "WAIT. LOOK CLOSER", 50, bg=M.DARK, k=M.pop(lt, w(wt, 3)))
     return 540, 1150
-
 
 def sc_tentacle(img, d, lt, D, wt):
     M.bg_navy(img, d, lt, 540, 900)
@@ -253,18 +248,24 @@ def sc_trigger(img, d, lt, D, wt):
 
 
 def sc_helps(img, d, lt, D, wt):
+    # v7 reveal: "So please don't pee on it. Here's what helps."
     bg_beach(img, d, lt)
     M.person(d, 300, 1950, 1.0, face="worry")
-    friend(d, 790, 1950, 1.0, face="calm", look=-0.4)
-    M.chip(d, 540, 900, "WHAT HELPS", 60, bg=M.GRN, k=M.pop(lt, w(wt, 3)))
+    friend(d, 790, 1950, 1.0, face="worry", look=-0.4)
+    bubble(d, 760, 1060, "PEE?", 1.0)
+    kx = M.pop(lt, w(wt, 2))
+    if kx:
+        M.line(d, [(760 - 150 * kx, 940), (760 + 150 * kx, 1180)], M.RED, 26)
+        M.line(d, [(760 + 150 * kx, 940), (760 - 150 * kx, 1180)], M.RED, 26)
+    M.chip(d, 540, 900, "IT CAN MAKE IT WORSE", 46, bg=M.RED, k=M.pop(lt, w(wt, 3)))
+    M.chip(d, 540, 1300, "WHAT HELPS", 60, bg=M.GRN, k=M.pop(lt, w(wt, 8)))
     return 540, 1350
 
-
 def sc_rinse(img, d, lt, D, wt):
+    # v7: "Everywhere else, wash it with seawater and pick off the tentacles." (healthdirect bluebottle steps 1 and 2)
     bg_beach(img, d, lt)
-    tg = w(wt, 0)  # "Get out of the water": Doug walks up the sand
-    M.person(d, 420, 2000 - M.ease((lt - tg) / 1.0) * 60, 1.05, face="calm")
-    tr = w(wt, 0)  # "Rinse": a bucket of seawater pours
+    M.person(d, 420, 2000, 1.05, face="calm")
+    tr = w(wt, 2)  # "wash": a bucket of seawater pours
     if lt > tr - 0.1:
         bx, by = 800, 1380
         M.rrect(d, bx - 110, by - 90, bx + 110, by + 90, 30, (240, 120, 80))
@@ -273,10 +274,18 @@ def sc_rinse(img, d, lt, D, wt):
         for i in range(10):
             yy = by - 80 + i * 40 * u
             M.circle(d, bx - 140 - i * 16 * u, yy, 18, SEA)
-    M.chip(d, 540, 820, "SEAWATER", 60, bg=SEA_D, k=M.pop(lt, w(wt, 2)))
-    M.chip(d, 540, 940, "NEVER FRESH WATER", 48, bg=M.RED, k=M.pop(lt, w(wt, 3)))
+    branch_tag(d, "EVERYWHERE ELSE")
+    M.chip(d, 540, 820, "SEAWATER", 60, bg=SEA_D, k=M.pop(lt, w(wt, 5)))
+    M.chip(d, 540, 940, "TENTACLES OFF", 48, bg=M.DARK, k=M.pop(lt, w(wt, 7)))
     return 540, 1300
 
+
+def branch_tag(d, text):
+    """Which branch a first-aid step belongs to, on every step frame (panel 2026-12-25)."""
+    keep = (M.Cam.z, M.Cam.cx, M.Cam.cy)  # screen-fixed, just under the caption pill
+    M.Cam.z, M.Cam.cx, M.Cam.cy = 1.0, M.W / 2, M.H / 2
+    M.chip(d, 540, 470, text, 40, bg=M.RED if text == "TROPICAL WATERS" else SEA_D, k=1.0)
+    M.Cam.z, M.Cam.cx, M.Cam.cy = keep
 
 def sc_lift(img, d, lt, D, wt):
     M.bg_sun(img, d, lt, (255, 236, 200), (250, 214, 160), 540, 1100)
@@ -314,6 +323,7 @@ def sc_soak(img, d, lt, D, wt):
         M.rrect(d, 930, 1000, 990, 1480, 30, (255, 255, 255))
         M.rrect(d, 945, 1200, 975, 1460, 15, M.RED)
         M.circle(d, 960, 1480, 44, M.RED)
+    branch_tag(d, "EVERYWHERE ELSE")
     M.chip(d, 640, 820, "ABOUT 45 \u00b0C", 78, fg=M.WHITE, bg=M.DARK, k=M.pop(lt, w(wt, 7)))
     M.chip(d, 540, 940, "NOT SCALDING", 46, bg=M.ORANGE, k=M.pop(lt, w(wt, 11)))
     kc = M.pop(lt, w(wt, 14))  # "twenty minutes": a timer
@@ -384,49 +394,72 @@ def sc_send(img, d, lt, D, wt):
 
 
 def sc_call(img, d, lt, D, wt):
-    """'If breathing gets hard, or you're in tropical waters, call an ambulance straight away.' No flash here."""
+    """'In tropical waters, call an ambulance first.' (healthdirect tropical). No flash on a safety line."""
     M.img_fill(img, (20, 60, 90))
     M.rays(d, 540, 1000, (30, 76, 110), spin=lt * 0.05)
     M.person(d, 540, 2050, 0.9, face="shock")
-    M.rrect(d, 380, 700, 700, 1160, 50, M.DARK)
-    M.rrect(d, 400, 720, 680, 1140, 40, (250, 244, 230))
-    ka = M.pop(lt, w(wt, 11))  # "ambulance"
-    M.circle(d, 540, 920, 80 * (0.6 + 0.4 * ka), M.RED if ka else M.GRN)
-    M.rrect(d, 505, 880, 575, 960, 20, (255, 255, 255))
+    M.rrect(d, 380, 760, 700, 1220, 50, M.DARK)
+    M.rrect(d, 400, 780, 680, 1200, 40, (250, 244, 230))
+    ka = M.pop(lt, w(wt, 5))  # "ambulance"
+    M.circle(d, 540, 980, 80 * (0.6 + 0.4 * ka), M.RED if ka else M.GRN)
+    M.rrect(d, 505, 940, 575, 1020, 20, (255, 255, 255))
     if ka:
-        for r in range(3):  # calm pulse rings, no flash
-            rr = 260 + ((lt - w(wt, 11)) * 300 + r * 140) % 420
-            M.line(d, [(540 + math.cos(t / 20 * math.pi) * rr, 920 + math.sin(t / 20 * math.pi) * rr) for t in range(41)],
+        for r in range(3):
+            rr = 260 + ((lt - w(wt, 5)) * 300 + r * 140) % 420
+            M.line(d, [(540 + math.cos(t / 20 * math.pi) * rr, 980 + math.sin(t / 20 * math.pi) * rr) for t in range(41)],
                    (230, 60, 50), 10)
-    M.chip(d, 540, 1290, "BREATHING HARD?", 48, bg=M.DARK, k=M.pop(lt, w(wt, 1)))
-    M.chip(d, 540, 1400, "TROPICAL WATERS?", 48, bg=M.DARK, k=M.pop(lt, w(wt, 7)))
-    M.chip(d, 540, 1520, "CALL AN AMBULANCE", 56, k=ka)
+    branch_tag(d, "TROPICAL WATERS")
+    M.chip(d, 540, 1400, "1. CALL AN AMBULANCE", 54, k=ka)
     return 540, 1150
 
-
 def sc_vinegar(img, d, lt, D, wt):
-    """'In tropical waters, pour vinegar on it first, then lift off the tentacles.'"""
+    """'Pick off the tentacles or wash them off with seawater, then pour on vinegar.' (tropical steps 2 and 3)"""
     M.img_fill(img, (20, 60, 90))
     M.rays(d, 540, 1000, (30, 76, 110), spin=lt * 0.05)
     arm(d, 1450, lt, welts=2)
-    tl_ = w(wt, 9)  # "lift"
-    u = M.ease((lt - tl_) / 0.8)
-    M.line(d, [(300, 1430 - u * 300), (450, 1400 - u * 320), (600, 1440 - u * 300), (760, 1410 - u * 320)],
-           M.shade(JELLY, 0.9), 18)
-    kv = M.pop(lt, w(wt, 3))  # "pour"
+    u = M.ease((lt - w(wt, 0)) / 0.9)  # "Pick off": tweezers lift the tentacle away
+    if u < 1:
+        M.line(d, [(300, 1430 - u * 300), (450, 1400 - u * 320), (600, 1440 - u * 300), (760, 1410 - u * 320)],
+               M.shade(JELLY, 0.9), 18)
+        M.line(d, [(560, 700), (520, 1130 - u * 300)], (170, 176, 186), 14)
+        M.line(d, [(600, 710), (540, 1130 - u * 300)], (150, 156, 166), 14)
+    ks = M.pop(lt, w(wt, 5))  # "wash them off": seawater splash
+    if ks and lt < w(wt, 10):
+        for i in range(8):
+            M.circle(d, 200 + i * 100, 1290 + ((lt * 500 + i * 40) % 140), 16, SEA)
+    kv = M.pop(lt, w(wt, 11))  # "pour on vinegar"
     if kv:
         x, y = 820, 1080
         M.rrect(d, x - 80 * kv, y - 180 * kv, x + 80 * kv, y + 220 * kv, 34 * kv, (240, 236, 220))
         M.rrect(d, x - 30 * kv, y - 260 * kv, x + 30 * kv, y - 170 * kv, 10 * kv, (200, 60, 50))
         for i in range(6):
-            yy = y + 240 + ((lt * 600 + i * 60) % 260)
-            M.circle(d, x - 60, yy, 12, (250, 240, 200))
-    if lt >= tl_:
-        M.line(d, [(560, 700), (520, 1130 - u * 300)], (170, 176, 186), 14)
-        M.line(d, [(600, 710), (540, 1130 - u * 300)], (150, 156, 166), 14)
-    M.chip(d, 540, 820, "TROPICAL WATERS", 52, bg=M.RED, k=M.pop(lt, w(wt, 1)))
-    M.chip(d, 300, 1000, "VINEGAR FIRST", 50, fg=M.DARK, bg=M.YEL, k=M.pop(lt, w(wt, 7)))
-    M.chip(d, 380, 1130, "THEN TENTACLES OFF", 44, bg=M.DARK, k=M.pop(lt, w(wt, 10)))
+            M.circle(d, x - 60, y + 240 + ((lt * 600 + i * 60) % 120), 12, (250, 240, 200))
+    branch_tag(d, "TROPICAL WATERS")
+    M.chip(d, 540, 820, "2. TENTACLES OFF", 50, bg=M.DARK, k=M.pop(lt, w(wt, 0)))
+    M.chip(d, 300, 1000, "3. THEN VINEGAR", 48, fg=M.DARK, bg=M.YEL, k=M.pop(lt, w(wt, 13)))
+    return 540, 1200
+
+
+def sc_ice(img, d, lt, D, wt):
+    """'Then hold an ice pack on it, and get to hospital.' (tropical steps 4 and 5)"""
+    M.img_fill(img, (20, 60, 90))
+    M.rays(d, 540, 1000, (30, 76, 110), spin=lt * 0.05)
+    arm(d, 1450, lt, welts=2)
+    ki = M.pop(lt, w(wt, 3))  # "ice pack"
+    if ki:
+        M.rrect(d, 360 - 170 * ki, 1450 - 110 * ki, 360 + 170 * ki, 1450 + 110 * ki, 40 * ki, (200, 230, 250))
+        M.rrect(d, 360 - 150 * ki, 1450 - 90 * ki, 360 + 150 * ki, 1450 + 90 * ki, 30 * ki, (225, 244, 255))
+        for i in range(3):
+            M.rrect(d, 280 + i * 70, 1410, 320 + i * 70, 1450, 8, (255, 255, 255))
+    kh = M.pop(lt, w(wt, 10))  # "hospital"
+    if kh:
+        x, y = 760, 1030
+        M.circle(d, x, y, 120 * kh, (255, 255, 255))
+        M.rrect(d, x - 22 * kh, y - 75 * kh, x + 22 * kh, y + 75 * kh, 6, M.RED)
+        M.rrect(d, x - 75 * kh, y - 22 * kh, x + 75 * kh, y + 22 * kh, 6, M.RED)
+    branch_tag(d, "TROPICAL WATERS")
+    M.chip(d, 540, 820, "4. ICE PACK", 52, fg=M.DARK, bg=(200, 230, 250), k=ki)
+    M.chip(d, 380, 1180, "5. HOSPITAL", 48, k=kh)
     return 540, 1200
 
 def H_():
@@ -441,4 +474,5 @@ def register(m):
     m.SCENES.update({"j_hook": sc_hook, "j_nope": sc_nope, "j_tentacle": sc_tentacle, "j_harpoon": sc_harpoon,
                      "j_fire": sc_fire, "j_stab": sc_stab, "j_stuck": sc_stuck, "j_trigger": sc_trigger,
                      "j_helps": sc_helps, "j_rinse": sc_rinse, "j_lift": sc_lift, "j_soak": sc_soak, "j_box": sc_box,
-                     "j_send": sc_send, "j_call": sc_call, "j_vinegar": sc_vinegar})
+                     "j_send": sc_send, "j_call": sc_call, "j_vinegar": sc_vinegar,
+                     "j_ice": sc_ice})

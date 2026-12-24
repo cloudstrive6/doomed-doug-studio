@@ -73,10 +73,9 @@
   {
    "id": "l02",
    "scene": "j_nope",
-   "text": "Please don't. It can make it worse.",
+   "text": "Before you do, look at what stung you.",
    "cuts": [],
    "pops": [
-    1,
     3
    ]
   },
@@ -89,7 +88,8 @@
     6,
     9
    ],
-   "react": "worry"
+   "react": "worry",
+   "aid": []
   },
   {
    "id": "l04",
@@ -152,57 +152,94 @@
   {
    "id": "l09",
    "scene": "j_helps",
-   "text": "So here's what helps.",
+   "text": "So please don't pee on it. Here's what helps.",
    "cuts": [],
    "pops": [
-    3
-   ]
+    2,
+    3,
+    8
+   ],
+   "aid": []
   },
   {
    "id": "l10",
    "scene": "j_call",
-   "text": "If breathing gets hard, or you're in tropical waters, call an ambulance straight away.",
+   "text": "In tropical waters, call an ambulance first.",
    "cuts": [],
    "pops": [
-    1,
-    7,
-    11
+    5
    ],
-   "react": "shock"
+   "react": "shock",
+   "aid": [
+    [
+     "tropical",
+     1
+    ]
+   ]
   },
   {
    "id": "l11",
    "scene": "j_vinegar",
-   "text": "In tropical waters, pour vinegar on it first, then lift off the tentacles.",
-   "cuts": [],
-   "pops": [
-    1,
-    3,
-    7,
-    10
-   ],
-   "react": "worry"
-  },
-  {
-   "id": "l12",
-   "scene": "j_lift",
-   "text": "Everywhere else, lift them off with tweezers or the edge of a card.",
+   "text": "Pick off the tentacles or wash them off with seawater, then pour on vinegar.",
    "cuts": [],
    "pops": [
     0,
-    6,
-    9
+    5,
+    11,
+    13
    ],
-   "react": "worry"
+   "react": "worry",
+   "aid": [
+    [
+     "tropical",
+     2
+    ],
+    [
+     "tropical",
+     3
+    ]
+   ]
+  },
+  {
+   "id": "l12",
+   "scene": "j_ice",
+   "text": "Then hold an ice pack on it, and get to hospital.",
+   "cuts": [],
+   "pops": [
+    3,
+    10
+   ],
+   "react": "worry",
+   "aid": [
+    [
+     "tropical",
+     4
+    ],
+    [
+     "tropical",
+     5
+    ]
+   ]
   },
   {
    "id": "l13",
    "scene": "j_rinse",
-   "text": "Rinse with seawater, never fresh water.",
+   "text": "Everywhere else, wash it with seawater and pick off the tentacles.",
    "cuts": [],
    "pops": [
     2,
-    3
+    5,
+    7
+   ],
+   "aid": [
+    [
+     "bluebottle",
+     1
+    ],
+    [
+     "bluebottle",
+     2
+    ]
    ]
   },
   {
@@ -219,7 +256,13 @@
     11,
     14
    ],
-   "react": "calm"
+   "react": "calm",
+   "aid": [
+    [
+     "bluebottle",
+     3
+    ]
+   ]
   },
   {
    "id": "l15",
@@ -236,9 +279,32 @@
    ],
    "hits": [
     5
-   ]
+   ],
+   "aid": []
   }
  ],
- "version": "v6",
- "doug_welts": true
+ "version": "v7",
+ "doug_welts": true,
+ "aid_source": {
+  "tropical": {
+   "url": "https://www.healthdirect.gov.au/jellyfish-stings",
+   "read": "2026-12-25",
+   "steps": [
+    "If you are stung by jellyfish in tropical waters call triple zero (000) and ask for an ambulance.",
+    "removing any tentacles by hand or washing them off with sea water (not fresh water)",
+    "once the tentacles are removed, putting vinegar on the sting site",
+    "using ice packs",
+    "go to hospital"
+   ]
+  },
+  "bluebottle": {
+   "url": "https://www.healthdirect.gov.au/jellyfish-stings",
+   "read": "2026-12-25",
+   "steps": [
+    "wash the sting site with sea water (not fresh water)",
+    "remove any tentacles by hand or wash them off with sea water",
+    "put your affected limb in hot water (45ºC) for 20 minutes; make sure the hot water will not burn you"
+   ]
+  }
+ }
 }
