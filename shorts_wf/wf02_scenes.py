@@ -63,10 +63,10 @@ def friend(d, x, y, k=1.0, face="smile", look=0.0):
     return M.person(d, x, y, k, face=face, hat=False, shirt=M.GRN, hair=M.BROWN, skin=(200, 150, 110), look=look)
 
 
-def bubble(d, x, y, text, k, fg=None, bg=(255, 255, 255)):
+def bubble(d, x, y, text, k, fg=None, bg=(255, 255, 255), hw=170):
     if k <= 0:
         return
-    M.rrect(d, x - 170 * k, y - 80 * k, x + 170 * k, y + 80 * k, 50 * k, bg)
+    M.rrect(d, x - hw * k, y - 80 * k, x + hw * k, y + 80 * k, 50 * k, bg)
     M.poly(d, [(x - 40 * k, y + 70 * k), (x + 10 * k, y + 70 * k), (x - 60 * k, y + 130 * k)], bg)
     f = M.font(64 * M.Cam.z * k)
     X, Y = M.T(x, y)
@@ -170,8 +170,8 @@ def sc_fire(img, d, lt, D, wt):
                    (255, 240, 160), 10)
     if 0 < lt - tf < 0.35:
         M.Cam.cx += math.sin(lt * 90) * 18 * (1 - (lt - tf) / 0.35)
-    M.chip(d, 540, 760, "ABOUT 0.000001 s", 54, fg=M.DARK, bg=M.YEL, k=M.pop(lt, w(wt, 9)))
-    M.chip(d, 540, 880, "ONE OF THE FASTEST IN NATURE", 40, bg=M.DARK, k=M.pop(lt, w(wt, 16)))
+    # v5: no millionth-of-a-second figure (it was measured on Hydra, not a jellyfish; panel 2026-12-25)
+    M.chip(d, 540, 800, "ONE OF THE FASTEST IN NATURE", 44, fg=M.DARK, bg=M.YEL, k=M.pop(lt, w(wt, 9)))
     return 540, 1250
 
 
@@ -306,12 +306,13 @@ def sc_soak(img, d, lt, D, wt):
         M.rrect(d, 930, 1000, 990, 1480, 30, (255, 255, 255))
         M.rrect(d, 945, 1200, 975, 1460, 15, M.RED)
         M.circle(d, 960, 1480, 44, M.RED)
-    M.chip(d, 540, 880, "HOT, NOT SCALDING", 52, bg=M.ORANGE, k=M.pop(lt, w(wt, 8)))
-    kc = M.pop(lt, w(wt, 13))  # "twenty minutes": a timer
+    M.chip(d, 540, 820, "ABOUT 45 \u00b0C", 60, fg=M.DARK, bg=M.YEL, k=M.pop(lt, w(wt, 8)))
+    M.chip(d, 540, 940, "NOT SCALDING", 46, bg=M.ORANGE, k=M.pop(lt, w(wt, 12)))
+    kc = M.pop(lt, w(wt, 15))  # "twenty minutes": a timer
     if kc:
         M.circle(d, 240, 1180, 120 * kc, (255, 255, 255))
         M.circle(d, 240, 1180, 100 * kc, (250, 246, 236))
-        a = -math.pi / 2 + (lt - w(wt, 13)) * 2.0
+        a = -math.pi / 2 + (lt - w(wt, 15)) * 2.0
         M.line(d, [(240, 1180), (240 + math.cos(a) * 80 * kc, 1180 + math.sin(a) * 80 * kc)], M.DARK, 10)
         M.chip(d, 240, 1350, "20 MIN", 40, fg=M.DARK, bg=M.YEL, k=kc)
     return 540, 1250
@@ -322,7 +323,13 @@ def sc_box(img, d, lt, D, wt):
     M.rays(d, 540, 1000, (30, 76, 110), spin=lt * 0.05)
     if lt < w(wt, 7) - 0.04:  # "If breathing gets hard, call emergency services."
         M.person(d, 540, 2050, 0.9, face="shock")
-        kp = M.pop(lt, w(wt, 4))
+        kp = M.pop(lt, 0.05)  # v5: phone up from the first word (panel saw an empty frame at 30.5 to 32 s)
+        hard = lt - w(wt, 3)
+        if 0 <= hard < 1.2:  # "hard": red alarm rings, the late peak
+            for r in range(3):
+                rr = 160 + ((hard * 700 + r * 160) % 480)
+                M.line(d, [(540 + math.cos(t / 20 * math.pi) * rr, 1500 + math.sin(t / 20 * math.pi) * rr) for t in range(41)],
+                       (230, 60, 50), 14)
         if kp:
             M.rrect(d, 380, 700, 700, 1160, 50, M.DARK)
             M.rrect(d, 400, 720, 680, 1140, 40, (250, 244, 230))
@@ -342,19 +349,22 @@ def sc_box(img, d, lt, D, wt):
 
 
 def sc_send(img, d, lt, D, wt):
+    # v5 close (panel 2026-12-25): callback, no share ask. "Your friend meant well. Your skin disagrees. Who told you this one?"
     bg_beach(img, d, lt)
-    M.person(d, 300, 1950, 1.0, face="calm", look=0.5)
-    friend(d, 790, 1950, 1.0, face="worry", look=-0.3)
-    k = M.pop(lt, w(wt, 4))  # "friend"
-    if k:
-        M.rrect(d, 200, 1000, 420, 1380, 34, M.DARK)
-        M.rrect(d, 214, 1014, 406, 1366, 26, (250, 244, 230))
-        M.circle(d, 310, 1120, 40 * k, M.GRN)
-        M.line(d, [(440, 1150), (640, 1150)], M.DARK, 10 * k)
-        M.poly(d, [(640, 1125), (680, 1150), (640, 1175)], M.DARK)
-    bubble(d, 770, 1050, "...", M.pop(lt, w(wt, 6)))
+    sheep = lt >= w(wt, 4) - 0.04
+    friend(d, 790, 1950 + (40 * M.ease(min(1.0, (lt - w(wt, 4)) / 0.4)) if sheep else 0), 1.0,
+           face="worry" if sheep else "smile", look=-0.3)
+    ks = M.pop(lt, w(wt, 5))  # "skin": the welts flare on Doug's cheek
+    face = "shock" if ks and lt < w(wt, 7) else ("worry" if not ks else "calm")
+    M.person(d, 300, 1950, 1.0, face=face, look=0.4, bob=math.sin(lt * 4) * 6)
+    if ks:
+        glow = 0.5 + 0.5 * math.sin((lt - w(wt, 5)) * 9)
+        col = M.mix(WELT, (255, 90, 70), glow)
+        for i in range(3):
+            M.line(d, [(195 + i * 20, 1640 + i * 22), (250 + i * 20, 1626 + i * 22)], col, 9)
+    M.chip(d, 540, 960, "SEAWATER, NOT PEE", 50, bg=M.RED, k=M.pop(lt, w(wt, 5)))
+    bubble(d, 340, 1190, "WHO TOLD YOU?", M.pop(lt, w(wt, 7)), hw=270)
     return 540, 1350
-
 
 def H_():
     return M.H

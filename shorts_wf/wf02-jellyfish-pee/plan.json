@@ -10,7 +10,6 @@
   "stinging",
   "harpoon",
   "fires",
-  "millionth",
   "fastest",
   "stabs",
   "venom",
@@ -24,9 +23,9 @@
   "emergency",
   "vinegar",
   "hot",
-  "scalding",
   "twenty",
-  "friend"
+  "celsius",
+  "skin"
  ],
  "hashtags": [
   "#shorts",
@@ -103,11 +102,10 @@
   {
    "id": "l05",
    "scene": "j_fire",
-   "text": "Touch it, and the harpoon fires in about a millionth of a second, one of the fastest movements in nature.",
+   "text": "Touch it, and the harpoon fires, one of the fastest movements in nature.",
    "cuts": [],
    "pops": [
-    9,
-    16
+    9
    ],
    "hits": [
     5
@@ -190,29 +188,34 @@
     8,
     13
    ],
-   "react": "worry"
+   "react": "shock",
+   "hits": [
+    3
+   ]
   },
   {
    "id": "l13",
    "scene": "j_soak",
-   "text": "Everywhere else, soak it in hot water, hot but not scalding, for about twenty minutes.",
+   "text": "Everywhere else, soak it in hot water, around forty-five degrees Celsius, not scalding, for about twenty minutes.",
    "cuts": [],
    "pops": [
     5,
     8,
-    13
+    12,
+    15
    ],
    "react": "calm"
   },
   {
    "id": "l14",
    "scene": "j_send",
-   "text": "Send this to the friend who offered to pee on you.",
+   "text": "Your friend meant well. Your skin disagrees. Who told you this one?",
    "cuts": [],
    "pops": [
-    4
+    5,
+    7
    ]
   }
  ],
- "version": "v4"
+ "version": "v5"
 }
