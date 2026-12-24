@@ -39,22 +39,26 @@
   },
   {
    "id": "l10",
-   "text": "Get out of the water and rinse it with seawater."
+   "text": "If breathing gets hard, or you're in tropical waters, call an ambulance straight away."
   },
   {
    "id": "l11",
-   "text": "Lift off any tentacles with tweezers or the edge of a card."
+   "text": "In tropical waters, pour vinegar on it first, then lift off the tentacles."
   },
   {
    "id": "l12",
-   "text": "If breathing gets hard, call emergency services. In tropical waters, also pour on vinegar."
+   "text": "Everywhere else, lift them off with tweezers or the edge of a card."
   },
   {
    "id": "l13",
-   "text": "Everywhere else, soak it in hot water, around forty-five degrees Celsius, not scalding, for about twenty minutes."
+   "text": "Rinse with seawater, never fresh water."
   },
   {
    "id": "l14",
+   "text": "Then soak it in hot water, around forty-five degrees Celsius, not scalding, for about twenty minutes."
+  },
+  {
+   "id": "l15",
    "text": "Your friend meant well. Your skin disagrees. Who told you this one?"
   }
  ],

@@ -107,8 +107,6 @@ def sc_hook(img, d, lt, D, wt):
     jellyfish(d, 820, 1110, 0.9 if lt < w(wt, 2) - 0.04 else 0.6, lt)
     if lt < w(wt, 2) - 0.04:  # Doug alone, stung: welts on his cheek
         M.person(d, 540, 2000, 1.5, face="shock", bumps=0)
-        for i in range(3):
-            M.line(d, [(380 + i * 30, 1520 + i * 34), (460 + i * 30, 1500 + i * 34)], WELT, 12)
         return 540, 1200
     M.person(d, 300, 1950, 1.0, face="worry")
     friend(d, 790, 1950, 1.0, face="smile", look=-0.4)
@@ -156,24 +154,32 @@ def sc_harpoon(img, d, lt, D, wt):
 
 
 def sc_fire(img, d, lt, D, wt):
-    M.bg_navy(img, d, lt, 540, 1300)
+    # v6 (panel 2026-12-25: the harpoon fired away from the finger): a fingertip presses the lid,
+    # the thread shoots straight up into it, the finger yanks away, and the camera punches in.
     tf = w(wt, 5)  # "fires"
-    u = (lt - tf) / 0.12
-    tx = 1300 - M.ease(lt / max(0.2, tf)) * 560  # a finger tip comes in from the right
-    M.rrect(d, tx, 1460, tx + 700, 1640, 90, M.SKIN)
-    M.ellipse(d, tx + 70, 1550, 40, 60, (250, 214, 190))
-    cell(d, 470, 1500, 1.3, max(0.0, u), lt)
-    if 0 < lt - tf < 0.35:  # flash on the fire
+    dt = lt - tf
+    if 0 <= dt < 0.4:
+        M.Cam.z *= 1 + 0.22 * (1 - dt / 0.4)
+    M.bg_navy(img, d, lt, 540, 1300)
+    cx, cy, ck = 540, 1560, 1.3
+    lid = cy - 168 * ck
+    tip = -200 + M.ease(lt / max(0.2, tf)) * (lid - 10 + 200)
+    if dt > 0.1:
+        tip -= M.ease((dt - 0.1) / 0.3) * 520
+    M.rrect(d, cx - 95, tip - 900, cx + 95, tip, 95, M.SKIN)
+    M.ellipse(d, cx, tip - 70, 60, 40, (250, 214, 190))
+    u = min(1.0, max(0.0, dt / 0.08))
+    cell(d, cx, cy, ck, u * (lid - tip + 150) / (900 * ck) if u else 0.0, lt)
+    if dt > 0.06:
+        M.circle(d, cx, tip - 40, 26, (226, 58, 48))
+    if 0 < dt < 0.35:
         for i in range(10):
-            a = i * 0.628
-            M.line(d, [(470 + math.cos(a) * 200, 1240 + math.sin(a) * 200), (470 + math.cos(a) * 320, 1240 + math.sin(a) * 320)],
+            a2 = i * 0.628
+            M.line(d, [(cx + math.cos(a2) * 230, lid + math.sin(a2) * 230), (cx + math.cos(a2) * 340, lid + math.sin(a2) * 340)],
                    (255, 240, 160), 10)
-    if 0 < lt - tf < 0.35:
-        M.Cam.cx += math.sin(lt * 90) * 18 * (1 - (lt - tf) / 0.35)
-    # v5: no millionth-of-a-second figure (it was measured on Hydra, not a jellyfish; panel 2026-12-25)
+        M.Cam.cx += math.sin(lt * 90) * 18 * (1 - dt / 0.35)
     M.chip(d, 540, 800, "ONE OF THE FASTEST IN NATURE", 44, fg=M.DARK, bg=M.YEL, k=M.pop(lt, w(wt, 9)))
     return 540, 1250
-
 
 def sc_stab(img, d, lt, D, wt):
     M.vgrad(img, (255, 236, 220), (250, 210, 190), 0, H_())
@@ -258,7 +264,7 @@ def sc_rinse(img, d, lt, D, wt):
     bg_beach(img, d, lt)
     tg = w(wt, 0)  # "Get out of the water": Doug walks up the sand
     M.person(d, 420, 2000 - M.ease((lt - tg) / 1.0) * 60, 1.05, face="calm")
-    tr = w(wt, 6)  # "rinse": a bucket of seawater pours
+    tr = w(wt, 0)  # "Rinse": a bucket of seawater pours
     if lt > tr - 0.1:
         bx, by = 800, 1380
         M.rrect(d, bx - 110, by - 90, bx + 110, by + 90, 30, (240, 120, 80))
@@ -267,14 +273,15 @@ def sc_rinse(img, d, lt, D, wt):
         for i in range(10):
             yy = by - 80 + i * 40 * u
             M.circle(d, bx - 140 - i * 16 * u, yy, 18, SEA)
-    M.chip(d, 540, 900, "SEAWATER", 60, bg=SEA_D, k=M.pop(lt, w(wt, 9)))
+    M.chip(d, 540, 820, "SEAWATER", 60, bg=SEA_D, k=M.pop(lt, w(wt, 2)))
+    M.chip(d, 540, 940, "NEVER FRESH WATER", 48, bg=M.RED, k=M.pop(lt, w(wt, 3)))
     return 540, 1300
 
 
 def sc_lift(img, d, lt, D, wt):
     M.bg_sun(img, d, lt, (255, 236, 200), (250, 214, 160), 540, 1100)
     arm(d, 1300, lt, welts=2)
-    tc = w(wt, 8)  # "edge of a card"
+    tc = w(wt, 9)  # "edge of a card"
     u = M.ease((lt - tc) / 1.0)
     tx = 260 + u * 420
     if u < 1:  # tentacle still on, being scraped
@@ -283,11 +290,12 @@ def sc_lift(img, d, lt, D, wt):
     if k:
         M.rrect(d, tx - 120, 1000, tx + 20, 1260, 18, (80, 140, 230))
         M.rrect(d, tx - 100, 1030, tx - 20, 1060, 6, (250, 210, 80))
-    kt = M.pop(lt, w(wt, 5))  # "tweezers"
+    kt = M.pop(lt, w(wt, 6))  # "tweezers"
     if kt:
         M.line(d, [(880, 700), (760, 1150)], (170, 176, 186), 14 * kt)
         M.line(d, [(920, 710), (780, 1150)], (150, 156, 166), 14 * kt)
-    M.chip(d, 600, 1600, "TWEEZERS OR A CARD", 50, bg=M.DARK, k=M.pop(lt, w(wt, 5)))
+    M.chip(d, 540, 820, "EVERYWHERE ELSE", 48, bg=SEA_D, k=M.pop(lt, w(wt, 0)))
+    M.chip(d, 600, 1600, "TWEEZERS OR A CARD", 50, bg=M.DARK, k=M.pop(lt, w(wt, 6)))
     return 540, 1200
 
 
@@ -301,20 +309,22 @@ def sc_soak(img, d, lt, D, wt):
         x0 = 340 + i * 110
         pts = [(x0 + math.sin(lt * 3 + j * 0.8 + i) * 16, 1420 - j * 50) for j in range(7)]
         M.line(d, pts, (255, 255, 255), 10)
-    kt = M.pop(lt, w(wt, 5))  # thermometer on "hot"
+    kt = M.pop(lt, w(wt, 4))  # thermometer on "hot"
     if kt:
         M.rrect(d, 930, 1000, 990, 1480, 30, (255, 255, 255))
         M.rrect(d, 945, 1200, 975, 1460, 15, M.RED)
         M.circle(d, 960, 1480, 44, M.RED)
-    M.chip(d, 540, 820, "ABOUT 45 \u00b0C", 60, fg=M.DARK, bg=M.YEL, k=M.pop(lt, w(wt, 8)))
-    M.chip(d, 540, 940, "NOT SCALDING", 46, bg=M.ORANGE, k=M.pop(lt, w(wt, 12)))
-    kc = M.pop(lt, w(wt, 15))  # "twenty minutes": a timer
+    M.chip(d, 640, 820, "ABOUT 45 \u00b0C", 78, fg=M.WHITE, bg=M.DARK, k=M.pop(lt, w(wt, 7)))
+    M.chip(d, 540, 940, "NOT SCALDING", 46, bg=M.ORANGE, k=M.pop(lt, w(wt, 11)))
+    kc = M.pop(lt, w(wt, 14))  # "twenty minutes": a timer
     if kc:
         M.circle(d, 240, 1180, 120 * kc, (255, 255, 255))
         M.circle(d, 240, 1180, 100 * kc, (250, 246, 236))
-        a = -math.pi / 2 + (lt - w(wt, 15)) * 2.0
+        a = -math.pi / 2 + (lt - w(wt, 14)) * 2.0
         M.line(d, [(240, 1180), (240 + math.cos(a) * 80 * kc, 1180 + math.sin(a) * 80 * kc)], M.DARK, 10)
         M.chip(d, 240, 1350, "20 MIN", 40, fg=M.DARK, bg=M.YEL, k=kc)
+    if w(wt, 7) - 0.04 <= lt < w(wt, 14) - 0.04:  # sub-shot 2: close on the thermometer (v6, gates: 6.3 s hold)
+        return 800, 1150
     return 540, 1250
 
 
@@ -349,22 +359,75 @@ def sc_box(img, d, lt, D, wt):
 
 
 def sc_send(img, d, lt, D, wt):
-    # v5 close (panel 2026-12-25): callback, no share ask. "Your friend meant well. Your skin disagrees. Who told you this one?"
-    bg_beach(img, d, lt)
-    sheep = lt >= w(wt, 4) - 0.04
-    friend(d, 790, 1950 + (40 * M.ease(min(1.0, (lt - w(wt, 4)) / 0.4)) if sheep else 0), 1.0,
-           face="worry" if sheep else "smile", look=-0.3)
-    ks = M.pop(lt, w(wt, 5))  # "skin": the welts flare on Doug's cheek
-    face = "shock" if ks and lt < w(wt, 7) else ("worry" if not ks else "calm")
-    M.person(d, 300, 1950, 1.0, face=face, look=0.4, bob=math.sin(lt * 4) * 6)
-    if ks:
-        glow = 0.5 + 0.5 * math.sin((lt - w(wt, 5)) * 9)
-        col = M.mix(WELT, (255, 90, 70), glow)
-        for i in range(3):
-            M.line(d, [(195 + i * 20, 1640 + i * 22), (250 + i * 20, 1626 + i * 22)], col, 9)
-    M.chip(d, 540, 960, "SEAWATER, NOT PEE", 50, bg=M.RED, k=M.pop(lt, w(wt, 5)))
-    bubble(d, 340, 1190, "WHO TOLD YOU?", M.pop(lt, w(wt, 7)), hw=270)
+    # v6 close in three shots (panel 2026-12-25: 5.5 s static two-shot):
+    # 1 two-shot, friend smiles then goes sheepish; 2 macro of the angry welts; 3 Doug close asks the question.
+    t4, t7 = w(wt, 4) - 0.04, w(wt, 7) - 0.04
+    if lt < t4:  # "Your friend meant well."
+        bg_beach(img, d, lt)
+        sheep = lt >= w(wt, 3) - 0.04
+        friend(d, 790, 1950 + (40 * M.ease((lt - w(wt, 3)) / 0.4) if sheep else 0), 1.0,
+               face="worry" if sheep else "smile", look=-0.3)
+        M.person(d, 300, 1950, 1.0, face="worry", look=0.4, bob=math.sin(lt * 4) * 6)
+        return 540, 1350
+    if lt < t7:  # "Your skin disagrees."
+        M.bg_sun(img, d, lt, (255, 220, 214), (246, 180, 170), 540, 1200)
+        hx, hy, r = M.person(d, 620, 2700, 3.2, face="shock")  # close on Doug's stung cheek
+        glow = 0.5 + 0.5 * math.sin((lt - t4) * 10)
+        for seg in M.welt_segs(hx, hy, r):
+            M.line(d, seg, M.mix(WELT, (255, 70, 50), glow), 26 + 12 * glow)
+        M.chip(d, 540, 820, "SEAWATER, NOT PEE", 54, bg=M.RED, k=M.pop(lt, w(wt, 5)))
+        return 540, 1250
+    bg_beach(img, d, lt)  # "Who told you this one?"
+    M.person(d, 540, 2100, 1.35, face="worry", look=0.2, bob=math.sin(lt * 4) * 8)
+    bubble(d, 540, 1000, "WHO TOLD YOU?", M.pop(lt, w(wt, 7)), hw=270)
     return 540, 1350
+
+
+def sc_call(img, d, lt, D, wt):
+    """'If breathing gets hard, or you're in tropical waters, call an ambulance straight away.' No flash here."""
+    M.img_fill(img, (20, 60, 90))
+    M.rays(d, 540, 1000, (30, 76, 110), spin=lt * 0.05)
+    M.person(d, 540, 2050, 0.9, face="shock")
+    M.rrect(d, 380, 700, 700, 1160, 50, M.DARK)
+    M.rrect(d, 400, 720, 680, 1140, 40, (250, 244, 230))
+    ka = M.pop(lt, w(wt, 11))  # "ambulance"
+    M.circle(d, 540, 920, 80 * (0.6 + 0.4 * ka), M.RED if ka else M.GRN)
+    M.rrect(d, 505, 880, 575, 960, 20, (255, 255, 255))
+    if ka:
+        for r in range(3):  # calm pulse rings, no flash
+            rr = 260 + ((lt - w(wt, 11)) * 300 + r * 140) % 420
+            M.line(d, [(540 + math.cos(t / 20 * math.pi) * rr, 920 + math.sin(t / 20 * math.pi) * rr) for t in range(41)],
+                   (230, 60, 50), 10)
+    M.chip(d, 540, 1290, "BREATHING HARD?", 48, bg=M.DARK, k=M.pop(lt, w(wt, 1)))
+    M.chip(d, 540, 1400, "TROPICAL WATERS?", 48, bg=M.DARK, k=M.pop(lt, w(wt, 7)))
+    M.chip(d, 540, 1520, "CALL AN AMBULANCE", 56, k=ka)
+    return 540, 1150
+
+
+def sc_vinegar(img, d, lt, D, wt):
+    """'In tropical waters, pour vinegar on it first, then lift off the tentacles.'"""
+    M.img_fill(img, (20, 60, 90))
+    M.rays(d, 540, 1000, (30, 76, 110), spin=lt * 0.05)
+    arm(d, 1450, lt, welts=2)
+    tl_ = w(wt, 9)  # "lift"
+    u = M.ease((lt - tl_) / 0.8)
+    M.line(d, [(300, 1430 - u * 300), (450, 1400 - u * 320), (600, 1440 - u * 300), (760, 1410 - u * 320)],
+           M.shade(JELLY, 0.9), 18)
+    kv = M.pop(lt, w(wt, 3))  # "pour"
+    if kv:
+        x, y = 820, 1080
+        M.rrect(d, x - 80 * kv, y - 180 * kv, x + 80 * kv, y + 220 * kv, 34 * kv, (240, 236, 220))
+        M.rrect(d, x - 30 * kv, y - 260 * kv, x + 30 * kv, y - 170 * kv, 10 * kv, (200, 60, 50))
+        for i in range(6):
+            yy = y + 240 + ((lt * 600 + i * 60) % 260)
+            M.circle(d, x - 60, yy, 12, (250, 240, 200))
+    if lt >= tl_:
+        M.line(d, [(560, 700), (520, 1130 - u * 300)], (170, 176, 186), 14)
+        M.line(d, [(600, 710), (540, 1130 - u * 300)], (150, 156, 166), 14)
+    M.chip(d, 540, 820, "TROPICAL WATERS", 52, bg=M.RED, k=M.pop(lt, w(wt, 1)))
+    M.chip(d, 300, 1000, "VINEGAR FIRST", 50, fg=M.DARK, bg=M.YEL, k=M.pop(lt, w(wt, 7)))
+    M.chip(d, 380, 1130, "THEN TENTACLES OFF", 44, bg=M.DARK, k=M.pop(lt, w(wt, 10)))
+    return 540, 1200
 
 def H_():
     return M.H
@@ -378,4 +441,4 @@ def register(m):
     m.SCENES.update({"j_hook": sc_hook, "j_nope": sc_nope, "j_tentacle": sc_tentacle, "j_harpoon": sc_harpoon,
                      "j_fire": sc_fire, "j_stab": sc_stab, "j_stuck": sc_stuck, "j_trigger": sc_trigger,
                      "j_helps": sc_helps, "j_rinse": sc_rinse, "j_lift": sc_lift, "j_soak": sc_soak, "j_box": sc_box,
-                     "j_send": sc_send})
+                     "j_send": sc_send, "j_call": sc_call, "j_vinegar": sc_vinegar})

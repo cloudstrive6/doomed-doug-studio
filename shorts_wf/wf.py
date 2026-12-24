@@ -194,6 +194,7 @@ def person(d, x, y, k=1.0, face="calm", look=0.0, hat=True, shirt=YEL, hair=None
                  (hx + r * 1.0, hy - 40 * k), (hx + r, hy - 90 * k), (hx - r, hy - 90 * k)], hair)
     if hat:
         DOUG[0] = True
+    welts_on = hat and PLAN is not None and PLAN.get("doug_welts")
     if hat:  # Doug's red baseball cap over brown hair (whatif_bible: "red baseball cap (always on)")
         for sd in (-1, 1):  # brown hair showing at the sides under the cap
             poly(d, [(hx + sd * r * 0.99, hy - 30 * k), (hx + sd * r * 1.0, hy + 14 * k), (hx + sd * r * 0.80, hy - 6 * k),
@@ -248,7 +249,15 @@ def person(d, x, y, k=1.0, face="calm", look=0.0, hat=True, shirt=YEL, hair=None
         by = hy + rnd.uniform(-10, 120) * k
         circle(d, bx, by, 15 * k, (232, 110, 100))
         circle(d, bx - 3 * k, by - 3 * k, 6 * k, (245, 150, 140))
+    if welts_on:  # the sting marks stay on his left cheek all reel
+        for seg in welt_segs(hx, hy, r):
+            line(d, seg, (236, 96, 96), 8 * k)
     return hx, hy, r
+
+
+def welt_segs(hx, hy, r):
+    return [[(hx + (-0.71 + 0.133 * i) * r, hy + (0.47 + 0.12 * i) * r),
+             (hx + (-0.356 + 0.133 * i) * r, hy + (0.40 + 0.12 * i) * r)] for i in range(3)]
 
 
 def mosquito(d, x, y, k=1.0, t=0.0, flip=False, female=True, eggs=0, body=(64, 66, 78)):
@@ -792,7 +801,10 @@ def frame(n):
             dh = lt - wt[min(h, len(wt) - 1)]
             if 0 <= dh < 0.5:
                 jump = 60 * math.sin(math.pi * dh / 0.5)
+        keep = (Cam.z, Cam.cx, Cam.cy)  # screen-fixed: camera moves and punches must not push him off frame
+        Cam.z, Cam.cx, Cam.cy = 1.0, W / 2, H / 2
         person(d, 215, 1990, 0.8, face=face, bob=math.sin(lt * 5) * 5 + jump)
+        Cam.z, Cam.cx, Cam.cy = keep
     seen = DOUG_SEEN.setdefault(i, [0, 0])
     seen[0] += DOUG[0]
     seen[1] += 1
@@ -960,6 +972,34 @@ def render(dirp: Path):
     print(f"final {b / 'final.mp4'}  {tl['total']:.1f}s  {I} LUFS  peak {pk} dBFS")
 
 
+AID_WORDS = re.compile(r"\b(rinse|wash|vinegar|soak|hot water|ice|tentacles?|ambulance|emergency|tweezers|hospital)\b", re.I)
+
+
+def first_aid_check(plan):
+    """First-aid lines must follow the source's own step order (wf02 v1, v5 and v6 each broke it, 2026-12-24/25).
+    plan "aid_source": {branch: {"url": ..., "steps": [verbatim source step, ...]}}; every line that names a
+    first-aid action carries "aid": [[branch, step_number], ...]; within a branch the steps never go backwards."""
+    bad = []
+    src = plan.get("aid_source", {})
+    last = {}
+    for ln in plan["lines"]:
+        tags = ln.get("aid")
+        if "aid" not in ln:  # "aid": [] marks a line that names an action word but gives no first aid
+            if AID_WORDS.search(ln["text"]):
+                bad.append(f"untagged first-aid line: {ln['text'][:50]}")
+            continue
+        if not tags:
+            continue
+        for br, st in tags:
+            if br not in src or not (1 <= st <= len(src[br].get("steps", []))):
+                bad.append(f"{ln['id']}: no source step {br} {st}")
+            elif st < last.get(br, 0):
+                bad.append(f"{ln['id']}: {br} step {st} after step {last[br]}")
+            else:
+                last[br] = st
+    return bad
+
+
 def main():
     dirp = Path(sys.argv[1]).resolve()
     cmd = sys.argv[2]
@@ -993,7 +1033,9 @@ def main():
         bait = re.compile(r"\b(send this to|share this|tag (a|your|someone)|tag the|comment if|follow for)\b", re.I)
         baits = [x["text"] for x in plan["lines"] if bait.search(x["text"])]
         print("share-bait lines:", baits or "none", "FAIL" if baits else "ok")
-        sys.exit(1 if COLLIDE or peaks < 1 or not doug_ok or not flash_ok or baits else 0)
+        aid_bad = first_aid_check(plan)
+        print("first-aid order:", aid_bad or "ok", "FAIL" if aid_bad else "")
+        sys.exit(1 if COLLIDE or peaks < 1 or not doug_ok or not flash_ok or baits or aid_bad else 0)
     elif cmd == "render":
         render(dirp)
 

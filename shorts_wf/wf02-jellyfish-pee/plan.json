@@ -19,13 +19,15 @@
   "seawater",
   "tweezers",
   "card",
-  "tropical",
   "emergency",
   "vinegar",
   "hot",
   "twenty",
   "celsius",
-  "skin"
+  "skin",
+  "ambulance",
+  "first",
+  "tropical"
  ],
  "hashtags": [
   "#shorts",
@@ -158,64 +160,85 @@
   },
   {
    "id": "l10",
-   "scene": "j_rinse",
-   "text": "Get out of the water and rinse it with seawater.",
+   "scene": "j_call",
+   "text": "If breathing gets hard, or you're in tropical waters, call an ambulance straight away.",
    "cuts": [],
    "pops": [
-    9
-   ]
+    1,
+    7,
+    11
+   ],
+   "react": "shock"
   },
   {
    "id": "l11",
-   "scene": "j_lift",
-   "text": "Lift off any tentacles with tweezers or the edge of a card.",
+   "scene": "j_vinegar",
+   "text": "In tropical waters, pour vinegar on it first, then lift off the tentacles.",
    "cuts": [],
    "pops": [
-    5,
-    8
+    1,
+    3,
+    7,
+    10
    ],
    "react": "worry"
   },
   {
    "id": "l12",
-   "scene": "j_box",
-   "text": "If breathing gets hard, call emergency services. In tropical waters, also pour on vinegar.",
-   "cuts": [
-    7
-   ],
+   "scene": "j_lift",
+   "text": "Everywhere else, lift them off with tweezers or the edge of a card.",
+   "cuts": [],
    "pops": [
-    4,
-    8,
-    13
+    0,
+    6,
+    9
    ],
-   "react": "shock",
-   "hits": [
+   "react": "worry"
+  },
+  {
+   "id": "l13",
+   "scene": "j_rinse",
+   "text": "Rinse with seawater, never fresh water.",
+   "cuts": [],
+   "pops": [
+    2,
     3
    ]
   },
   {
-   "id": "l13",
+   "id": "l14",
    "scene": "j_soak",
-   "text": "Everywhere else, soak it in hot water, around forty-five degrees Celsius, not scalding, for about twenty minutes.",
-   "cuts": [],
+   "text": "Then soak it in hot water, around forty-five degrees Celsius, not scalding, for about twenty minutes.",
+   "cuts": [
+    7,
+    14
+   ],
    "pops": [
-    5,
-    8,
-    12,
-    15
+    4,
+    7,
+    11,
+    14
    ],
    "react": "calm"
   },
   {
-   "id": "l14",
+   "id": "l15",
    "scene": "j_send",
    "text": "Your friend meant well. Your skin disagrees. Who told you this one?",
-   "cuts": [],
+   "cuts": [
+    4,
+    7
+   ],
    "pops": [
+    3,
     5,
     7
+   ],
+   "hits": [
+    5
    ]
   }
  ],
- "version": "v5"
+ "version": "v6",
+ "doug_welts": true
 }
