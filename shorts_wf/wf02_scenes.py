@@ -144,7 +144,7 @@ def sc_tentacle(img, d, lt, D, wt):
         k = M.pop(lt, t0 + i * 0.012)
         if k:
             M.circle(d, x, y, 9 * k, (250, 240, 255))
-    M.chip(d, 600, 1720, "STINGING CELLS", 52, bg=JELLY_D, k=M.pop(lt, w(wt, 9)))
+    M.chip(d, 720, 1720, "STINGING CELLS", 52, bg=JELLY_D, k=M.pop(lt, w(wt, 9)))
     return 540, 1150
 
 
@@ -242,7 +242,7 @@ def sc_trigger(img, d, lt, D, wt):
             L = min(1.0, (burst - rnd.uniform(0, 0.4)) / 0.1) * rnd.uniform(140, 300)
             if L > 0:
                 M.line(d, [(x, 1260), (x + math.cos(a) * L, 1260 + math.sin(a) * L)], (190, 150, 250), 7)
-    M.chip(d, 540, 1620, "MORE STINGS", 60, k=M.pop(lt, w(wt, 6)))
+    M.chip(d, 540, 1290, "MORE STINGS", 60, k=M.pop(lt, w(wt, 6)))
     return 540, 1250
 
 

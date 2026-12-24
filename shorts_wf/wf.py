@@ -702,14 +702,15 @@ def caption(img, words, t):
         if c[0] < box[2] and c[2] > box[0] and c[1] < box[3] and c[3] > box[1]:
             COLLIDE.append((round(t, 2), c[4]))
     region = img.crop(box)
-    img.paste(Image.blend(region, Image.new("RGB", region.size, (30, 30, 36)), 0.55), box[:2])
+    # darker pill so unspoken words read (panel 2026-12-24: "grey on grey")
+    img.paste(Image.blend(region, Image.new("RGB", region.size, (24, 24, 30)), 0.84), box[:2])
     x = x0
     for xw, wd in zip(ch, ws):
         spoken = t >= xw["s"] - 0.02
         key = re.sub(r"[^a-z0-9]", "", xw["w"].lower()) in KEY
         if key and spoken:
             d.rounded_rectangle([x - 10 * SS, y - 10 * SS, x + wd + 10 * SS, y + 74 * SS], radius=14 * SS, fill=RED)
-        d.text((x, y), xw["w"], font=f, fill=WHITE if spoken else (196, 198, 206))
+        d.text((x, y), xw["w"], font=f, fill=WHITE if spoken else (170, 174, 186))
         x += wd + gap
 
 
@@ -718,9 +719,19 @@ TL = None
 PLAN = None
 
 
+HITS = []
+FLASHED = set()
+
+
+def hit_times(tl, plan):
+    return [ln["words"][min(wi, len(ln["words"]) - 1)]["s"] for ln, pl in zip(tl["lines"], plan["lines"])
+            for wi in pl.get("hits", [])]
+
+
 def _init(tl, plan):
-    global TL, PLAN, KEY
+    global TL, PLAN, KEY, HITS
     TL, PLAN = tl, plan
+    HITS = hit_times(tl, plan)
     KEY = {k.lower() for k in plan.get("keywords", [])}
     mod = plan.get("scenes_module")  # per-reel scenes: shorts_wf/<module>.py with register(M) adding to M.SCENES
     if mod:
@@ -774,10 +785,29 @@ def frame(n):
         for h in pl.get("hits", []):
             if 0 <= lt - wt[min(h, len(wt) - 1)] < 0.8:
                 face = "shock"
-        person(d, 165, 1975, 0.52, face=face, bob=math.sin(lt * 5) * 4)
+        # panel 2026-12-24: the 0.52 corner Doug "reads as a sticker"; now 0.8 (head about 22% of the width)
+        # and he jumps up on a hit
+        jump = 0.0
+        for h in pl.get("hits", []):
+            dh = lt - wt[min(h, len(wt) - 1)]
+            if 0 <= dh < 0.5:
+                jump = 60 * math.sin(math.pi * dh / 0.5)
+        person(d, 215, 1990, 0.8, face=face, bob=math.sin(lt * 5) * 5 + jump)
     seen = DOUG_SEEN.setdefault(i, [0, 0])
     seen[0] += DOUG[0]
     seen[1] += 1
+    # hit punch (panel 2026-12-24: "no flash at the hits"): white flash 0.15 s + whole-frame shake 0.35 s
+    for ht in HITS:
+        dt = t - ht
+        if 0 <= dt < 0.35:
+            rnd = random.Random(int(t * FPS))
+            amp = 22 * SS * (1 - dt / 0.35)
+            sh = Image.new("RGB", img.size, WHITE)
+            sh.paste(img, (int(rnd.uniform(-amp, amp)), int(rnd.uniform(-amp, amp))))
+            img = sh
+            if dt < 0.15:
+                img = Image.blend(img, Image.new("RGB", img.size, WHITE), 0.8 * (1 - dt / 0.15))
+            FLASHED.add(round(ht, 2))
     caption(img, ln["words"], t)
     return img.resize((W, H), Image.LANCZOS).tobytes()
 
@@ -882,15 +912,19 @@ def render(dirp: Path):
     run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "sine=f=880:d=0.09", "-af",
          "afade=t=in:d=0.005,afade=t=out:st=0.02:d=0.07,asetrate=48000*0.9,aresample=48000,volume=0.22", str(popf)])
     hitf = b / "hit.wav"
-    run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "sine=f=120:d=0.45", "-af",
-         "afade=t=in:d=0.004,afade=t=out:st=0.05:d=0.4,volume=0.9", "-ar", "48000", str(hitf)])
+    # layered thud: a pure 120 Hz tone vanished on phone speakers (panel 2026-12-24: hit only 1-2 dB over the bed),
+    # so 90/180/360 Hz partials plus a short noise crack, and the voice ducks under it
+    run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i",
+         "aevalsrc='0.55*sin(2*PI*90*t)*exp(-5*t)+0.45*sin(2*PI*180*t)*exp(-7*t)+0.35*sin(2*PI*360*t)*exp(-12*t)"
+         "+0.5*(random(0)*2-1)*exp(-45*t)':d=0.6:s=48000", "-af", "afade=t=in:d=0.003,volume=1.0", str(hitf)])
     pts = pop_times(tl, plan)
-    hits = [ln["words"][min(wi, len(ln["words"]) - 1)]["s"] for ln, pl in zip(tl["lines"], plan["lines"]) for wi in pl.get("hits", [])]
+    hits = hit_times(tl, plan)
     inp = ["-i", str(b / "narration.wav")] + sum([["-i", str(popf)] for _ in pts], []) + sum([["-i", str(hitf)] for _ in hits], [])
     pts = pts + hits
     if pts:
         fc = ";".join(f"[{i + 1}:a]adelay={int(s * 1000)}|{int(s * 1000)}[p{i}]" for i, s in enumerate(pts))
-        fc += (f";[0:a]aresample=48000[n];{''.join(f'[p{i}]' for i in range(len(pts)))}amix=inputs={len(pts)}:normalize=0[ps];"
+        duck = "".join(f",volume=0.3:enable='between(t,{h - 0.02:.3f},{h + 0.4:.3f})'" for h in hits)
+        fc += (f";[0:a]aresample=48000{duck}[n];{''.join(f'[p{i}]' for i in range(len(pts)))}amix=inputs={len(pts)}:normalize=0[ps];"
                "[n][ps]amix=inputs=2:normalize=0:duration=first[a]")
         run(["ffmpeg", "-y", "-loglevel", "error"] + inp + ["-filter_complex", fc, "-map", "[a]", str(b / "mix.wav")])
     else:
@@ -904,6 +938,22 @@ def render(dirp: Path):
         if abs(I + 14) < 0.4:
             break
         g += -14 - I
+    # hit check: each hit must sit at least 6 dB over the 1 s before it in the master, else stop
+    with wave.open(str(b / "master.wav")) as wv:
+        sr, ch = wv.getframerate(), wv.getnchannels()
+        import numpy as np
+        a = np.frombuffer(wv.readframes(wv.getnframes()), dtype=np.int16).astype(np.float32).reshape(-1, ch).mean(1)
+    bad = []
+    for h in hits:
+        def rms(s0, s1):
+            seg = a[max(0, int(s0 * sr)):int(s1 * sr)]
+            return 20 * math.log10(float(np.sqrt((seg ** 2).mean())) + 1e-6)
+        rise = rms(h, h + 0.2) - rms(h - 1.2, h - 0.2)
+        print(f"hit at {h:.2f}s: {rise:+.1f} dB over the second before")
+        if rise < 6:
+            bad.append(h)
+    if bad:
+        sys.exit(f"hit too quiet at {bad}: needs 6 dB over the bed")
     run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(vid), "-i", str(b / "master.wav"), "-map", "0:v", "-map", "1:a",
          "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(b / "final.mp4")])
     I, pk = loudness(b / "final.mp4")
@@ -935,7 +985,15 @@ def main():
         on = [k for k in range(n) if DOUG_SEEN.get(k, [0, 1])[0] >= 0.6 * DOUG_SEEN.get(k, [0, 1])[1]]
         doug_ok = len(on) >= 0.8 * n and 0 in on and n - 1 in on  # Doug in danger through the reel (Bryce, 2026-12-24)
         print(f"Doug on screen in {len(on)} of {n} lines (needs 80%, first and last):", "ok" if doug_ok else "FAIL")
-        sys.exit(1 if COLLIDE or peaks < 1 or not doug_ok else 0)
+        for h in HITS:  # every hit must flash (panel 2026-12-24 saw no flash on wf02 v3)
+            frame(int(math.ceil(h * FPS)))
+        flash_ok = all(round(h, 2) in FLASHED for h in HITS)
+        print(f"hits flashing: {len(FLASHED)} of {len(HITS)}", "ok" if flash_ok else "FAIL")
+        # share bait fails the trust gate (wf02 v2 and v3 notes, v4 trust FAIL, 2026-12-25)
+        bait = re.compile(r"\b(send this to|share this|tag (a|your|someone)|tag the|comment if|follow for)\b", re.I)
+        baits = [x["text"] for x in plan["lines"] if bait.search(x["text"])]
+        print("share-bait lines:", baits or "none", "FAIL" if baits else "ok")
+        sys.exit(1 if COLLIDE or peaks < 1 or not doug_ok or not flash_ok or baits else 0)
     elif cmd == "render":
         render(dirp)
 
