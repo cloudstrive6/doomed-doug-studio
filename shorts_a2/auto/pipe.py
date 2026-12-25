@@ -740,8 +740,11 @@ def texts(plan):
                 seen.add(u)
                 src.append(u)
     desc = (f"{plan['description']}\n\nSources:\n" + "\n".join("- " + u for u in src[:12]) +
-            "\n\nNarration is an AI voice (text-to-speech); the animation is drawn in code.\n\n" + tags)
-    cap = f"{plan['caption']} (AI narration.)\n\n{tags}"
+            "\n\n" + tags)
+    # Bryce, 2026-12-25: "don't include saying "(AI Narration)" in the post descriptions"
+    cap = f"{plan['caption']}\n\n{tags}"
+    for t in (desc, cap):
+        assert not re.search(r"AI (narration|voice)", t, re.I), "no AI-narration note in post text"
     for t in (desc, cap):
         assert len(re.findall(r"(?<!\w)#\w+", re.sub(r"https?://\S+", "", t))) <= TAG_LIMIT, "too many hashtags"
     return desc[:4900], cap[:2100]

@@ -38,9 +38,9 @@ assert len(re.findall(r"#\w+", TAGS5)) <= 5
 title = s["title"]
 src = "\n".join("- " + x.split(" (")[0] for x in s["sources"])
 desc = (f"A mosquito bites Doug. It was carrying botfly eggs. Five to ten weeks later, the bump moves.\n\n"
-        f"Sources:\n{src}\n\nNarration is an AI voice (text-to-speech); the animation is drawn in code.\n\n{TAGS5}")
+        f"Sources:\n{src}\n\n{TAGS5}")
 caption = (f"A mosquito bit Doug. It was carrying botfly eggs. 5 to 10 weeks later, the bump moved. "
-           f"(Sources: CDC, University of Florida. AI narration.)\n\n{TAGS5}")
+           f"(Sources: CDC, University of Florida.)\n\n{TAGS5}")
 assert len(re.findall(r"#\w+", caption)) <= 5
 
 B2_HELPER = Path("D:/AI-Video/archive")  # shared PC helper; bucket and key per channel in its .env (never in this repo)
