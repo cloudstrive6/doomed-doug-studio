@@ -274,7 +274,7 @@ def sc_rinse(img, d, lt, D, wt):
         for i in range(10):
             yy = by - 80 + i * 40 * u
             M.circle(d, bx - 140 - i * 16 * u, yy, 18, SEA)
-    branch_tag(d, "EVERYWHERE ELSE")
+    branch_tag(d, "BLUEBOTTLES")
     M.chip(d, 540, 820, "SEAWATER", 60, bg=SEA_D, k=M.pop(lt, w(wt, 5)))
     M.chip(d, 540, 940, "TENTACLES OFF", 48, bg=M.DARK, k=M.pop(lt, w(wt, 7)))
     return 540, 1300
@@ -323,7 +323,7 @@ def sc_soak(img, d, lt, D, wt):
         M.rrect(d, 930, 1000, 990, 1480, 30, (255, 255, 255))
         M.rrect(d, 945, 1200, 975, 1460, 15, M.RED)
         M.circle(d, 960, 1480, 44, M.RED)
-    branch_tag(d, "EVERYWHERE ELSE")
+    branch_tag(d, "BLUEBOTTLES")
     M.chip(d, 640, 930, "ABOUT 45 \u00b0C", 78, fg=M.WHITE, bg=M.DARK, k=M.pop(lt, w(wt, 7)))
     M.chip(d, 540, 1040, "NOT SCALDING", 46, bg=M.ORANGE, k=M.pop(lt, w(wt, 11)))
     kc = M.pop(lt, w(wt, 14))  # "twenty minutes": a timer
@@ -412,8 +412,29 @@ def sc_call(img, d, lt, D, wt):
             M.line(d, [(540 + math.cos(t / 20 * math.pi) * rr, 980 + math.sin(t / 20 * math.pi) * rr) for t in range(41)],
                    (230, 60, 50), 10)
     branch_tag(d, "TROPICAL WATERS")
-    M.chip(d, 540, 1510, "LIKE NORTHERN AUSTRALIA", 42, fg=M.DARK, bg=M.YEL, k=M.pop(lt, w(wt, 4)))  # v9 panel must-fix
+    if lt < w(wt, 15) - 0.04:
+        M.chip(d, 540, 1510, "LIKE NORTHERN AUSTRALIA", 42, fg=M.DARK, bg=M.YEL, k=M.pop(lt, w(wt, 4)))  # v9 panel must-fix
+    else:  # v10: healthdirect "If the person is unconscious, do ... (CPR)", right after calling 000
+        M.chip(d, 540, 1510, "PASSED OUT? START CPR", 44, fg=M.WHITE, bg=M.DARK, k=M.pop(lt, w(wt, 15)))
     M.chip(d, 540, 1400, "1. CALL AN AMBULANCE", 54, k=ka)
+    return 540, 1150
+
+def sc_local(img, d, lt, D, wt):
+    """v10: 'Not sure what stung you? Treatment depends on the jellyfish, so get help from a lifeguard.' (healthdirect)"""
+    bg_beach(img, d, lt)
+    for x0, x1 in ((640, 600), (860, 900)):  # lifeguard tower legs
+        M.line(d, [(x0, 1000), (x1, 1560)], (240, 240, 240), 22)
+    M.rrect(d, 580, 900, 920, 1010, 20, (250, 250, 250))
+    M.rrect(d, 600, 760, 900, 900, 24, M.RED)
+    M.line(d, [(880, 760), (880, 560)], (240, 240, 240), 12)
+    fl = math.sin(lt * 5) * 14  # red and yellow patrol flag
+    M.poly(d, [(880, 560), (1010, 560 + fl), (1010, 640 + fl), (880, 640)], M.RED)
+    M.poly(d, [(880, 600), (1010, 600 + fl), (1010, 640 + fl), (880, 640)], M.YEL)
+    jellyfish(d, 250, 880, 0.55, lt, tent=0)
+    bubble(d, 280, 700, "WHICH ONE?", M.pop(lt, w(wt, 2)), hw=200)
+    M.person(d, 380, 2000, 0.85, face="worry")
+    M.chip(d, 540, 1180, "IT DEPENDS ON THE JELLYFISH", 44, bg=M.DARK, k=M.pop(lt, w(wt, 5)))
+    M.chip(d, 600, 1300, "GET HELP FROM A LIFEGUARD", 48, k=M.pop(lt, w(wt, 11)))
     return 540, 1150
 
 def sc_vinegar(img, d, lt, D, wt):
@@ -479,4 +500,4 @@ def register(m):
                      "j_fire": sc_fire, "j_stab": sc_stab, "j_stuck": sc_stuck, "j_trigger": sc_trigger,
                      "j_helps": sc_helps, "j_rinse": sc_rinse, "j_lift": sc_lift, "j_soak": sc_soak, "j_box": sc_box,
                      "j_send": sc_send, "j_call": sc_call, "j_vinegar": sc_vinegar,
-                     "j_ice": sc_ice})
+                     "j_ice": sc_ice, "j_local": sc_local})

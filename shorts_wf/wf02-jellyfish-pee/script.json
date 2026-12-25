@@ -39,7 +39,7 @@
   },
   {
    "id": "l10",
-   "text": "In tropical waters, like northern Australia, call an ambulance first."
+   "text": "In tropical waters, like northern Australia, call an ambulance first, and if they pass out, start CPR."
   },
   {
    "id": "l11",
@@ -51,11 +51,15 @@
   },
   {
    "id": "l13",
-   "text": "Everywhere else, wash it with seawater and pick off the tentacles."
+   "text": "For bluebottles, wash it with seawater and pick off the tentacles."
   },
   {
    "id": "l14",
-   "text": "Then soak it in hot water, around forty-five degrees Celsius, not scalding, for about twenty minutes. And no vinegar, it can make the pain worse."
+   "text": "Then soak it in hot water, around forty-five degrees Celsius, not scalding, for about twenty minutes. And no vinegar on bluebottles, it can make the pain worse."
+  },
+  {
+   "id": "l14b",
+   "text": "Not sure what stung you? Treatment depends on the jellyfish, so get help from a lifeguard."
   },
   {
    "id": "l15",

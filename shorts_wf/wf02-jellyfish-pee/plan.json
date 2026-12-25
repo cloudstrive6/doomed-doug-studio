@@ -164,16 +164,21 @@
   {
    "id": "l10",
    "scene": "j_call",
-   "text": "In tropical waters, like northern Australia, call an ambulance first.",
+   "text": "In tropical waters, like northern Australia, call an ambulance first, and if they pass out, start CPR.",
    "cuts": [],
    "pops": [
-    5
+    8,
+    15
    ],
    "react": "shock",
    "aid": [
     [
      "tropical",
      1
+    ],
+    [
+     "tropical",
+     2
     ]
    ]
   },
@@ -192,11 +197,11 @@
    "aid": [
     [
      "tropical",
-     2
+     3
     ],
     [
      "tropical",
-     3
+     4
     ]
    ]
   },
@@ -213,18 +218,18 @@
    "aid": [
     [
      "tropical",
-     4
+     5
     ],
     [
      "tropical",
-     5
+     6
     ]
    ]
   },
   {
    "id": "l13",
    "scene": "j_rinse",
-   "text": "Everywhere else, wash it with seawater and pick off the tentacles.",
+   "text": "For bluebottles, wash it with seawater and pick off the tentacles.",
    "cuts": [],
    "pops": [
     2,
@@ -245,7 +250,7 @@
   {
    "id": "l14",
    "scene": "j_soak",
-   "text": "Then soak it in hot water, around forty-five degrees Celsius, not scalding, for about twenty minutes. And no vinegar, it can make the pain worse.",
+   "text": "Then soak it in hot water, around forty-five degrees Celsius, not scalding, for about twenty minutes. And no vinegar on bluebottles, it can make the pain worse.",
    "cuts": [
     7,
     14
@@ -269,6 +274,23 @@
    ]
   },
   {
+   "id": "l14b",
+   "scene": "j_local",
+   "text": "Not sure what stung you? Treatment depends on the jellyfish, so get help from a lifeguard.",
+   "cuts": [],
+   "pops": [
+    5,
+    11
+   ],
+   "react": "worry",
+   "aid": [
+    [
+     "general",
+     1
+    ]
+   ]
+  },
+  {
    "id": "l15",
    "scene": "j_send",
    "text": "Your friend meant well. Your skin disagrees. Who told you this one?",
@@ -287,7 +309,7 @@
    "aid": []
   }
  ],
- "version": "v9",
+ "version": "v10",
  "doug_welts": true,
  "aid_source": {
   "tropical": {
@@ -295,12 +317,13 @@
    "read": "2026-12-25",
    "steps": [
     "If you are stung by jellyfish in tropical waters call triple zero (000) and ask for an ambulance.",
+    "If the person is unconscious, do cardiopulmonary resuscitation (CPR).",
     "removing any tentacles by hand or washing them off with sea water (not fresh water)",
     "once the tentacles are removed, putting vinegar on the sting site",
     "using ice packs",
     "go to hospital"
    ],
-   "where": "Box jellyfish can be found in the tropical waters of Northern Australia and their sting can cause serious symptoms and even death."
+   "scope": "Box jellyfish can be found in the tropical waters of Northern Australia and their sting can cause serious symptoms and even death."
   },
   "bluebottle": {
    "url": "https://www.healthdirect.gov.au/jellyfish-stings",
@@ -310,6 +333,15 @@
     "remove any tentacles by hand or wash them off with sea water",
     "put your affected limb in hot water (45ºC) for 20 minutes; make sure the hot water will not burn you",
     "Do not put vinegar on the sting. It may increase the pain of bluebottle jellyfish stings."
+   ],
+   "scope": "Bluebottles are commonly found along the eastern coastline of Australia, especially in Queensland and New South Wales."
+  },
+  "general": {
+   "url": "https://www.healthdirect.gov.au/jellyfish-stings",
+   "read": "2026-12-25",
+   "scope": "Treatment will depend on the type of jellyfish sting you have.",
+   "steps": [
+    "Get help from a lifeguard if you can."
    ]
   }
  },

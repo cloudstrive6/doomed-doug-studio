@@ -1010,6 +1010,16 @@ def first_aid_check(plan):
     for br, v in src.items():
         if not v.get("scope"):
             bad.append(f"aid_source {br}: no 'scope' (quote where or which species this guideline covers)")
+    # species (wf02 v10 trust fail, 2026-12-25): a region alone is not a scope; the first line of each branch must
+    # say which jellyfish it is for. Branch "names": ["box jellyfish", ...]; branches for any sting set "names": [].
+    for br, v in src.items():
+        names = v.get("names")
+        if names is None:
+            bad.append(f"aid_source {br}: no 'names' (the species this guideline is for; [] only for any sting)")
+            continue
+        first = next((ln for ln in plan["lines"] if any(t[0] == br for t in ln.get("aid") or [])), None)
+        if names and first and not any(n.lower() in first["text"].lower() for n in names):
+            bad.append(f"{first['id']}: first {br} line names none of {names}")
     for ln in plan["lines"]:
         if ln.get("aid") and WORLD_WORDS.search(ln["text"]):
             bad.append(f"{ln['id']}: first-aid line claims a world-wide scope: {WORLD_WORDS.search(ln['text']).group(0)!r}")
