@@ -108,8 +108,9 @@ schedule:
   episodes_ahead: 4          # keep 4 days of episodes scheduled ahead
 
 shorts:                      # vertical Shorts cut from each episode, pointing viewers to the long video
-  style: a2_modern_pop       # Bryce, 2026-12-22: A2 Modern Pop is the default look for every automated Short/Reel
-                             # (beanie Doug, white tech studio + flat colour scenes, drawn in code: shorts_a2/a2pop.py)
+  style: wf                  # Bryce, 2026-12-25: "Switch the cloud Shorts to the new WF style" (flat explainer look,
+                             # cap Doug, D1 orchestral bed; shorts_wf/auto_build.py). A failed WF build falls back to
+                             # the A2 look for that Short and says so. a2_modern_pop = the A2 look (2026-12-22 to 12-25).
   per_episode: 3             # daily episodes x 3 = 21 Shorts/week = 3 a day
   publish_times: ["09:00", "14:00", "19:00"]   # launch phase, New York time = 2:00 AM, 7:00 AM and 12:00 PM NZDT (3 a day matches 1 episode x 3 Shorts)
   weekly_publish_times: ["09:00", "14:00", "19:00"]   # 3 Shorts a day: 3:00 AM, 8:00 AM, 1:00 PM NZDT

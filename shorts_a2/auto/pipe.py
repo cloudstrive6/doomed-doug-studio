@@ -433,10 +433,20 @@ def cmd_build(a):
                 wj(d / "plan.json", plan)
                 kit = kit_get(st, Path(tmp) / "kit")
                 look = style()
+                r = None
                 if look == "wf":
-                    r = subprocess.run([sys.executable, str(REPO / "shorts_wf" / "auto_build.py"), str(d)], cwd=REPO,
-                                       env={**os.environ, **wf_env(st, Path(tmp), kit)})
-                else:
+                    try:
+                        r = subprocess.run([sys.executable, str(REPO / "shorts_wf" / "auto_build.py"), str(d)], cwd=REPO,
+                                           env={**os.environ, **wf_env(st, Path(tmp), kit)})
+                    except agent.Failed as e:
+                        print("WF setup failed:", e)
+                    if r is None or r.returncode:
+                        # the A2 look draws the same checked plan, so posting never stops on a WF build problem
+                        print(f"WF build of {plan['id']} failed: building it in the A2 look (the score job reports this)")
+                        shutil.rmtree(d / "build", ignore_errors=True)
+                        shutil.rmtree(d / "wf", ignore_errors=True)
+                        look = "a2"
+                if look == "a2":
                     r = subprocess.run([sys.executable, str(A2 / "build.py"), str(d)], cwd=REPO)
                 if r.returncode:
                     raise agent.Failed(f"the {look} build failed")
@@ -471,7 +481,9 @@ def cmd_build(a):
                                        [str((ln["scene"].get("card") or {}).get("value") or "")]) if x]}
                 S.put_json(st, wk(s, "technical.json"), tech)
             s["step"] = "built"
-            s["log"].append(f"{now().isoformat()} built ({tech['duration']:.1f} s)")
+            s["look"] = look
+            s["wf_fallback"] = style() == "wf" and look == "a2"
+            s["log"].append(f"{now().isoformat()} built in the {look} look ({tech['duration']:.1f} s)")
             save_state(st, s)
         # export what the judges may see: frames, title, words. Nothing private.
         plan = S.get_json(st, wk(s, "plan.json"))
@@ -698,7 +710,9 @@ def cmd_score(a):
         save_state(st, s)
         wj(status, {"stage": "score", "result": "ok"})
         notify(f"Doomed Doug A2 Short ready: {plan['title']} | Virality {row.get('vscore')} {result} | "
-               f"{tech['duration']:.0f} s. It posts at the next free slot.")
+               f"{tech['duration']:.0f} s, {s.get('look', 'a2')} look. It posts at the next free slot."
+               + (" NOTE: the WF build failed, so this one was drawn in the A2 look; check the build log."
+                  if s.get("wf_fallback") else ""))
         return 0
     except Blocked as e:   # the same file would be blocked again: skip now, the lesson goes to the next writer
         wj(status, {"stage": "score", "result": "blocked", "reason": str(e)[:500]})
