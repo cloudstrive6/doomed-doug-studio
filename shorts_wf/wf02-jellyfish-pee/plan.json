@@ -283,7 +283,7 @@
    "aid": []
   }
  ],
- "version": "v7",
+ "version": "v8",
  "doug_welts": true,
  "aid_source": {
   "tropical": {
@@ -306,5 +306,10 @@
     "put your affected limb in hot water (45ºC) for 20 minutes; make sure the hot water will not burn you"
    ]
   }
+ },
+ "music": {
+  "bed": "D:/AI-Video/MusicTeam/jobs/doomed-doug-wf02-2026-12-25/music/bed_D1.wav",
+  "phone_gap": 18,
+  "palette": "D1 sneaky suspense (provisional, Bryce picks by ear)"
  }
 }

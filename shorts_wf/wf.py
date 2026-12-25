@@ -941,11 +941,18 @@ def render(dirp: Path):
         run(["ffmpeg", "-y", "-loglevel", "error"] + inp + ["-filter_complex", fc, "-map", "[a]", str(b / "mix.wav")])
     else:
         run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(b / "narration.wav"), "-ar", "48000", str(b / "mix.wav")])
+    mus = plan.get("music")  # Bryce, 2026-12-25: "Yes, add music". The music team's bed, ducked under the voice stem
+    if mus:
+        import shutil
+        shutil.copy(b / "mix.wav", b / "voice_fx.wav")  # voice + pops + hits stem, kept for music_mix_qa
+        run([mus.get("python", "D:/AI-Video/MusicTeam/.venv/Scripts/python.exe"), "-I", "Z:/Bryce-Brain/tools/music_duck.py",
+             "--voice", str(b / "voice_fx.wav"), "--music", mus["bed"], "--phone-gap", str(mus.get("phone_gap", 20)),
+             "--out-music", str(b / "music_ducked.wav"), "--out-mix", str(b / "mix.wav"), "--lufs", "-20"])
     g = 15.0
     for _ in range(5):
         run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(b / "mix.wav"), "-af",
              f"acompressor=threshold=-24dB:ratio=3:attack=5:release=80,volume={g}dB,"
-             "alimiter=limit=0.82:level=false:attack=2:release=40", "-ar", "48000", str(b / "master.wav")])
+             "alimiter=limit=0.76:level=false:attack=2:release=40", "-ar", "48000", str(b / "master.wav")])
         I, _ = loudness(b / "master.wav")
         if abs(I + 14) < 0.4:
             break
