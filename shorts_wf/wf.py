@@ -1004,7 +1004,22 @@ def first_aid_check(plan):
                 bad.append(f"{ln['id']}: {br} step {st} after step {last[br]}")
             else:
                 last[br] = st
+    # scope (wf02 v9 trust fail, 2026-12-25): a guideline covers only the waters or species its source names.
+    # Every branch carries "scope" (verbatim from the source, e.g. "Bluebottles ... eastern coastline of Australia"),
+    # and a first-aid line may not stretch a branch to the whole world.
+    for br, v in src.items():
+        if not v.get("scope"):
+            bad.append(f"aid_source {br}: no 'scope' (quote where or which species this guideline covers)")
+    for ln in plan["lines"]:
+        if ln.get("aid") and WORLD_WORDS.search(ln["text"]):
+            bad.append(f"{ln['id']}: first-aid line claims a world-wide scope: {WORLD_WORDS.search(ln['text']).group(0)!r}")
+        for txt in ln.get("tags_on_screen", []):
+            if WORLD_WORDS.search(txt):
+                bad.append(f"{ln['id']}: on-screen tag claims a world-wide scope: {txt!r}")
     return bad
+
+
+WORLD_WORDS = re.compile(r"\b(everywhere( else)?|anywhere|wherever|always|all jellyfish|any jellyfish|every sting)\b", re.I)
 
 
 def main():
