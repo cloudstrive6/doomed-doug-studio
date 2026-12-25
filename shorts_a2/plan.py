@@ -18,6 +18,22 @@ MOTIONS = {"still", "fly", "crawl", "swim", "drop", "grow", "wiggle", "orbit", "
 CARDS = {"calendar", "counter", "meter", "check", "cross"}
 HEX = re.compile(r"#[0-9a-fA-F]{6}")
 TEXT_OK = re.compile(r"[A-Za-z0-9 .,!?'%:;()&+/\-\"$]+")  # no em or en dashes, no markup
+# Trust rules (2026-12-25, Bryce: "then fix this" after 5 of the last 11 cloud Shorts were blocked by the trust check).
+# The channel states facts; it never tells the viewer what to do. Four blocks were advice lines or safety scenes
+# (stinger suit, "stay well back", "rubbing them off", LOOK DON'T TOUCH) and one was Doug calmly touching an eel.
+ADVICE = re.compile(
+    r"\b(you should|you must|you need to|what (does|can|should|will) (help|work|you do)|what to do|how to (treat|stop|avoid)|"
+    r"stay (well |far )?(back|away|clear|out)|keep (well |far )?(back|away|clear)|keep (your|a) distance|cover up|wear (a|an|long|thick|gloves|shoes)|"
+    r"rub(bing)? (it|them)|brush (it|them)|rinse|wash (it|them|the)|soak|vinegar|ice pack|first aid|treat(ment|ing)?|"
+    r"apply|cream|if you (get|are|'re|ever) (stung|bitten|bit|grabbed|attacked)|call (an?|the|for|triple|emergency)|ambulance|"
+    r"see a doctor|go to (a |the )?(doctor|hospital)|don'?t touch|never touch|do not touch|look,? (but )?don'?t|safe to|"
+    r"it'?s safe|is safe|stay safe|protect yourself|avoid (it|them|being))\b", re.I)
+CONTACT = re.compile(
+    r"\b(bit|bite|bites|biting|sting|stings|stung|grab|grabs|grabbed|land|lands|landed|touch|touches|wrap|wraps|zap|zaps|"
+    r"shock|shocks|attack|attacks|hit|hits|chomp|chomps|clamp|clamps|cling|clings|crawl|crawls|stuck|latch|latches|"
+    r"swallow|swallows|snatch|snatches|steal|steals|pinch|pinches|nip|nips|lick|licks|smack|smacks|climb|climbs|ride|rides|"
+    r"hitch|hitches|burrow|burrows|lay|lays|inside|on (his|doug)|onto)\b", re.I)
+CALM = {"stand", "smile", "point", "scratch", "sleep", "walk"}
 SLUG = re.compile(r"a2-\d{4}-[a-z0-9]+(?:-[a-z0-9]+){0,6}")
 
 
@@ -136,6 +152,29 @@ def check(p: dict, prefix: str | None = None) -> list[str]:
                 e.append(f"{aw}.label: up to 16 plain characters")
             if "layer" in a and a["layer"] not in ("back", "front"):
                 e.append(f"{aw}.layer: back or front")
+        shown = [ln.get("text") or "", str(sc.get("label", "")), str(sc.get("big", "")),
+                 str((sc.get("card") or {}).get("value", "") if isinstance(sc.get("card"), dict) else "")]
+        shown += [str(a.get("label", "")) for a in acts if isinstance(a, dict)]
+        for txt in shown:
+            m = ADVICE.search(txt)
+            if m:
+                e.append(f"{w}: '{m.group(0)}' tells the viewer what to do (advice, a tip, safety step or treatment). "
+                         "State a fact instead, or cut it: this channel never gives advice (trust rule 2026-12-25)")
+                break
+        if isinstance(dg, dict) and dg.get("pose") in POSES:
+            dx, dy = dg.get("x", 0.5), dg.get("y", 0.69)
+            for j, a in enumerate(acts):
+                if not isinstance(a, dict) or a.get("kind") in ("person", "blob") or not _pt(a.get("from")):
+                    continue
+                pts = [a["from"]] + ([a["to"]] if _pt(a.get("to")) else [])
+                near = any(abs(px - dx) < 0.16 and dy - 0.30 < py < dy + 0.03 for px, py in pts)
+                if near and dg["pose"] in CALM:
+                    why = ("the line says it touches him, so he must look scared" if CONTACT.search(ln.get("text") or "")
+                           else "keep it at least 0.16 of the width away from him, or have him react")
+                    e.append(f"{w}.scene.doug.pose: Doug is calm ('{dg['pose']}') with the {a['kind']} against him, which "
+                             f"reads as safe to touch and a child could copy it; {why} (worry, shock, run or hide) "
+                             "(trust rule 2026-12-25)")
+                    break
         if "label" in sc and not _txt(sc["label"], 18):
             e.append(f"{w}.scene.label: up to 18 plain characters")
         if "label_color" in sc and sc["label_color"] not in LABEL_COLORS:

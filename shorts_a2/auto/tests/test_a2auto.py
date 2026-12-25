@@ -115,6 +115,44 @@ class Providers(Env):
             with self.assertRaises(agent.Failed, msg=mode):
                 agent.run("t", "hi", SCHEMA)
 
+    def test_trust_rules_refuse_advice_and_calm_contact(self):
+        # 2026-12-25 (Bryce: "then fix this"): 5 of 11 cloud Shorts were blocked late for advice or a calm Doug
+        # against an animal; the plan checker now refuses both before anything is voiced or drawn
+        import copy
+        import plan as planlib
+        base = json.loads((Path(__file__).parent / "fixture_plan.json").read_text(encoding="utf-8"))
+        pre = base["id"][:7]
+        self.assertFalse([x for x in planlib.check(base, pre) if "trust rule" in x], "the fixture plan stays clean")
+        for txt in ("What does help? Rubbing them off right away.", "So stay well back from the water.",
+                    "Cover up with a full body stinger suit."):
+            p = copy.deepcopy(base)
+            p["lines"][3]["text"] = txt
+            self.assertTrue(any("never gives advice" in x for x in planlib.check(p, pre)), txt)
+        p = copy.deepcopy(base)
+        p["lines"][3]["scene"]["card"] = {"type": "check", "value": "DON'T TOUCH"}
+        self.assertTrue(any("never gives advice" in x for x in planlib.check(p, pre)), "advice on a card")
+        p = copy.deepcopy(base)
+        p["lines"][3]["text"] = "The eel is longer than Doug is tall."
+        p["lines"][3]["scene"].update({"doug": {"pose": "stand", "x": 0.5},
+                                       "actors": [{"kind": "eel", "from": [0.52, 0.55]}]})
+        self.assertTrue(any("Doug is calm" in x for x in planlib.check(p, pre)), "calm Doug against an eel")
+        p["lines"][3]["scene"]["doug"]["pose"] = "shock"
+        self.assertFalse([x for x in planlib.check(p, pre) if "Doug is calm" in x], "a scared Doug is fine")
+        here = Path(agent.__file__).parent / "prompts"
+        self.assertIn("Never tell the viewer what to do", (here / "plan.md").read_text(encoding="utf-8"))
+        self.assertIn("Never suggest giving viewers advice", (here / "review.md").read_text(encoding="utf-8"))
+
+    def test_lessons_never_push_for_advice_and_trust_lessons_stay(self):
+        import pipe
+        ls = [f"Trust check BLOCKED a2-{i:04d}: x" for i in range(3)] + \
+             ["When a story shows a real problem, include one checked, plain tip for avoiding it, spoken to the viewer."] + \
+             [f"Vary the angle in scene {i}." for i in range(40)]
+        kept = pipe.keep_lessons(ls)
+        self.assertEqual(sum(x.startswith("Trust check") for x in kept), 3, "trust lessons are never trimmed away")
+        self.assertFalse([x for x in kept if "tip" in x])
+        self.assertFalse([x for x in pipe.writer_lessons(ls) if "tip" in x])
+        self.assertEqual(sum(x.startswith("Trust check") for x in pipe.writer_lessons(ls)), 3)
+
     def test_pictures_must_match_their_lines_in_plan_and_check(self):
         here = Path(agent.__file__).parent / "prompts"
         self.assertIn("Every line's picture shows what that line says", (here / "plan.md").read_text(encoding="utf-8"))

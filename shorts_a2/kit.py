@@ -486,7 +486,9 @@ def card(d, c, lt, D):
         num = "".join(ch for ch in val if ch.isdigit() or ch == ".")
         try:
             target = float(num)
-            cur = target * ease(lt / max(0.4, D * 0.7))
+            # reaches the spoken value in 0.35 s: a slow count showed "Up to 14 km/h" for 2 s while the voice said
+            # seventeen, and the trust check blocked it (a2-0010, 2026-12-24)
+            cur = target * ease(min(1.0, lt / 0.35))
             shown = val.replace(num, f"{cur:,.0f}" if target >= 10 else f"{cur:.1f}", 1)
         except ValueError:
             shown = val

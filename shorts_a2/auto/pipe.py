@@ -71,6 +71,27 @@ SEED_LESSONS = [
 ]
 
 
+# Lessons that push the writer to give viewers advice. The review panel wrote three of these (a2-0004, 0005, 0009) and
+# the trust check then blocked four Shorts for advice (2026-12-25): such lessons are never kept or passed on.
+ADVICE_LESSON = re.compile(r"\b(tips?|advice|what (the viewer|viewers|to|you) (should )?do|safety (tip|note|line|step)|"
+                           r"one correct action|avoiding it|spoken to the viewer)\b", re.I)
+TRUST = "Trust check BLOCKED"
+
+
+def keep_lessons(lessons, add=()):
+    """Every trust lesson stays (the last 10); other lessons are the last 20 that don't push for advice."""
+    allx = list(lessons) + list(add)
+    trust = [x for x in allx if x.startswith(TRUST)][-10:]
+    other = [x for x in allx if not x.startswith(TRUST) and not ADVICE_LESSON.search(x)][-20:]
+    return other + trust
+
+
+def writer_lessons(lessons):
+    trust = [x for x in lessons if x.startswith(TRUST)][-8:]
+    other = [x for x in lessons if not x.startswith(TRUST) and not ADVICE_LESSON.search(x)][-12:]
+    return other + trust
+
+
 def now():
     return dt.datetime.now(dt.timezone.utc)
 
@@ -192,7 +213,7 @@ def cmd_reserve(a):
             done.append({"id": r.get("id"), "title": r["title"]})
     lessons = S.get_json(st, "lessons.json", None) or SEED_LESSONS
     wj(ctx_dir / "ctx.json", {"num": s["num"], "prefix": s["prefix"], "stage": stage, "done": done,
-                              "lessons": lessons[-15:]})
+                              "lessons": writer_lessons(lessons)})
     out_var(stage=stage, num=s["num"])
     print(why)
     return 0
@@ -572,8 +593,7 @@ def cmd_score(a):
                 if blockers:
                     why = "; ".join(x["why"] for x in blockers)
                     lessons = S.get_json(st, "lessons.json", None) or list(SEED_LESSONS)
-                    lessons.append(f"Trust check BLOCKED {s['id']}: {why[:400]}")
-                    S.put_json(st, "lessons.json", lessons[-30:])
+                    S.put_json(st, "lessons.json", keep_lessons(lessons, [f"{TRUST} {s['id']}: {why[:400]}"]))
                     raise Blocked("trust check blocked it: " + why[:400])
             kit = kit_get(st, tmp / "kit")
             gates = tmp / "gates.json"
@@ -615,8 +635,7 @@ def cmd_score(a):
                 raise agent.Failed("the scoring tool's publishing check blocked this file (details in the private store)")
             lessons = S.get_json(st, "lessons.json", None) or list(SEED_LESSONS)
             if not done_row:
-                lessons += [f"{x['change']} ({s['id']})" for x in review["lessons"]]
-                S.put_json(st, "lessons.json", lessons[-30:])
+                S.put_json(st, "lessons.json", keep_lessons(lessons, [f"{x['change']} ({s['id']})" for x in review["lessons"]]))
             S.put_json(st, wk(s, "approval.json"), {"id": s["id"], "sha256": tech["sha256"], "result": result,
                                                     "vscore": row.get("vscore"), "approved_at": now().isoformat()})
         s["step"] = "ready"
