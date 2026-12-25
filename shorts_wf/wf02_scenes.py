@@ -324,8 +324,8 @@ def sc_soak(img, d, lt, D, wt):
         M.rrect(d, 945, 1200, 975, 1460, 15, M.RED)
         M.circle(d, 960, 1480, 44, M.RED)
     branch_tag(d, "EVERYWHERE ELSE")
-    M.chip(d, 640, 820, "ABOUT 45 \u00b0C", 78, fg=M.WHITE, bg=M.DARK, k=M.pop(lt, w(wt, 7)))
-    M.chip(d, 540, 940, "NOT SCALDING", 46, bg=M.ORANGE, k=M.pop(lt, w(wt, 11)))
+    M.chip(d, 640, 930, "ABOUT 45 \u00b0C", 78, fg=M.WHITE, bg=M.DARK, k=M.pop(lt, w(wt, 7)))
+    M.chip(d, 540, 1040, "NOT SCALDING", 46, bg=M.ORANGE, k=M.pop(lt, w(wt, 11)))
     kc = M.pop(lt, w(wt, 14))  # "twenty minutes": a timer
     if kc:
         M.circle(d, 240, 1180, 120 * kc, (255, 255, 255))
@@ -333,6 +333,9 @@ def sc_soak(img, d, lt, D, wt):
         a = -math.pi / 2 + (lt - w(wt, 14)) * 2.0
         M.line(d, [(240, 1180), (240 + math.cos(a) * 80 * kc, 1180 + math.sin(a) * 80 * kc)], M.DARK, 10)
         M.chip(d, 240, 1350, "20 MIN", 40, fg=M.DARK, bg=M.YEL, k=kc)
+    kn = M.pop(lt, w(wt, 17))  # v9: "no vinegar" (healthdirect: it may increase the pain of bluebottle stings)
+    if kn:
+        M.chip(d, 600, 1170, "NO VINEGAR", 56, fg=M.WHITE, bg=M.RED, k=kn)
     if w(wt, 7) - 0.04 <= lt < w(wt, 14) - 0.04:  # sub-shot 2: close on the thermometer (v6, gates: 6.3 s hold)
         return 800, 1150
     return 540, 1250
@@ -400,15 +403,16 @@ def sc_call(img, d, lt, D, wt):
     M.person(d, 540, 2050, 0.9, face="shock")
     M.rrect(d, 380, 760, 700, 1220, 50, M.DARK)
     M.rrect(d, 400, 780, 680, 1200, 40, (250, 244, 230))
-    ka = M.pop(lt, w(wt, 5))  # "ambulance"
+    ka = M.pop(lt, w(wt, 8))  # "ambulance" (v9: "like northern Australia" added before it)
     M.circle(d, 540, 980, 80 * (0.6 + 0.4 * ka), M.RED if ka else M.GRN)
     M.rrect(d, 505, 940, 575, 1020, 20, (255, 255, 255))
     if ka:
         for r in range(3):
-            rr = 260 + ((lt - w(wt, 5)) * 300 + r * 140) % 420
+            rr = 260 + ((lt - w(wt, 8)) * 300 + r * 140) % 420
             M.line(d, [(540 + math.cos(t / 20 * math.pi) * rr, 980 + math.sin(t / 20 * math.pi) * rr) for t in range(41)],
                    (230, 60, 50), 10)
     branch_tag(d, "TROPICAL WATERS")
+    M.chip(d, 540, 1510, "LIKE NORTHERN AUSTRALIA", 42, fg=M.DARK, bg=M.YEL, k=M.pop(lt, w(wt, 4)))  # v9 panel must-fix
     M.chip(d, 540, 1400, "1. CALL AN AMBULANCE", 54, k=ka)
     return 540, 1150
 
