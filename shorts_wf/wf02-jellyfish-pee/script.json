@@ -39,7 +39,7 @@
   },
   {
    "id": "l10",
-   "text": "In tropical waters, like northern Australia, call an ambulance first, and if they pass out, start CPR."
+   "text": "For box jellyfish, found in places like northern Australia, call an ambulance first, and if they pass out, start CPR."
   },
   {
    "id": "l11",
@@ -51,7 +51,7 @@
   },
   {
    "id": "l13",
-   "text": "For bluebottles, wash it with seawater and pick off the tentacles."
+   "text": "For bluebottles, also called Pacific man-of-war, wash it with seawater and pick off the tentacles."
   },
   {
    "id": "l14",
@@ -86,6 +86,11 @@
   {
    "claim": "Tropical: call 000 for an ambulance; tentacles off by hand or washed off with seawater; then vinegar; ice packs; hospital. Bluebottle: seawater wash; tentacles off; hot water 45 C for 20 min; no vinegar on bluebottles",
    "url": "https://www.healthdirect.gov.au/jellyfish-stings"
+  },
+  {
+   "claim": "Bluebottle is also called the Pacific man-of-war (Physalia; the Atlantic Portuguese man-o-war is a different species)",
+   "url": "https://australian.museum/learn/animals/jellyfish/bluebottle/",
+   "read": "2026-12-25"
   }
  ]
 }

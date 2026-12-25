@@ -265,7 +265,7 @@ def sc_rinse(img, d, lt, D, wt):
     # v7: "Everywhere else, wash it with seawater and pick off the tentacles." (healthdirect bluebottle steps 1 and 2)
     bg_beach(img, d, lt)
     M.person(d, 420, 2000, 1.05, face="calm")
-    tr = w(wt, 2)  # "wash": a bucket of seawater pours
+    tr = w(wt, 6)  # "wash": a bucket of seawater pours
     if lt > tr - 0.1:
         bx, by = 800, 1380
         M.rrect(d, bx - 110, by - 90, bx + 110, by + 90, 30, (240, 120, 80))
@@ -275,8 +275,8 @@ def sc_rinse(img, d, lt, D, wt):
             yy = by - 80 + i * 40 * u
             M.circle(d, bx - 140 - i * 16 * u, yy, 18, SEA)
     branch_tag(d, "BLUEBOTTLES")
-    M.chip(d, 540, 820, "SEAWATER", 60, bg=SEA_D, k=M.pop(lt, w(wt, 5)))
-    M.chip(d, 540, 940, "TENTACLES OFF", 48, bg=M.DARK, k=M.pop(lt, w(wt, 7)))
+    M.chip(d, 540, 820, "SEAWATER", 60, bg=SEA_D, k=M.pop(lt, w(wt, 9)))
+    M.chip(d, 540, 940, "TENTACLES OFF", 48, bg=M.DARK, k=M.pop(lt, w(wt, 11)))
     return 540, 1300
 
 
@@ -403,19 +403,19 @@ def sc_call(img, d, lt, D, wt):
     M.person(d, 540, 2050, 0.9, face="shock")
     M.rrect(d, 380, 760, 700, 1220, 50, M.DARK)
     M.rrect(d, 400, 780, 680, 1200, 40, (250, 244, 230))
-    ka = M.pop(lt, w(wt, 8))  # "ambulance" (v9: "like northern Australia" added before it)
+    ka = M.pop(lt, w(wt, 11))  # "ambulance" (v11: species first, "For box jellyfish, found in places like northern Australia")
     M.circle(d, 540, 980, 80 * (0.6 + 0.4 * ka), M.RED if ka else M.GRN)
     M.rrect(d, 505, 940, 575, 1020, 20, (255, 255, 255))
     if ka:
         for r in range(3):
-            rr = 260 + ((lt - w(wt, 8)) * 300 + r * 140) % 420
+            rr = 260 + ((lt - w(wt, 11)) * 300 + r * 140) % 420
             M.line(d, [(540 + math.cos(t / 20 * math.pi) * rr, 980 + math.sin(t / 20 * math.pi) * rr) for t in range(41)],
                    (230, 60, 50), 10)
-    branch_tag(d, "TROPICAL WATERS")
-    if lt < w(wt, 15) - 0.04:
-        M.chip(d, 540, 1510, "LIKE NORTHERN AUSTRALIA", 42, fg=M.DARK, bg=M.YEL, k=M.pop(lt, w(wt, 4)))  # v9 panel must-fix
+    branch_tag(d, "BOX JELLYFISH")
+    if lt < w(wt, 18) - 0.04:
+        M.chip(d, 540, 1510, "LIKE NORTHERN AUSTRALIA", 42, fg=M.DARK, bg=M.YEL, k=M.pop(lt, w(wt, 6)))  # v9 panel must-fix
     else:  # v10: healthdirect "If the person is unconscious, do ... (CPR)", right after calling 000
-        M.chip(d, 540, 1510, "PASSED OUT? START CPR", 44, fg=M.WHITE, bg=M.DARK, k=M.pop(lt, w(wt, 15)))
+        M.chip(d, 540, 1510, "PASSED OUT? START CPR", 44, fg=M.WHITE, bg=M.DARK, k=M.pop(lt, w(wt, 18)))
     M.chip(d, 540, 1400, "1. CALL AN AMBULANCE", 54, k=ka)
     return 540, 1150
 
@@ -459,7 +459,7 @@ def sc_vinegar(img, d, lt, D, wt):
         M.rrect(d, x - 30 * kv, y - 260 * kv, x + 30 * kv, y - 170 * kv, 10 * kv, (200, 60, 50))
         for i in range(6):
             M.circle(d, x - 60, y + 240 + ((lt * 600 + i * 60) % 120), 12, (250, 240, 200))
-    branch_tag(d, "TROPICAL WATERS")
+    branch_tag(d, "BOX JELLYFISH")
     M.chip(d, 540, 820, "2. TENTACLES OFF", 50, bg=M.DARK, k=M.pop(lt, w(wt, 0)))
     M.chip(d, 300, 1000, "3. THEN VINEGAR", 48, fg=M.DARK, bg=M.YEL, k=M.pop(lt, w(wt, 13)))
     return 540, 1200
@@ -482,7 +482,7 @@ def sc_ice(img, d, lt, D, wt):
         M.circle(d, x, y, 120 * kh, (255, 255, 255))
         M.rrect(d, x - 22 * kh, y - 75 * kh, x + 22 * kh, y + 75 * kh, 6, M.RED)
         M.rrect(d, x - 75 * kh, y - 22 * kh, x + 75 * kh, y + 22 * kh, 6, M.RED)
-    branch_tag(d, "TROPICAL WATERS")
+    branch_tag(d, "BOX JELLYFISH")
     M.chip(d, 540, 820, "4. ICE PACK", 52, fg=M.DARK, bg=(200, 230, 250), k=ki)
     M.chip(d, 380, 1180, "5. HOSPITAL", 48, k=kh)
     return 540, 1200

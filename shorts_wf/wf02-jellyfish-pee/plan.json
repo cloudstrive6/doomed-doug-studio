@@ -164,11 +164,11 @@
   {
    "id": "l10",
    "scene": "j_call",
-   "text": "In tropical waters, like northern Australia, call an ambulance first, and if they pass out, start CPR.",
+   "text": "For box jellyfish, found in places like northern Australia, call an ambulance first, and if they pass out, start CPR.",
    "cuts": [],
    "pops": [
-    8,
-    15
+    11,
+    18
    ],
    "react": "shock",
    "aid": [
@@ -229,12 +229,12 @@
   {
    "id": "l13",
    "scene": "j_rinse",
-   "text": "For bluebottles, wash it with seawater and pick off the tentacles.",
+   "text": "For bluebottles, also called Pacific man-of-war, wash it with seawater and pick off the tentacles.",
    "cuts": [],
    "pops": [
-    2,
-    5,
-    7
+    6,
+    9,
+    11
    ],
    "aid": [
     [
@@ -309,7 +309,7 @@
    "aid": []
   }
  ],
- "version": "v10",
+ "version": "v11",
  "doug_welts": true,
  "aid_source": {
   "tropical": {
@@ -323,7 +323,10 @@
     "using ice packs",
     "go to hospital"
    ],
-   "scope": "Box jellyfish can be found in the tropical waters of Northern Australia and their sting can cause serious symptoms and even death."
+   "scope": "Box jellyfish can be found in the tropical waters of Northern Australia and their sting can cause serious symptoms and even death.",
+   "names": [
+    "box jellyfish"
+   ]
   },
   "bluebottle": {
    "url": "https://www.healthdirect.gov.au/jellyfish-stings",
@@ -334,7 +337,16 @@
     "put your affected limb in hot water (45ºC) for 20 minutes; make sure the hot water will not burn you",
     "Do not put vinegar on the sting. It may increase the pain of bluebottle jellyfish stings."
    ],
-   "scope": "Bluebottles are commonly found along the eastern coastline of Australia, especially in Queensland and New South Wales."
+   "scope": "Bluebottles are commonly found along the eastern coastline of Australia, especially in Queensland and New South Wales.",
+   "names": [
+    "bluebottle"
+   ],
+   "name_source": {
+    "url": "https://australian.museum/learn/animals/jellyfish/bluebottle/",
+    "read": "2026-12-25",
+    "quote": "The Bluebottle or Pacific Man-of-War is not a single animal but a colony of four kinds of highly modified individuals (zooids).",
+    "not": "The Atlantic Portuguese man-o-war (Physalia physalis) is a different species: never call bluebottles Portuguese."
+   }
   },
   "general": {
    "url": "https://www.healthdirect.gov.au/jellyfish-stings",
@@ -342,7 +354,8 @@
    "scope": "Treatment will depend on the type of jellyfish sting you have.",
    "steps": [
     "Get help from a lifeguard if you can."
-   ]
+   ],
+   "names": []
   }
  },
  "music": {
