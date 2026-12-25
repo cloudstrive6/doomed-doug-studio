@@ -14,6 +14,7 @@ Doug is "you": round head, red beanie, yellow shirt.
 from __future__ import annotations
 
 import json
+import os
 import math
 import random
 import re
@@ -737,6 +738,13 @@ def hit_times(tl, plan):
             for wi in pl.get("hits", [])]
 
 
+class _Here:
+    """This module's globals as attributes (SCENES, PLAN, person, chip, Cam...)."""
+
+    def __getattr__(self, k):
+        return globals()[k]
+
+
 def _init(tl, plan):
     global TL, PLAN, KEY, HITS
     TL, PLAN = tl, plan
@@ -746,7 +754,9 @@ def _init(tl, plan):
     if mod:
         import importlib
         sys.path.insert(0, str(HERE))
-        importlib.import_module(mod).register(sys.modules[__name__])
+        # the automated kit gets a view of THIS module's globals: in a Windows pool worker sys.modules[__name__] was
+        # not the module whose PLAN _init had just set (2026-12-26), so the kit drew with an empty plan
+        importlib.import_module(mod).register(_Here() if mod == "wfkit" else sys.modules[__name__])
 
 
 def shot_bounds(i):
@@ -908,6 +918,9 @@ def render(dirp: Path):
     _init(tl, plan)
     vid = b / "video_noaudio.mp4"
     n = int(tl["total"] * FPS)
+    if os.environ.get("WF_SOUND_ONLY") == "1" and vid.exists():   # local sound-mix fixes: keep the drawn frames
+        _sound(b, tl, plan, vid)
+        return
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
                            "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt",
                            "yuv420p", str(vid)], stdin=subprocess.PIPE)
@@ -919,6 +932,10 @@ def render(dirp: Path):
     ff.stdin.close()
     if ff.wait():
         sys.exit("ffmpeg encode failed")
+    _sound(b, tl, plan, vid)
+
+
+def _sound(b, tl, plan, vid):
     # sound: narration + soft pops (no whooshes, no music), compress, gain to -14 LUFS, limit
     popf = b / "pop.wav"
     run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "sine=f=880:d=0.09", "-af",
@@ -929,48 +946,61 @@ def render(dirp: Path):
     run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i",
          "aevalsrc='0.55*sin(2*PI*90*t)*exp(-5*t)+0.45*sin(2*PI*180*t)*exp(-7*t)+0.35*sin(2*PI*360*t)*exp(-12*t)"
          "+0.5*(random(0)*2-1)*exp(-45*t)':d=0.6:s=48000", "-af", "afade=t=in:d=0.003,volume=1.0", str(hitf)])
-    pts = pop_times(tl, plan)
     hits = hit_times(tl, plan)
-    inp = ["-i", str(b / "narration.wav")] + sum([["-i", str(popf)] for _ in pts], []) + sum([["-i", str(hitf)] for _ in hits], [])
-    pts = pts + hits
-    if pts:
-        fc = ";".join(f"[{i + 1}:a]adelay={int(s * 1000)}|{int(s * 1000)}[p{i}]" for i, s in enumerate(pts))
-        duck = "".join(f",volume=0.3:enable='between(t,{h - 0.02:.3f},{h + 0.4:.3f})'" for h in hits)
-        fc += (f";[0:a]aresample=48000{duck}[n];{''.join(f'[p{i}]' for i in range(len(pts)))}amix=inputs={len(pts)}:normalize=0[ps];"
-               "[n][ps]amix=inputs=2:normalize=0:duration=first[a]")
-        run(["ffmpeg", "-y", "-loglevel", "error"] + inp + ["-filter_complex", fc, "-map", "[a]", str(b / "mix.wav")])
-    else:
-        run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(b / "narration.wav"), "-ar", "48000", str(b / "mix.wav")])
-    mus = plan.get("music")  # Bryce, 2026-12-25: "Yes, add music". The music team's bed, ducked under the voice stem
-    if mus:
-        import shutil
-        shutil.copy(b / "mix.wav", b / "voice_fx.wav")  # voice + pops + hits stem, kept for music_mix_qa
-        run([mus.get("python", "D:/AI-Video/MusicTeam/.venv/Scripts/python.exe"), "-I", "Z:/Bryce-Brain/tools/music_duck.py",
-             "--voice", str(b / "voice_fx.wav"), "--music", mus["bed"], "--phone-gap", str(mus.get("phone_gap", 20)),
-             "--out-music", str(b / "music_ducked.wav"), "--out-mix", str(b / "mix.wav"), "--lufs", "-20"])
-    g = 15.0
-    for _ in range(5):
-        run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(b / "mix.wav"), "-af",
-             f"acompressor=threshold=-24dB:ratio=3:attack=5:release=80,volume={g}dB,"
-             "alimiter=limit=0.76:level=false:attack=2:release=40", "-ar", "48000", str(b / "master.wav")])
-        I, _ = loudness(b / "master.wav")
-        if abs(I + 14) < 0.4:
+    # the thud level adapts: a loud hook line or a music riser can sit within 6 dB of it (first automated WF build,
+    # 2026-12-26: +4.4 dB at 1.9 s). Raise the thud by the shortfall and remix, at most 3 tries, at most +12 dB.
+    hit_db = 0.0
+    for attempt in range(3):
+        hitf_g = b / "hit_g.wav"
+        run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(hitf), "-af", f"volume={hit_db}dB", str(hitf_g)])
+        pts = pop_times(tl, plan)
+        inp = ["-i", str(b / "narration.wav")] + sum([["-i", str(popf)] for _ in pts], []) + sum([["-i", str(hitf_g)] for _ in hits], [])
+        pts = pop_times(tl, plan) + hits
+        if pts:
+            fc = ";".join(f"[{i + 1}:a]adelay={int(s * 1000)}|{int(s * 1000)}[p{i}]" for i, s in enumerate(pts))
+            duck = "".join(f",volume=0.3:enable='between(t,{h - 0.02:.3f},{h + 0.4:.3f})'" for h in hits)
+            fc += (f";[0:a]aresample=48000{duck}[n];{''.join(f'[p{i}]' for i in range(len(pts)))}amix=inputs={len(pts)}:normalize=0[ps];"
+                   "[n][ps]amix=inputs=2:normalize=0:duration=first[a]")
+            run(["ffmpeg", "-y", "-loglevel", "error"] + inp + ["-filter_complex", fc, "-map", "[a]", str(b / "mix.wav")])
+        else:
+            run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(b / "narration.wav"), "-ar", "48000", str(b / "mix.wav")])
+        mus = plan.get("music")  # Bryce, 2026-12-25: "Yes, add music". The music team's bed, ducked under the voice stem
+        if mus:
+            import shutil
+            shutil.copy(b / "mix.wav", b / "voice_fx.wav")  # voice + pops + hits stem, kept for music_mix_qa
+            run([mus.get("python", "D:/AI-Video/MusicTeam/.venv/Scripts/python.exe"), "-I",
+                 mus.get("duck", "Z:/Bryce-Brain/tools/music_duck.py"),
+                 "--voice", str(b / "voice_fx.wav"), "--music", mus["bed"], "--phone-gap", str(mus.get("phone_gap", 20)),
+                 "--out-music", str(b / "music_ducked.wav"), "--out-mix", str(b / "mix.wav"), "--lufs", "-20"])
+        g = 15.0
+        for _ in range(5):
+            run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(b / "mix.wav"), "-af",
+                 f"acompressor=threshold=-24dB:ratio=3:attack=5:release=80,volume={g}dB,"
+                 "alimiter=limit=0.76:level=false:attack=2:release=40", "-ar", "48000", str(b / "master.wav")])
+            I, _ = loudness(b / "master.wav")
+            if abs(I + 14) < 0.4:
+                break
+            g += -14 - I
+        # hit check: each hit must sit at least 6 dB over the 1 s before it in the master, else stop
+        with wave.open(str(b / "master.wav")) as wv:
+            sr, ch = wv.getframerate(), wv.getnchannels()
+            import numpy as np
+            a = np.frombuffer(wv.readframes(wv.getnframes()), dtype=np.int16).astype(np.float32).reshape(-1, ch).mean(1)
+        bad, rms_rise = [], {}
+        for h in hits:
+            def rms(s0, s1):
+                seg = a[max(0, int(s0 * sr)):int(s1 * sr)]
+                return 20 * math.log10(float(np.sqrt((seg ** 2).mean())) + 1e-6)
+            rise = rms(h, h + 0.2) - rms(h - 1.2, h - 0.2)
+            rms_rise[h] = rise
+            print(f"hit at {h:.2f}s: {rise:+.1f} dB over the second before")
+            if rise < 6:
+                bad.append(h)
+        if not bad or hit_db >= 12:
             break
-        g += -14 - I
-    # hit check: each hit must sit at least 6 dB over the 1 s before it in the master, else stop
-    with wave.open(str(b / "master.wav")) as wv:
-        sr, ch = wv.getframerate(), wv.getnchannels()
-        import numpy as np
-        a = np.frombuffer(wv.readframes(wv.getnframes()), dtype=np.int16).astype(np.float32).reshape(-1, ch).mean(1)
-    bad = []
-    for h in hits:
-        def rms(s0, s1):
-            seg = a[max(0, int(s0 * sr)):int(s1 * sr)]
-            return 20 * math.log10(float(np.sqrt((seg ** 2).mean())) + 1e-6)
-        rise = rms(h, h + 0.2) - rms(h - 1.2, h - 0.2)
-        print(f"hit at {h:.2f}s: {rise:+.1f} dB over the second before")
-        if rise < 6:
-            bad.append(h)
+        short = max(6 - (rms_rise[h]) for h in bad)
+        hit_db = min(12.0, hit_db + 2 * short + 1.0)   # the compressor and limiter give back about half of a raise
+        print(f"raising the thud to {hit_db:+.1f} dB and remixing")
     if bad:
         sys.exit(f"hit too quiet at {bad}: needs 6 dB over the bed")
     run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(vid), "-i", str(b / "master.wav"), "-map", "0:v", "-map", "1:a",

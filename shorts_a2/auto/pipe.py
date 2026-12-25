@@ -111,6 +111,36 @@ def out_var(**kw):
                 f.write(f"{k}={v}\n")
 
 
+# Bryce, 2026-12-25: "Switch the cloud Shorts to the new WF style". config shorts.style picks the look; A2_STYLE (a
+# watched manual run) overrides it. Both looks draw the same checked plan, so the writer, the plan checker, the trust
+# rules and the scoring stay the same.
+LOOKS = {
+    "a2": ("in the A2 Modern Pop look. Doug is a cheerful stick figure in a red beanie and yellow shirt",
+           "The caption sits at y 0.72 to 0.82, so keep labels and actors out of that band (actors' feet may stand on "
+           "the ground line). Labels and cards draw at the top (about y 0.17 to 0.32), so keep the main actor below "
+           "y 0.3 when a scene has a label or card."),
+    "wf": ("in the WF flat explainer look (flat shapes with no outlines, hard cuts, one new picture for every line). "
+           "Doug is a cheerful round-headed cartoon man in a red baseball cap and yellow shirt, shown from the chest up",
+           "The caption pill sits at the very top (y 0.14 to 0.20) and nothing is drawn above y 0.24. The scene label "
+           "shows at about y 0.28, a card at about y 0.38 and the big shout word at about y 0.48, so keep the main "
+           "actor below y 0.55 when a scene has a card or shout, and below y 0.4 with only a label. Doug is a chest-up bust: his face sits about "
+           "0.15 above his y, so an actor near his x and that height is touching his face."),
+}
+MUSIC_TAR = "music/vsco_d1.tar"           # D1 palette: 8 SFZ files + VSCO 2 CE samples (CC0), packed on the PC
+MUSIC_TAR_SHA = "de03b45c027d2f94053405b4c029d10ab596830b751535ef3e3253c4b581dc8a"
+
+
+def style() -> str:
+    s = os.environ.get("A2_STYLE", "")
+    if not s:
+        try:
+            import yaml
+            s = (yaml.safe_load((REPO / "config" / "channel.yaml").read_text(encoding="utf-8")).get("shorts") or {}).get("style", "")
+        except Exception:
+            s = ""
+    return "wf" if s == "wf" else "a2"
+
+
 def enabled() -> bool:
     """Bryce's off switch: config/channel.yaml shorts.a2_auto. A2_FORCE=1 (a manual watched run) overrides it."""
     if os.environ.get("A2_FORCE") == "1":
@@ -243,7 +273,8 @@ def cmd_write(a):
     out.mkdir(parents=True, exist_ok=True)
     logs = out / "logs"
     logs.mkdir(exist_ok=True)
-    base = _prompt("plan", kit=planlib.kit_text(), prefix=ctx["prefix"],
+    look, layout = LOOKS[style()]
+    base = _prompt("plan", kit=planlib.kit_text(), prefix=ctx["prefix"], look=look, layout=layout,
                    lessons="\n".join("- " + x for x in ctx["lessons"]),
                    done="\n".join(f"- {d['title']}" for d in ctx["done"]) or "- none yet")
     schema = planlib.schema()
@@ -294,6 +325,7 @@ def cmd_write(a):
 # ------------------------------------------------------------------ the private scoring kit
 KIT_FILES = ["tools/virality_score.py", "tools/virality_gates.py", "tools/visual_qc.py",
              "skills/global/virality-team/rubric.json", "override_words.txt"]
+MUSIC_KIT = ["tools/music_duck.py", "tools/music_mix_qa.py"]   # the WF look's music level and mix checks
 
 
 def kit_get(st, dest: Path) -> Path:
@@ -308,10 +340,28 @@ def kit_get(st, dest: Path) -> Path:
     dest.mkdir(parents=True)
     with tarfile.open(fileobj=io.BytesIO(data)) as tf:
         names = tf.getnames()
-        if sorted(names) != sorted(KIT_FILES) or any(m.issym() or m.islnk() or not m.isfile() for m in tf.getmembers()):
+        if sorted(names) not in (sorted(KIT_FILES), sorted(KIT_FILES + MUSIC_KIT)) or any(m.issym() or m.islnk() or not m.isfile() for m in tf.getmembers()):
             raise agent.Failed("the scoring kit has unexpected entries")
         tf.extractall(dest, filter="data")
     return dest
+
+
+def wf_env(st, tmp: Path, kit: Path) -> dict:
+    """The WF build's music: the pinned instrument pack from the private store, and the kit's music tools."""
+    if not all((kit / f).exists() for f in MUSIC_KIT):
+        raise agent.Failed("the scoring kit has no music tools; push the kit again (kit-push) before using the WF look")
+    tar = tmp / "vsco_d1.tar"
+    if not st.download(MUSIC_TAR, tar) or S.sha256(tar) != MUSIC_TAR_SHA:
+        raise agent.Failed("the WF music pack is missing or isn't the pinned one")
+    dest = tmp / "music"
+    with tarfile.open(tar) as tf:
+        if any(m.issym() or m.islnk() or not (m.isfile() or m.isdir()) or not m.name.startswith(("sfz/", "samples/"))
+               for m in tf.getmembers()):
+            raise agent.Failed("the WF music pack has unexpected entries")
+        tf.extractall(dest, filter="data")
+    tar.unlink()
+    return {"WF_MUSIC_SFZ": str(dest / "sfz"), "WF_MUSIC_SAMPLES": str(dest / "samples"),
+            "WF_DUCK_TOOL": str(kit / "tools/music_duck.py"), "WF_MIX_QA": str(kit / "tools/music_mix_qa.py")}
 
 
 def cmd_kit_push(a):
@@ -321,7 +371,7 @@ def cmd_kit_push(a):
         sys.exit("override words needed (Bryce's standing schedule-and-learn words)")
     buf = io.BytesIO()
     with tarfile.open(fileobj=buf, mode="w") as tf:
-        for f in KIT_FILES:
+        for f in KIT_FILES + MUSIC_KIT:
             data = (words + "\n").encode() if f == "override_words.txt" else (vault / f).read_bytes()
             ti = tarfile.TarInfo(f)
             ti.size = len(data)
@@ -381,12 +431,17 @@ def cmd_build(a):
                 d = Path(tmp) / plan["id"]
                 d.mkdir()
                 wj(d / "plan.json", plan)
-                r = subprocess.run([sys.executable, str(A2 / "build.py"), str(d)], cwd=REPO)
+                kit = kit_get(st, Path(tmp) / "kit")
+                look = style()
+                if look == "wf":
+                    r = subprocess.run([sys.executable, str(REPO / "shorts_wf" / "auto_build.py"), str(d)], cwd=REPO,
+                                       env={**os.environ, **wf_env(st, Path(tmp), kit)})
+                else:
+                    r = subprocess.run([sys.executable, str(A2 / "build.py"), str(d)], cwd=REPO)
                 if r.returncode:
-                    raise agent.Failed("build.py failed")
+                    raise agent.Failed(f"the {look} build failed")
                 b = d / "build"
                 final = b / "final.mp4"
-                kit = kit_get(st, Path(tmp) / "kit")
                 qc = subprocess.run([sys.executable, "-I", str(kit / "tools/visual_qc.py"), str(final)],
                                     capture_output=True, text=True)
                 gates = subprocess.run([sys.executable, "-I", str(kit / "tools/virality_gates.py"), "--format", "short",

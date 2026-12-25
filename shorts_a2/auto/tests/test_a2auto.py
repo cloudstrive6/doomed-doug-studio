@@ -142,6 +142,46 @@ class Providers(Env):
         self.assertIn("Never tell the viewer what to do", (here / "plan.md").read_text(encoding="utf-8"))
         self.assertIn("Never suggest giving viewers advice", (here / "review.md").read_text(encoding="utf-8"))
 
+    def test_wf_look_switch_fields_and_music_pack(self):
+        # Bryce, 2026-12-25: "Switch the cloud Shorts to the new WF style"
+        import os, sys as _s
+        import pipe
+        here = Path(pipe.__file__).resolve().parents[2]
+        _s.path.insert(0, str(here / "shorts_wf"))
+        import wfkit
+        base = json.loads((Path(__file__).parent / "fixture_plan.json").read_text(encoding="utf-8"))
+        wp = wfkit.wf_fields(base)
+        self.assertEqual(len(wp["lines"]), len(base["lines"]))
+        self.assertTrue(1 <= sum(len(x["hits"]) for x in wp["lines"]) <= 3, "one to three peaks")
+        self.assertTrue(all(x["aid"] == [] for x in wp["lines"]), "no line gives first aid")
+        self.assertEqual(wp["scenes_module"], "wfkit")
+        old = os.environ.pop("A2_STYLE", None)
+        try:
+            os.environ["A2_STYLE"] = "wf"
+            self.assertEqual(pipe.style(), "wf")
+            os.environ["A2_STYLE"] = "anything"
+            self.assertEqual(pipe.style(), "a2")
+        finally:
+            os.environ.pop("A2_STYLE", None)
+            if old is not None:
+                os.environ["A2_STYLE"] = old
+        for look in ("a2", "wf"):
+            lk, lay = pipe.LOOKS[look]
+            t = pipe._prompt("plan", kit="K", prefix="a2-0002", look=lk, layout=lay, lessons="- x", done="- y")
+            self.assertNotIn("{", t.replace("{prefix}", ""), f"unfilled placeholder in the {look} writer prompt")
+        self.assertRegex(pipe.MUSIC_TAR_SHA, r"^[0-9a-f]{64}$", "the music pack is pinned")
+
+        class St:
+            def download(self, key, dest):
+                Path(dest).write_bytes(b"not the pack")
+                return True
+        kit = Path(self.tmp.name) / "kit" / "tools"
+        kit.mkdir(parents=True)
+        for f in pipe.MUSIC_KIT:
+            (kit.parent / f).write_text("x")
+        with self.assertRaises(agent.Failed):
+            pipe.wf_env(St(), Path(self.tmp.name), kit.parent)
+
     def test_lessons_never_push_for_advice_and_trust_lessons_stay(self):
         import pipe
         ls = [f"Trust check BLOCKED a2-{i:04d}: x" for i in range(3)] + \

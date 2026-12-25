@@ -1,6 +1,6 @@
 name: A2 Shorts (make)
 
-# Makes ONE A2 Modern Pop Short in the cloud and approves it for posting; it never posts (a2publish.yml does).
+# Makes ONE Short in the cloud (look from config shorts.style: wf = WF flat explainer since 2026-12-25, a2 = A2 Modern Pop) and approves it for posting; it never posts (a2publish.yml does).
 # tick.yml dispatches it every 4 hours. `reserve` decides: resume unfinished work, or start a new Short only when fewer
 # than 3 approved Shorts wait and today's cap (4) allows. Off switch: config/channel.yaml shorts.a2_auto.
 #
@@ -20,6 +20,11 @@ on:
         description: "Run even if shorts.a2_auto is off (watched test runs)"
         type: boolean
         default: false
+      style:
+        description: "Look for this run: config (shorts.style), wf or a2 (watched test of a new look)"
+        type: choice
+        options: [config, wf, a2]
+        default: config
 
 permissions: {}
 
@@ -31,6 +36,7 @@ env:
   A2_KIT_SHA: ${{ vars.A2_KIT_SHA }}
   A2_B2_BUCKET: ${{ vars.A2_B2_BUCKET }}
   A2_FORCE: ${{ inputs.force && '1' || '' }}
+  A2_STYLE: ${{ inputs.style != 'config' && inputs.style || '' }}
   RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
   CLAUDE_CODE_VERSION: "2.1.168"
 
@@ -98,7 +104,7 @@ jobs:
         with: { python-version: "3.12" }
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
-          pip install -q -r requirements.txt "b2sdk>=2,<3"
+          pip install -q -r requirements.txt "b2sdk>=2,<3" soundfile scipy faster-whisper
       - uses: actions/download-artifact@v4
         with: { name: ctx, path: ctx }
       - uses: actions/download-artifact@v4
