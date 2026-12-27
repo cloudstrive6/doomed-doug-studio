@@ -1,10 +1,10 @@
 {
  "date": "2026-12-27",
  "channel": {
-  "viewCount": "87208",
+  "viewCount": "87418",
   "subscriberCount": "83",
   "hiddenSubscriberCount": false,
-  "videoCount": "275"
+  "videoCount": "276"
  },
  "videos": [
   {
@@ -19,7 +19,7 @@
    "shares": 0,
    "title": "What If a Mosquito Planted a BOTFLY in You? #shorts",
    "published": "2026-12-21T07:22:24Z",
-   "lifetime_views": 1152,
+   "lifetime_views": 1153,
    "retention_curve": [
     [
      0.01,
@@ -599,7 +599,7 @@
    "shares": 0,
    "title": "What If an ELECTRIC EEL Leaped at You? #shorts",
    "published": "2026-12-23T19:02:25Z",
-   "lifetime_views": 886,
+   "lifetime_views": 887,
    "retention_curve": [
     [
      0.01,
@@ -1725,7 +1725,7 @@
    "shares": 0,
    "title": "A Wolverine Climbed 1,500 Meters Up a Peak in 90 Minutes",
    "published": "2026-11-23T19:00:25Z",
-   "lifetime_views": 199
+   "lifetime_views": 200
   }
  ],
  "errors": [],
