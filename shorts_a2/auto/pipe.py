@@ -432,9 +432,9 @@ def cmd_build(a):
                 d.mkdir()
                 wj(d / "plan.json", plan)
                 kit = kit_get(st, Path(tmp) / "kit")
-                look = style()
+                kind = style()
                 r = None
-                if look == "wf":
+                if kind == "wf":
                     try:
                         r = subprocess.run([sys.executable, str(REPO / "shorts_wf" / "auto_build.py"), str(d)], cwd=REPO,
                                            env={**os.environ, **wf_env(st, Path(tmp), kit)})
@@ -445,11 +445,11 @@ def cmd_build(a):
                         print(f"WF build of {plan['id']} failed: building it in the A2 look (the score job reports this)")
                         shutil.rmtree(d / "build", ignore_errors=True)
                         shutil.rmtree(d / "wf", ignore_errors=True)
-                        look = "a2"
-                if look == "a2":
+                        kind = "a2"
+                if kind == "a2":
                     r = subprocess.run([sys.executable, str(A2 / "build.py"), str(d)], cwd=REPO)
                 if r.returncode:
-                    raise agent.Failed(f"the {look} build failed")
+                    raise agent.Failed(f"the {kind} build failed")
                 b = d / "build"
                 final = b / "final.mp4"
                 qc = subprocess.run([sys.executable, "-I", str(kit / "tools/visual_qc.py"), str(final)],
@@ -481,9 +481,9 @@ def cmd_build(a):
                                        [str((ln["scene"].get("card") or {}).get("value") or "")]) if x]}
                 S.put_json(st, wk(s, "technical.json"), tech)
             s["step"] = "built"
-            s["look"] = look
-            s["wf_fallback"] = style() == "wf" and look == "a2"
-            s["log"].append(f"{now().isoformat()} built in the {look} look ({tech['duration']:.1f} s)")
+            s["look"] = kind
+            s["wf_fallback"] = style() == "wf" and kind == "a2"
+            s["log"].append(f"{now().isoformat()} built in the {kind} look ({tech['duration']:.1f} s)")
             save_state(st, s)
         # export what the judges may see: frames, title, words. Nothing private.
         plan = S.get_json(st, wk(s, "plan.json"))
