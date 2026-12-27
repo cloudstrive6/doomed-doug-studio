@@ -21,6 +21,8 @@ from wf import (W, H, NAVY, SKIN, RED, RED_D, YEL, GRN, GRN_D, BROWN, WHITE, CRE
 GROUND = 0.69
 TOP_SAFE = 0.24          # the caption pill sits at y 0.14 to 0.20: nothing from the plan is drawn above this line
 LABEL_Y, CARD_Y, BIG_Y = 545, 730, 920   # clear of the caption pill even at the full push-in (1.07, 60 px)
+CX = W / 2               # centre of the design space: 540 in a Short, 1706 in a 16:9 episode
+XS = W / 1080            # how many Short-widths the stage is (1.0, or 3.16 in a 16:9 episode)
 
 
 def hexcol(s, default=(120, 120, 120)):
@@ -42,6 +44,12 @@ def _hills(d, y, col, amp, n, drift, seed):
     poly(d, pts, col)
 
 
+def tiles():
+    """x offsets that repeat a Short-wide (1080) set piece across the stage, centred: [0] in a Short."""
+    n = max(1, math.ceil(W / 1080 - 0.15))
+    return [(W - n * 1080) / 2 + j * 1080 for j in range(n)]
+
+
 def set_studio(img, d, t):
     vgrad(img, (250, 236, 210), (246, 214, 170))
     rays(d, W / 2, 1000, (252, 228, 190), spin=t * 0.03)
@@ -51,7 +59,7 @@ def set_studio(img, d, t):
 def set_jungle(img, d, t):
     vgrad(img, (170, 226, 200), (120, 196, 160))
     _hills(d, 1000, (96, 172, 130), 160, 5, math.sin(t * 0.2) * 10, 1)
-    for i, x in enumerate((90, 330, 760, 1000)):
+    for i, x in enumerate(o + v for o in tiles() for v in (90, 330, 760, 1000)):
         rrect(d, x - 22, 760 + i % 2 * 60, x + 22, GROUND * H + 60, 18, (120, 86, 60))
         for a in range(5):
             ang = -2.6 + a * 0.55 + math.sin(t * 1.3 + i) * 0.04
@@ -62,45 +70,47 @@ def set_jungle(img, d, t):
 
 def set_ocean(img, d, t):
     vgrad(img, (110, 200, 236), (20, 70, 130))
-    for i in range(5):
-        x = 80 + i * 240 + math.sin(t * 0.4 + i) * 25
+    n = 5 if XS < 1.2 else 7                  # wide frames: fewer, more spread shafts (a dense row read as a barcode)
+    for i in range(n):
+        x = (80 + i * 240 if n == 5 else W * (i + 0.2) / n) + math.sin(t * 0.4 + i) * 25
         poly(d, [(x, 0), (x + 80, 0), (x + 220, 1500), (x + 110, 1500)], (130, 210, 240))
-    for i in range(14):
+    for i in range(int(14 * XS)):
         rnd = random.Random(i)
         y = (rnd.uniform(400, 1800) - t * 60 * (0.5 + rnd.random())) % 1500 + 400
         circle(d, rnd.uniform(40, W - 40), y, rnd.uniform(5, 12), (170, 225, 245))
-    poly(d, [(-50, H + 40), (-50, 1650), (300, 1610), (700, 1660), (W + 50, 1620), (W + 50, H + 40)], (210, 186, 130))
+    poly(d, [(-50, H + 40), (-50, 1650), (300 * XS, 1610), (700 * XS, 1660), (W + 50, 1620), (W + 50, H + 40)], (210, 186, 130))
 
 
 def set_beach(img, d, t):
     vgrad(img, (150, 214, 245), (196, 232, 250), 0, 760)
-    circle(d, 860, 260, 110, (255, 226, 120))
+    circle(d, W - 220, 260, 110, (255, 226, 120))
     rrect(d, -50, 760, W + 50, 1060, 0, (60, 170, 220))
-    for i in range(7):
+    for i in range(int(7 * XS)):
         x = (i * 190 + t * 30) % (W + 200) - 100
         line(d, [(x, 820 + i % 3 * 60), (x + 40, 805 + i % 3 * 60), (x + 80, 820 + i % 3 * 60)], (150, 215, 240), 6)
     rrect(d, -50, 1040, W + 50, H + 50, 0, (240, 212, 150))
     rnd = random.Random(3)
-    for _ in range(26):
+    for _ in range(int(26 * XS)):
         circle(d, rnd.uniform(0, W), rnd.uniform(1100, H), 4, (222, 192, 130))
 
 
 def set_home(img, d, t):
     vgrad(img, (250, 240, 224), (240, 226, 204))
-    rrect(d, 120, 380, 520, 760, 18, (190, 226, 246))
-    line(d, [(320, 380), (320, 760)], WHITE, 14)
-    line(d, [(120, 570), (520, 570)], WHITE, 14)
-    rrect(d, 700, 430, 960, 1000, 12, (200, 150, 110))
-    circle(d, 740, 720, 12, (240, 200, 90))
+    for o in tiles():
+        rrect(d, o + 120, 380, o + 520, 760, 18, (190, 226, 246))
+        line(d, [(o + 320, 380), (o + 320, 760)], WHITE, 14)
+        line(d, [(o + 120, 570), (o + 520, 570)], WHITE, 14)
+        rrect(d, o + 700, 430, o + 960, 1000, 12, (200, 150, 110))
+        circle(d, o + 740, 720, 12, (240, 200, 90))
     rrect(d, -50, GROUND * H + 40, W + 50, H + 50, 0, (196, 150, 112))
 
 
 def set_desert(img, d, t):
     vgrad(img, (255, 214, 150), (250, 180, 110))
-    circle(d, 540, 640, 200, (255, 236, 170))
+    circle(d, CX, 640, 200, (255, 236, 170))
     _hills(d, 1150, (236, 176, 108), 120, 4, 0, 4)
     _hills(d, 1320, (222, 156, 92), 90, 3, math.sin(t * 0.3) * 8, 5)
-    for x in (180, 900):
+    for x in (o + v for o in tiles() for v in (180, 900)):
         rrect(d, x - 26, 980, x + 26, 1300, 26, (86, 150, 96))
         rrect(d, x - 90, 1060, x - 40, 1160, 22, (86, 150, 96))
         rrect(d, x + 40, 1020, x + 90, 1120, 22, (86, 150, 96))
@@ -109,21 +119,21 @@ def set_desert(img, d, t):
 def set_night(img, d, t):
     vgrad(img, (24, 30, 60), (52, 50, 96))
     rnd = random.Random(9)
-    for i in range(40):
+    for i in range(int(40 * XS)):
         tw = 0.6 + 0.4 * math.sin(t * 2 + i)
         circle(d, rnd.uniform(0, W), rnd.uniform(0, 1100), rnd.uniform(2, 5) * tw, (240, 236, 200))
-    circle(d, 820, 300, 90, (250, 240, 200))
-    circle(d, 790, 280, 90, (40, 44, 80))
+    circle(d, W - 260, 300, 90, (250, 240, 200))
+    circle(d, W - 290, 280, 90, (40, 44, 80))
     _hills(d, 1250, (34, 44, 70), 150, 4, 0, 6)
     rrect(d, -50, GROUND * H + 40, W + 50, H + 50, 0, (30, 40, 62))
 
 
 def set_cave(img, d, t):
     vgrad(img, (70, 60, 70), (40, 34, 44))
-    for i in range(7):
+    for i in range(int(7 * XS + 0.5)):
         x = i * 170 + 40
         poly(d, [(x - 60, -10), (x + 60, -10), (x + 5, 220 + (i * 53) % 160)], (56, 48, 58))
-    ellipse(d, 540, 1000, 520, 420, (90, 78, 86))
+    ellipse(d, CX, 1000, 520 * XS, 420, (90, 78, 86))
     rrect(d, -50, GROUND * H + 30, W + 50, H + 50, 0, (64, 54, 62))
 
 
@@ -131,7 +141,7 @@ def set_swamp(img, d, t):
     vgrad(img, (180, 200, 150), (130, 160, 110))
     _hills(d, 1000, (104, 136, 90), 120, 5, 0, 7)
     rrect(d, -50, 1150, W + 50, H + 50, 0, (90, 116, 80))
-    for i in range(6):
+    for i in range(int(6 * XS + 0.5)):
         x = (i * 210 + 60)
         ellipse(d, x, 1250 + (i % 2) * 120, 90, 26, (110, 160, 90))
         line(d, [(x + 40, 1240), (x + 50, 1080 + math.sin(t + i) * 6)], (96, 120, 70), 8)
@@ -140,7 +150,7 @@ def set_swamp(img, d, t):
 
 def set_sky(img, d, t):
     vgrad(img, (120, 196, 245), (200, 232, 252))
-    for i in range(5):
+    for i in range(int(5 * XS + 0.5)):
         x = (i * 300 + t * 40) % (W + 400) - 200
         y = 300 + (i * 260) % 1200
         for dx, r in ((0, 70), (60, 90), (130, 64)):
@@ -149,7 +159,8 @@ def set_sky(img, d, t):
 
 def set_city(img, d, t):
     vgrad(img, (190, 220, 245), (226, 238, 250))
-    for i, (x, h) in enumerate(((60, 620), (230, 820), (420, 540), (600, 900), (800, 700), (980, 560))):
+    for i, (x, h) in enumerate((o + x, h) for o in tiles() for x, h in ((60, 620), (230, 820), (420, 540), (600, 900),
+                                                                      (800, 700), (980, 560))):
         rrect(d, x - 90, GROUND * H - h, x + 90, GROUND * H + 40, 10, (150, 166, 196) if i % 2 else (126, 144, 178))
         for r in range(int(h / 110)):
             for c in (-1, 1):
@@ -160,7 +171,7 @@ def set_city(img, d, t):
 
 def set_body(img, d, t):
     vgrad(img, (250, 214, 210), (236, 160, 160))
-    for i in range(9):
+    for i in range(int(9 * XS + 0.5)):
         rnd = random.Random(i)
         x = (rnd.uniform(0, W) + t * 50 * (0.4 + rnd.random())) % (W + 200) - 100
         y = rnd.uniform(300, 1800)
@@ -485,11 +496,11 @@ def card(d, c, lt, D, t_in):
     typ, val = c["type"], str(c.get("value", ""))
     y = CARD_Y
     if typ == "calendar":
-        rrect(d, 540 - 190 * k, y - 100 * k + 10, 540 + 190 * k, y + 100 * k + 10, 26 * k, shade(CREAM, 0.8))
-        rrect(d, 540 - 190 * k, y - 100 * k, 540 + 190 * k, y + 100 * k, 26 * k, WHITE)
-        rrect(d, 540 - 190 * k, y - 100 * k, 540 + 190 * k, y - 40 * k, 26 * k, RED)
+        rrect(d, CX - 190 * k, y - 100 * k + 10, CX + 190 * k, y + 100 * k + 10, 26 * k, shade(CREAM, 0.8))
+        rrect(d, CX - 190 * k, y - 100 * k, CX + 190 * k, y + 100 * k, 26 * k, WHITE)
+        rrect(d, CX - 190 * k, y - 100 * k, CX + 190 * k, y - 40 * k, 26 * k, RED)
         if val:
-            chip(d, 540, y + 25, val, 60, fg=DARK, bg=WHITE, k=k)
+            chip(d, CX, y + 25, val, 60, fg=DARK, bg=WHITE, k=k)
     elif typ == "counter":   # reaches the spoken number in 0.35 s, never a long wrong count (trust rule 2026-12-24)
         num = "".join(ch for ch in val if ch.isdigit() or ch == ".")
         try:
@@ -498,28 +509,28 @@ def card(d, c, lt, D, t_in):
             shown = val.replace(num, f"{cur:,.0f}" if target >= 10 else f"{cur:.1f}", 1)
         except ValueError:
             shown = val
-        chip(d, 540, y, shown, 96, fg=DARK, bg=YEL, k=k)
+        chip(d, CX, y, shown, 96, fg=DARK, bg=YEL, k=k)
     elif typ == "meter":
         try:
             frac = max(0.0, min(1.0, float(val.rstrip("%")) / 100))
         except ValueError:
             frac = 0.5
-        rrect(d, 190, y - 40, 890, y + 40, 40, (230, 230, 236))
+        rrect(d, CX - 350, y - 40, CX + 350, y + 40, 40, (230, 230, 236))
         f = frac * ease((lt - t_in) / max(0.4, D * 0.6))
         if f > 0.03:
-            rrect(d, 196, y - 34, 196 + 688 * f, y + 34, 34, RED)
-        chip(d, 540, y + 100, val, 48, fg=WHITE, bg=DARK, k=k)
+            rrect(d, CX - 344, y - 34, CX - 344 + 688 * f, y + 34, 34, RED)
+        chip(d, CX, y + 100, val, 48, fg=WHITE, bg=DARK, k=k)
     elif typ in ("check", "cross"):
         col = GRN if typ == "check" else RED
-        circle(d, 540, y + 8, 100 * k, shade(col, 0.75))
-        circle(d, 540, y, 100 * k, col)
+        circle(d, CX, y + 8, 100 * k, shade(col, 0.75))
+        circle(d, CX, y, 100 * k, col)
         if typ == "check":
-            line(d, [(540 - 50 * k, y + 5 * k), (540 - 10 * k, y + 45 * k), (540 + 60 * k, y - 45 * k)], WHITE, 22 * k)
+            line(d, [(CX - 50 * k, y + 5 * k), (CX - 10 * k, y + 45 * k), (CX + 60 * k, y - 45 * k)], WHITE, 22 * k)
         else:
-            line(d, [(540 - 45 * k, y - 45 * k), (540 + 45 * k, y + 45 * k)], WHITE, 22 * k)
-            line(d, [(540 + 45 * k, y - 45 * k), (540 - 45 * k, y + 45 * k)], WHITE, 22 * k)
+            line(d, [(CX - 45 * k, y - 45 * k), (CX + 45 * k, y + 45 * k)], WHITE, 22 * k)
+            line(d, [(CX + 45 * k, y - 45 * k), (CX - 45 * k, y + 45 * k)], WHITE, 22 * k)
         if val:
-            chip(d, 540, y + 160, val, 46, fg=WHITE, bg=col, k=k)
+            chip(d, CX, y + 160, val, 46, fg=WHITE, bg=col, k=k)
 
 
 # ----------------------------------------------------------------- one scene per line
@@ -532,8 +543,9 @@ def _word_index(words, text):
     return max(0, len(words) // 2)
 
 
-def wf_fields(plan: dict) -> dict:
-    """WF plan from a cloud plan: per line the scene name, pop words, hit words and corner-Doug reaction."""
+def wf_fields(plan: dict, max_hits: int = 3) -> dict:
+    """WF plan from a cloud plan: per line the scene name, pop words, hit words and corner-Doug reaction.
+    A long-form episode passes a higher max_hits and its lines keep their "chapter" (the music makes one arc each)."""
     lines = []
     for i, ln in enumerate(plan["lines"]):
         sc = ln["scene"]
@@ -549,7 +561,8 @@ def wf_fields(plan: dict) -> dict:
             hits = [_word_index(words, sc.get("big", ""))]
         # "aid": [] says the line gives no first aid (advice is refused upstream by shorts_a2/plan.py)
         lines.append({"id": ln["id"], "text": ln["text"], "scene": f"auto_{i}", "pops": sorted(set(pops)),
-                      "hits": hits[:1], "react": "shock" if hits else "worry", "aid": []})
+                      "hits": hits[:1], "react": "shock" if hits else "worry", "aid": [],
+                      **({"chapter": ln["chapter"]} if "chapter" in ln else {})})
     if not any(ln["hits"] for ln in lines):   # every Short needs one peak (WF check; emotion 60 without one)
         shocked = [i for i, ln in enumerate(plan["lines"]) if (ln["scene"].get("doug") or {}).get("pose") == "shock"]
         i = shocked[0] if shocked else max(1, len(lines) * 2 // 5)
@@ -560,7 +573,7 @@ def wf_fields(plan: dict) -> dict:
     for ln in lines:
         if ln["hits"]:
             seen += 1
-            if seen > 3:
+            if seen > max_hits:
                 ln["hits"] = []
     return {"id": plan["id"], "title": plan["title"], "keywords": plan.get("keywords", []), "lines": lines,
             "doug_always": True, "scenes_module": "wfkit", "source": plan}
@@ -601,7 +614,7 @@ def _make_scene(ln, idx, hits):
                 # edge of the set shows (first test: an A2 focus point slid the frame half off, 2026-12-26)
                 fx = max(-35.0, min(35.0, sc["focus"][0] * W - W / 2))
                 fy = max(-60.0, min(60.0, sc["focus"][1] * H - H / 2))
-                return (W / 2 + fx, H / 2 + fy)
+                return (F.CAM0[0] + fx, F.CAM0[1] + fy)
             return None
         SETS[sc["set"]](img, d, lt)
         actors = sc.get("actors", [])
@@ -619,10 +632,10 @@ def _make_scene(ln, idx, hits):
             card(d, sc["card"], lt, D, at(max(0, n // 4)))
         if sc.get("label"):
             col = {"yellow": (DARK, YEL), "red": (WHITE, RED), "green": (WHITE, GRN)}.get(sc.get("label_color"), (WHITE, RED))
-            chip(d, 540, LABEL_Y, sc["label"].upper(), 50, fg=col[0], bg=col[1], k=pop(lt, at(max(1, n // 3))))
+            chip(d, CX, LABEL_Y, sc["label"].upper(), 50, fg=col[0], bg=col[1], k=pop(lt, at(max(1, n // 3))))
         if sc.get("big") and (hit_lt is not None or sc.get("big")):
             hit_lt = hit_lt if hit_lt is not None else at(_word_index(words, sc["big"]))
-            chip(d, 540, BIG_Y, sc["big"].upper(), 110, fg=WHITE, bg=RED, k=pop(lt, hit_lt, 0.22))
+            chip(d, CX, BIG_Y, sc["big"].upper(), 110, fg=WHITE, bg=RED, k=pop(lt, hit_lt, 0.22))
         return None
 
     return scene

@@ -49,55 +49,25 @@ def _txt(v, n):
     return isinstance(v, str) and 0 < len(v) <= n and TEXT_OK.fullmatch(v) is not None
 
 
-def check(p: dict, prefix: str | None = None) -> list[str]:
-    e = []
-    if not isinstance(p, dict):
-        return ["plan is not an object"]
-    if not (isinstance(p.get("id"), str) and SLUG.fullmatch(p["id"])):
-        e.append("id must look like a2-0002-topic-words")
-    elif prefix and not p["id"].startswith(prefix + "-"):
-        e.append(f"id must start with {prefix}-")
-    if "keywords" in p and not (isinstance(p["keywords"], list) and len(p["keywords"]) <= 8 and
-                                all(isinstance(k, str) and re.fullmatch(r"[A-Za-z]{2,20}", k) for k in p["keywords"])):
-        e.append("keywords: up to 8 single words")
-    extra_top = set(p) - {"id", "title", "description", "caption", "hashtags", "keywords", "facts", "lines"}
-    if extra_top:
-        e.append(f"unknown keys {sorted(extra_top)}")
-    t = p.get("title")
-    if not (isinstance(t, str) and len(t) <= 95 and t.endswith(" #shorts") and _txt(t[:-8], 87)):
-        e.append("title: up to 95 plain characters, ending with #shorts")
-    for k, n in (("description", 600), ("caption", 400)):
-        if not (isinstance(p.get(k), str) and 20 <= len(p[k]) <= n and not re.search(r"[\u2013\u2014<>]", p[k])):
-            e.append(f"{k}: 20 to {n} characters, no dashes or markup")
-    tags = p.get("hashtags")
-    if not (isinstance(tags, list) and 1 <= len(tags) <= 5 and all(isinstance(t, str) and re.fullmatch(r"#[A-Za-z0-9]{2,30}", t)
-                                                                    for t in tags) and "#shorts" in tags):
-        e.append("hashtags: 1 to 5 tags including #shorts (Bryce's 5-hashtag rule)")
-    for k in ("description", "caption"):
-        if isinstance(p.get(k), str) and re.search(r"#\w", p[k]):
-            e.append(f"{k}: no hashtags inside (they are added from the hashtags list)")
-    facts = p.get("facts")
-    if not (isinstance(facts, list) and 4 <= len(facts) <= 20):
-        e.append("facts: 4 to 20 facts")
-    else:
-        for i, f in enumerate(facts):
-            urls = f.get("urls") if isinstance(f, dict) else None
-            ok = isinstance(f, dict) and isinstance(f.get("claim"), str) and len(f["claim"]) >= 12 and \
-                isinstance(urls, list) and len(urls) == 2
-            if ok:
-                parts = [urlsplit(u) for u in urls if isinstance(u, str)]
-                ok = len(parts) == 2 and all(u.scheme == "https" and u.hostname and "." in u.hostname and
-                                             not u.fragment and "#" not in u.geturl() for u in parts) \
-                    and len({u.hostname.removeprefix("www.") for u in parts}) == 2
-            if not ok:
-                e.append(f"facts[{i}]: a claim and two https sources on two different sites")
-    lines = p.get("lines")
-    if not (isinstance(lines, list) and 8 <= len(lines) <= 14):
-        return e + ["lines: 8 to 14 lines"]
+def fact_ok(f) -> bool:
+    """A claim of 12+ characters with two https sources on two different sites (no fragments)."""
+    urls = f.get("urls") if isinstance(f, dict) else None
+    if not (isinstance(f, dict) and isinstance(f.get("claim"), str) and len(f["claim"]) >= 12 and
+            isinstance(urls, list) and len(urls) == 2):
+        return False
+    parts = [urlsplit(u) for u in urls if isinstance(u, str)]
+    return len(parts) == 2 and all(u.scheme == "https" and u.hostname and "." in u.hostname and
+                                   not u.fragment and "#" not in u.geturl() for u in parts) \
+        and len({u.hostname.removeprefix("www.") for u in parts}) == 2
+
+
+def check_lines(lines: list, e: list, ids: set | None = None, where: str = "lines") -> int:
+    """Every per-line rule (text, kit names, ranges, advice, calm Doug against an animal), shared by Shorts and
+    long-form episodes. Appends problems to e and returns the number of spoken words."""
     words = 0
-    ids = set()
+    ids = set() if ids is None else ids
     for i, ln in enumerate(lines):
-        w = f"lines[{i}]"
+        w = f"{where}[{i}]"
         if not isinstance(ln, dict):
             e.append(f"{w}: not an object")
             continue
@@ -188,6 +158,47 @@ def check(p: dict, prefix: str | None = None) -> list[str]:
         extra = set(sc) - {"set", "zoom", "focus", "shake", "doug", "actors", "label", "label_color", "big", "card"}
         if extra:
             e.append(f"{w}.scene: unknown keys {sorted(extra)}")
+    return words
+
+
+def check(p: dict, prefix: str | None = None) -> list[str]:
+    e = []
+    if not isinstance(p, dict):
+        return ["plan is not an object"]
+    if not (isinstance(p.get("id"), str) and SLUG.fullmatch(p["id"])):
+        e.append("id must look like a2-0002-topic-words")
+    elif prefix and not p["id"].startswith(prefix + "-"):
+        e.append(f"id must start with {prefix}-")
+    if "keywords" in p and not (isinstance(p["keywords"], list) and len(p["keywords"]) <= 8 and
+                                all(isinstance(k, str) and re.fullmatch(r"[A-Za-z]{2,20}", k) for k in p["keywords"])):
+        e.append("keywords: up to 8 single words")
+    extra_top = set(p) - {"id", "title", "description", "caption", "hashtags", "keywords", "facts", "lines"}
+    if extra_top:
+        e.append(f"unknown keys {sorted(extra_top)}")
+    t = p.get("title")
+    if not (isinstance(t, str) and len(t) <= 95 and t.endswith(" #shorts") and _txt(t[:-8], 87)):
+        e.append("title: up to 95 plain characters, ending with #shorts")
+    for k, n in (("description", 600), ("caption", 400)):
+        if not (isinstance(p.get(k), str) and 20 <= len(p[k]) <= n and not re.search(r"[\u2013\u2014<>]", p[k])):
+            e.append(f"{k}: 20 to {n} characters, no dashes or markup")
+    tags = p.get("hashtags")
+    if not (isinstance(tags, list) and 1 <= len(tags) <= 5 and all(isinstance(t, str) and re.fullmatch(r"#[A-Za-z0-9]{2,30}", t)
+                                                                    for t in tags) and "#shorts" in tags):
+        e.append("hashtags: 1 to 5 tags including #shorts (Bryce's 5-hashtag rule)")
+    for k in ("description", "caption"):
+        if isinstance(p.get(k), str) and re.search(r"#\w", p[k]):
+            e.append(f"{k}: no hashtags inside (they are added from the hashtags list)")
+    facts = p.get("facts")
+    if not (isinstance(facts, list) and 4 <= len(facts) <= 20):
+        e.append("facts: 4 to 20 facts")
+    else:
+        for i, f in enumerate(facts):
+            if not fact_ok(f):
+                e.append(f"facts[{i}]: a claim and two https sources on two different sites")
+    lines = p.get("lines")
+    if not (isinstance(lines, list) and 8 <= len(lines) <= 14):
+        return e + ["lines: 8 to 14 lines"]
+    words = check_lines(lines, e)
     if not 95 <= words <= 165:
         e.append(f"narration has {words} words; aim for 110 to 150 (35 to 50 s)")
     first = lines[0].get("scene", {}) if isinstance(lines[0], dict) else {}

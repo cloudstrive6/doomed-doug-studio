@@ -313,11 +313,38 @@ def compose(tl: dict, plan: dict) -> tuple[list[Part], float]:
     return [p for p in [low, hi, rise, pad, button] + stab if p.notes], length
 
 
+def compose_episode(tl: dict, plan: dict) -> tuple[list[Part], float]:
+    """A long-form episode (lines carry "chapter"): one D1 arc per chapter, so each chapter builds to its own peaks
+    and lands on its own button, instead of one 45-second arc stretched over ten minutes."""
+    lines, pl = tl["lines"], plan["lines"]
+    merged: dict[str, Part] = {}
+    order = []
+    for c in sorted({x.get("chapter", 0) for x in pl}):
+        idx = [i for i, x in enumerate(pl) if x.get("chapter", 0) == c]
+        t0 = 0.0 if idx[0] == 0 else lines[idx[0]]["start"] - 0.05
+        t1 = lines[idx[-1] + 1]["start"] - 0.05 if idx[-1] + 1 < len(lines) else float(tl["total"])
+
+        def shift(ln):
+            return {**ln, "start": ln["start"] - t0, "end": ln["end"] - t0,
+                    "words": [{**w, "s": w["s"] - t0, "e": w["e"] - t0} for w in ln.get("words", [])]}
+        parts, _ = compose({"total": t1 - t0, "lines": [shift(lines[i]) for i in idx]}, {"lines": [pl[i] for i in idx]})
+        for p_ in parts:
+            if p_.name not in merged:
+                merged[p_.name] = Part(p_.name, p_.sfz, p_.pan, p_.hpf, p_.predelay_ms, p_.wet, p_.level_lu, p_.sustain)
+                order.append(p_.name)
+            m = merged[p_.name]
+            m.notes += [(t + t0, d, k, v) for t, d, k, v in p_.notes]
+            if p_.env:
+                m.env = (m.env or []) + [(t + t0, g) for t, g in p_.env]
+    return [merged[n] for n in order], float(tl["total"])
+
+
 def main():
     tl = json.loads(Path(sys.argv[1]).read_text(encoding="utf-8"))
     plan = json.loads(Path(sys.argv[2]).read_text(encoding="utf-8"))
     sfz, samples, out = Path(sys.argv[3]), Path(sys.argv[4]), Path(sys.argv[5])
-    parts, length = compose(tl, plan)
+    episode = any("chapter" in x for x in plan["lines"])
+    parts, length = (compose_episode if episode else compose)(tl, plan)
     insts = {}
     audio = []
     for i, p in enumerate(parts):

@@ -32,6 +32,20 @@ sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "shorts_a2"))
 
 W, H, FPS, SS = 1080, 1920, 60, 2
+# Output size and the design space. A Short draws 1:1 (1080x1920). A long-form episode (WF_ASPECT=16:9, Bryce
+# 2026-12-27: "Native 8-10 min episode") keeps the same 1920-unit-tall design space, so Doug, creatures, chips and
+# every plan fraction keep their proportions, and widens it to 3413 units, shown at B = 1080/1920 of a pixel per unit.
+OW, OH, B = W, H, 1.0
+CAP_Y, CAP_K = 300, 1.0         # caption pill: top in output pixels, text scale
+ZB, CAM0, CORNER_K = 1.0, (W / 2, H / 2), 1.0   # base camera zoom and centre, corner-Doug size
+if os.environ.get("WF_ASPECT") == "16:9":
+    OW, OH = 1920, 1080
+    B = OH / H
+    W = round(OW / B)            # 3413 design units wide
+    CAP_Y, CAP_K = 46, 0.8
+    # first 16:9 stills (2026-12-27): Doug, animals and chips read small in the wide frame, so the camera sits 1.3x in,
+    # on the band from about y 0.13 to 0.86 of the set (labels at 0.28 and the ground at 0.69 stay in view)
+    ZB, CAM0, CORNER_K = 1.3, (W / 2, 920.0), 1.2
 FONT = str(ROOT / "assets" / "fonts" / "Quicksand-Bold.ttf")
 
 # palette: flat, warm, no ink lines
@@ -63,11 +77,11 @@ class Cam:
 
 
 def T(x, y):
-    return (((x - Cam.cx) * Cam.z + W / 2) * SS, ((y - Cam.cy) * Cam.z + H / 2) * SS)
+    return (((x - Cam.cx) * Cam.z + W / 2) * B * SS, ((y - Cam.cy) * Cam.z + H / 2) * B * SS)
 
 
 def S(v):
-    return v * Cam.z * SS
+    return v * Cam.z * B * SS
 
 
 def poly(d, pts, fill):
@@ -130,14 +144,14 @@ def pop(lt, t0, dur=0.28):
 
 
 def font(size):
-    return ImageFont.truetype(FONT, max(8, int(size * SS)))
+    return ImageFont.truetype(FONT, max(8, int(size * B * SS)))
 
 
 def vgrad(img, c0, c1, y0=0, y1=H):
     d = ImageDraw.Draw(img)
-    a, b = int(y0 * SS), int(y1 * SS)
+    a, b = int(y0 * B * SS), int(y1 * B * SS)
     for y in range(a, b, 2):
-        d.line([(0, y), (W * SS, y)], fill=mix(c0, c1, (y - a) / max(1, b - a)), width=2)
+        d.line([(0, y), (OW * SS, y)], fill=mix(c0, c1, (y - a) / max(1, b - a)), width=2)
 
 
 def rays(d, cx, cy, c, n=18, r=2600, spin=0.0):
@@ -316,12 +330,12 @@ def bg_dusk(img, d, lt):
 
 
 def bg_navy(img, d, lt, cx=540, cy=900):
-    img.paste(NAVY, (0, 0, W * SS, H * SS))
+    img.paste(NAVY, (0, 0, OW * SS, OH * SS))
     rays(d, cx, cy, NAVY2, spin=lt * 0.05)
 
 
 def bg_sun(img, d, lt, c0=(255, 222, 150), c1=(250, 180, 110), cx=540, cy=1000):
-    img.paste(c1, (0, 0, W * SS, H * SS))
+    img.paste(c1, (0, 0, OW * SS, OH * SS))
     rays(d, cx, cy, c0, spin=lt * 0.06)
 
 
@@ -396,7 +410,7 @@ def sc_breath(img, d, lt, D, wt):
 
 
 def sc_heat(img, d, lt, D, wt):
-    img.paste((60, 30, 90), (0, 0, W * SS, H * SS))
+    img.paste((60, 30, 90), (0, 0, OW * SS, OH * SS))
     rays(d, 540, 1150, (76, 40, 110), spin=lt * 0.05)
     k = ease((lt - w(wt, 3)) / 0.5)
     for i in range(5, 0, -1):  # thermal glow halo
@@ -700,14 +714,15 @@ def caption(img, words, t):
         if t >= c[0]["s"] - 0.05:
             ch = c
     d = ImageDraw.Draw(img)
-    f = font(62)
-    gap = 18 * SS
+    u = SS * CAP_K   # caption sizes are output pixels (a 16:9 episode uses a smaller pill at the top)
+    f = ImageFont.truetype(FONT, int(62 * u))
+    gap = 18 * u
     ws = [d.textlength(x["w"], font=f) for x in ch]
     total = sum(ws) + gap * (len(ws) - 1)
-    pad = 30 * SS
-    y = 300 * SS
-    x0 = (W * SS - total) / 2
-    box = (int(x0 - pad), int(y - 22 * SS), int(x0 + total + pad), int(y + 82 * SS))
+    pad = 30 * u
+    y = CAP_Y * SS
+    x0 = (OW * SS - total) / 2
+    box = (int(x0 - pad), int(y - 22 * u), int(x0 + total + pad), int(y + 82 * u))
     for c in CHIPS:  # a chip under the caption pill is a layout bug
         if c[0] < box[2] and c[2] > box[0] and c[1] < box[3] and c[3] > box[1]:
             COLLIDE.append((round(t, 2), c[4]))
@@ -719,7 +734,7 @@ def caption(img, words, t):
         spoken = t >= xw["s"] - 0.02
         key = re.sub(r"[^a-z0-9]", "", xw["w"].lower()) in KEY
         if key and spoken:
-            d.rounded_rectangle([x - 10 * SS, y - 10 * SS, x + wd + 10 * SS, y + 74 * SS], radius=14 * SS, fill=RED)
+            d.rounded_rectangle([x - 10 * u, y - 10 * u, x + wd + 10 * u, y + 74 * u], radius=14 * u, fill=RED)
         d.text((x, y), xw["w"], font=f, fill=WHITE if spoken else (170, 174, 186))
         x += wd + gap
 
@@ -777,10 +792,10 @@ def frame(n):
     lt = t - s0
     ln = lines[i]
     wt = [x["s"] - s0 for x in ln["words"]]
-    img = Image.new("RGB", (W * SS, H * SS), WHITE)
+    img = Image.new("RGB", (OW * SS, OH * SS), WHITE)
     d = ImageDraw.Draw(img)
     CHIPS.clear()
-    Cam.z, Cam.cx, Cam.cy = 1.0, W / 2, H / 2
+    Cam.z, (Cam.cx, Cam.cy) = ZB, CAM0
     fn = SCENES[PLAN["lines"][i]["scene"]]
     # draw once to learn the focus/sub-shot, then push in toward it (slow, linear, 1.00 -> 1.07 per sub-shot)
     probe = fn(Image.new("RGB", (8, 8)), ImageDraw.Draw(Image.new("RGB", (8, 8))), lt, s1 - s0, wt)
@@ -788,11 +803,11 @@ def frame(n):
     for cut_word in PLAN["lines"][i].get("cuts", []):
         if lt >= wt[min(cut_word, len(wt) - 1)] - 0.04:
             sub0 = wt[min(cut_word, len(wt) - 1)] - 0.04
-    Cam.z = 1.0 + 0.07 * min(1.0, (lt - sub0) / 4.0)
+    Cam.z = ZB * (1.0 + 0.07 * min(1.0, (lt - sub0) / 4.0))
     if isinstance(probe, tuple):
         Cam.cx, Cam.cy = probe
     elif probe == "close":
-        Cam.cx, Cam.cy = 540, 1150
+        Cam.cx, Cam.cy = W / 2, CAM0[1] + 190
     CHIPS.clear()
     DOUG[0] = False
     fn(img, d, lt, s1 - s0, wt)
@@ -813,7 +828,7 @@ def frame(n):
                 jump = 60 * math.sin(math.pi * dh / 0.5)
         keep = (Cam.z, Cam.cx, Cam.cy)  # screen-fixed: camera moves and punches must not push him off frame
         Cam.z, Cam.cx, Cam.cy = 1.0, W / 2, H / 2
-        person(d, 215, 1990, 0.8, face=face, bob=math.sin(lt * 5) * 5 + jump)
+        person(d, 215 * CORNER_K, 1990, 0.8 * CORNER_K, face=face, bob=math.sin(lt * 5) * 5 + jump)
         Cam.z, Cam.cx, Cam.cy = keep
     seen = DOUG_SEEN.setdefault(i, [0, 0])
     seen[0] += DOUG[0]
@@ -823,7 +838,7 @@ def frame(n):
         dt = t - ht
         if 0 <= dt < 0.35:
             rnd = random.Random(int(t * FPS))
-            amp = 22 * SS * (1 - dt / 0.35)
+            amp = 22 * B * SS * (1 - dt / 0.35)
             sh = Image.new("RGB", img.size, WHITE)
             sh.paste(img, (int(rnd.uniform(-amp, amp)), int(rnd.uniform(-amp, amp))))
             img = sh
@@ -831,7 +846,7 @@ def frame(n):
                 img = Image.blend(img, Image.new("RGB", img.size, WHITE), 0.8 * (1 - dt / 0.15))
             FLASHED.add(round(ht, 2))
     caption(img, ln["words"], t)
-    return img.resize((W, H), Image.LANCZOS).tobytes()
+    return img.resize((OW, OH), Image.LANCZOS).tobytes()
 
 
 # ----------------------------------------------------------------- voice + word times
@@ -921,7 +936,7 @@ def render(dirp: Path):
     if os.environ.get("WF_SOUND_ONLY") == "1" and vid.exists():   # local sound-mix fixes: keep the drawn frames
         _sound(b, tl, plan, vid)
         return
-    ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}",
+    ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{OW}x{OH}",
                            "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt",
                            "yuv420p", str(vid)], stdin=subprocess.PIPE)
     with Pool(initializer=_init, initargs=(tl, plan)) as p:
@@ -1072,7 +1087,7 @@ def main():
         plan = json.loads((dirp / "plan.json").read_text(encoding="utf-8"))
         _init(tl, plan)
         for s in sys.argv[3:]:
-            Image.frombytes("RGB", (W, H), frame(int(float(s) * FPS))).save(dirp / "build" / f"prev_{s}.png")
+            Image.frombytes("RGB", (OW, OH), frame(int(float(s) * FPS))).save(dirp / "build" / f"prev_{s}.png")
     elif cmd == "check":
         tl = json.loads((dirp / "build" / "timeline.json").read_text(encoding="utf-8"))
         plan = json.loads((dirp / "plan.json").read_text(encoding="utf-8"))

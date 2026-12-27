@@ -36,3 +36,7 @@ jobs:
           if [ $((10#$H % 4)) = 1 ] && [ "$M" -lt 30 ]; then gh workflow run a2shorts.yml -R "$R" && echo "-> a2shorts"; fi
           NYH=$(TZ=America/New_York date +%H)
           case "$NYH" in 09|14|19) if [ "$M" -lt 30 ]; then gh workflow run a2publish.yml -R "$R" && echo "-> a2publish"; fi;; esac
+          # WF long-form episodes (Bryce, 2026-12-27: "Native 8-10 min episode"): every 4 h, two hours after the Shorts'
+          # make runs. Each run resumes or starts at most one episode and books approved ones on YouTube. Does nothing
+          # while config/channel.yaml production.wf_longform_auto is false.
+          if [ $((10#$H % 4)) = 3 ] && [ "$M" -lt 30 ]; then gh workflow run wfepisode.yml -R "$R" && echo "-> wfepisode"; fi

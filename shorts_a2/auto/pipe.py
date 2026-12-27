@@ -77,6 +77,19 @@ ADVICE_LESSON = re.compile(r"\b(tips?|advice|what (the viewer|viewers|to|you) (s
                            r"one correct action|avoiding it|spoken to the viewer)\b", re.I)
 TRUST = "Trust check BLOCKED"
 
+# What this run makes. The WF long-form episodes (longform_wf/ep.py, Bryce 2026-12-27) reuse these stages with their
+# own store folder, lessons, prompts and names; a Short run never changes them.
+WORK = "work/"                 # each item's folder in the private store
+LESSONS = "lessons.json"
+PROMPTS = HERE / "prompts"
+NOUN = "Short"                 # in alerts and in the trust checker's brief
+LABEL = "Doomed Doug A2"       # alert prefix
+ARCHIVE_KIND, ARCHIVE_FORMAT = "shorts", "A2 Modern Pop Short (cloud)"   # B2 folder and sidecar text
+
+
+def card_format(tech) -> str:
+    return f"short 9:16, {tech['duration']:.1f} s, 1080x1920 60 fps, A2 Modern Pop, English narration"
+
 
 def keep_lessons(lessons, add=()):
     """Every trust lesson stays (the last 10); other lessons are the last 20 that don't push for advice."""
@@ -180,7 +193,7 @@ def sha_obj(obj):
 # ------------------------------------------------------------------ state of each Short in the store
 def items(st):
     out = []
-    for k in st.list("work/"):
+    for k in st.list(WORK):
         if k.endswith("/state.json"):
             out.append(S.get_json(st, k))
     return sorted(out, key=lambda x: x["num"])
@@ -188,11 +201,11 @@ def items(st):
 
 def save_state(st, s):
     s["updated"] = now().isoformat()
-    S.put_json(st, f"work/{s['num']:04d}/state.json", s)
+    S.put_json(st, f"{WORK}{s['num']:04d}/state.json", s)
 
 
 def wk(s, name):
-    return f"work/{s['num']:04d}/{name}"
+    return f"{WORK}{s['num']:04d}/{name}"
 
 
 NEXT = {"reserved": "write", "written": "build", "built": "judge"}
@@ -241,7 +254,7 @@ def cmd_reserve(a):
         r = rj(f)
         if r.get("title") and r["title"] not in {d["title"] for d in done}:
             done.append({"id": r.get("id"), "title": r["title"]})
-    lessons = S.get_json(st, "lessons.json", None) or SEED_LESSONS
+    lessons = S.get_json(st, LESSONS, None) or SEED_LESSONS
     wj(ctx_dir / "ctx.json", {"num": s["num"], "prefix": s["prefix"], "stage": stage, "done": done,
                               "lessons": writer_lessons(lessons)})
     out_var(stage=stage, num=s["num"])
@@ -251,7 +264,7 @@ def cmd_reserve(a):
 
 # ------------------------------------------------------------------ write (AI, web only, no keys)
 def _prompt(name, **kw):
-    t = (HERE / "prompts" / f"{name}.md").read_text(encoding="utf-8")
+    t = (PROMPTS / f"{name}.md").read_text(encoding="utf-8")
     for k, v in kw.items():
         t = t.replace("{" + k + "}", v)
     return t
@@ -407,7 +420,7 @@ def cmd_build(a):
     import plan as planlib
     st = S.open_store()
     ctx = rj(Path(a.ctx) / "ctx.json")
-    s = S.get_json(st, f"work/{ctx['num']:04d}/state.json")
+    s = S.get_json(st, f"{WORK}{ctx['num']:04d}/state.json")
     look = Path(a.out)
     look.mkdir(parents=True, exist_ok=True)
     try:
@@ -605,7 +618,7 @@ def score_only(row) -> bool:
 def cmd_score(a):
     st = S.open_store()
     ctx = rj(Path(a.ctx) / "ctx.json")
-    s = S.get_json(st, f"work/{ctx['num']:04d}/state.json")
+    s = S.get_json(st, f"{WORK}{ctx['num']:04d}/state.json")
     look, judged = Path(a.look), Path(a.judged)
     status = Path(a.out) / "status.json"
     try:
@@ -641,8 +654,8 @@ def cmd_score(a):
                 trust = S.get_json(st, wk(s, "score/trust.json"))
                 if trust is None:
                     listed = [{"id": f"V{i + 1}", "issue": x} for i, x in enumerate(raised)]
-                    ans, prov = agent.run("trust", "# Role: trust checker\n\nYou did not make this Short. Decide each "
-                                          "issue raised about it. An issue is a blocker only if the Short as it stands "
+                    ans, prov = agent.run("trust", f"# Role: trust checker\n\nYou did not make this {NOUN}. Decide each "
+                                          f"issue raised about it. An issue is a blocker only if the {NOUN} as it stands "
                                           "states something false, could lead a viewer to real harm, gives medical or "
                                           "safety advice, misleads with its title or caption, or could break platform "
                                           "rules. Comedy exaggeration of Doug's bad luck is not a blocker. Answer every "
@@ -659,8 +672,8 @@ def cmd_score(a):
                 blockers = [x for x in trust["answers"] if x["blocker"]]
                 if blockers:
                     why = "; ".join(x["why"] for x in blockers)
-                    lessons = S.get_json(st, "lessons.json", None) or list(SEED_LESSONS)
-                    S.put_json(st, "lessons.json", keep_lessons(lessons, [f"{TRUST} {s['id']}: {why[:400]}"]))
+                    lessons = S.get_json(st, LESSONS, None) or list(SEED_LESSONS)
+                    S.put_json(st, LESSONS, keep_lessons(lessons, [f"{TRUST} {s['id']}: {why[:400]}"]))
                     raise Blocked("trust check blocked it: " + why[:400])
             kit = kit_get(st, tmp / "kit")
             gates = tmp / "gates.json"
@@ -669,7 +682,7 @@ def cmd_score(a):
             g["file"] = str(final.resolve())
             wj(gates, g)
             card = {"channel": CHANNEL, "video": s["id"], "version": VERSION,
-                    "format": f"short 9:16, {tech['duration']:.1f} s, 1080x1920 60 fps, A2 Modern Pop, English narration",
+                    "format": card_format(tech),
                     "genre": "explainer", "stage": "final", "title": plan["title"],
                     "scorer": f"cloud panel of {VIEWERS} simulated viewers + separate reviewer (no tools), a2shorts.yml",
                     "trust_gate": "pass",
@@ -700,16 +713,16 @@ def cmd_score(a):
             if chk.returncode:
                 _private_error(st, s, "check", chk.stderr or chk.stdout)
                 raise agent.Failed("the scoring tool's publishing check blocked this file (details in the private store)")
-            lessons = S.get_json(st, "lessons.json", None) or list(SEED_LESSONS)
+            lessons = S.get_json(st, LESSONS, None) or list(SEED_LESSONS)
             if not done_row:
-                S.put_json(st, "lessons.json", keep_lessons(lessons, [f"{x['change']} ({s['id']})" for x in review["lessons"]]))
+                S.put_json(st, LESSONS, keep_lessons(lessons, [f"{x['change']} ({s['id']})" for x in review["lessons"]]))
             S.put_json(st, wk(s, "approval.json"), {"id": s["id"], "sha256": tech["sha256"], "result": result,
                                                     "vscore": row.get("vscore"), "approved_at": now().isoformat()})
         s["step"] = "ready"
         s["log"].append(f"{now().isoformat()} approved ({result} {row.get('vscore')})")
         save_state(st, s)
         wj(status, {"stage": "score", "result": "ok"})
-        notify(f"Doomed Doug A2 Short ready: {plan['title']} | Virality {row.get('vscore')} {result} | "
+        notify(f"{LABEL} {NOUN} ready: {plan['title']} | Virality {row.get('vscore')} {result} | "
                f"{tech['duration']:.0f} s, {s.get('look', 'a2')} look. It posts at the next free slot."
                + (" NOTE: the WF build failed, so this one was drawn in the A2 look; check the build log."
                   if s.get("wf_fallback") else ""))
@@ -732,7 +745,7 @@ def _private_error(st, s, step, text):
     text = str(text)
     S.put_json(st, wk(s, f"score/error-{step}.json"), {"at": now().isoformat(),
                                                        "text": text if len(text) < 20000 else text[:10000] + "\n...\n" + text[-10000:]})
-    notify(f"Doomed Doug A2 {s.get('id')}: scoring step '{step}' stopped. Private details: "
+    notify(f"{LABEL} {s.get('id')}: scoring step '{step}' stopped. Private details: "
            f"{str(text).strip()[-600:]}")
 
 
@@ -768,7 +781,7 @@ def _score_rows(tool, last, before, card, gates, s, tech, review, kit, ledger, s
 def cmd_fail(a):
     st = S.open_store()
     ctx = rj(Path(a.ctx) / "ctx.json")
-    s = S.get_json(st, f"work/{ctx['num']:04d}/state.json")
+    s = S.get_json(st, f"{WORK}{ctx['num']:04d}/state.json")
     found = [rj(p) for p in Path(a.statuses).rglob("status.json")] if Path(a.statuses).exists() else []
     bad = [x for x in found if x.get("result") in ("failed", "paused", "blocked")]
     blocked = [x for x in bad if x["result"] == "blocked"]
@@ -776,14 +789,14 @@ def cmd_fail(a):
         s["step"] = "skipped"
         s["log"].append(f"{now().isoformat()} blocked at {blocked[0]['stage']}: {blocked[0].get('reason', '')[:300]}")
         save_state(st, s)
-        notify(f"Doomed Doug A2 Short {s.get('id') or s['prefix']} BLOCKED by the trust check and skipped: "
+        notify(f"{LABEL} {NOUN} {s.get('id') or s['prefix']} BLOCKED by the trust check and skipped: "
                f"{blocked[0].get('reason', '')[:300]}. Its lesson goes to the next writer.")
         return 0
     paused = [x for x in bad if x["result"] == "paused"]
     if paused and not [x for x in bad if x["result"] == "failed"]:
         s["log"].append(f"{now().isoformat()} paused at {paused[0]['stage']}: {paused[0].get('reason', '')[:200]}")
         save_state(st, s)
-        notify(f"Doomed Doug A2 Short {s.get('id') or s['prefix']} paused (usage limit, no backup answered). "
+        notify(f"{LABEL} {NOUN} {s.get('id') or s['prefix']} paused (usage limit, no backup answered). "
                f"It resumes from the same step on the next run; nothing was lost. {os.environ.get('RUN_URL', '')}")
         return 0
     stage = (bad[0]["stage"] if bad else a.stage) or "unknown"
@@ -792,7 +805,7 @@ def cmd_fail(a):
     s["log"].append(f"{now().isoformat()} failed at {stage} ({s['attempts'][stage]}/{ATTEMPTS}): {why[:200]}")
     if s["attempts"][stage] >= ATTEMPTS:
         s["step"] = "skipped"
-        notify(f"Doomed Doug A2 Short {s.get('id') or s['prefix']} SKIPPED after {ATTEMPTS} failed tries at {stage}: "
+        notify(f"{LABEL} {NOUN} {s.get('id') or s['prefix']} SKIPPED after {ATTEMPTS} failed tries at {stage}: "
                f"{why[:200]}. The next run starts a new one. {os.environ.get('RUN_URL', '')}")
     save_state(st, s)
     return 0
@@ -900,11 +913,11 @@ def archive_final(st, s, plan, posted, file):
     if posted.get("b2"):
         return
     try:
-        key = f"shorts/{today()[:7]}/{plan['id']}.mp4"
+        key = f"{ARCHIVE_KIND}/{today()[:7]}/{plan['id']}.mp4"
         st.copy(wk(s, "final.mp4"), key)
         sha1 = hashlib.sha1(Path(file).read_bytes()).hexdigest()
-        side = {"channel": "doomed-doug", "kind": "shorts", "file": f"{plan['id']}.mp4", "title": plan["title"],
-                "youtube": (posted.get("youtube") or {}).get("id"), "format": "A2 Modern Pop Short (cloud)",
+        side = {"channel": "doomed-doug", "kind": ARCHIVE_KIND, "file": f"{plan['id']}.mp4", "title": plan["title"],
+                "youtube": (posted.get("youtube") or {}).get("id"), "format": ARCHIVE_FORMAT,
                 "sha1": sha1, "bytes": Path(file).stat().st_size, "archived": now().isoformat(),
                 "source": "a2auto " + wk(s, "final.mp4")}
         st.put(key + ".json", json.dumps(side, indent=1).encode(), raw=True)
