@@ -8,6 +8,18 @@ Format reference: the DOOMPERK teardown in the Bryce-Brain vault (`wiki/answers/
 
 Every episode asks one question: what if you had, or were, something nature never meant a person to have, a pet megalodon, a body full of parasites, a house on an active volcano. The narrator tells the story to you, and you are Doug. Over a counted run of days, the thing goes wrong in new ways, and each problem is solved with real, sourced science that appears on screen as it is said. A named rival makes it worse, a science friend explains it, an official tries to shut it down. The story ends differently every time: a win, a rescue, a narrow escape, a release. Then the narrator says plainly what was real, what was made up, and one real safety rule.
 
+## Two long-video pipelines (added 2026-12-27)
+
+| | Toon (`whatif.yml`) | WF flat explainer (`wfepisode.yml`, `longform_wf/`) |
+|---|---|---|
+| Status | Manual dispatch only; made w01 | Automatic, one episode a day at most; made ep-0001 |
+| Length | 1,800 to 2,000 words, 12 to 13 min | 1,650 to 1,900 words, 8 to 10 min (Bryce, 2026-12-27: "Native 8-10 min episode") |
+| Voices | The voiced cast below | One narrator (Charon) reads every line, as built |
+| Story spec | This file | `longform_wf/prompts/script.md`, checked by `longform_wf/episode.py`; it does not read this file |
+| Advice | Beat 8 safety rule | None: facts only, never an instruction (trust rule 2026-12-25) |
+
+The cast, beat sheet and word targets below are the toon spec. In both: you are Doug, he never dies, no gore, animals never talk, two sources per fact.
+
 ## Doug as "you"
 
 - The narrator always speaks in the second person: "you wake up", "you sign it anyway". The viewer is Doug.
@@ -50,7 +62,7 @@ Locked designs as drawn by the toon engine (`studio/toon.py` CAST_LOOKS, `pilots
 
 ## Beat sheet
 
-Timing targets assume 1,800 to 2,000 spoken words, about 12 to 13 minutes with the voiced cast (about 150 words a minute). Word numbers count spoken lines only.
+Toon pipeline (WF episodes: see the table above). Timing targets assume 1,800 to 2,000 spoken words, about 12 to 13 minutes with the voiced cast (about 150 words a minute). Word numbers count spoken lines only.
 
 | # | Beat | Target | What it must do |
 |---|---|---|---|
@@ -64,7 +76,8 @@ Timing targets assume 1,800 to 2,000 spoken words, about 12 to 13 minutes with t
 | 8 | Honesty and safety close | last 60 to 75 seconds | What was real, what was made up, one real safety rule with two sources |
 | 9 | Comment question | last 10 seconds | Two options from inside the story: "Comment X or Y" |
 
-**Live experiment: cold open (CD 2026-12-06, memo `data/insights/2026-12-06.md` section 3). Applies to the next What If episode (w02) only.**
+**Live experiment: cold open (CD 2026-12-06, memo `data/insights/2026-12-06.md` section 3). Applies to the next toon episode (w02) only.**
+**Status 2026-12-27: not run.** w02 was never made, so there is no result. ep-0001 is a WF episode and is not this test; do not record its result here.
 Beat 1 opens on the episode's peak image, already happening: the most extreme moment of the story, which the
 ending delivers, shown in the first shot and told in the present tense, with the counted number in the first
 spoken line. Then the story resets ("Thirty days earlier..."). Everything else stays at the timings above
@@ -105,7 +118,7 @@ spoken line. Then the story resets ("Thirty days earlier..."). Everything else s
 Bryce, 2026-12-24 ("Yes, do that", to keeping Doug in danger through every reel). Every Short and reel, in any style (WF flat explainers in `shorts_wf/`, A2, toon):
 - Frame 1 shows Doug already in trouble with the thing the reel is about.
 - Doug stays on screen through the science part, reacting to each beat (worried, shocked on the peak). A shot about something else (a cell, a chart) keeps him as a small reacting bust in a corner.
-- He gets out of it with the real fix, which is the real safety rule. He never dies (Rules above).
+- He gets out of it through something true. Cloud Shorts (WF and A2) say it as a sourced fact about the animal or the science, never as an instruction, tip, safety step or first aid: `shorts_a2/plan.py` rejects those (trust rule 2026-12-25, after 5 of 11 cloud Shorts were blocked). Toon Shorts from `whatif.yml` keep the real fix, which is the real safety rule. He never dies (Rules above).
 - `shorts_wf/wf.py check` fails a reel unless Doug is on screen in 80% of its lines, including the first and last.
 
 ## Episode log

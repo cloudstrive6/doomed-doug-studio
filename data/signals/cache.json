@@ -76,7 +76,7 @@
   }
  },
  "mariana trench": {
-  "at": "2026-12-14T04:54:18.419076+00:00",
+  "at": "2026-12-27T14:03:18.136600+00:00",
   "data": {
    "demand": {
     "score": 8,
@@ -84,7 +84,6 @@
      "mariana trench",
      "mariana trench footage",
      "mariana trench productions",
-     "mariana trench documentary",
      "mariana trench sounds",
      "mariana trench for kids",
      "mariana trench band",
@@ -92,65 +91,66 @@
      "mariana trench song",
      "mariana trench animals",
      "mariana trench depth",
+     "mariana trench video",
      "all about mariana trench"
     ]
    },
    "saturation": {
-    "copies_100k": 16,
+    "copies_100k": 11,
     "channels": [
      "Ambrose Discovery",
      "BeyondTheBlue",
-     "Bixu",
      "DarkFind",
-     "Dhruv Rathee",
-     "Estranho Por Natureza",
      "GetsetflySCIENCE by Gaurav Thakur",
-     "Homosapiens",
      "Joe Scott",
-     "KRONVEIL"
+     "KRONVEIL",
+     "Kingsanity",
+     "Neko Studio",
+     "Reino Perdido",
+     "Think Deep"
     ],
-    "vph_median": 1482.0,
-    "vph_best": 9527.2,
+    "vph_median": 1152.1,
+    "vph_best": 3244.7,
     "top": [
-     {
-      "title": "Deep Sea Mysteries That Science Can't Explain! | Dhruv Rathee",
-      "channel": "Dhruv Rathee",
-      "views": 19818533,
-      "age_days": 86.7,
-      "vph": 9527.2,
-      "id": "q678XLOueN8"
-     },
      {
       "title": "Something Strange Is Happening at the Bottom of the Ocean",
       "channel": "GetsetflySCIENCE by Gaurav Thakur",
-      "views": 5285341,
-      "age_days": 57.6,
-      "vph": 3825.3,
+      "views": 5525159,
+      "age_days": 71.0,
+      "vph": 3244.7,
       "id": "DHqZsYn6ifs"
-     },
-     {
-      "title": "¿Por qué la Fosa de las Marianas Sigue Aterrorizando a los Científicos?",
-      "channel": "Homosapiens",
-      "views": 7389326,
-      "age_days": 88.3,
-      "vph": 3485.9,
-      "id": "Aarn1kRt0ig"
-     },
-     {
-      "title": "What Victor Vescovo Found at the Bottom of the Mariana Trench.. | Joe Rogan",
-      "channel": "DarkFind",
-      "views": 1536539,
-      "age_days": 22.0,
-      "vph": 2905.1,
-      "id": "N9Kfojgojuk"
      },
      {
       "title": "Why No One Talks About The Second Deepest Trench",
       "channel": "BeyondTheBlue",
-      "views": 4265079,
-      "age_days": 61.6,
-      "vph": 2885.9,
+      "views": 4663465,
+      "age_days": 75.0,
+      "vph": 2592.2,
       "id": "XEzEW8VUmMM"
+     },
+     {
+      "title": "What if you set off a nuke in the Mariana Trench?",
+      "channel": "xkcd's What If?",
+      "views": 3168806,
+      "age_days": 60.9,
+      "vph": 2169.1,
+      "id": "alkJ7xScBiw"
+     },
+     {
+      "title": "What Victor Vescovo Found at the Bottom of the Mariana Trench.. | Joe Rogan",
+      "channel": "DarkFind",
+      "views": 1790466,
+      "age_days": 35.4,
+      "vph": 2106.3,
+      "id": "N9Kfojgojuk"
+     },
+     {
+      "title": "Как Два Человека Опустились На Дно Марианской Впадины В Стальном Шаре",
+      "channel": "KRONVEIL",
+      "views": 1447750,
+      "age_days": 33.6,
+      "vph": 1797.6,
+      "id": "dpomVW_ES80"
      }
     ]
    }
@@ -839,7 +839,7 @@
   }
  },
  "orca": {
-  "at": "2026-12-14T04:55:06.954474+00:00",
+  "at": "2026-12-27T14:03:18.136600+00:00",
   "data": {
    "demand": {
     "score": 10,
@@ -849,39 +849,48 @@
      "orcas hunting",
      "orca documentary",
      "orca attack",
-     "orcas island",
      "orca rams sunfish",
-     "orca encounter",
+     "orcas island",
      "orca sounds",
      "orcas hunting seals",
+     "orca movie",
      "orca hunting",
-     "orca vs great white"
+     "orca explodes sunfish"
     ]
    },
    "saturation": {
-    "copies_100k": 2,
+    "copies_100k": 3,
     "channels": [
+     "Acontece no Mundo",
      "LAREX",
      "Mark Rober"
     ],
-    "vph_median": 38867.7,
-    "vph_best": 66979.1,
+    "vph_median": 8549.7,
+    "vph_best": 47654.4,
     "top": [
      {
       "title": "I Tested The World's Most Dangerous Animals",
       "channel": "Mark Rober",
-      "views": 36363984,
-      "age_days": 22.6,
-      "vph": 66979.1,
+      "views": 41175854,
+      "age_days": 36.0,
+      "vph": 47654.4,
       "id": "gicEOsFtMxw"
      },
      {
       "title": "Чому навіть косатки бояться цих трьох тварин?",
       "channel": "LAREX",
-      "views": 7439667,
-      "age_days": 28.8,
-      "vph": 10756.2,
+      "views": 8659137,
+      "age_days": 42.2,
+      "vph": 8549.7,
       "id": "QyZKqp8S5gM"
+     },
+     {
+      "title": "Os Únicos 3 Animais Que Fazem as Orcas Fugirem",
+      "channel": "Acontece no Mundo",
+      "views": 4958407,
+      "age_days": 64.5,
+      "vph": 3203.5,
+      "id": "vudsj2SdhkI"
      }
     ]
    }
@@ -1800,78 +1809,79 @@
   }
  },
  "oarfish": {
-  "at": "2026-12-14T04:54:18.419076+00:00",
+  "at": "2026-12-27T14:03:18.136600+00:00",
   "data": {
    "demand": {
     "score": 10,
     "suggestions": [
-     "oarfishnaments fisch",
      "oarfish",
-     "oarfishnaments",
-     "oarfishments fisch",
+     "oarfishnament fisch",
+     "oarfishnament",
      "oarfish swimming",
-     "oarfishnaments fischmas 3",
      "oarfish documentary",
      "oarfish octonauts",
      "oarfish river monsters",
-     "oarfish fisch roblox",
+     "oarfish jeremy wade",
      "oarfish dredge",
-     "oarfish jeremy wade"
+     "oarfish animal crossing",
+     "oarfish fishing",
+     "oarfish facts"
     ]
    },
    "saturation": {
-    "copies_100k": 7,
+    "copies_100k": 8,
     "channels": [
-     "Camiray",
      "Hank Green",
-     "Kaushik Bhattacharjee Extra",
+     "Luppi",
+     "Nol Cahaya",
      "OctoLab",
+     "Teoria do Abismo",
      "Think Deep",
      "Tò Mò 1",
-     "अंतरिक्ष TV by Kaushik Bhattacharjee"
+     "あらかわちゃんねる"
     ],
-    "vph_median": 755.0,
-    "vph_best": 1291.3,
+    "vph_median": 613.5,
+    "vph_best": 16296.3,
     "top": [
+     {
+      "title": "10年に1度の奇跡リュウグウノツカイの幼魚の群れをガサガサで捕獲！？",
+      "channel": "あらかわちゃんねる",
+      "views": 416291,
+      "age_days": 1.1,
+      "vph": 16296.3,
+      "id": "QrQBwNMWnGQ"
+     },
+     {
+      "title": "ఈ చేప కనిపిస్తే ప్రళయం వస్తుందా? | Mystery of the Doomsday Oarfish",
+      "channel": "Think Deep",
+      "views": 925226,
+      "age_days": 37.0,
+      "vph": 1041.3,
+      "id": "4T_EDr97PLM"
+     },
      {
       "title": "We Have Still Barely Seen the Longest Fish",
       "channel": "Hank Green",
-      "views": 1000482,
-      "age_days": 32.3,
-      "vph": 1291.3,
+      "views": 1021633,
+      "age_days": 45.7,
+      "vph": 932.2,
       "id": "TiCpzkQcbdc"
      },
      {
       "title": "Why You’d Never Want To Meet An Oarfish",
       "channel": "OctoLab",
-      "views": 255971,
-      "age_days": 8.5,
-      "vph": 1249.4,
+      "views": 386135,
+      "age_days": 21.9,
+      "vph": 734.1,
       "id": "44Ux8ji3B9g"
      },
      {
-      "title": "ఈ చేప కనిపిస్తే ప్రళయం వస్తుందా? | Mystery of the Doomsday Oarfish",
-      "channel": "Think Deep",
-      "views": 565974,
-      "age_days": 23.6,
-      "vph": 997.5,
-      "id": "4T_EDr97PLM"
-     },
-     {
-      "title": "حوار مع سمكة يوم القيامة أو سمكة المجداف و لماذا سميت بهذا الإسم الغريب   #viral #اكسبلور #ماوراءيات",
-      "channel": "Camiray",
-      "views": 473937,
-      "age_days": 20.3,
-      "vph": 971.8,
-      "id": "nM7LQYE0zOg"
-     },
-     {
-      "title": "PEIXE-REMO: o \"monstro marinho\" que quase ninguém viu vivo",
-      "channel": "Teoria do Abismo",
-      "views": 98960,
-      "age_days": 7.7,
-      "vph": 538.1,
-      "id": "oBuqkSIS1Bs"
+      "title": "Tak Ada yang Normal dari Oarfish... Ini Alasannya",
+      "channel": "Nol Cahaya",
+      "views": 108489,
+      "age_days": 9.2,
+      "vph": 493.0,
+      "id": "_uZihNStAUU"
      }
     ]
    }
@@ -5906,39 +5916,48 @@
   }
  },
  "mosquito": {
-  "at": "2026-12-14T04:55:06.954474+00:00",
+  "at": "2026-12-27T14:03:18.136600+00:00",
   "data": {
    "demand": {
     "score": 10,
     "suggestions": [
-     "mosquito bowl",
      "mosquito",
      "mosquito sound",
-     "mosquito bite",
+     "mosquito bowl",
      "mosquito trap",
+     "mosquito bite",
      "mosquito snapper",
      "mosquito repellent",
-     "mosquito song",
      "mosquito bowl trailer",
-     "mosquito pinkpantheress",
+     "mosquito song",
      "mosquito dunks",
-     "mosquito ai song"
+     "mosquito pinkpantheress",
+     "every mosquito"
     ]
    },
    "saturation": {
-    "copies_100k": 1,
+    "copies_100k": 2,
     "channels": [
-     "Maya Kids"
+     "Maya Kids",
+     "Unlimited Playtime"
     ],
-    "vph_median": 2268.2,
-    "vph_best": 2268.2,
+    "vph_median": 2198.2,
+    "vph_best": 2491.2,
     "top": [
+     {
+      "title": "Shiva par kiya mosquito ne attack! | Shiva | Toonasur",
+      "channel": "Unlimited Playtime",
+      "views": 3101044,
+      "age_days": 51.9,
+      "vph": 2491.2,
+      "id": "28q7MkGXTlI"
+     },
      {
       "title": "XÔ, XÔ MOSQUITINHO! 🦟🎵 (Clipe Oficial Maya Kids)",
       "channel": "Maya Kids",
-      "views": 2919145,
-      "age_days": 53.6,
-      "vph": 2268.2,
+      "views": 3063864,
+      "age_days": 67.0,
+      "vph": 1905.2,
       "id": "5cZMKaI6qm8"
      }
     ]
@@ -6759,47 +6778,57 @@
   }
  },
  "komodo dragon": {
-  "at": "2026-12-14T04:55:06.954474+00:00",
+  "at": "2026-12-27T14:03:18.136600+00:00",
   "data": {
    "demand": {
-    "score": 7,
+    "score": 9,
     "suggestions": [
      "komodo dragon",
      "komodo dragon eating",
      "komodo dragon eating goat",
-     "komodo dragon eating deer",
      "komodo dragon hunting",
      "komodo dragon attack",
+     "komodo dragon eating deer",
      "komodo dragon vs crocodile",
      "komodo dragon fight",
+     "komodo dragon running",
      "komodo dragon eating monkey",
-     "komodo dragon documentary",
-     "komodo dragon running"
+     "komodo dragon block tales ost",
+     "i got a komodo dragon"
     ]
    },
    "saturation": {
-    "copies_100k": 2,
+    "copies_100k": 3,
     "channels": [
      "Daiichi-TV NEWS",
+     "RedHorn Ateler",
      "Tudor Totz - Learning Videos for Kids!"
     ],
-    "vph_median": 1656.3,
-    "vph_best": 2292.7,
+    "vph_median": 1777.8,
+    "vph_best": 4516.5,
     "top": [
+     {
+      "title": "Massive Komodo Dragons to Luxury Handbag & Shoes | How Premium Leather Products Are Made",
+      "channel": "RedHorn Ateler",
+      "views": 2065094,
+      "age_days": 19.1,
+      "vph": 4516.5,
+      "id": "Rv2kCyFFnEk"
+     },
      {
       "title": "Meet the Southeast Asian Jungle Animals | Let's Build a Volcano Diorama!",
       "channel": "Tudor Totz - Learning Videos for Kids!",
-      "views": 1035087,
-      "age_days": 18.8,
-      "vph": 2292.7,
+      "views": 1373564,
+      "age_days": 32.2,
+      "vph": 1777.8,
       "id": "LuRVEdKEQvE"
      },
      {
       "title": "【世界最大のトカゲ】インドネシア国獣･絶滅危惧種｢コモドドラゴン｣ペアが｢iZoo｣に到着！(静岡･河津町)",
       "channel": "Daiichi-TV NEWS",
-      "views": 1146561,
-      "age_days": 46.8,
-      "vph": 1020.0,
+      "views": 1161012,
+      "age_days": 60.2,
+      "vph": 803.3,
       "id": "-qmfUi1xOKU"
      }
     ]
@@ -8071,7 +8100,7 @@
   }
  },
  "saltwater crocodile": {
-  "at": "2026-12-14T04:55:06.954474+00:00",
+  "at": "2026-12-27T14:03:18.136600+00:00",
   "data": {
    "demand": {
     "score": 9,
@@ -8079,10 +8108,10 @@
      "saltwater crocodile",
      "saltwater crocodile attack",
      "saltwater crocodile vs shark",
-     "saltwater crocodile vs great white shark",
      "saltwater crocodile documentary",
      "saltwater crocodile australia",
      "saltwater crocodile florida",
+     "saltwater crocodile hunting",
      "saltwater crocodile in ocean",
      "saltwater crocodile vs nile crocodile",
      "saltwater crocodile bite force",
@@ -8091,29 +8120,38 @@
     ]
    },
    "saturation": {
-    "copies_100k": 2,
+    "copies_100k": 3,
     "channels": [
+     "Australia Zoo",
      "Spanian",
-     "Wild Animals - Animal Documentary"
+     "WildFacts"
     ],
-    "vph_median": 1031.8,
-    "vph_best": 1194.4,
+    "vph_median": 709.1,
+    "vph_best": 3405.1,
     "top": [
      {
-      "title": "WILD PHILIPPINES | The Most Dangerous Predators You’ve Ever Seen | Animal Documentary",
-      "channel": "Wild Animals - Animal Documentary",
-      "views": 1853548,
-      "age_days": 64.7,
-      "vph": 1194.4,
-      "id": "lQ7mjxscPwg"
+      "title": "Crocodile VS Alligator: They’re Not the Same",
+      "channel": "WildFacts",
+      "views": 2438174,
+      "age_days": 29.8,
+      "vph": 3405.1,
+      "id": "mV4sipJ0QpI"
      },
      {
       "title": "I Went Deep Into Australia’s Crocodile Country",
       "channel": "Spanian",
-      "views": 1041644,
-      "age_days": 49.9,
-      "vph": 869.2,
+      "views": 1077532,
+      "age_days": 63.3,
+      "vph": 709.1,
       "id": "U-JJrAUN-0U"
+     },
+     {
+      "title": "Robert Irwin's Croc Feed Special",
+      "channel": "Australia Zoo",
+      "views": 950719,
+      "age_days": 59.4,
+      "vph": 666.7,
+      "id": "iKd3a_5Ickw"
      }
     ]
    }
@@ -8405,63 +8443,64 @@
   }
  },
  "box jellyfish": {
-  "at": "2026-12-14T04:54:18.419076+00:00",
+  "at": "2026-12-27T14:03:18.136600+00:00",
   "data": {
    "demand": {
     "score": 9,
     "suggestions": [
      "box jellyfish",
      "box jellyfish sting",
-     "box jellyfish vs snake",
      "box jellyfish attack",
      "box jellyfish australia",
+     "box jellyfish vs snake",
      "box jellyfish eyes",
      "box jellyfish documentary",
      "box jellyfish hawaii",
+     "box jellyfish attack human",
      "box jellyfish eating",
      "box jellyfish swimming",
-     "box jellyfish venom",
      "every jellyfish"
     ]
    },
    "saturation": {
-    "copies_100k": 1,
+    "copies_100k": 2,
     "channels": [
-     "TerraGreen"
+     "TerraGreen",
+     "Twisted Lunchbox - Australia’s Best Kids TV"
     ],
-    "vph_median": 78.9,
-    "vph_best": 58543.3,
+    "vph_median": 66.5,
+    "vph_best": 26574.3,
     "top": [
      {
       "title": "I Got 3 Levels of Sea Creature Pets!",
       "channel": "TerraGreen",
-      "views": 9360944,
-      "age_days": 6.7,
-      "vph": 58543.3,
+      "views": 12783458,
+      "age_days": 20.0,
+      "vph": 26574.3,
       "id": "GIPHR-ipceM"
      },
      {
       "title": "DANGEROUS CHALLENGE: Give Box Jellyfish a Manicure... 🪼☠️ | Bushwhacked! (S2 E09 - FULL EPISODE)",
       "channel": "Twisted Lunchbox - Australia’s Best Kids TV",
-      "views": 97562,
-      "age_days": 36.3,
-      "vph": 111.9,
+      "views": 128800,
+      "age_days": 49.7,
+      "vph": 108.0,
       "id": "2tJJGQshy_w"
      },
      {
       "title": "Australia's Wildest Chef on Crocodile Encounters, Deadly Box Jellyfish & Surviving the Unthinkable",
       "channel": "Mark Bouris",
-      "views": 15358,
-      "age_days": 14.0,
-      "vph": 45.9,
+      "views": 16463,
+      "age_days": 27.3,
+      "vph": 25.1,
       "id": "Xpxuj0HmC-g"
      },
      {
       "title": "What's Inside a Box Jellyfish?",
       "channel": "Specimen",
-      "views": 3912,
-      "age_days": 12.4,
-      "vph": 13.2,
+      "views": 4563,
+      "age_days": 25.8,
+      "vph": 7.4,
       "id": "3ZsWlKtv0JA"
      }
     ]
@@ -9115,65 +9154,57 @@
   }
  },
  "leopard seal": {
-  "at": "2026-12-14T04:54:18.419076+00:00",
+  "at": "2026-12-27T14:03:18.136600+00:00",
   "data": {
    "demand": {
-    "score": 7,
+    "score": 8,
     "suggestions": [
      "leopard seal",
-     "leopard seal attack",
      "leopard seal sounds",
-     "leopard seal encounter",
-     "leopard seal happy feet",
-     "leopard seal vs orca",
      "leopard seal hunting",
+     "leopard seal happy feet",
+     "leopard seal encounter",
+     "leopard seal vs orca",
      "leopard seal vs polar bear",
+     "leopard seal vs killer whale",
      "leopard seal noises",
      "leopard seal documentary",
-     "leopard seal song"
+     "leopard seal song",
+     "evolution of leopard seal"
     ]
    },
    "saturation": {
-    "copies_100k": 4,
+    "copies_100k": 3,
     "channels": [
-     "ApexMorph",
      "DeAtra",
      "Depth Theory",
      "Simple Paint"
     ],
-    "vph_median": 1135.5,
-    "vph_best": 2514.8,
+    "vph_median": 325.6,
+    "vph_best": 1931.4,
     "top": [
      {
       "title": "Why You'd Never Want To Meet A Leopard Seal",
       "channel": "Depth Theory",
-      "views": 1759225,
-      "age_days": 29.1,
-      "vph": 2514.8,
+      "views": 1971372,
+      "age_days": 42.5,
+      "vph": 1931.4,
       "id": "UhsSo7V4an0"
-     },
-     {
-      "title": "Why Do Orcas Keep Trying to Feed Humans. It's Not Kindness",
-      "channel": "ApexMorph",
-      "views": 679540,
-      "age_days": 15.0,
-      "vph": 1881.7,
-      "id": "6q9X9RT-_Dw"
      },
      {
       "title": "How To Survive Every Apex Predator",
       "channel": "Simple Paint",
-      "views": 621719,
-      "age_days": 66.5,
-      "vph": 389.3,
+      "views": 624543,
+      "age_days": 79.9,
+      "vph": 325.6,
       "id": "rz04P1ap-40"
      },
      {
       "title": "Hashira React to Moreparz | (Neil the seal,Clyde ,Igor Lytvynchuk ,and Leopard Seal )",
       "channel": "DeAtra",
-      "views": 107358,
-      "age_days": 20.5,
-      "vph": 217.9,
+      "views": 122078,
+      "age_days": 33.9,
+      "vph": 150.0,
       "id": "kPvimgiUabA"
      }
     ]
@@ -10096,77 +10127,77 @@
   }
  },
  "polar bear": {
-  "at": "2026-10-29T16:05:57.049536+00:00",
+  "at": "2026-12-27T14:03:18.136600+00:00",
   "data": {
    "demand": {
     "score": 10,
     "suggestions": [
      "polar bear",
      "polar bear 2026",
-     "polar bear polar bear what do you hear",
      "polar bear attacks",
+     "polar bear polar bear what do you hear",
      "polar bear hunt",
-     "polar bears for kids",
-     "polar bear encounter",
-     "polar bear vs grizzly bear",
-     "polar bear sounds",
      "polar bear documentary",
-     "polar bear song",
-     "polar bear fight"
+     "polar bear cubs",
+     "polar bear encounter",
+     "polar bear den",
+     "polar bear polar bear what do you hear song",
+     "polar bear meme",
+     "all polar bear 2026"
     ]
    },
    "saturation": {
     "copies_100k": 6,
     "channels": [
-     "OctoLab",
-     "Peppa Pig - Official Channel",
-     "Primal Buzz",
+     "Barobod",
+     "Damn Seconds",
+     "Mr Muscle",
+     "My PB and J",
      "ROOKIE",
-     "Vlad and Niki Collection EN",
-     "al1"
+     "Vlad and Niki Collection EN"
     ],
-    "vph_median": 2287.3,
-    "vph_best": 4307.3,
+    "vph_median": 3472.4,
+    "vph_best": 5158.8,
     "top": [
      {
-      "title": "Why Polar Bears Are The Weirdest Apex Predator on Earth",
-      "channel": "OctoLab",
-      "views": 3101796,
-      "age_days": 30.0,
-      "vph": 4307.3,
-      "id": "mohwt0FHN8c"
+      "title": "Elephant 2028 Vs Polar Bear 2026 Vs Bird 2027 | Animations ",
+      "channel": "Mr Muscle",
+      "views": 6361367,
+      "age_days": 51.4,
+      "vph": 5158.8,
+      "id": "YWtmA3SXhgg"
      },
      {
-      "title": "Polar Bear 2026 Is About To Happen...",
-      "channel": "ROOKIE",
-      "views": 3055944,
-      "age_days": 30.1,
-      "vph": 4232.7,
-      "id": "5nvAzMFuxug"
+      "title": "CURSED MEME POLAR BEAR 2026 UPDATE!? What If I BECOME Elephant 2028, Bird 2027, Lion 2029,...",
+      "channel": "Barobod",
+      "views": 6037845,
+      "age_days": 52.0,
+      "vph": 4833.9,
+      "id": "fW_qtU8zL9E"
      },
      {
-      "title": "Wild Polar Animals in My House! Kids Learn Polar Animals Names & Fun Facts",
-      "channel": "Vlad and Niki Collection EN",
-      "views": 1898366,
-      "age_days": 28.3,
-      "vph": 2799.5,
-      "id": "ipxhtZ8LbPg"
+      "title": "Save the Creepy Animals UPDATE!? What If I BECOME Polar Bear 2026, Tiger 2031, Flamingo 2030,...",
+      "channel": "Barobod",
+      "views": 3902485,
+      "age_days": 40.0,
+      "vph": 4069.1,
+      "id": "9r4iuxHjul0"
      },
      {
-      "title": "We Played THE ICE BEAR MOD",
-      "channel": "al1",
-      "views": 1967129,
-      "age_days": 46.2,
-      "vph": 1775.2,
-      "id": "9yzn0wcqBmY"
+      "title": "1,000,000 NEW Horror Save The Animals Meme UPDATE! What If I BECOME Polar Bear 2026, Goobys 2040,...",
+      "channel": "Barobod",
+      "views": 2637620,
+      "age_days": 29.0,
+      "vph": 3789.4,
+      "id": "aYEVb6fFsFo"
      },
      {
-      "title": "Polar Bear vs Killer Whale | Arctic's Deadliest Predators | Wildlife Documentary",
-      "channel": "Primal Buzz",
-      "views": 1865371,
-      "age_days": 49.5,
-      "vph": 1569.1,
-      "id": "Sgv759nx3Sg"
+      "title": "Mini Crewmate Kills Minecraft Polar Bear 2026 Characters | Among Us",
+      "channel": "Damn Seconds",
+      "views": 4375244,
+      "age_days": 57.8,
+      "vph": 3155.5,
+      "id": "BDV87hKV534"
      }
     ]
    }
@@ -11511,7 +11542,7 @@
   }
  },
  "electric eel": {
-  "at": "2026-10-31T16:05:03.828204+00:00",
+  "at": "2026-12-27T14:03:18.136600+00:00",
   "data": {
    "demand": {
     "score": 7,
@@ -11522,37 +11553,37 @@
      "electric eel seaworld san diego",
      "electric eel attack",
      "electric eel vs crocodile",
-     "electric eel drain cleaner",
-     "electric eel vs",
      "electric eel shocking animals",
-     "electric eel kills alligator",
-     "electric eel feeding"
+     "electric eel drain cleaner",
+     "electric eel roller coaster",
+     "electric eel vs",
+     "electric eel seaworld"
     ]
    },
    "saturation": {
     "copies_100k": 2,
     "channels": [
-     "Lai Drama",
-     "LivingZoo"
+     "Huling Alas",
+     "Rare & Ruthless"
     ],
-    "vph_median": 427.3,
-    "vph_best": 708.8,
+    "vph_median": 1219.5,
+    "vph_best": 1422.8,
     "top": [
      {
-      "title": "The Insane Science Of Electric Eels",
-      "channel": "LivingZoo",
-      "views": 681533,
-      "age_days": 40.1,
-      "vph": 708.8,
-      "id": "6nQebcNFdBU"
+      "title": "ELECTRIC EEL VS PIRANHA SWARM | WHO WINS IN A FIGHT TO DEATH",
+      "channel": "Rare & Ruthless",
+      "views": 1222291,
+      "age_days": 35.8,
+      "vph": 1422.8,
+      "id": "k7k_CdLGK_E"
      },
      {
-      "title": "【FULL】⚡️Eel attack exposes cheating hubby! Billionaire heiress destroys his empire.",
-      "channel": "Lai Drama",
-      "views": 214763,
-      "age_days": 61.3,
-      "vph": 145.9,
-      "id": "6KbY0QfEYPo"
+      "title": "3 taong na-coma dahil sa pinsan—nagising na may electric eel clone system, yumaman at gumanti!",
+      "channel": "Huling Alas",
+      "views": 590524,
+      "age_days": 24.2,
+      "vph": 1016.3,
+      "id": "pLFpvTcGBzw"
      }
     ]
    }
@@ -16699,73 +16730,75 @@
   }
  },
  "giant hornet": {
-  "at": "2026-12-14T04:55:06.954474+00:00",
+  "at": "2026-12-27T14:03:18.136600+00:00",
   "data": {
    "demand": {
     "score": 7,
     "suggestions": [
      "giant hornet",
+     "giant hornet nest removal",
      "giant hornet vs bees",
      "giant hornet sting",
      "giant hornet nest",
      "giant hornet vs praying mantis",
      "giant hornet sting coyote peterson",
-     "giant hornet sound",
-     "giant hornet vs",
      "giant hornet vs honeybee",
+     "giant hornet sound",
      "giant hornet vs scorpion",
-     "giant hornet attack"
+     "giant hornet vs"
     ]
    },
    "saturation": {
-    "copies_100k": 3,
+    "copies_100k": 5,
     "channels": [
+     "Bruno&Joel RANDOM",
+     "Film en Resumen",
      "Fresh Tech",
      "Nomadic Honey Hunters",
-     "おーちゃんねる"
+     "昆虫バカセ"
     ],
-    "vph_median": 1622.8,
-    "vph_best": 3290.8,
+    "vph_median": 2622.9,
+    "vph_best": 8325.1,
     "top": [
      {
-      "title": "Harvesting giant hornet larvae - Terrifying beyond imagination",
-      "channel": "Nomadic Honey Hunters",
-      "views": 7090584,
-      "age_days": 89.8,
-      "vph": 3290.8,
-      "id": "i39lYHIbJnw"
+      "title": "Why Wasps Fear Dragonflies: No Venom, No Stinger, and They Even Eat Hornets",
+      "channel": "Film en Resumen",
+      "views": 608468,
+      "age_days": 3.0,
+      "vph": 8325.1,
+      "id": "EtjKxDff5rI"
+     },
+     {
+      "title": "🐝Tumbo Peligrosas Avispas Gigantes🐝",
+      "channel": "Bruno&Joel RANDOM",
+      "views": 8433926,
+      "age_days": 87.7,
+      "vph": 4004.7,
+      "id": "RIu3CiWkV_M"
+     },
+     {
+      "title": "The Japanese giant hornet  vs  Sawtooth stag beetle ”Great  counterattack”",
+      "channel": "昆虫バカセ",
+      "views": 6756226,
+      "age_days": 86.2,
+      "vph": 3267.2,
+      "id": "6f7N4oiUC_A"
      },
      {
       "title": "​Found the Biggest Murder Hornet Nest Ever: Tense Showdown for Larvae",
       "channel": "Nomadic Honey Hunters",
-      "views": 1946994,
-      "age_days": 26.7,
-      "vph": 3034.7,
+      "views": 2525143,
+      "age_days": 40.1,
+      "vph": 2622.9,
       "id": "3swUmbCDgb0"
-     },
-     {
-      "title": "怒れるミツバチの巣にオオスズメバチの女王を差し出すと…",
-      "channel": "おーちゃんねる",
-      "views": 1616903,
-      "age_days": 22.8,
-      "vph": 2956.4,
-      "id": "UM8mnxAshXM"
      },
      {
       "title": "​Giant Hornet Larvae Harvesting Is So Dangerous That One Small Mistake Costs Dearly",
       "channel": "Nomadic Honey Hunters",
-      "views": 428918,
-      "age_days": 61.8,
-      "vph": 289.2,
+      "views": 429790,
+      "age_days": 75.2,
+      "vph": 238.2,
       "id": "aXqxuf4ReBs"
-     },
-     {
-      "title": "Intense Showdown with Death Hornets: Harvesting Giant Hornet Larvae (Batch 2)",
-      "channel": "Nomadic Honey Hunters",
-      "views": 304979,
-      "age_days": 45.8,
-      "vph": 277.5,
-      "id": "uxOaqpQO0n4"
      }
     ]
    }
@@ -17658,74 +17691,74 @@
   }
  },
  "goliath birdeater": {
-  "at": "2026-11-15T19:39:37.969483+00:00",
+  "at": "2026-12-27T14:03:18.136600+00:00",
   "data": {
    "demand": {
     "score": 8,
     "suggestions": [
      "goliath birdeater",
-     "goliath birdeater spider",
      "goliath birdeater tarantula",
      "goliath birdeater hissing",
+     "goliath birdeater facts",
      "goliath birdeater bite",
      "goliath birdeater pet",
      "goliath birdeater feeding",
-     "goliath birdeater handling",
-     "goliath birdeater eating",
+     "goliath birdeater tarantula eating a bird",
+     "goliath birdeater hunting",
      "goliath birdeater enclosure",
-     "goliath birdeater eating bird",
-     "goliath birdeater care"
+     "goliath birdeater spider",
+     "goliath birdeater eating bird"
     ]
    },
    "saturation": {
     "copies_100k": 3,
     "channels": [
      "Benny Goes Wild",
-     "MyWildBackyard",
-     "Steve Backshall"
+     "Steve Backshall",
+     "Veltrix"
     ],
-    "vph_median": 78.2,
-    "vph_best": 2845.7,
+    "vph_median": 456.5,
+    "vph_best": 2975.9,
     "top": [
+     {
+      "title": "ARACHNID Update v2.5 | REALISTIC TEXTURES!?",
+      "channel": "Veltrix",
+      "views": 311532,
+      "age_days": 4.4,
+      "vph": 2975.9,
+      "id": "Ip3N05JnUvQ"
+     },
      {
       "title": "6 Spiders You Really Don't Want to Mess With",
       "channel": "Steve Backshall",
-      "views": 1172854,
-      "age_days": 17.2,
-      "vph": 2845.7,
+      "views": 1561527,
+      "age_days": 58.9,
+      "vph": 1103.9,
       "id": "RfrGeRcJ6A4"
      },
      {
       "title": "From the Most Harmless House Spider to the One That Can Bite Through Your Shoe",
       "channel": "Benny Goes Wild",
-      "views": 615990,
-      "age_days": 39.2,
-      "vph": 655.5,
+      "views": 886466,
+      "age_days": 80.9,
+      "vph": 456.5,
       "id": "tffvolxtukQ"
      },
      {
-      "title": "The World's Largest Arachnid Isn't On Land",
-      "channel": "MyWildBackyard",
-      "views": 331495,
-      "age_days": 63.9,
-      "vph": 216.1,
-      "id": "dS3ByBWh0ew"
+      "title": "This can't be Minecraft! | ARACHNID",
+      "channel": "bubblevader",
+      "views": 26008,
+      "age_days": 23.8,
+      "vph": 45.6,
+      "id": "_ipEJvv0kHk"
      },
      {
-      "title": "Feeding the GIANT Theraphosa collection",
-      "channel": "Dave's Little Beasties",
-      "views": 16309,
-      "age_days": 6.6,
-      "vph": 103.4,
-      "id": "U1T5UJ7Pc-M"
-     },
-     {
-      "title": "Goliath Birdeater From Birth to a New Generation #goliathbirdeater #amazon #spiderman #wildlife",
-      "channel": "Whispers-Wild",
-      "views": 10524,
-      "age_days": 8.3,
-      "vph": 53.1,
-      "id": "AdLaE_anbKc"
+      "title": "The Spider So Big It Eats Birds",
+      "channel": "THE BEASTS",
+      "views": 41096,
+      "age_days": 81.9,
+      "vph": 20.9,
+      "id": "zcDxv0xowTk"
      }
     ]
    }
@@ -18546,7 +18579,7 @@
   }
  },
  "king cobra": {
-  "at": "2026-12-14T04:55:06.954474+00:00",
+  "at": "2026-12-27T14:03:18.136600+00:00",
   "data": {
    "demand": {
     "score": 9,
@@ -18560,8 +18593,8 @@
      "king cobra vs python",
      "king cobra kings island",
      "king cobra documentary",
-     "king cobra firework",
      "king cobra hiss",
+     "king cobra firework",
      "every king cobra in cobra kai"
     ]
    },
@@ -18571,51 +18604,51 @@
      "Cobra Prince",
      "Gajanand Gurjar ",
      "MithunBhaiii",
-     "Sourav Joshi Vlogs",
+     "Shiva Learning Kids Classes",
      "world snake USA"
     ],
-    "vph_median": 10195.9,
-    "vph_best": 10891.5,
+    "vph_median": 5351.9,
+    "vph_best": 9034.0,
     "top": [
-     {
-      "title": "01.   Mongoose vs King Cobra 🐍 | The Most Intense Wildlife Battle! Who Will Win? 😱🔥 #shorts #videos",
-      "channel": "Gajanand Gurjar ",
-      "views": 3379124,
-      "age_days": 12.9,
-      "vph": 10891.5,
-      "id": "gI7GKieiSck"
-     },
      {
       "title": "**HONEY BADGER VS KING COBRA**#shorts",
       "channel": "MithunBhaiii",
-      "views": 12582228,
-      "age_days": 49.0,
-      "vph": 10688.9,
+      "views": 13535349,
+      "age_days": 62.4,
+      "vph": 9034.0,
       "id": "MCKXv6-tDT4"
-     },
-     {
-      "title": "Snake Aagya Gharpe 😲 Cobra",
-      "channel": "Sourav Joshi Vlogs",
-      "views": 10546818,
-      "age_days": 43.1,
-      "vph": 10195.9,
-      "id": "YkL-jA0QsQw"
      },
      {
       "title": "king Cobra live in punjab",
       "channel": "world snake USA",
-      "views": 8011657,
-      "age_days": 37.1,
-      "vph": 9002.5,
+      "views": 8011673,
+      "age_days": 50.5,
+      "vph": 6615.3,
       "id": "feB6zTKf68U"
      },
      {
-      "title": "NAGULAT ANG LAHAT SA LAKI NG COBRA SA HALAMANAN 😱",
+      "title": "01.   Mongoose vs King Cobra 🐍 | The Most Intense Wildlife Battle! Who Will Win? 😱🔥 #shorts #videos",
+      "channel": "Gajanand Gurjar ",
+      "views": 3379155,
+      "age_days": 26.3,
+      "vph": 5351.9,
+      "id": "gI7GKieiSck"
+     },
+     {
+      "title": "Part 2. NAPALABAN ANG GRUPO NI COBRA PRINCE SA MONSTER PHYTON ",
       "channel": "Cobra Prince",
-      "views": 1184035,
-      "age_days": 38.7,
-      "vph": 1273.7,
-      "id": "izLCMRMN33E"
+      "views": 2078635,
+      "age_days": 32.1,
+      "vph": 2697.4,
+      "id": "E3q178HKhbs"
+     },
+     {
+      "title": "22 साँपों के नाम 🐍 | 22 Snake Names in Hindi & English | Kids Animal Learning",
+      "channel": "Shiva Learning Kids Classes",
+      "views": 2007828,
+      "age_days": 50.2,
+      "vph": 1666.3,
+      "id": "VD-NTuAlQ1A"
      }
     ]
    }
@@ -19169,77 +19202,77 @@
   }
  },
  "giant squid": {
-  "at": "2026-12-14T04:55:06.954474+00:00",
+  "at": "2026-12-27T14:03:18.136600+00:00",
   "data": {
    "demand": {
     "score": 9,
     "suggestions": [
      "giant squid",
-     "giant squid footage",
      "giant squid fishing",
+     "giant squid footage",
      "giant squid vs sperm whale",
-     "giant squid caught on camera",
+     "giant squid caught",
+     "giant squid deep sea hunt",
      "giant squidward",
+     "giant squid vs colossal squid",
      "giant squid attack",
      "giant squid documentary",
      "giant squid video",
-     "giant squid read aloud",
-     "giant squid 2012",
-     "giant squid book"
+     "giant squid read aloud"
     ]
    },
    "saturation": {
     "copies_100k": 6,
     "channels": [
+     "ApexMorph",
      "BVIANS",
+     "Barbascura eXtra",
      "BeyondTheBlue",
-     "Mundo Ganadero",
-     "NewsNation",
-     "Nick Kratka",
+     "BlacktipH",
      "Squidium"
     ],
-    "vph_median": 922.6,
-    "vph_best": 14896.3,
+    "vph_median": 3635.5,
+    "vph_best": 12164.2,
     "top": [
      {
-      "title": "I Caught Every Exotic Ocean Animal!",
-      "channel": "Nick Kratka",
-      "views": 28093237,
-      "age_days": 78.6,
-      "vph": 14896.3,
-      "id": "4TcKGZeg9AI"
+      "title": "Dropping Baits 7000ft Until a Giant Squid Bites",
+      "channel": "BlacktipH",
+      "views": 3467377,
+      "age_days": 11.9,
+      "vph": 12164.2,
+      "id": "NM5Z3pIGDAA"
+     },
+     {
+      "title": "Why The Ocean Could Still Be Hiding Giant Predators",
+      "channel": "ApexMorph",
+      "views": 1612393,
+      "age_days": 7.9,
+      "vph": 8461.8,
+      "id": "-VynSslGVTE"
      },
      {
       "title": "why sperm whales get deadlier the deeper you go",
       "channel": "Squidium",
-      "views": 5408589,
-      "age_days": 24.5,
-      "vph": 9200.7,
+      "views": 5848032,
+      "age_days": 37.9,
+      "vph": 6433.6,
       "id": "Gg3UcmFSpME"
-     },
-     {
-      "title": "Tentacled UFO? Experts have explanation for bizarre Alaskan sight",
-      "channel": "NewsNation",
-      "views": 1166133,
-      "age_days": 31.9,
-      "vph": 1525.5,
-      "id": "5l5sAAzoh18"
-     },
-     {
-      "title": "Why Does Every Colossal Squid Live in One Spot in the Ocean?",
-      "channel": "BeyondTheBlue",
-      "views": 1031404,
-      "age_days": 46.6,
-      "vph": 922.6,
-      "id": "z-SpYWHIW_k"
      },
      {
       "title": "I Made a GIANT Squishy Dumpling to Surprise My Brother!",
       "channel": "BVIANS",
-      "views": 1431768,
-      "age_days": 64.9,
-      "vph": 919.6,
+      "views": 1572579,
+      "age_days": 78.3,
+      "vph": 837.4,
       "id": "GTH0W7MLeCU"
+     },
+     {
+      "title": "Why Does Every Colossal Squid Live in One Spot in the Ocean?",
+      "channel": "BeyondTheBlue",
+      "views": 1094314,
+      "age_days": 60.0,
+      "vph": 760.4,
+      "id": "z-SpYWHIW_k"
      }
     ]
    }
@@ -19911,20 +19944,20 @@
   }
  },
  "botfly": {
-  "at": "2026-11-22T20:38:45.139030+00:00",
+  "at": "2026-12-27T14:03:18.136600+00:00",
   "data": {
    "demand": {
     "score": 7,
     "suggestions": [
      "botfly",
+     "botfly maggot removal",
      "botfly removal from cat",
+     "botfly removal from kitten",
      "botfly removal from squirrel",
+     "botfly maggot",
+     "botfly removal from bird",
      "botfly cat",
      "botfly squirrel",
-     "botfly removal from bird",
-     "botfly life cycle",
-     "botfly in cats nose",
-     "botfly removal from kitten",
      "botfly infestation"
     ]
    },
@@ -19933,15 +19966,15 @@
     "channels": [
      "Doctor ER"
     ],
-    "vph_median": 745.6,
-    "vph_best": 745.6,
+    "vph_median": 415.9,
+    "vph_best": 415.9,
     "top": [
      {
       "title": "It Was Living WHERE?!",
       "channel": "Doctor ER",
-      "views": 324792,
-      "age_days": 18.2,
-      "vph": 745.6,
+      "views": 527766,
+      "age_days": 52.9,
+      "vph": 415.9,
       "id": "FgoCt9Ikf70"
      }
     ]
@@ -20527,7 +20560,7 @@
   }
  },
  "death cap mushroom": {
-  "at": "2026-12-14T04:54:18.419076+00:00",
+  "at": "2026-12-27T14:03:18.136600+00:00",
   "data": {
    "demand": {
     "score": 7,
@@ -20540,59 +20573,59 @@
      "death cap mushroom cnn",
      "death cap mushroom eating",
      "death cap mushroom erin patterson",
-     "death cap mushroom wow",
      "death cap mushroom symptoms",
+     "death cap mushroom wow",
      "death cap mushroom netflix"
     ]
    },
    "saturation": {
     "copies_100k": 2,
     "channels": [
-     "Neon Rush",
+     "Bacterium",
      "Соседи Планеты"
     ],
-    "vph_median": 461.6,
-    "vph_best": 2501.4,
+    "vph_median": 94.6,
+    "vph_best": 1047.8,
     "top": [
      {
-      "title": "12 Mushrooms So Dangerous That No Mycologist Dares To Touch Them",
-      "channel": "Wade Thompson",
-      "views": 69042,
-      "age_days": 1.2,
-      "vph": 2501.4,
-      "id": "6b80ZMk1i8g"
+      "title": "From the Tastiest Mushroom to the One That Kills You Weeks Later",
+      "channel": "Bacterium",
+      "views": 380395,
+      "age_days": 15.1,
+      "vph": 1047.8,
+      "id": "gBiSDJfwePI"
      },
      {
       "title": "ВСЕ Грибы Убийцы и Принцип работы их Яда за 19 минут",
       "channel": "Соседи Планеты",
-      "views": 1413568,
-      "age_days": 50.9,
-      "vph": 1157.3,
+      "views": 1470618,
+      "age_days": 64.3,
+      "vph": 953.4,
       "id": "SGcVt2ZSmPM"
      },
      {
-      "title": "The Biggest Mushroom on Earth Is Bigger Than Your Imagination",
-      "channel": "Wade Thompson",
-      "views": 56200,
-      "age_days": 3.1,
-      "vph": 767.4,
-      "id": "cW0UsrjAUd0"
+      "title": "Хто першим з'їв гриб і як дізналися, які отруйні?",
+      "channel": "ХТО ЦЕ ВИРІШИВ",
+      "views": 30198,
+      "age_days": 13.3,
+      "vph": 94.6,
+      "id": "Qzwt-M4bEzM"
      },
      {
-      "title": "ВСЕ съедобные Грибы и их ЯДОВИТЫЕ копии: Как отличить за 20 минут",
-      "channel": "Соседи Планеты",
-      "views": 162914,
-      "age_days": 12.9,
-      "vph": 526.1,
-      "id": "0hB4S4f17_4"
+      "title": "20 Edible Wild Mushrooms and Their Deadly Twins Explained",
+      "channel": "Deep Explained",
+      "views": 22429,
+      "age_days": 47.0,
+      "vph": 19.9,
+      "id": "XkH3v2LALaY"
      },
      {
-      "title": "Почему один Гриб смертельно Ядовит другой Съедобен а третий Меняет Сознание?",
-      "channel": "Соседи Планеты",
-      "views": 443032,
-      "age_days": 46.5,
-      "vph": 397.1,
-      "id": "titNxmljqk4"
+      "title": "Identifying and Tasting the Death Cap Mushroom with an Expert",
+      "channel": "Mushroom Wonderland",
+      "views": 20234,
+      "age_days": 75.0,
+      "vph": 11.2,
+      "id": "hnncb-AHhwA"
      }
     ]
    }
@@ -23455,80 +23488,77 @@
   }
  },
  "ant colony": {
-  "at": "2026-12-14T04:55:06.954474+00:00",
+  "at": "2026-12-27T14:03:18.136600+00:00",
   "data": {
    "demand": {
     "score": 8,
     "suggestions": [
      "ant colony",
-     "ant colony war",
      "ant colony experiment",
+     "ant colony war",
+     "ant colony farm",
      "ant colony game",
-     "ant colony 1000 days",
-     "ant colony roblox",
      "ant colony behavior",
      "ant colony simulation",
      "ant colony vs ant colony",
-     "ant colony 100 days",
      "ant colony war san diego",
+     "ant colony 100 days",
+     "ant colony roblox",
      "your life as every ant colony rank"
     ]
    },
    "saturation": {
-    "copies_100k": 9,
+    "copies_100k": 6,
     "channels": [
      "Dr. Ants",
-     "Dr. Wild",
      "Foltyn",
      "Multi DO Smile Russian",
-     "Peppa Pig's Big Adventures",
-     "Temponaut Timelapse",
+     "The Detail Effect",
      "Wild Experiments",
-     "Wild Front",
-     "टेरा ग्रीन हिन्दी"
+     "Wild Front"
     ],
-    "vph_median": 2130.5,
-    "vph_best": 5556.4,
+    "vph_median": 2512.1,
+    "vph_best": 8660.5,
     "top": [
+     {
+      "title": "Ants Have REAL Doctors",
+      "channel": "The Detail Effect",
+      "views": 4997621,
+      "age_days": 24.0,
+      "vph": 8660.5,
+      "id": "bokCCUbTO-U"
+     },
      {
       "title": "2 Ant Colonies Race Through Obstacles & Meet After 30 Days (1,000 Red vs Black Ants) - [REUPLOAD]",
       "channel": "Wild Experiments",
-      "views": 8578101,
-      "age_days": 64.3,
-      "vph": 5556.4,
+      "views": 8900227,
+      "age_days": 77.7,
+      "vph": 4772.4,
       "id": "u7IKFWsLC_U"
-     },
-     {
-      "title": "How Fast Can Ants Break Down a Giant Grub?",
-      "channel": "Temponaut Timelapse",
-      "views": 7465453,
-      "age_days": 78.6,
-      "vph": 3956.4,
-      "id": "Y5y7L3EQ0D0"
      },
      {
       "title": "1000 Red Ants vs 1000 Black Ants",
       "channel": "Wild Front",
-      "views": 5661778,
-      "age_days": 70.5,
-      "vph": 3346.7,
+      "views": 5869097,
+      "age_days": 83.9,
+      "vph": 2915.7,
       "id": "Us0h-qt_L2Y"
      },
      {
       "title": "1,000 Муравьев vs 1,000 Муравьев | Богатый vs Бедный Дом для Муравьев от Multi DO Smile",
       "channel": "Multi DO Smile Russian",
-      "views": 4019419,
-      "age_days": 67.6,
-      "vph": 2476.8,
+      "views": 4099199,
+      "age_days": 81.0,
+      "vph": 2108.6,
       "id": "Vt9fhy0CdaU"
      },
      {
-      "title": "Ants vs Obstacles",
-      "channel": "Dr. Wild",
-      "views": 4026959,
-      "age_days": 78.8,
-      "vph": 2130.5,
-      "id": "3gn0d9QiOXs"
+      "title": "100 Ants Vs Maze Runner Challenge",
+      "channel": "Dr. Ants",
+      "views": 1804546,
+      "age_days": 78.0,
+      "vph": 964.5,
+      "id": "wStCAWCJKv8"
      }
     ]
    }
@@ -23610,40 +23640,58 @@
   }
  },
  "volcano": {
-  "at": "2026-12-14T04:55:06.954474+00:00",
+  "at": "2026-12-27T14:03:18.136600+00:00",
   "data": {
    "demand": {
     "score": 10,
     "suggestions": [
      "volcano eruption",
      "volcano",
-     "volcano live cam",
      "volcano live",
-     "volcanoes for kids",
+     "volcano live cam",
      "volcano documentary",
+     "volcanoes for kids",
      "volcano eruption live",
-     "volcano movie",
-     "volcanoes",
      "volcano song",
+     "volcano girls",
+     "volcano movie",
      "volcano bay",
-     "volcano for kids"
+     "volcano jimmy buffett"
     ]
    },
    "saturation": {
-    "copies_100k": 1,
+    "copies_100k": 3,
     "channels": [
-     "Ujjwal"
+     "Ujjwal",
+     "Vlad and Niki",
+     "★ Kids Roma Show"
     ],
-    "vph_median": 6551.6,
-    "vph_best": 6551.6,
+    "vph_median": 5231.9,
+    "vph_best": 20624.4,
     "top": [
+     {
+      "title": "A Volcano ERUPTS in the House! Fun Science Experiments for Kids",
+      "channel": "Vlad and Niki",
+      "views": 8993259,
+      "age_days": 18.2,
+      "vph": 20624.4,
+      "id": "10h8oDd-7pY"
+     },
      {
       "title": "WE FELL INTO THE VOLCANO",
       "channel": "Ujjwal",
-      "views": 7085019,
-      "age_days": 45.1,
-      "vph": 6551.6,
+      "views": 7337968,
+      "age_days": 58.4,
+      "vph": 5231.9,
       "id": "soTifahQC7o"
+     },
+     {
+      "title": "Fun Science Experiments for Kids",
+      "channel": "★ Kids Roma Show",
+      "views": 4701912,
+      "age_days": 89.2,
+      "vph": 2197.4,
+      "id": "N1GYiCuiK8c"
      }
     ]
    }
@@ -23708,19 +23756,19 @@
   }
  },
  "amazon rainforest": {
-  "at": "2026-12-14T04:55:06.954474+00:00",
+  "at": "2026-12-27T14:03:18.136600+00:00",
   "data": {
    "demand": {
     "score": 8,
     "suggestions": [
      "amazon rainforest",
+     "amazon rainforest tribes",
      "amazon rainforest sounds",
      "amazon rainforest survival",
-     "amazon rainforest tribes",
      "amazon rainforest documentary",
-     "amazon rainforest animals",
      "amazon rainforest at night",
      "amazon rainforest for kids",
+     "amazon rainforest animals",
      "amazon rainforest scary",
      "amazon rainforest stories",
      "amazon rainforest anaconda",
@@ -23730,62 +23778,62 @@
    "saturation": {
     "copies_100k": 6,
     "channels": [
-     "GOLOVOLOM TV",
-     "GaiaDocs",
      "Gaurav Katare",
      "Md Waqif Travels",
+     "Natural Wildlife",
      "Planet Between",
-     "SupremeSpecies"
+     "Planet Proof",
+     "Ultima Terra"
     ],
-    "vph_median": 2394.2,
-    "vph_best": 8257.0,
+    "vph_median": 2621.1,
+    "vph_best": 8750.5,
     "top": [
+     {
+      "title": "Exploring The Deepest River On Earth",
+      "channel": "Planet Proof",
+      "views": 3002346,
+      "age_days": 14.3,
+      "vph": 8750.5,
+      "id": "CuGhtOVahYw"
+     },
      {
       "title": "The Congo Is Hiding Something Worse Than the Amazon",
       "channel": "Gaurav Katare",
-      "views": 8508910,
-      "age_days": 42.9,
-      "vph": 8257.0,
+      "views": 9151017,
+      "age_days": 56.3,
+      "vph": 6770.2,
       "id": "Si4LaYXaYRA"
      },
      {
       "title": "Unseen Amazon | The Amazon Rainforest Is Hiding Secrets You Won’t Believe | Nature Documentary",
       "channel": "Planet Between",
-      "views": 3580332,
-      "age_days": 49.7,
-      "vph": 3000.1,
+      "views": 4505586,
+      "age_days": 63.1,
+      "vph": 2974.9,
       "id": "kAt1WUWB5Z4"
      },
      {
-      "title": "কুমির, বানর, ইঁদুরের মাংস! World's largest illegal Animal market: Belen, Amazon Jungle's wildest!",
-      "channel": "Md Waqif Travels",
-      "views": 5821942,
-      "age_days": 87.0,
-      "vph": 2787.2,
-      "id": "uHiLOqNqec8"
+      "title": "CONGO | The Largest and Most Dangerous Rainforest in Africa | 4K Documentary",
+      "channel": "Ultima Terra",
+      "views": 2610708,
+      "age_days": 48.0,
+      "vph": 2267.2,
+      "id": "RwZWhOdkHw8"
      },
      {
-      "title": "Тайны самой большой реки на Земле, что она скрывает?",
-      "channel": "GOLOVOLOM TV",
-      "views": 3844852,
-      "age_days": 66.9,
-      "vph": 2394.2,
-      "id": "6LDqbP-fLqg"
-     },
-     {
-      "title": "Why The Congo Basin is More Dangerous Than The Amazon",
-      "channel": "SupremeSpecies",
-      "views": 3078026,
-      "age_days": 79.5,
-      "vph": 1613.5,
-      "id": "yY-quzdfiaU"
+      "title": "APEX GUARDIAN of the Amazon River | Amazon Wildlife Documentary",
+      "channel": "Natural Wildlife",
+      "views": 1883623,
+      "age_days": 54.5,
+      "vph": 1438.9,
+      "id": "PS0VE-2Vm2s"
      }
     ]
    }
   }
  },
  "talk to animals": {
-  "at": "2026-12-14T04:55:06.954474+00:00",
+  "at": "2026-12-27T14:03:18.136600+00:00",
   "data": {
    "demand": {
     "score": 7,
@@ -23795,68 +23843,67 @@
      "talk to animals subliminal",
      "talk to animals drama",
      "talk to animals movie",
-     "talk to animals app",
      "talk to animals wolves",
+     "talk to animals computerisms",
+     "talk to animals app",
      "talk to animals ai drama",
      "talk to animals ai",
-     "talk to animals band",
-     "talk to animals song"
+     "talk to animals band"
     ]
    },
    "saturation": {
-    "copies_100k": 9,
+    "copies_100k": 8,
     "channels": [
      "Dhiraj studio",
-     "Ella's World kids",
      "Emir",
-     "KellyCine Studios",
      "Maya",
+     "Ms Rachel - Toddler Learning Videos",
      "Rosalie Drama",
+     "TOI",
      "TechyCraft",
-     "The Well",
-     "There's An AI For That"
+     "The Well"
     ],
-    "vph_median": 1103.9,
-    "vph_best": 4744.9,
+    "vph_median": 1862.5,
+    "vph_best": 63911.9,
     "top": [
+     {
+      "title": "Et Si Tu Pouvais Parler aux Animaux ?",
+      "channel": "TOI",
+      "views": 7672491,
+      "age_days": 5.0,
+      "vph": 63911.9,
+      "id": "ANa82p0lQDg"
+     },
+     {
+      "title": "Toddler Learning Video with Ms Rachel - Educational Videos for Toddlers - Farm Animals & Colors",
+      "channel": "Ms Rachel - Toddler Learning Videos",
+      "views": 12040791,
+      "age_days": 10.0,
+      "vph": 50158.3,
+      "id": "OUkVaHNzNwY"
+     },
      {
       "title": "we need to talk about animals in GTA 6",
       "channel": "Maya",
-      "views": 2612807,
-      "age_days": 22.9,
-      "vph": 4744.9,
+      "views": 2675770,
+      "age_days": 36.3,
+      "vph": 3069.2,
       "id": "Is0geNyXdRc"
      },
      {
       "title": "An AI Talked to a Bird. The Bird Talked Back.",
       "channel": "Emir",
-      "views": 1882593,
-      "age_days": 24.5,
-      "vph": 3202.2,
+      "views": 2039302,
+      "age_days": 37.9,
+      "vph": 2243.3,
       "id": "TCTKx5gwj88"
-     },
-     {
-      "title": "After Being Hit by a Car, She Can Hear Objects Talk—and Uses Their Secrets to Get Revenge!",
-      "channel": "KellyCine Studios",
-      "views": 1034459,
-      "age_days": 25.1,
-      "vph": 1718.6,
-      "id": "nAKHDG9TUL0"
-     },
-     {
-      "title": "We tried speaking to dolphins – and they spoke back | Diana Reiss",
-      "channel": "The Well",
-      "views": 2255374,
-      "age_days": 60.3,
-      "vph": 1557.2,
-      "id": "W6ZffgqeQGU"
      },
      {
       "title": "Ms Rachel Animal Sounds Farm Animals, Learn to Talk with Farm Animals & Easy Potty Training!",
       "channel": "Dhiraj studio",
-      "views": 1422980,
-      "age_days": 53.7,
-      "vph": 1103.9,
+      "views": 2385783,
+      "age_days": 67.1,
+      "vph": 1481.7,
       "id": "05X5WpxTXj4"
      }
     ]
@@ -25108,7 +25155,7 @@
   }
  },
  "humpback whale calf": {
-  "at": "2026-12-14T04:54:18.419076+00:00",
+  "at": "2026-12-27T14:03:18.136600+00:00",
   "data": {
    "demand": {
     "score": 5,
@@ -25128,24 +25175,32 @@
      "Nature with Taha",
      "Squidium"
     ],
-    "vph_median": 951.8,
-    "vph_best": 1539.3,
+    "vph_median": 329.4,
+    "vph_best": 1282.4,
     "top": [
      {
       "title": "Why Orcas are Terrified of the Humpback Whales",
       "channel": "Squidium",
-      "views": 2449990,
-      "age_days": 66.3,
-      "vph": 1539.3,
+      "views": 2452969,
+      "age_days": 79.7,
+      "vph": 1282.4,
       "id": "QHZkEWWPHy0"
      },
      {
       "title": "Why Nobody Talks about the Whale We have Only Seen Once?",
       "channel": "Nature with Taha",
-      "views": 531174,
-      "age_days": 60.7,
-      "vph": 364.3,
+      "views": 586027,
+      "age_days": 74.1,
+      "vph": 329.4,
       "id": "R8klwwzEWss"
+     },
+     {
+      "title": "2 Orcas hunting a Humpback Whale calf in Jongensfontein, South Africa",
+      "channel": "Booyens Family",
+      "views": 2766,
+      "age_days": 69.9,
+      "vph": 1.6,
+      "id": "djxPurwXVKI"
      }
     ]
    }
@@ -25369,61 +25424,790 @@
   }
  },
  "toxoplasma": {
-  "at": "2026-12-14T04:55:06.954474+00:00",
+  "at": "2026-12-27T14:03:18.136600+00:00",
   "data": {
    "demand": {
     "score": 7,
     "suggestions": [
-     "toxoplasma movie",
      "toxoplasma gondii",
+     "toxoplasma movie",
      "toxoplasma",
      "toxoplasma gondii in humans",
      "toxoplasma trailer",
-     "toxoplasma movie explained",
      "toxoplasma gondii life cycle",
      "toxoplasma gondii treatment",
      "toxoplasma parasite",
+     "toxoplasma movie explained",
      "toxoplasma in humans",
-     "toxoplasma gondii effects"
+     "toxoplasma gondii explained"
     ]
    },
    "saturation": {
     "copies_100k": 0,
     "channels": [],
-    "vph_median": 6.5,
-    "vph_best": 70.4,
+    "vph_median": 8.8,
+    "vph_best": 28.6,
     "top": [
      {
       "title": "Toxoplasmose: o que é, sintomas e prevenção I O Hospital Responde",
       "channel": "Domingo Espetacular",
-      "views": 14494,
-      "age_days": 8.6,
-      "vph": 70.4,
+      "views": 15052,
+      "age_days": 22.0,
+      "vph": 28.6,
       "id": "MjVx0XOXyJo"
      },
      {
       "title": "Toxoplasmose : ce parasite que vous avez peut-être déjà (sans le savoir)",
       "channel": "LinExplain",
-      "views": 7398,
-      "age_days": 32.6,
-      "vph": 9.4,
+      "views": 9738,
+      "age_days": 46.0,
+      "vph": 8.8,
       "id": "JGdzi-PrOzA"
      },
      {
-      "title": "ทาสแมวต้องรู้! ปรสิตตัวจิ๋วที่อาจเปลี่ยนพฤติกรรมมนุษย์ Toxoplasma gondii #ทาสแมว #cat",
-      "channel": "รู้ยัง? (RooYung?)",
-      "views": 3996,
-      "age_days": 48.0,
-      "vph": 3.5,
-      "id": "DrNbb3Omxjo"
+      "title": "21- ID2 Parasitology - Toxoplasmosis - By Dr.Salma Elshabasii",
+      "channel": "ASM Minds",
+      "views": 796,
+      "age_days": 36.6,
+      "vph": 0.9,
+      "id": "nnFP_lWMje4"
+     }
+    ]
+   }
+  }
+ },
+ "siberia": {
+  "at": "2026-12-27T14:03:18.136600+00:00",
+  "data": {
+   "demand": {
+    "score": 10,
+    "suggestions": [
+     "siberia",
+     "siberian tiger",
+     "siberian cat",
+     "siberian orchestra carol of the bells",
+     "siberian husky",
+     "siberian tiger auditor",
+     "siberian orchestra",
+     "siberian orchestra christmas",
+     "siberian husky howling",
+     "siberia documentary",
+     "siberia russia",
+     "siberia hell sounds"
+    ]
+   },
+   "saturation": {
+    "copies_100k": 8,
+    "channels": [
+     "Abhiraj Kapoor",
+     "Clip Kings",
+     "Kiun B",
+     "Kiun B en Español",
+     "OctoLab",
+     "The Ulengovs",
+     "elo mordo",
+     "theShow"
+    ],
+    "vph_median": 1958.8,
+    "vph_best": 30802.1,
+    "top": [
+     {
+      "title": "Why We Truly Can't Explore Deep Siberia",
+      "channel": "OctoLab",
+      "views": 2140407,
+      "age_days": 2.9,
+      "vph": 30802.1,
+      "id": "SV0fQnVdmKA"
      },
      {
-      "title": "GIJoe Classified Toxo-Viper",
-      "channel": "Bee's Battlegrounds",
-      "views": 4891,
-      "age_days": 64.4,
-      "vph": 3.2,
-      "id": "GoT_jQiM3zk"
+      "title": "How We Shower at −62°C (−80°F) Yakutia, Siberia",
+      "channel": "Kiun B",
+      "views": 21572768,
+      "age_days": 50.5,
+      "vph": 17790.1,
+      "id": "_Qf0wk-hDcs"
+     },
+     {
+      "title": "How Arctic Nomads Bathe and Stay Clean at −60°C? Yamal, Siberia",
+      "channel": "The Ulengovs",
+      "views": 2538663,
+      "age_days": 14.1,
+      "vph": 7508.9,
+      "id": "_i4vmUeK5ak"
+     },
+     {
+      "title": "Cómo Nos Aseamos y Nos Mantenemos Calientes a −62°C en Yakutia, Siberia",
+      "channel": "Kiun B en Español",
+      "views": 6428491,
+      "age_days": 48.1,
+      "vph": 5568.8,
+      "id": "ODTinu3vNhw"
+     },
+     {
+      "title": "What We Eat and How We Stay Warm at −71°C (−95°F) in Yakutia",
+      "channel": "Kiun B",
+      "views": 4591674,
+      "age_days": 37.2,
+      "vph": 5147.6,
+      "id": "4AQRIFLzqIw"
+     }
+    ]
+   }
+  }
+ },
+ "what if you were lost in siberia for 30 days": {
+  "at": "2026-12-27T14:03:18.136600+00:00",
+  "data": {
+   "demand": {
+    "score": 0,
+    "suggestions": []
+   },
+   "saturation": {
+    "copies_100k": 1,
+    "channels": [
+     "PlanetIF"
+    ],
+    "vph_median": 165.5,
+    "vph_best": 330.8,
+    "top": [
+     {
+      "title": "What If You Were Stuck on an Island for 30 Days With Your Crush?",
+      "channel": "PlanetIF",
+      "views": 378653,
+      "age_days": 47.7,
+      "vph": 330.8,
+      "id": "ACYLPE3zBaE"
+     },
+     {
+      "title": "Lost in Siberia at −30°C With Only a Lighter — Could You Survive?",
+      "channel": "WowByte",
+      "views": 28,
+      "age_days": 20.0,
+      "vph": 0.1,
+      "id": "wjvocN9ZWBE"
+     }
+    ]
+   }
+  }
+ },
+ "bobbit worm": {
+  "at": "2026-12-27T14:03:18.136600+00:00",
+  "data": {
+   "demand": {
+    "score": 8,
+    "suggestions": [
+     "bobbit worm",
+     "bobbit worm eating",
+     "bobbit worm hunting",
+     "bobbit worm in aquarium",
+     "bobbit worm eating fish",
+     "bobbit worm attack",
+     "bobbit worm vs mantis shrimp",
+     "bobbit worm documentary",
+     "bobbit worm feeding",
+     "bobbit worm pet",
+     "bobbit worm smithsonian",
+     "eating bobbit worm"
+    ]
+   },
+   "saturation": {
+    "copies_100k": 1,
+    "channels": [
+     "Exard Flash Dream"
+    ],
+    "vph_median": 23.4,
+    "vph_best": 551.4,
+    "top": [
+     {
+      "title": "MONSTER WORMS NATURAL EVOLUTIONS - Phylogenic Analysis of Fictional Worm Evolution",
+      "channel": "Exard Flash Dream",
+      "views": 320405,
+      "age_days": 24.2,
+      "vph": 551.4,
+      "id": "7G_Bi_glK2c"
+     },
+     {
+      "title": "갯벌어항에 나타난 보빗웜…크기가 장난 아닙니다..ㄷㄷㄷ (bobbit worm)",
+      "channel": "애니몰로TV",
+      "views": 29033,
+      "age_days": 51.6,
+      "vph": 23.4,
+      "id": "b9x91mb7tl8"
+     },
+     {
+      "title": "Almost Everything You've Heard About the Bobbit Worm Is Wrong",
+      "channel": "Earth Unwatched",
+      "views": 2071,
+      "age_days": 86.9,
+      "vph": 1.0,
+      "id": "EoZWIWfp_gQ"
+     }
+    ]
+   }
+  }
+ },
+ "what if you had a pet bobbit worm": {
+  "at": "2026-12-27T14:03:18.136600+00:00",
+  "data": {
+   "demand": {
+    "score": 1,
+    "suggestions": [
+     "what eats bobbit worms"
+    ]
+   },
+   "saturation": {
+    "copies_100k": 0,
+    "channels": [],
+    "vph_median": 0,
+    "vph_best": 0,
+    "top": []
+   }
+  }
+ },
+ "spider rain": {
+  "at": "2026-12-27T14:03:18.136600+00:00",
+  "data": {
+   "demand": {
+    "score": 10,
+    "suggestions": [
+     "spider rain",
+     "spider rain australia",
+     "spider rain song",
+     "spider rainbow loom",
+     "spider rain brazil",
+     "spider rain season in bali",
+     "spider rainbow",
+     "spider rainbow friends",
+     "spider rain world",
+     "spider rainfall",
+     "spider rain pakistan",
+     "spider rain 2010"
+    ]
+   },
+   "saturation": {
+    "copies_100k": 10,
+    "channels": [
+     "After School Club",
+     "Boxoffice | Mejores Escenas de Películas",
+     "CineClips",
+     "LooLoo Kids - Nursery Rhymes and Children's Songs",
+     "Movieclips",
+     "My Fun Animal Friends",
+     "Scene City",
+     "The Media Knights",
+     "Woolly and Tig Official Channel",
+     "ZappyToons English - Nursery Rhymes & Stories"
+    ],
+    "vph_median": 1092.1,
+    "vph_best": 5354.7,
+    "top": [
+     {
+      "title": "@WoollyandTigOfficial- Woolly and Tig - Splashy Water Moments! 🏊‍♀️ | TV Show for Kids | Toy Spider",
+      "channel": "Woolly and Tig Official Channel",
+      "views": 7057810,
+      "age_days": 54.9,
+      "vph": 5354.7,
+      "id": "PMIN_rWG6uw"
+     },
+     {
+      "title": "Pelea final COMPLETA + Final de Spider-Man: Un nuevo día 🌀 4K",
+      "channel": "Boxoffice | Mejores Escenas de Películas",
+      "views": 1971314,
+      "age_days": 52.7,
+      "vph": 1558.3,
+      "id": "S0qRwF8zEW0"
+     },
+     {
+      "title": "Spider-Man's Opening Montage Is Packed With Villains | Spider-Man: Brand New Day (Tom Holland)",
+      "channel": "Scene City",
+      "views": 2826532,
+      "age_days": 81.8,
+      "vph": 1439.9,
+      "id": "rHwcullonlY"
+     },
+     {
+      "title": "Itsy Bitsy Spider Playtime! | CoComelon | Sing Along | Learn about Animals",
+      "channel": "My Fun Animal Friends",
+      "views": 1332612,
+      "age_days": 42.1,
+      "vph": 1319.4,
+      "id": "zNZD1nt7Oe0"
+     },
+     {
+      "title": "SPIDER-MAN: BRAND NEW DAY (2026) MOVIE REACTION – THIS WAS IT! – FIRST TIME WATCHING – REVIEW",
+      "channel": "The Media Knights",
+      "views": 2234159,
+      "age_days": 82.0,
+      "vph": 1134.6,
+      "id": "52zdNZ-eJfk"
+     }
+    ]
+   }
+  }
+ },
+ "what if it rained spiders": {
+  "at": "2026-12-27T14:03:18.136600+00:00",
+  "data": {
+   "demand": {
+    "score": 0,
+    "suggestions": []
+   },
+   "saturation": {
+    "copies_100k": 0,
+    "channels": [],
+    "vph_median": 0.0,
+    "vph_best": 0.0,
+    "top": [
+     {
+      "title": "WHAT IF IT RAINED SPIDERS? 🕷️ | A NIGHTMARE BEGINS",
+      "channel": "Alternative Stories",
+      "views": 12,
+      "age_days": 19.7,
+      "vph": 0.0,
+      "id": "fvv-L6ttRdc"
+     },
+     {
+      "title": "The Sky That Rained Spiders for 3 Days Straight — And Science Can't Explain It",
+      "channel": "Neuro-Acoustic Lab · Mentes Inquietas",
+      "views": 0,
+      "age_days": 87.7,
+      "vph": 0.0,
+      "id": "SkETGlqS-U8"
+     }
+    ]
+   }
+  }
+ },
+ "flying snake": {
+  "at": "2026-12-27T14:03:18.136600+00:00",
+  "data": {
+   "demand": {
+    "score": 8,
+    "suggestions": [
+     "flying snake",
+     "flying snakes national geographic",
+     "flying snake video",
+     "flying snake dive",
+     "flying snake gliding",
+     "flying snake footage",
+     "flying snake facts",
+     "flying snake in india",
+     "flying snake hunting",
+     "flying snake plane crazy",
+     "flying snake real video",
+     "flying snake documentary"
+    ]
+   },
+   "saturation": {
+    "copies_100k": 5,
+    "channels": [
+     "BennyBennion1",
+     "SHIVANSH KITES VLOGS ",
+     "VLOGY DUNIYA",
+     "WasimByte",
+     "utkal cartoonworld"
+    ],
+    "vph_median": 461.4,
+    "vph_best": 2803.0,
+    "top": [
+     {
+      "title": "RC SNAKE থেকে FLYING HELICOPTER ! 🤯 একসাথে এত CRAZY GIFT! 🎁",
+      "channel": "VLOGY DUNIYA",
+      "views": 5206693,
+      "age_days": 77.4,
+      "vph": 2803.0,
+      "id": "bElgpC5HkqU"
+     },
+     {
+      "title": "Natia Comedy Part 729 || Udanta Sapa || Flying Snake",
+      "channel": "utkal cartoonworld",
+      "views": 2897635,
+      "age_days": 73.5,
+      "vph": 1642.1,
+      "id": "LoTSj19I7kg"
+     },
+     {
+      "title": "Is Borderless + Light + Flying Actually Possible?",
+      "channel": "BennyBennion1",
+      "views": 169454,
+      "age_days": 7.4,
+      "vph": 951.3,
+      "id": "DNIqbXy9XK0"
+     },
+     {
+      "title": "Snake Kite + New 8400 Manjha Testing | Kite Fighting | Kite flying | Kite ",
+      "channel": "SHIVANSH KITES VLOGS ",
+      "views": 122505,
+      "age_days": 11.1,
+      "vph": 461.4,
+      "id": "dcysJu-NGi8"
+     },
+     {
+      "title": "Franklin & Shinchan Trapped by the Biggest Snake 🐍😱 | GTA 5",
+      "channel": "WasimByte",
+      "views": 172665,
+      "age_days": 70.5,
+      "vph": 102.0,
+      "id": "3kTAT3knWN8"
+     }
+    ]
+   }
+  }
+ },
+ "what if flying snakes lived in your house": {
+  "at": "2026-12-27T14:03:18.136600+00:00",
+  "data": {
+   "demand": {
+    "score": 0,
+    "suggestions": []
+   },
+   "saturation": {
+    "copies_100k": 0,
+    "channels": [],
+    "vph_median": 0,
+    "vph_best": 0,
+    "top": []
+   }
+  }
+ },
+ "what if you had a pet electric eel": {
+  "at": "2026-12-27T14:03:18.136600+00:00",
+  "data": {
+   "demand": {
+    "score": 0,
+    "suggestions": []
+   },
+   "saturation": {
+    "copies_100k": 0,
+    "channels": [],
+    "vph_median": 0,
+    "vph_best": 0,
+    "top": []
+   }
+  }
+ },
+ "what if a polar bear followed you home": {
+  "at": "2026-12-27T14:03:18.136600+00:00",
+  "data": {
+   "demand": {
+    "score": 0,
+    "suggestions": []
+   },
+   "saturation": {
+    "copies_100k": 0,
+    "channels": [],
+    "vph_median": 0,
+    "vph_best": 0,
+    "top": []
+   }
+  }
+ },
+ "what if a botfly lived in you": {
+  "at": "2026-12-27T14:03:18.136600+00:00",
+  "data": {
+   "demand": {
+    "score": 0,
+    "suggestions": []
+   },
+   "saturation": {
+    "copies_100k": 0,
+    "channels": [],
+    "vph_median": 0.3,
+    "vph_best": 1.1,
+    "top": [
+     {
+      "title": "Una mosca que no come ni pica, y aun así enloquece a una manada",
+      "channel": "Animales y Datos 🇪🇸",
+      "views": 1155,
+      "age_days": 43.1,
+      "vph": 1.1,
+      "id": "4xwSd7UVEs0"
+     },
+     {
+      "title": "This Larva Grows Under Your Skin  You Can Feel It Move",
+      "channel": "Inner Monsters",
+      "views": 436,
+      "age_days": 25.8,
+      "vph": 0.7,
+      "id": "T3u_aFM0lQs"
+     },
+     {
+      "title": "What Happens When a Botfly Lays Eggs on You?",
+      "channel": "Bestiary Files",
+      "views": 341,
+      "age_days": 22.3,
+      "vph": 0.6,
+      "id": "sAltwXsVAI4"
+     },
+     {
+      "title": "A Botfly Can Live Under Your Skin for 3 Months. Here's Why",
+      "channel": "The Deep Lens",
+      "views": 378,
+      "age_days": 33.6,
+      "vph": 0.5,
+      "id": "x0cS6cWAhBI"
+     },
+     {
+      "title": "What Happens If a Bot Fly Larva Grows Under Your Skin?",
+      "channel": "Bug Facts Daily",
+      "views": 57,
+      "age_days": 31.8,
+      "vph": 0.1,
+      "id": "Uduqyxk--78"
+     }
+    ]
+   }
+  }
+ },
+ "what if a king cobra lived in your house": {
+  "at": "2026-12-27T14:03:18.136600+00:00",
+  "data": {
+   "demand": {
+    "score": 0,
+    "suggestions": []
+   },
+   "saturation": {
+    "copies_100k": 0,
+    "channels": [],
+    "vph_median": 0,
+    "vph_best": 0,
+    "top": []
+   }
+  }
+ },
+ "what if you had a pet box jellyfish": {
+  "at": "2026-12-27T14:03:18.136600+00:00",
+  "data": {
+   "demand": {
+    "score": 0,
+    "suggestions": []
+   },
+   "saturation": {
+    "copies_100k": 1,
+    "channels": [
+     "TerraGreen"
+    ],
+    "vph_median": 26573.9,
+    "vph_best": 26573.9,
+    "top": [
+     {
+      "title": "I Got 3 Levels of Sea Creature Pets!",
+      "channel": "TerraGreen",
+      "views": 12783458,
+      "age_days": 20.0,
+      "vph": 26573.9,
+      "id": "GIPHR-ipceM"
+     }
+    ]
+   }
+  }
+ },
+ "what if you lived in the mariana trench": {
+  "at": "2026-12-27T14:03:18.136600+00:00",
+  "data": {
+   "demand": {
+    "score": 0,
+    "suggestions": []
+   },
+   "saturation": {
+    "copies_100k": 9,
+    "channels": [
+     "BeyondTheBlue",
+     "BrainZap",
+     "Kingsanity",
+     "Medha Flow",
+     "MostlyTeeth",
+     "Seafloor Files",
+     "The Last Day",
+     "xkcd's What If?",
+     "بصيرة Baseerah"
+    ],
+    "vph_median": 331.2,
+    "vph_best": 6018.6,
+    "top": [
+     {
+      "title": "What NOAA Found Living In and Around the Mariana Trench",
+      "channel": "Seafloor Files",
+      "views": 271181,
+      "age_days": 1.9,
+      "vph": 6018.6,
+      "id": "-2nX1A3rvKw"
+     },
+     {
+      "title": "సముద్రం అడుగున షాకింగ్ నిజం! | Mariana Trench Mystery & Deep Creatures",
+      "channel": "Medha Flow",
+      "views": 712538,
+      "age_days": 9.1,
+      "vph": 3273.9,
+      "id": "obFPTLBiRiA"
+     },
+     {
+      "title": "Why No One Talks About The Second Deepest Trench",
+      "channel": "BeyondTheBlue",
+      "views": 4663465,
+      "age_days": 75.0,
+      "vph": 2592.2,
+      "id": "XEzEW8VUmMM"
+     },
+     {
+      "title": "What if you set off a nuke in the Mariana Trench?",
+      "channel": "xkcd's What If?",
+      "views": 3168806,
+      "age_days": 60.9,
+      "vph": 2169.1,
+      "id": "alkJ7xScBiw"
+     },
+     {
+      "title": "ماذا لو أصبحت تتنفس تحت الماء…  🌊",
+      "channel": "بصيرة Baseerah",
+      "views": 818630,
+      "age_days": 26.1,
+      "vph": 1305.5,
+      "id": "z6_sXXyPFhE"
+     }
+    ]
+   }
+  }
+ },
+ "what if you had a pet tarantula": {
+  "at": "2026-12-27T14:03:18.136600+00:00",
+  "data": {
+   "demand": {
+    "score": 0,
+    "suggestions": []
+   },
+   "saturation": {
+    "copies_100k": 1,
+    "channels": [
+     "TerraGreen"
+    ],
+    "vph_median": 15828.8,
+    "vph_best": 41271.1,
+    "top": [
+     {
+      "title": "I Got The World's Tiniest Pets",
+      "channel": "TerraGreen",
+      "views": 4005505,
+      "age_days": 4.0,
+      "vph": 41271.1,
+      "id": "TZwGynfZPVU"
+     },
+     {
+      "title": "I Got 3 Levels of Sea Creature Pets!",
+      "channel": "TerraGreen",
+      "views": 12783458,
+      "age_days": 20.0,
+      "vph": 26573.9,
+      "id": "GIPHR-ipceM"
+     },
+     {
+      "title": "I Got a Pet Spider Worm... (spits webs)",
+      "channel": "TerraGreen",
+      "views": 13692805,
+      "age_days": 36.0,
+      "vph": 15828.8,
+      "id": "7O3Dm1YCCq0"
+     },
+     {
+      "title": "Black Widow vs. Tarantula",
+      "channel": "TerraGreen",
+      "views": 12441294,
+      "age_days": 47.0,
+      "vph": 11019.2,
+      "id": "Y9Ai6TRbeU0"
+     },
+     {
+      "title": "Can You REALLY Keep a Tarantula as a Pet? 🕷️ ",
+      "channel": "Silent Instinct | Tarantula & Reptiles ",
+      "views": 293,
+      "age_days": 48.9,
+      "vph": 0.2,
+      "id": "WVEzjqdD3zQ"
+     }
+    ]
+   }
+  }
+ },
+ "what if you lived in siberia": {
+  "at": "2026-12-27T14:03:52.842067+00:00",
+  "data": {
+   "demand": {
+    "score": 0,
+    "suggestions": []
+   },
+   "saturation": {
+    "copies_100k": 2,
+    "channels": [
+     "BeyondTheGreen",
+     "Kiun B"
+    ],
+    "vph_median": 3.8,
+    "vph_best": 17790.0,
+    "top": [
+     {
+      "title": "How We Shower at −62°C (−80°F) Yakutia, Siberia",
+      "channel": "Kiun B",
+      "views": 21572768,
+      "age_days": 50.5,
+      "vph": 17790.0,
+      "id": "_Qf0wk-hDcs"
+     },
+     {
+      "title": "A Day in the Life of a Family in the Coldest Place on Earth −71°C (−96°F) Yakutia",
+      "channel": "Kiun B",
+      "views": 3379895,
+      "age_days": 72.6,
+      "vph": 1940.2,
+      "id": "1LXRta9_m3c"
+     },
+     {
+      "title": "Why We Can't Truly Explore Deep Siberia",
+      "channel": "BeyondTheGreen",
+      "views": 463020,
+      "age_days": 40.7,
+      "vph": 474.1,
+      "id": "GdzRY7ipjU4"
+     },
+     {
+      "title": "SIBERIA RUSSIA 2027 🇷🇺 | Siberia का पूरा इतिहास और हैरान कर देने वाले रोचक तथ्य | Hindi Documentary",
+      "channel": "Planet Decoder",
+      "views": 4355,
+      "age_days": 2.1,
+      "vph": 86.1,
+      "id": "pUsYEYOwNfk"
+     },
+     {
+      "title": "Living in Siberia | How People Adapt to Life in a Land of Endless Winter | 4K Documentary",
+      "channel": "Scenic Dreams 4K",
+      "views": 14798,
+      "age_days": 30.1,
+      "vph": 20.5,
+      "id": "vfs2uXSyOK0"
+     }
+    ]
+   }
+  }
+ },
+ "what if you had a pet squid": {
+  "at": "2026-12-27T14:03:52.842067+00:00",
+  "data": {
+   "demand": {
+    "score": 0,
+    "suggestions": []
+   },
+   "saturation": {
+    "copies_100k": 0,
+    "channels": [],
+    "vph_median": 0.9,
+    "vph_best": 0.9,
+    "top": [
+     {
+      "title": "Could You Keep a Colossal Squid as a Pet?",
+      "channel": "Wild Legends",
+      "views": 809,
+      "age_days": 36.9,
+      "vph": 0.9,
+      "id": "KKFxtZyNcqw"
      }
     ]
    }
