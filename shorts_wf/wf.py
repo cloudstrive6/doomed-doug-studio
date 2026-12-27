@@ -187,6 +187,12 @@ def person(d, x, y, k=1.0, face="calm", look=0.0, hat=True, shirt=YEL, hair=None
            bumps=0, blink=False):
     """Bust: (x, y) = bottom centre of the shirt. Doug = red baseball cap + brown hair + yellow shirt."""
     y -= bob
+    if hat and OW > OH:
+        # first cloud episode (2026-12-27): sets written for the 1080-wide Short put Doug at the edges of the wider,
+        # 1.3x-zoomed 16:9 frame, so he showed half off screen; keep his whole bust (shirt 230k, ears 176k) inside
+        half, m = 240 * k * Cam.z, 40
+        xs = min(max((x - Cam.cx) * Cam.z + W / 2, m + half), W - m - half)
+        x = (xs - W / 2) / Cam.z + Cam.cx
     ellipse(d, x + 10 * k, y - 10 * k, 230 * k, 40 * k, shade(NAVY, 0.6) if False else (0, 0, 0)) if False else None
     # shirt (shoulders)
     poly(d, [(x - 230 * k, y), (x - 215 * k, y - 140 * k), (x - 150 * k, y - 205 * k), (x + 150 * k, y - 205 * k),

@@ -95,7 +95,7 @@ production:
   longform_style: wf          # Bryce, 2026-12-27: "complete the long-form automation using the new style WF" and
                               # "Native 8-10 min episode": WF flat explainer What If episodes, 16:9 (longform_wf/).
                               # Was a2_modern_pop (2026-12-22), never built.
-  wf_longform_auto: false     # on/off switch for wfepisode.yml (make and book one episode at a time, one a day at most)
+  wf_longform_auto: true      # on/off switch for wfepisode.yml (make and book one episode at a time, one a day at most)
 
 schedule:
   timezone: "America/New_York"     # publish slots target US viewers (12:00 New York = 05:00 NZDT / 04:00 NZST)
