@@ -179,11 +179,12 @@ def cmd_write(a):
         # staging: one stager answer per chapter, checked by trusted code
         chapters = []
         n = len(script["chapters"])
+        budget = E.big_budget(n)
         for c, ch in enumerate(script["chapters"]):
             where = ("It opens the episode: line one is in the story world with Doug and the creature on screen."
                      if c == 0 else "The chapter before ended with: " + script["chapters"][c - 1]["lines"][-1]["text"])
             prompt = P._prompt("stage", title=script["title"], num=str(c + 1), total=str(n), chapter=ch["title"],
-                               where=where, kit=E.kit_text(), lines=_stage_lines(ch))
+                               where=where, kit=E.kit_text(), lines=_stage_lines(ch), big=str(budget[c]))
             staged, fix = None, ""
             for r in range(STAGE_ROUNDS):
                 ask = prompt + (f"\n\n## Fix your earlier answer\n\n{fix}\n\nEarlier answer:\n{json.dumps(staged)}" if fix else "")
@@ -196,6 +197,9 @@ def cmd_write(a):
                 fix = "The plan checker refused it:\n" + "\n".join("- " + e for e in errs[:40])
             else:
                 raise agent.Failed(f"chapter {c + 1} could not be staged in {STAGE_ROUNDS} answers: {fix[:400]}")
+            cut = E.trim_big(staged["lines"], budget[c])
+            if cut:
+                print(f"chapter {c + 1}: {cut} shout word(s) over its share of {budget[c]} dropped")
             chapters.append({"title": ch["title"], "lines": staged["lines"]})
         plan = {**script, "chapters": chapters}
         errs = E.check(plan, ctx["prefix"])

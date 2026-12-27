@@ -107,6 +107,18 @@ class EpisodePlan(unittest.TestCase):
         p["chapters"][0]["lines"][0]["scene"] = {"set": "studio", "doug": {"pose": "worry"}}
         self.assertTrue(any("open in the story world" in x for x in E.check(p)))
 
+    def test_shout_words_are_shared_and_trimmed(self):
+        self.assertEqual(E.big_budget(7), [2, 2, 2, 2, 2, 1, 1])
+        self.assertEqual(sum(E.big_budget(9)), E.BIG_MAX)
+        p = staged(script())
+        for ch in p["chapters"]:
+            for ln in ch["lines"][:3]:
+                ln["scene"]["big"] = "WOW"
+        self.assertTrue(any("shout words in the episode" in x for x in E.check(p)))
+        for c, ch in enumerate(p["chapters"]):
+            E.trim_big(ch["lines"], E.big_budget(7)[c])
+        self.assertEqual(E.check(p), [])
+
     def test_flat_marks_chapters(self):
         f = E.flat(staged(script()))
         self.assertEqual(len(f["lines"]), 7 * 22)

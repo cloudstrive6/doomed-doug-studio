@@ -185,6 +185,24 @@ def check(p: dict, prefix: str | None = None) -> list[str]:
     return e
 
 
+def trim_big(lines: list, keep: int) -> int:
+    """Drop shout words past the first `keep` in a chapter (a shout adds emphasis, never a claim). Returns how many went."""
+    n = 0
+    for x in lines:
+        sc = x.get("scene") if isinstance(x, dict) else None
+        if isinstance(sc, dict) and sc.get("big"):
+            n += 1
+            if n > keep:
+                sc.pop("big")
+    return max(0, n - keep)
+
+
+def big_budget(n_chapters: int) -> list[int]:
+    """The episode's BIG_MAX shout words shared out over its chapters, the earlier chapters first."""
+    base, extra = divmod(BIG_MAX, n_chapters)
+    return [base + (1 if c < extra else 0) for c in range(n_chapters)]
+
+
 def flat(p: dict) -> dict:
     """The episode as one long list of lines (what the renderer and the WF kit read), with chapter starts marked."""
     lines = []

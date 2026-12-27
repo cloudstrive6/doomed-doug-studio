@@ -11,7 +11,7 @@ This is chapter {num} of {total}: "{chapter}". {where}
 - Draw every animal as the kind it really is; never one kind standing in for another.
 - Doug is on screen in most lines, reacting to what happens (the renderer puts him in the corner when you leave him out). Doug never stands calm against, touches or holds a dangerous animal: if the line says it bites, stings, grabs or lands on him he looks scared (worry, shock, run or hide); otherwise keep the animal at least 0.16 of the width away from him.
 - Never show anything a child could copy and get hurt. No tick or cross card next to an action a viewer could copy: ticks and crosses only mark a fact as true or false.
-- Any number on screen is the exact number spoken. Labels are 1 to 3 words and never repeat the spoken words. Never put two cards on two lines in a row. Use "big" shout words only on real peaks: at most 3 in this chapter.
+- Any number on screen is the exact number spoken. Labels are 1 to 3 words and never repeat the spoken words. Never put two cards on two lines in a row. Use "big" shout words only on real peaks: at most {big} in this chapter (the whole episode has 12).
 - Vary the sets and shots so the eye keeps getting something new, but keep one place consistent while the story stays there.
 - Colours are "#rrggbb", natural for real animals. "count" draws a small swarm (up to 12). "size" 1 is about Doug's head; 2 to 3 for close-ups.
 
