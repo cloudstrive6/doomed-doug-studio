@@ -39,7 +39,15 @@ for p in (str(HERE), str(AUTO), str(REPO / "shorts_a2"), str(REPO)):
 import pipe as P  # noqa: E402
 import store as S  # noqa: E402
 import agent  # noqa: E402
-import episode as E  # noqa: E402
+class _Episode:
+    """episode.py (the plan rules) needs Pillow; the reserve and judge jobs install no Pillow, so load it on first use."""
+
+    def __getattr__(self, name):
+        import episode
+        return getattr(episode, name)
+
+
+E = _Episode()
 
 # the Shorts' stages work on episodes through these hooks
 P.WORK = "ep/work/"
