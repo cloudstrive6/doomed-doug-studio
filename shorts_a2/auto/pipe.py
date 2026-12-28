@@ -307,6 +307,8 @@ def cmd_write(a):
                                    turns=80, timeout=2700, logdir=logs)
             providers.append(prov)
             errs = planlib.check(plan, ctx["prefix"])
+            if isinstance(plan, dict) and "framework" not in plan:
+                errs.append("framework: missing; name the Kaltstein framework and map its beats, re-hook and reward")
             if errs:
                 note = "The plan checker refused it:\n" + "\n".join("- " + e for e in errs)
                 continue

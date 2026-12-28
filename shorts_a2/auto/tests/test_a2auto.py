@@ -172,6 +172,43 @@ class Providers(Env):
             self.assertIn(" in three an action pose" if "scene in three" in text else "line in three", text)
             self.assertIn("ocean set", text)
 
+    def test_kaltstein_framework_map(self):
+        import copy as _c
+        import plan as planlib
+        good = json.loads((HERE / "fixture_plan.json").read_text(encoding="utf-8"))
+        self.assertEqual(planlib.check(good), [])
+        ids = [[x["id"] for x in good["lines"]]]
+        fw = good["framework"]
+        self.assertEqual(planlib.check_framework(fw, ids), [])
+        self.assertIn("framework", planlib.schema()["required"])
+
+        def bad(edit):
+            f = _c.deepcopy(fw)
+            edit(f)
+            return planlib.check_framework(f, ids)
+        self.assertTrue(planlib.check_framework(None, ids))                       # no map at all
+        self.assertTrue(bad(lambda f: f.update(name="Hook Story Offer")))           # not a Kaltstein framework
+        self.assertTrue(bad(lambda f: f["beats"][0].update(**{"from": "name"})))    # hook not on line one
+        self.assertTrue(bad(lambda f: f["beats"].reverse()))                        # beats out of order
+        self.assertTrue(bad(lambda f: f["rehooks"][0].update(line="name")))         # re-hook too early (line 2 of 10)
+        self.assertTrue(bad(lambda f: f["rehooks"][0].update(line="beach")))        # re-hook too late
+        self.assertTrue(bad(lambda f: f["rehooks"][0].update(question="But wait")))  # names no real question
+        self.assertTrue(bad(lambda f: f.update(rehooks=[])))                         # no re-hook
+        self.assertTrue(bad(lambda f: f.update(reward="eyes")))                      # reward not at the end
+        self.assertTrue(bad(lambda f: f.update(name=["x"])))                         # hand-edited junk never crashes
+        self.assertTrue(bad(lambda f: f["rehooks"][0].update(line=["x"])))
+        self.assertEqual(bad(lambda f: f["rehooks"][0].update(line="cells")), [])  # line 6 of 10 (50%) is inside
+        # every newly written plan must carry it; older saved plans without it still check
+        old = _c.deepcopy(good); old.pop("framework")
+        self.assertEqual(planlib.check(old), [])
+        src = (HERE.parent / "pipe.py").read_text(encoding="utf-8")
+        self.assertIn('"framework" not in plan', src)
+        for prompt in ("plan.md",):
+            txt = (HERE.parent / "prompts" / prompt).read_text(encoding="utf-8")
+            for name in planlib.FRAMEWORKS:
+                self.assertIn(name, txt)
+            self.assertIn("never advice", txt)
+
     def test_wf_look_switch_fields_and_music_pack(self):
         # Bryce, 2026-12-25: "Switch the cloud Shorts to the new WF style"
         import os, sys as _s

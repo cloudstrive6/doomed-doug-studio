@@ -36,6 +36,16 @@ CONTACT = re.compile(
 CALM = {"stand", "smile", "point", "scratch", "sleep", "walk"}
 SLUG = re.compile(r"a2-\d{4}-[a-z0-9]+(?:-[a-z0-9]+){0,6}")
 
+# Kaltstein script frameworks (Bryce, 2026-12-29: "Yes, add it", after the What If writers were found naming none).
+# Source: Bryce-Brain skills/global/virality-team/references/story-and-script-frameworks.md. The courses' last beat is a
+# fix or tip; on this channel it is always a true fact, never advice (the trust rules win). Beats in this order.
+FRAMEWORKS = {
+    "Euphoria, Silent Crash, Forbidden Truth": ("euphoria", "crash", "truth"),
+    "Myth, Bust, Science": ("myth", "bust", "science"),
+    "Pattern Interrupt, Problem, Curiosity Bridge, Value": ("interrupt", "problem", "bridge", "value"),
+}
+REHOOK_WINDOW = (0.3, 0.7)   # the Short's mid re-hook sits between 30% and 70% of its lines
+
 
 def _num(v, lo, hi):
     return isinstance(v, (int, float)) and not isinstance(v, bool) and lo <= v <= hi
@@ -172,7 +182,7 @@ def check(p: dict, prefix: str | None = None) -> list[str]:
     if "keywords" in p and not (isinstance(p["keywords"], list) and len(p["keywords"]) <= 8 and
                                 all(isinstance(k, str) and re.fullmatch(r"[A-Za-z]{2,20}", k) for k in p["keywords"])):
         e.append("keywords: up to 8 single words")
-    extra_top = set(p) - {"id", "title", "description", "caption", "hashtags", "keywords", "facts", "lines"}
+    extra_top = set(p) - {"id", "title", "description", "caption", "hashtags", "keywords", "facts", "lines", "framework"}
     if extra_top:
         e.append(f"unknown keys {sorted(extra_top)}")
     t = p.get("title")
@@ -199,12 +209,88 @@ def check(p: dict, prefix: str | None = None) -> list[str]:
     if not (isinstance(lines, list) and 8 <= len(lines) <= 14):
         return e + ["lines: 8 to 14 lines"]
     words = check_lines(lines, e)
+    if "framework" in p:   # required of every new written plan (pipe.cmd_write); older plans have none
+        e += check_framework(p["framework"], [[x.get("id") for x in lines if isinstance(x, dict)]])
     if not 95 <= words <= 165:
         e.append(f"narration has {words} words; aim for 110 to 150 (35 to 50 s)")
     first = lines[0].get("scene", {}) if isinstance(lines[0], dict) else {}
     if isinstance(first, dict) and first.get("set") == "studio" and not first.get("actors"):
         e.append("lines[0]: open in the story world with the creature on screen (lesson 2026-12-21: no empty studio opener)")
     return e
+
+
+def _q(v) -> bool:
+    return isinstance(v, str) and 10 <= len(v) <= 160 and v.rstrip().endswith("?") and bool(TEXT_OK.fullmatch(v))
+
+
+def check_framework(fw, chapters: list[list[str]]) -> list[str]:
+    """The writer's Kaltstein map over its line ids. chapters: line ids per chapter (a Short is one chapter).
+    Beat one starts on line one (the hook); beats run in the framework's order; a Short has one mid re-hook between
+    30% and 70%, an episode one re-hook inside every chapter but the last, never on a chapter's first line; each
+    re-hook names the new question it opens; the reward sits in the last two lines."""
+    W = "framework"
+    if not isinstance(fw, dict):
+        return [f"{W}: missing; name the Kaltstein framework and map its beats, re-hook(s) and reward to line ids"]
+    e = []
+    flat = [i for ch in chapters for i in ch]
+    pos = {x: n for n, x in enumerate(flat) if isinstance(x, str)}
+    at = lambda v: pos.get(v, -1) if isinstance(v, str) else -1   # plan.json on disk may be hand-edited
+    name = fw.get("name")
+    if not isinstance(name, str) or name not in FRAMEWORKS:
+        return [f"{W}.name: one of {sorted(FRAMEWORKS)}"]
+    beats = fw.get("beats")
+    want = FRAMEWORKS[name]
+    if not (isinstance(beats, list) and [b.get("beat") if isinstance(b, dict) else None for b in beats] == list(want)):
+        e.append(f"{W}.beats: exactly {list(want)} in that order, each with the line id it starts on")
+    else:
+        starts = [at(b.get("from")) for b in beats]
+        if starts[0] != 0:
+            e.append(f"{W}.beats: the first beat ({want[0]}) is the hook and starts on line one")
+        if -1 in starts or starts != sorted(set(starts)):
+            e.append(f"{W}.beats: each beat starts on a real line id, later than the beat before")
+    rh = fw.get("rehooks")
+    if not isinstance(rh, list) or not all(isinstance(r, dict) for r in rh):
+        e.append(f"{W}.rehooks: a list of {{line, question}}")
+        rh = []
+    if len(chapters) == 1:
+        n = len(flat)
+        lo, hi = REHOOK_WINDOW
+        if len(rh) != 1:
+            e.append(f"{W}.rehooks: exactly one mid re-hook in a Short")
+        elif not (n and lo <= at(rh[0].get("line")) / n <= hi):
+            e.append(f"{W}.rehooks: the re-hook line sits between {int(lo * 100)}% and {int(hi * 100)}% of the lines")
+    else:
+        if len(rh) != len(chapters) - 1:
+            e.append(f"{W}.rehooks: one re-hook in every chapter but the last ({len(chapters) - 1})")
+        else:
+            for c, r in enumerate(rh):
+                ch = chapters[c]
+                if not isinstance(r.get("line"), str) or r.get("line") not in ch[1:]:
+                    e.append(f"{W}.rehooks[{c}]: a line of chapter {c + 1}, not its first line")
+    for k, r in enumerate(rh):
+        if not _q(r.get("question")):
+            e.append(f"{W}.rehooks[{k}].question: the real new question it opens, 10 to 160 plain characters ending in ?")
+    if not isinstance(fw.get("reward"), str) or fw.get("reward") not in flat[-2:]:
+        e.append(f"{W}.reward: the line id of the payoff, one of the last two lines")
+    extra = set(fw) - {"name", "beats", "rehooks", "reward"}
+    if extra:
+        e.append(f"{W}: unknown keys {sorted(extra)}")
+    return e
+
+
+def framework_schema() -> dict:
+    S_ = {"type": "string", "minLength": 1, "maxLength": 160}
+    return {"type": "object", "additionalProperties": False, "required": ["name", "beats", "rehooks", "reward"],
+            "properties": {
+                "name": {"type": "string", "enum": sorted(FRAMEWORKS)},
+                "beats": {"type": "array", "minItems": 3, "maxItems": 4, "items": {
+                    "type": "object", "additionalProperties": False, "required": ["beat", "from"],
+                    "properties": {"beat": {"type": "string", "enum": sorted({b for v in FRAMEWORKS.values() for b in v})},
+                                   "from": S_}}},
+                "rehooks": {"type": "array", "minItems": 1, "maxItems": 10, "items": {
+                    "type": "object", "additionalProperties": False, "required": ["line", "question"],
+                    "properties": {"line": S_, "question": S_}}},
+                "reward": S_}}
 
 
 def schema() -> dict:
@@ -226,8 +312,9 @@ def schema() -> dict:
         "card": {"type": "object", "additionalProperties": False, "required": ["type"], "properties": {
             "type": {"type": "string", "enum": sorted(CARDS)}, "value": S_(1, 14)}}}}
     return {"type": "object", "additionalProperties": False,
-            "required": ["id", "title", "description", "caption", "hashtags", "keywords", "facts", "lines"],
+            "required": ["id", "title", "description", "caption", "hashtags", "keywords", "facts", "framework", "lines"],
             "properties": {
+                "framework": framework_schema(),
                 "id": S_(8, 60), "title": S_(10, 95), "description": S_(20, 600), "caption": S_(20, 400),
                 "hashtags": {"type": "array", "items": S_(3, 31), "minItems": 1, "maxItems": 5},
                 "keywords": {"type": "array", "items": S_(2, 20), "maxItems": 8},

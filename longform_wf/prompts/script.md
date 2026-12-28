@@ -20,6 +20,21 @@ You write the story only (the spoken lines, in chapters). A separate stager draw
 - The ending pays off: Doug gets through it because of something true he (and the viewer) learned in the episode, said as a fact about the animal or the science, never as a tip.
 - The last line is a two-option question people want to answer in the comments ("Would you rather X or Y?"). No "like and subscribe", no engagement bait, no fake urgency, no "send this to".
 
+## Script framework (Kaltstein courses; required, the plan checker refuses a script without it)
+
+Build the episode on ONE of these frameworks and fill in "framework". Its beats span the whole episode. The courses end some of these on a fix or tip; here the last beat is always a true fact, never advice (the trust rules win).
+
+- "Euphoria, Silent Crash, Forbidden Truth" (the usual What If shape): euphoria = Doug's calm start or dream scenario, the danger already showing; crash = it goes wrong and keeps escalating; truth = the strange true facts that explain it and get him through.
+- "Myth, Bust, Science": myth = what people believe, said as obvious truth; bust = the surprising true counter-fact; science = the plain why, chapter by chapter on Doug.
+- "Pattern Interrupt, Problem, Curiosity Bridge, Value": interrupt = a strange opening line; problem = Doug's situation; bridge = the promise of what most people miss (the title drop and teases); value = the true payoff.
+
+The curiosity loop sits on top:
+- Hook: the first beat starts on line one, the stakes physically real in the first four lines.
+- Re-hooks: one line inside every chapter but the last (never its first line; about every 30 to 60 seconds) that opens a real, specific new question the episode then answers. Write that question in "rehooks". A re-hook with nothing behind it is a broken promise. The chapter's closing turn can be its re-hook.
+- Reward: the payoff line, one of the last two lines, pays more than the hook promised.
+
+"framework" is: name, beats (each beat's name and the line id it starts on, in order), rehooks (one item per chapter but the last, in chapter order: the line id and the question it opens), reward (the payoff line id).
+
 ## Trust rules (these win over everything; the plan checker refuses a plan that breaks them)
 
 - State facts. Never tell the viewer what to do: no tips, safety steps, first aid, treatment, "what helps", "stay back", "cover up", "wear", "don't touch", "call", "see a doctor". If the story raises "what should I do?", answer with a fact about the animal or what scientists found, never an instruction.

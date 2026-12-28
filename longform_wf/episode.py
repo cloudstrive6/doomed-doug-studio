@@ -90,7 +90,7 @@ def check_script(p: dict, prefix: str | None = None) -> list[str]:
         e.append("id must look like ep-0001-topic-words")
     elif prefix and not p["id"].startswith(prefix + "-"):
         e.append(f"id must start with {prefix}-")
-    extra = set(p) - {"id", "title", "description", "hashtags", "keywords", "facts", "thumbnails", "chapters"}
+    extra = set(p) - {"id", "title", "description", "hashtags", "keywords", "facts", "thumbnails", "chapters", "framework"}
     if extra:
         e.append(f"unknown keys {sorted(extra)}")
     t = p.get("title")
@@ -138,6 +138,9 @@ def check_script(p: dict, prefix: str | None = None) -> list[str]:
         e.append(f"{n} lines; an episode has {LINES[0]} to {LINES[1]}")
     if not WORDS[0] <= words <= WORDS[1]:
         e.append(f"narration has {words} words; aim for 1650 to 1900 (8 to 10 minutes)")
+    if "framework" in p:   # required of every new script (ep.py write); older episodes have none
+        e += P.check_framework(p["framework"], [[x.get("id") for x in ch.get("lines", []) if isinstance(x, dict)]
+                                                for ch in chs if isinstance(ch, dict)])
     return e
 
 
@@ -225,8 +228,9 @@ def script_schema() -> dict:
                             "color": _s(7, 7), "color2": _s(7, 7), "set": {"type": "string", "enum": sorted(SETS)},
                             "face": {"type": "string", "enum": list(FACES)}}}
     return {"type": "object", "additionalProperties": False,
-            "required": ["id", "title", "description", "hashtags", "keywords", "facts", "thumbnails", "chapters"],
+            "required": ["id", "title", "description", "hashtags", "keywords", "facts", "thumbnails", "framework", "chapters"],
             "properties": {
+                "framework": P.framework_schema(),
                 "id": _s(8, 60), "title": _s(10, 70), "description": _s(200, 1500),
                 "hashtags": {"type": "array", "items": _s(3, 31), "minItems": 3, "maxItems": 5},
                 "keywords": {"type": "array", "items": _s(2, 20), "maxItems": 12},

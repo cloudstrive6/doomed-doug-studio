@@ -17,6 +17,21 @@ You write one original "What If" YouTube Short (35 to 50 seconds) for the Doomed
 - Title: "What If ..." in under 60 characters plus " #shorts". Truthful, no clickbait the video does not pay off.
 - On-screen labels are 1 to 3 words and never repeat the caption. Big shouty words ("ZAP!") at most twice.
 
+## Script framework (Kaltstein courses; required, the plan checker refuses a plan without it)
+
+Build the script on ONE of these frameworks and fill in "framework" in the plan. Pick it by the story's job. The courses end some of these on a fix or tip; here the last beat is always a true fact, never advice (the trust rules win).
+
+- "Euphoria, Silent Crash, Forbidden Truth" (the usual What If shape): euphoria = Doug's dream scenario or calm start, already showing the danger; crash = it goes wrong ("then it happened"); truth = the strange true fact that explains it or gets him through.
+- "Myth, Bust, Science": myth = what people believe, said as obvious truth; bust = the surprising true counter-fact; science = the plain why, shown on Doug.
+- "Pattern Interrupt, Problem, Curiosity Bridge, Value": interrupt = a scroll-stopping strange line; problem = Doug's situation; bridge = one line promising what most people miss; value = the true payoff.
+
+The curiosity loop sits on top of every framework:
+- Hook: the first beat starts on line one. Stack its layers in the first 3 seconds: the danger on screen, a short label, a sound hit and the spoken line.
+- Mid re-hook: one line between 30% and 70% of the Short that opens a real, specific new question the rest of the Short answers ("But that was not the worst part..."). Write that question in "rehooks". A re-hook with nothing behind it is a broken promise.
+- Reward: the payoff line, one of the last two lines, pays more than the hook promised.
+
+"framework" is: name, beats (each beat's name and the line id it starts on, in order), rehooks (one item: the line id and the question it opens), reward (the payoff line id).
+
 ## Trust rules (these win over every lesson below; the plan checker refuses a plan that breaks them)
 
 - State facts. Never tell the viewer what to do: no tips, safety steps, first aid, treatment, "what helps", "stay back", "cover up", "wear", "don't touch", "call", "see a doctor". If the story raises "what should I do?", answer with a fact about the animal or what scientists found, never an instruction. (2026-12-24 and 25: four Shorts were blocked for a stinger suit tip, "stay well back", "rubbing them off right away" and a LOOK, DON'T TOUCH scene.)

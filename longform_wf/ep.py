@@ -157,6 +157,8 @@ def cmd_write(a):
                                      search=True, turns=140, timeout=3600, logdir=logs)
             providers.append(prov)
             errs = E.check_script(script, ctx["prefix"])
+            if isinstance(script, dict) and "framework" not in script:
+                errs.append("framework: missing; name the Kaltstein framework and map its beats, re-hooks and reward")
             if errs:
                 note = "The plan checker refused it:\n" + "\n".join("- " + e for e in errs[:40])
                 continue

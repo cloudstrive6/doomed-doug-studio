@@ -38,6 +38,12 @@ def script(n_ch=7, per=22):
             "facts": [{"claim": f"Hairy frogs have hidden claws, fact {i}", "urls": URLS} for i in range(10)],
             "thumbnails": [{"text": "HIDDEN CLAWS", "creature": "frog", "color": "#6b4a2b", "color2": "#2b1a0b",
                             "set": "jungle", "face": "shock"}] * 3,
+            "framework": {"name": "Euphoria, Silent Crash, Forbidden Truth",
+                          "beats": [{"beat": "euphoria", "from": "c0_00"}, {"beat": "crash", "from": f"c{n_ch // 3}_00"},
+                                    {"beat": "truth", "from": f"c{n_ch - 2}_00"}],
+                          "rehooks": [{"line": f"c{c}_{per // 2:02d}", "question": f"What does the frog do on day {c + 2}?"}
+                                      for c in range(n_ch - 1)],
+                          "reward": f"c{n_ch - 1}_{per - 2:02d}"},
             "chapters": chs}
 
 
@@ -59,6 +65,25 @@ class EpisodePlan(unittest.TestCase):
         s = script()
         self.assertEqual(E.check_script(s, "ep-0001"), [])
         self.assertEqual(E.check(staged(s), "ep-0001"), [])
+
+    def test_kaltstein_framework_map(self):
+        s = script()
+        self.assertIn("framework", E.script_schema()["required"])
+        for edit in (lambda f: f["rehooks"].pop(),                                  # a chapter with no re-hook
+                     lambda f: f["rehooks"][2].update(line="c2_00"),                # re-hook on a chapter's first line
+                     lambda f: f["rehooks"][1].update(line="c3_05"),                # re-hook in the wrong chapter
+                     lambda f: f["beats"][0].update(**{"from": "c0_03"}),           # hook not on line one
+                     lambda f: f.update(reward="c3_05"),                            # reward not at the end
+                     lambda f: f.update(name="Three Act")):
+            bad = copy.deepcopy(s)
+            edit(bad["framework"])
+            self.assertTrue(any(x.startswith("framework") for x in E.check_script(bad)), bad["framework"])
+        old = copy.deepcopy(s); old.pop("framework")
+        self.assertEqual(E.check_script(old), [])                                   # older episodes still check
+        self.assertIn('"framework" not in script', (LF / "ep.py").read_text(encoding="utf-8"))
+        txt = (LF / "prompts" / "script.md").read_text(encoding="utf-8")
+        for name in E.P.FRAMEWORKS:
+            self.assertIn(name, txt)
 
     def test_length_and_shape_limits(self):
         self.assertTrue(any("words" in x for x in E.check_script(script(n_ch=6, per=14))))
