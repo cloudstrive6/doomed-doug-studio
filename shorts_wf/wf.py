@@ -184,10 +184,11 @@ def chip(d, x, y, text, size=46, fg=WHITE, bg=RED, k=1.0):
 
 # ----------------------------------------------------------------- characters (flat, no outlines)
 def person(d, x, y, k=1.0, face="calm", look=0.0, hat=True, shirt=YEL, hair=None, skin=SKIN, bob=0.0,
-           bumps=0, blink=False):
-    """Bust: (x, y) = bottom centre of the shirt. Doug = red baseball cap + brown hair + yellow shirt."""
+           bumps=0, blink=False, body=False):
+    """Bust: (x, y) = bottom centre of the shirt. Doug = red baseball cap + brown hair + yellow shirt.
+    body=True draws the neck and head only, for the full-body rig in doug_body.py (Bryce, 2026-12-28)."""
     y -= bob
-    if hat and OW > OH:
+    if hat and OW > OH and not body:
         # first cloud episode (2026-12-27): sets written for the 1080-wide Short put Doug at the edges of the wider,
         # 1.3x-zoomed 16:9 frame, so he showed half off screen; keep his whole bust (shirt 230k, ears 176k) inside
         half, m = 240 * k * Cam.z, 40
@@ -195,10 +196,11 @@ def person(d, x, y, k=1.0, face="calm", look=0.0, hat=True, shirt=YEL, hair=None
         x = (xs - W / 2) / Cam.z + Cam.cx
     ellipse(d, x + 10 * k, y - 10 * k, 230 * k, 40 * k, shade(NAVY, 0.6) if False else (0, 0, 0)) if False else None
     # shirt (shoulders)
-    poly(d, [(x - 230 * k, y), (x - 215 * k, y - 140 * k), (x - 150 * k, y - 205 * k), (x + 150 * k, y - 205 * k),
-             (x + 215 * k, y - 140 * k), (x + 230 * k, y)], shade(shirt, 0.82))
-    poly(d, [(x - 215 * k, y), (x - 200 * k, y - 140 * k), (x - 140 * k, y - 195 * k), (x + 140 * k, y - 195 * k),
-             (x + 200 * k, y - 140 * k), (x + 215 * k, y)], shirt)
+    if not body:
+        poly(d, [(x - 230 * k, y), (x - 215 * k, y - 140 * k), (x - 150 * k, y - 205 * k), (x + 150 * k, y - 205 * k),
+               (x + 215 * k, y - 140 * k), (x + 230 * k, y)], shade(shirt, 0.82))
+        poly(d, [(x - 215 * k, y), (x - 200 * k, y - 140 * k), (x - 140 * k, y - 195 * k), (x + 140 * k, y - 195 * k),
+               (x + 200 * k, y - 140 * k), (x + 215 * k, y)], shirt)
     # neck
     rrect(d, x - 42 * k, y - 250 * k, x + 42 * k, y - 175 * k, 20 * k, shade(skin, 0.86))
     ellipse(d, x, y - 192 * k, 70 * k, 22 * k, shade(shirt, 0.7))
