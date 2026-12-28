@@ -464,7 +464,7 @@ def draw_actor(d, a, lt, D, idx, t_in, floor=TOP_SAFE + 0.03):
             chip(d, x * W, max(floor * H + 60, LABEL_Y + 100, y * H - 150 * k), a["label"].upper(), 38, fg=DARK, bg=YEL, k=k_in)
 
 
-def draw_doug(d, dg, lt, D, hit_lt):
+def draw_doug(d, dg, lt, D, hit_lt, set_name=None):
     """Scene Doug, full body (Bryce, 2026-12-28: "Yes, wire it in"; rig in doug_body.py). He stands in the
     foreground: feet 0.13 of the height below his plan y, so his head stays under the label, card and shout chips.
     Walk and run travel at the stride speed (no skating) toward to_x, then he stands. The bust stays for the
@@ -489,9 +489,81 @@ def draw_doug(d, dg, lt, D, hit_lt):
         else:
             x = x0 + facing * went
     face = None
+    if set_name in WATER_SETS:
+        # Underwater he swims; a standing pose there floated in mid-water above the sand (a2-0023, Bryce 2026-12-29:
+        # "Yes, fix both"). He keeps the planned pose's face; hide and sleep lie on the sand instead.
+        if pose in ("hide", "sleep"):
+            feet = min(_sand_y(x) + 25, (H - 80) if F.OW <= F.OH else 1585.0)
+        else:
+            if pose != "swim":
+                face = {"smile": "smile", "shock": "shock", "run": "shock", "walk": "smile"}.get(pose)
+            pose = "swim"
+            feet = min(feet, _sand_y(x) - 120 * k)   # never paddling with his feet in the sand
     if hit_lt is not None and 0 <= lt - hit_lt < 0.8:
         face = "shock"
     DB.doug(d, x, feet, k, pose, lt, facing=facing, face=face)
+
+
+WATER_SETS = ("ocean",)
+
+
+def _sand_y(x):
+    """Top of the ocean set's sand at design x (the polygon drawn in set_ocean)."""
+    pts = [(-50, 1650), (300 * XS, 1610), (700 * XS, 1660), (W + 50, 1620)]
+    for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+        if x <= x1:
+            return y0 + (y1 - y0) * max(0.0, min(1.0, (x - x0) / (x1 - x0)))
+    return pts[-1][1]
+
+
+# Action poses Doug can take from what the line says (first cloud Shorts, 2026-12-29: the stagers picked stand, worry
+# and shock almost every time, so Doug watched instead of acting). Checked in order; the first match wins.
+ACTION_WORDS = (
+    ("run", ("run", "runs", "running", "ran", "flee", "flees", "fled", "fleeing", "chase", "chases", "chased",
+             "chasing", "escape", "escapes", "escaped", "sprint", "sprints", "race", "races", "racing", "bolt", "bolts")),
+    ("hide", ("hide", "hides", "hiding", "hid", "sneak", "sneaks", "sneaky", "duck", "ducks", "cower", "cowers")),
+    ("swim", ("swim", "swims", "swimming", "swam", "dive", "dives", "diving", "dove", "underwater")),
+    ("scratch", ("itch", "itches", "itchy", "scratch", "scratches", "scratching", "bite", "bites", "bitten", "sting",
+                 "stings", "stung", "nibble", "nibbles")),
+    ("sleep", ("sleep", "sleeps", "sleeping", "asleep", "nap", "naps", "bed", "bedtime", "snore", "snores")),
+    ("walk", ("walk", "walks", "walking", "walked", "wander", "wanders", "explore", "explores", "exploring", "step",
+              "steps", "stroll", "strolls", "march", "marches", "travel", "travels", "hike", "hikes", "climb", "climbs")),
+    ("point", ("look", "looks", "see", "spot", "spots", "there", "meet", "watch", "watches", "check", "behold")),
+)
+ACTIONS = ("walk", "run", "hide", "point", "swim", "scratch", "sleep")
+CALM = ("stand", "smile", "worry")
+
+
+def direct_poses(lines):
+    """Doug's pose per line (None where the line has no scene Doug). A calm pose (stand, smile, worry) becomes an
+    action when the line's words name one; then, while fewer than a third of Doug's scenes act, a calm Doug beside an
+    animal points at it and a worried one hides from it. Shock stays: it is the reaction the hit words time."""
+    poses = []
+    for ln in lines:
+        dg = ln["scene"].get("doug")
+        if not dg:
+            poses.append(None)
+            continue
+        p = dg.get("pose", "stand")
+        p = p if p in POSES else "stand"
+        if p in CALM:
+            words = {w.strip(".,!?;:'\"()").lower() for w in ln["text"].split()}
+            for act, keys in ACTION_WORDS:
+                if words & set(keys):
+                    p = act
+                    break
+        poses.append(p)
+    have = [i for i, p in enumerate(poses) if p]
+    need = -(-len(have) // 3)
+    acting = sum(1 for p in poses if p in ACTIONS)
+    for calm, act in (("stand", "point"), ("smile", "point"), ("worry", "hide")):
+        for i in have[1::2] + have[0::2]:
+            if acting >= need:
+                return poses
+            if poses[i] == calm and lines[i]["scene"].get("actors"):
+                poses[i] = act
+                acting += 1
+    return poses
 
 
 def card(d, c, lt, D, t_in):
@@ -601,7 +673,10 @@ def register(M, plan: dict | None = None):
     DB.F = M   # the rig draws with the renderer's own helpers, camera and Doug flag too
     plan = plan or M.PLAN["source"]
     hits = {ln["scene"]: ln["hits"] for ln in M.PLAN["lines"]}
+    poses = direct_poses(plan["lines"])
     for i, ln in enumerate(plan["lines"]):
+        if poses[i]:
+            ln = {**ln, "scene": {**ln["scene"], "doug": {**ln["scene"]["doug"], "pose": poses[i]}}}
         M.SCENES[f"auto_{i}"] = _make_scene(ln, i, hits.get(f"auto_{i}", []))
 
 
@@ -631,7 +706,7 @@ def _make_scene(ln, idx, hits):
         for j, a in enumerate(back):
             draw_actor(d, a, lt, D, j, 0.12 * j, floor)
         if sc.get("doug"):
-            draw_doug(d, sc["doug"], lt, D, hit_lt)
+            draw_doug(d, sc["doug"], lt, D, hit_lt, sc.get("set"))
         for j, a in enumerate(front):
             draw_actor(d, a, lt, D, j + len(back), 0.12 * (j + len(back)), floor)
         if sc.get("card"):

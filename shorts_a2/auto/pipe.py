@@ -138,7 +138,9 @@ LOOKS = {
            "shows at about y 0.28, a card at about y 0.38 and the big shout word at about y 0.48, so keep the main "
            "actor below y 0.55 when a scene has a card or shout, and below y 0.4 with only a label. Doug stands in the foreground: his feet are about "
            "0.13 below his y and his face about 0.1 above it, so an actor near his x and that height is touching his face. "
-           "Give Doug a pose in most scenes so he acts out the story (walk, run, hide, point, swim); a scene without him "
+           "Give Doug a pose in most scenes so he acts out the story, and in at least one scene in three an action pose "
+           "(walk, run, hide, point, swim, scratch, sleep; worry and shock are reactions, not actions). In the ocean set "
+           "he swims. A scene without him "
            "shows him only as a small corner close-up."),
 }
 MUSIC_TAR = "music/vsco_d1.tar"           # D1 palette: 8 SFZ files + VSCO 2 CE samples (CC0), packed on the PC

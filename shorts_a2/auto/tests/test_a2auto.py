@@ -142,6 +142,36 @@ class Providers(Env):
         self.assertIn("Never tell the viewer what to do", (here / "plan.md").read_text(encoding="utf-8"))
         self.assertIn("Never suggest giving viewers advice", (here / "review.md").read_text(encoding="utf-8"))
 
+    def test_wf_doug_action_poses_and_water(self):
+        # Bryce, 2026-12-29: "Yes, fix both" (Doug floated in the ocean set; stagers picked stand, worry, shock)
+        import sys as _s
+        import pipe
+        _s.path.insert(0, str(Path(pipe.__file__).resolve().parents[2] / "shorts_wf"))
+        import wfkit
+        crab = {"kind": "crab"}
+        L = lambda text, pose="stand", actors=True, doug=True: {"text": text, "scene": {
+            **({"doug": {"pose": pose}} if doug else {}), **({"actors": [crab]} if actors else {})}}
+        lines = [L("The crabs chase Doug down the beach."), L("He hides behind a rock.", "worry"),
+                 L("A crab bites his toe.", "smile"), L("Thousands of crabs arrive."), L("It gets worse.", "shock"),
+                 L("They cover the sand."), L("Nobody knows why.", actors=False), L("No Doug here.", doug=False),
+                 L("The crabs keep coming.")]
+        poses = wfkit.direct_poses(lines)
+        self.assertEqual(poses[:3], ["run", "hide", "scratch"], "the line's words pick the action")
+        self.assertEqual(poses[4], "shock", "shock stays: it is the timed reaction")
+        self.assertIsNone(poses[7], "no scene Doug, no pose")
+        have = [p for p in poses if p]
+        self.assertGreaterEqual(sum(p in wfkit.ACTIONS for p in have) * 3, len(have), "a third of Doug's scenes act")
+        calm = [L(f"Line {i} about crabs.") for i in range(9)]
+        self.assertGreaterEqual(sum(p in wfkit.ACTIONS for p in wfkit.direct_poses(calm)), 3, "quota fills by pointing")
+        # the ocean sand line follows set_ocean's polygon
+        self.assertAlmostEqual(wfkit._sand_y(-50), 1650)
+        self.assertTrue(1605 <= wfkit._sand_y(540) <= 1665)
+        self.assertIn("ocean", wfkit.WATER_SETS)
+        for text in (pipe.LOOKS["wf"][1], (Path(pipe.__file__).resolve().parents[2] / "longform_wf" / "prompts"
+                                           / "stage.md").read_text(encoding="utf-8")):
+            self.assertIn(" in three an action pose" if "scene in three" in text else "line in three", text)
+            self.assertIn("ocean set", text)
+
     def test_wf_look_switch_fields_and_music_pack(self):
         # Bryce, 2026-12-25: "Switch the cloud Shorts to the new WF style"
         import os, sys as _s
