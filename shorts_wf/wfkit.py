@@ -3,8 +3,8 @@ look that Doomed Doug moved to on 2026-12-25 (Bryce: "Switch the cloud Shorts to
 
 The plan is untrusted data and nothing in it is executed: it only picks names from the fixed tables below (the same
 names as shorts_a2/kit.py, so the writer, the plan checker and every trust rule stay the same) and numbers inside
-the ranges plan.py allows. The look comes from shorts_wf/wf.py: flat shapes with no ink outlines, Doug as a round
-bust in his red cap, red chips, word-timed captions in a pill near the top, hard cuts, a slow push-in, elements
+the ranges plan.py allows. The look comes from shorts_wf/wf.py: flat shapes with no ink outlines, Doug full body in his
+red cap (bust for corner reactions), red chips, word-timed captions in a pill near the top, hard cuts, a slow push-in, elements
 popping in on the beat, a white flash and shake on the hit.
 
     register(wf_module, plan)   adds one scene per line to wf.SCENES and returns the WF plan fields
@@ -15,6 +15,7 @@ import math
 import random
 
 import wf as F
+import doug_body as DB
 from wf import (W, H, NAVY, SKIN, RED, RED_D, YEL, GRN, GRN_D, BROWN, WHITE, CREAM, GREY, DARK, BLUE, ORANGE,
                 PURPLE, poly, circle, ellipse, rrect, line, shade, mix, ease, pop, vgrad, rays, chip)
 
@@ -406,7 +407,7 @@ CREATURES = {"insect": cr_insect, "fly": cr_fly, "mosquito": cr_mosquito, "larva
              "crab": cr_crab, "eel": cr_eel, "frog": cr_frog, "bird": cr_bird, "beast": cr_beast, "croc": cr_croc,
              "octopus": cr_octopus, "blob": cr_blob, "person": cr_person}
 
-# Doug's poses on the WF bust: (face, how he moves)
+# Doug's poses (the plan names; the full-body rig in doug_body.py draws each one). (face, how he moves)
 POSES = {"stand": ("calm", "still"), "smile": ("smile", "still"), "worry": ("worry", "tremble"),
          "shock": ("shock", "jolt"), "point": ("calm", "still"), "scratch": ("worry", "itch"),
          "hide": ("worry", "duck"), "sleep": ("calm", "sleep"), "walk": ("smile", "walk"),
@@ -464,29 +465,33 @@ def draw_actor(d, a, lt, D, idx, t_in, floor=TOP_SAFE + 0.03):
 
 
 def draw_doug(d, dg, lt, D, hit_lt):
-    face, move = POSES.get(dg.get("pose", "stand"), ("calm", "still"))
-    x = dg.get("x", 0.5) * W
-    k = 0.9 * dg.get("scale", 1.1) / 1.1
-    base = dg.get("y", GROUND) * H + 300 * k
-    bob = math.sin(lt * 3) * 4
-    if move == "tremble":
-        x += math.sin(lt * 40) * 3
-    elif move == "jolt":
-        bob += 30 * math.exp(-lt * 6)
-    elif move == "itch":
-        x += math.sin(lt * 18) * 6
-    elif move == "duck":
-        bob -= 60 * ease(lt / 0.5)
-    elif move in ("walk", "run"):
-        x += (dg.get("to_x", dg.get("x", 0.5)) - dg.get("x", 0.5)) * W * ease(lt / max(0.5, D))
-        bob += abs(math.sin(lt * (8 if move == "run" else 5))) * (18 if move == "run" else 10)
-    elif move == "swim":
-        bob += math.sin(lt * 4) * 14
+    """Scene Doug, full body (Bryce, 2026-12-28: "Yes, wire it in"; rig in doug_body.py). He stands in the
+    foreground: feet 0.13 of the height below his plan y, so his head stays under the label, card and shout chips.
+    Walk and run travel at the stride speed (no skating) toward to_x, then he stands. The bust stays for the
+    corner reaction shots in wf.py."""
+    pose = dg.get("pose", "stand")
+    if pose not in POSES:
+        pose = "stand"
+    k = max(0.62, min(0.9, 0.75 * dg.get("scale", 1.1) / 1.1))   # a 0.5-scale Doug read as a speck in 16:9
+    x0 = dg.get("x", 0.5) * W
+    feet = dg.get("y", GROUND) * H + 0.13 * H
+    feet = min(feet, (H - 80) if F.OW <= F.OH else 1585.0)   # 16:9: the 1.3x camera at its full push-in shows to y 1610
+    facing = 1 if x0 < CX else -1
+    x = x0
+    if pose in ("walk", "run"):
+        to = dg.get("to_x")
+        tx = to * W if to is not None and abs(to * W - x0) > 20 else x0 + facing * (0.18 * 1080 if XS < 1.2 else 0.12 * W)
+        dist = tx - x0
+        facing = 1 if dist >= 0 else -1
+        went = DB.stride_speed(pose, k) * lt
+        if went >= abs(dist):
+            x, pose = tx, "stand"
+        else:
+            x = x0 + facing * went
+    face = None
     if hit_lt is not None and 0 <= lt - hit_lt < 0.8:
         face = "shock"
-    base = min(base, H + 60)
-    F.person(d, x, base, k, face=face, look=math.sin(lt * 2) * 0.4 if face in ("worry", "shock") else 0.3,
-             bob=bob, blink=move == "sleep")
+    DB.doug(d, x, feet, k, pose, lt, facing=facing, face=face)
 
 
 def card(d, c, lt, D, t_in):
@@ -593,6 +598,7 @@ def register(M, plan: dict | None = None):
     g = globals()
     for name in _SHARED:
         g[name] = getattr(M, name)
+    DB.F = M   # the rig draws with the renderer's own helpers, camera and Doug flag too
     plan = plan or M.PLAN["source"]
     hits = {ln["scene"]: ln["hits"] for ln in M.PLAN["lines"]}
     for i, ln in enumerate(plan["lines"]):

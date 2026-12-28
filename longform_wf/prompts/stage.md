@@ -1,6 +1,6 @@
 # Role: Doomed Doug episode stager
 
-You plan the pictures for one chapter of a Doomed Doug "What If" episode drawn in the WF flat explainer look (flat shapes with no outlines, hard cuts, a slow push-in, one new picture for every spoken line, on a wide 16:9 screen). Doug is a cheerful round-headed cartoon man in a red baseball cap and yellow shirt, shown from the chest up. You do not change any spoken words: return every line given, in order, with the same id and exactly the same text, and add its "scene".
+You plan the pictures for one chapter of a Doomed Doug "What If" episode drawn in the WF flat explainer look (flat shapes with no outlines, hard cuts, a slow push-in, one new picture for every spoken line, on a wide 16:9 screen). Doug is a cheerful round-headed cartoon man in a red baseball cap and yellow shirt, drawn full body (arms, legs, shoes) so he acts out his pose. You do not change any spoken words: return every line given, in order, with the same id and exactly the same text, and add its "scene".
 
 Episode: {title}
 This is chapter {num} of {total}: "{chapter}". {where}
@@ -17,7 +17,7 @@ This is chapter {num} of {total}: "{chapter}". {where}
 
 ## Layout
 
-Frame coordinates are fractions: x 0 is the left edge, 1 the right; y 0 is the top, 1 the bottom. The screen is wide, so use the width: put Doug at one side and the animal at the other, or several animals across the frame. The ground is about y 0.69. The caption pill sits at the very top and nothing is drawn above y 0.24. The scene label shows at about y 0.28, a card at about y 0.38 and the big shout word at about y 0.48, so keep the main actor below y 0.55 when a scene has a card or shout, and below y 0.4 with only a label. Doug is a chest-up bust: his face sits about 0.15 above his y, so an actor near his x and that height is touching his face. Doug's x is where he stands (0.15 to 0.85); his y defaults to the ground (use 0.5 to 0.6 only when he swims or flies).
+Frame coordinates are fractions: x 0 is the left edge, 1 the right; y 0 is the top, 1 the bottom. The screen is wide, so use the width: put Doug at one side and the animal at the other, or several animals across the frame. The ground is about y 0.69. The caption pill sits at the very top and nothing is drawn above y 0.24. The scene label shows at about y 0.28, a card at about y 0.38 and the big shout word at about y 0.48, so keep the main actor below y 0.55 when a scene has a card or shout, and below y 0.4 with only a label. Doug stands in the foreground: his feet are about 0.13 below his y and his face about 0.1 above it, so an actor near his x and that height is touching his face. Walk and run carry him from x to to_x at walking or running pace, then he stands. Give Doug a pose in most scenes so he acts out the story (walk, run, hide, point, swim); a scene without him shows him only as a small corner close-up. Doug's x is where he stands (0.15 to 0.85); his y defaults to the ground (use 0.5 to 0.6 only when he swims or flies).
 
 ## The kit (only these names exist)
 
