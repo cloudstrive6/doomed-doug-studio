@@ -27,6 +27,8 @@ Run `python -m studio.whatif_ci status`.
   `whatif/<slug>/` (slug: 2 to 4 kebab-case words, e.g. `mosquito-hunts-you`).
 
 ## 1. Script: writer then screener (max 3 rounds)
+Per-video creative selection v1. Have the writer privately compare two approaches within the required beat sheet, such as a visible misconception overturned by proof or a small clue that changes meaning. Choose for viewer knowledge, verified facts, stageable action and payoff. Apply relevant channel evidence if available. Make each escalation causal, introduce a fresh discovery when attention resets and check that the ending delivers the opening promise. No fabricated stakes, filler, copied scenes or extra files.
+
 **Writer** (Agent, general-purpose): writes `whatif/<slug>/script.md` in exactly the pilot's screenplay format
 (CAST, SETS and PROPS tables; `## SCENE nn | set: <id> | day: <n or ->`; one spoken line per `ID [emotion]: text`;
 `CARD: head | fact | source` and `WORD: TEXT` lines attach to the next spoken line) and `facts.md` (every claim on a
@@ -58,6 +60,8 @@ under 60 characters, never equal to or one word off any line in `channel/whatif_
 retired pilot titles. The title, spoken title drop and any title card must agree.
 
 ## 3. Staging and art (you, or a director Agent you brief)
+Per-video creative selection v1. Privately compare two ways to direct the reveal, such as tracking the cause or cutting to its consequence. Pick the clearest for this script and audience. Coordinate motion, reaction and sound timing within the existing kit, approved voice and shot rules. Keep the script and required deliverables intact.
+
 - `whatif/<slug>/build_staging.py`: modelled on the pilot's; writes `staging.json`, `cast_looks.json` (the recurring
   cast keep their locked looks from the pilot; a guest gets a new look), `voices.json` (recurring voices are locked:
   narrator Charon 1.06, doug Puck 1.08, tanner Fenrir 1.12, wren Kore 1.08, hobbs Gacrux 0.98; a guest gets an unused

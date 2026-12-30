@@ -6,6 +6,8 @@ Episode: {title}
 This is chapter {num} of {total}: "{chapter}". {where}
 
 ## Rules for every picture
+Per-video creative selection v1. Privately compare two ways to stage the chapter within the kit, such as following a visible cause into its consequence or returning to a clue with new meaning. Choose for immediate readability, continuity with the supplied chapter and the exact words. Check every line for a clear change in action or expression. Keep the approved look, text, order, layout and output schema. No extra claims or borrowed scenes.
+
 
 - Every line's picture shows what that line says, and nothing the line does not say. If a line names something the kit cannot draw (a submarine, a building, a whale's skin), put it on a card or label with its name rather than drawing something else, and never show Doug hurt or attacked on a line that does not say so.
 - Draw every animal as the kind it really is; never one kind standing in for another.
