@@ -48,16 +48,16 @@ def direct(spec, board):
                               "insert","hypothesis","release","payoff")[i])
             continue
         human |= "doug again" in s
-        if not chase or human or row["id"] in spec.get("hold_pose", []):
+        if not chase or (human and row["id"]!="c9_16") or row["id"] in spec.get("hold_pose", []):
             continue
         c = row.get("chapter", -1)+1
         j = int(row["id"].rsplit("_", 1)[-1]) if re.fullmatch(r"c\d+_\d+",row["id"]) else 0
         if not c or not j:
             continue
         # The chase has three spaces: the river, the observed tank and a nerve insert.
-        tank = ((c==2 and 7<=j<=15) or (c==3 and 10<=j<=16) or
+        tank = ((c==2 and 7<=j<=15) or (c==3 and 10<=j<=15) or
                 (c==7 and 10<=j<=14) or (c==8 and j<=13))
-        nerve = c==3 and j in (1,2,4,7,8,9,17,18)
+        nerve = c==3 and j in (1,2,4,7,8,9,16,17,18,19)
         hide = (c==1 and 5<=j<=14) or (c==2 and not tank) or c==9 and 10<=j<=13
         loc = "axon" if nerve else "tank" if tank else "roots" if hide else "channel"
         if i and loc!=board[i-1]["set"]:
@@ -262,10 +262,22 @@ def chase(F,d,img,b,t,u,offset):
         x+=152*jerk
         y-=165*jerk
         bend+=150*jerk
+    if c==5 and j>=16:
+        # Keep a fixed landmark in the replay to distinguish glide from propulsion.
+        k=1.52
+        x=w*(.53+.31*smooth((j-16+u)/3))
+        F.line(d,[(.53*w,568),(.53*w,1610)],C("a6fbf5"),9)
+        for a in (568,1610):
+            F.line(d,[(.53*w-73,a),(.53*w+73,a)],C("a6fbf5"),9)
     if c==5 and j in (5,6):
         bend=78*sin(4*t)
     if c==9 and j==4:
         bend+=q*47*sin(6*t)
+    if c==9 and j==16:
+        eel(F,d,w*(.16+.72*q),1370,1.47,t,1)
+        swimmer(F,d,w*.6,890,1.78,t,-54,"shock")
+        fronds(F,d,t,drift,loc)
+        return
     if c==9 and j in (3,4,5):
         # Keep the predator behind the fish after the miss.
         k=2.7+.24*q
@@ -285,6 +297,10 @@ def chase(F,d,img,b,t,u,offset):
         for v in range(4,41,6):
             a,z=pts[v]
             F.rrect(d,a-68,z-60,a+68,z+60,47,C("75b3be"))
+        if j==19:
+            for v in range(4):
+                a,z=pts[int(42*((u*1.87+v*.23)%1))]
+                F.circle(d,a,z,36,C("ffda58"))
         pulse=smooth(u*1.7)
         for v in range(6):
             a,z=pts[max(0,int(42*pulse)-v)]
@@ -305,13 +321,16 @@ def chase(F,d,img,b,t,u,offset):
         if c==3:
             for v in range(2):
                 yy=790+480*v
-                signal=smooth(u*1.6)
+                signal=smooth(u*1.6) if j>=13 else 0
                 F.line(d,[(1300,yy),(2160,yy)],C("a2ecdd"),17)
                 F.circle(d,1300+signal*(430 if v else 860),yy,48,C("ffcc57"))
-                if v:
+                if v and j>=12:
                     for f in (-1,1):
                         F.line(d,[(1800+f*56,yy-56),(1800-f*56,yy+56)],C("ec556a"),26)
                 swimmer(F,d,2510,yy,1.03,t,0 if v else 76*sin(t*7)*signal,face,hero=False)
+            if 12<=j<=15:
+                for idx,tag in enumerate(("Intact link","Link offline")):
+                    F.chip(d,990,790+480*idx,tag,61,F.WHITE,C("173a52"),1)
             bust(F,d,457,1340,1.8,t,u,1,False,-.46)
             return
         conductor=c==7 or (c==8 and j>=7)
@@ -358,7 +377,7 @@ def chase(F,d,img,b,t,u,offset):
         return
     if (frame in ("tail","reverse","reaction")
             and (c,j) not in ((1,7),(2,3),(4,7),(5,5),(7,6))
-            and not (c==1 and 5<=j<=14 or c==5 and 11<=j<=15 or c==6 and 4<=j<=10 or
+            and not (c==1 and 5<=j<=14 or c==5 and 11<=j<=19 or c==6 and 4<=j<=10 or
                      c==7 and j in (15,16) or c==8 and j>=15 or c==9)):
         river_angle(F,d,t,drift,bend,face,frame,q)
         return

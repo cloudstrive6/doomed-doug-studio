@@ -655,6 +655,8 @@ def labels(F,d,i,t):
     card=sc.get("card",{}).get("value")
     key=sc.get("big") or card
     actor_label=next((v.get("label") for v in sc.get("actors",[]) if v.get("label")),None)
+    if F.PLAN["board"][i].get("action")=="chase" and actor_label in ("Intact link","Link offline"):
+        actor_label=None
     if not label:
         label=actor_label
     elif actor_label and actor_label!=label:
