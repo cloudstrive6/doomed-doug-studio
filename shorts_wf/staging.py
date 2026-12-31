@@ -16,6 +16,8 @@ def direct(spec, board):
              and all(line["id"] == f"c{i//19+1}_{i%19+1:02d}" for i,line in enumerate(src["lines"]))
              and "laboratory" in src["lines"][6*19+9]["text"].lower()
              and "doug again" in src["lines"][-4]["text"].lower())
+    school_story = (len(src["lines"]) == 10 and not spec.get("hold_pose") and
+             hashlib.sha256(text.encode()).hexdigest() == "86779e88f82af3ef717414db4ca1d6d35a1e341baa74e1b4507be797cb5e5699")
     previous = None
     run = 0
     human = False
@@ -38,6 +40,13 @@ def direct(spec, board):
             b["join"]="cut"
         elif run and run%3 == 2 and b["beat"] == "action":
             b["join"] = "travel"
+        if school_story:
+            b.update(action="school", set=("denticles" if i in (6,7) else
+                     "contact" if i in (5,8) else "wake" if i==9 else "ocean"),
+                     join="occlude" if i in (3,5,6,8,9) else "cut",
+                     framing=("hook","pair","follow","observation","reaction","contact",
+                              "insert","hypothesis","release","payoff")[i])
+            continue
         human |= "doug again" in s
         if not chase or human or row["id"] in spec.get("hold_pose", []):
             continue

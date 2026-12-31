@@ -480,7 +480,11 @@ def scene(F,K,img,i,t,offset=0):
     x,y,z=camera(F,K,i,u,t)
     pan=(x-w*.5)+144*t+offset*w
     neutral(F)
-    if shot.get("action") == "chase":
+    if shot.get("action") == "school" and not wide:
+        import school
+        school.render(F,K,img,d,i,t,u,offset)
+        return
+    if shot.get("action") == "chase" and wide:
         import staging
         staging.chase(F,d,img,shot,t,u,offset)
         return

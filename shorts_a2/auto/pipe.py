@@ -290,6 +290,34 @@ FACT_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["ve
                                            "maxItems": 10}}}
 
 
+def normalize_short_metadata(plan):
+    """Only normalize metadata on unreviewed drafts. Never change spoken or displayed words."""
+    if not isinstance(plan, dict):
+        return
+    keywords = plan.get("keywords")
+    if isinstance(keywords, list) and all(isinstance(w, str) for w in keywords):
+        words = list(dict.fromkeys(w for phrase in keywords for w in phrase.split()))
+        if words and len(words) <= 8 and all(re.fullmatch("[a-zA-Z]{2,20}", w) for w in words):
+            plan["keywords"] = words
+    lines = plan.get("lines")
+    if not isinstance(lines, list) or not all(isinstance(r, dict) and isinstance(r.get("id"), str) for r in lines):
+        return
+    ids = {row["id"].lower() for row in lines}
+    if len(ids) != len(lines):
+        return
+    for row in lines:
+        row["id"] = row["id"].lower()
+    story = plan.get("framework")
+    if not isinstance(story, dict):
+        return
+    for key, field in [("beats", "from"), ("rehooks", "line")]:
+        for item in story.get(key) or []:
+            if isinstance(item, dict) and isinstance(item.get(field), str):
+                item[field] = item[field].lower()
+    if isinstance(story.get("reward"), str):
+        story["reward"] = story["reward"].lower()
+
+
 def clean_page_links(draft):
     """Strip a PDF viewer page selector before validation and independent review."""
     if not isinstance(draft, dict) or not isinstance(draft.get("facts"), list):
@@ -325,11 +353,12 @@ def cmd_write(a):
                                    turns=80, timeout=2700, logdir=logs)
             providers.append(prov)
             clean_page_links(plan)
+            normalize_short_metadata(plan)
             errs = planlib.check(plan, ctx["prefix"])
             if isinstance(plan, dict) and "framework" not in plan:
                 errs.append("framework: missing; name the Kaltstein framework and map its beats, re-hook and reward")
             if errs:
-                note = "The plan checker refused it:\n" + "\n".join("- " + e for e in errs)
+                note = note + "\nKeep all earlier fact-check corrections. Fix only these fields. The plan checker refused it:\n" + "\n".join("- " + e for e in errs)
                 continue
             if checks >= CHECK_ROUNDS:
                 break
