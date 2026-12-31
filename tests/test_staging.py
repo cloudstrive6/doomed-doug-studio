@@ -57,3 +57,10 @@ class StagingTests(unittest.TestCase):
                 for u in (.01,.64,.99):
                     staging.replay(F,ImageDraw.Draw(img),img,dict(set=loc,sequence=c,position=j),2,u)
                     self.assertEqual(fish.call_args.args[6],-61)
+
+    def test_illustrations_cannot_claim_film_or_controlled_trial(self):
+        self.assertEqual(tracking.illustration_label("FIELD FOOTAGE"), "Animation")
+        self.assertEqual(tracking.illustration_label("Control-trial"), "Comparison")
+        self.assertEqual(tracking.illustration_label("Field study"), "Field study")
+        self.assertEqual(tracking.illustration_label("3-4 ms"), "3-4 ms")
+        self.assertEqual(tracking.illustration_label(2), 2)

@@ -621,6 +621,16 @@ def scene(F,K,img,i,t,offset=0):
     neutral(F)
     foreground(F,d,loc,t,pan)
 
+def illustration_label(text):
+    """Keep animated examples distinct from actual footage or a documented experiment."""
+    key = re.sub(r"[^a-z]+", " ", str(text).lower()).strip()
+    if key in {"control trial","control experiment","controlled trial"}:
+        return "Comparison"
+    if key in {"field footage","real footage","actual footage","live footage"}:
+        return "Animation"
+    return text
+
+
 def labels(F,d,i,t):
     # Keep typography sensor-fixed, independent of the world camera.
     neutral(F)
@@ -635,6 +645,8 @@ def labels(F,d,i,t):
         if not text or t<when:
             return
         k=F.pop(t,when,.21)
+        if F.PLAN.get("cinema")==8:
+            text=illustration_label(text)
         text=text.upper()
         factor=min(1.,(w*.84)/(max(1,len(text))*size*.76))
         F.chip(d,w/2,y,text,size*factor,F.NAVY if tint=="ffcf52" else F.WHITE,color(tint),k)
@@ -664,6 +676,8 @@ def labels(F,d,i,t):
     card_data=sc.get("card") or {}
     if card_data.get("type") in ("check","cross","meter","counter"):
         import wfkit
+        if F.PLAN.get("cinema")==8 and card_data.get("value"):
+            card_data=dict(card_data,value=illustration_label(card_data["value"]))
         wfkit.card(d,card_data,local,b-a,min(.4,(b-a)*.2))
         key=sc.get("big") if not label else None
     if F.PLAN["board"][i]["set"]=="comparison" and local/(b-a)<.52:
