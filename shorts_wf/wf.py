@@ -1134,7 +1134,7 @@ def main():
             frame(n)
             for chip_box in CHIPS:
                 visible_words[chip_box[4]] = True
-        if plan.get("cinema") == 7:
+        if plan.get("cinema") in (7, 8):
             (dirp / "build" / "visible.json").write_text(json.dumps(list(visible_words)), encoding="utf-8")
         bad = sorted(set(c[1] for c in COLLIDE))
         print("caption collisions:", len(COLLIDE), bad)

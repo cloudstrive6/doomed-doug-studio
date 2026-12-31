@@ -450,8 +450,11 @@ def renderer_record(d, kind):
         proof.update(direction=spec.get("direction", "classic"), plan_sha256=S.sha256(path))
         if proof["direction"] == "field" and spec.get("scenes_module") == "wfkit":
             proof["version"] = "V6"
-            if spec.get("cinema") == 7 and spec.get("board"):
-                proof.update(version="V7", shots=len(spec["board"]),
+            if spec.get("cinema") in (7, 8) and spec.get("board"):
+                if spec["cinema"] == 8:
+                    proof["staging"] = sorted({x["action"] for x in spec["board"]})
+                    proof["framing"] = sorted({x["framing"] for x in spec["board"]})
+                proof.update(version="V" + str(spec["cinema"]), shots=len(spec["board"]),
                              joins=sum(x["join"] != "cut" for x in spec["board"]),
                              environments=sorted({x["set"] for x in spec["board"]}))
     print("Renderer:", kind, proof.get("direction", ""), proof.get("version", ""))
@@ -533,7 +536,7 @@ def cmd_build(a):
                         "on_screen": [x for ln in plan["lines"] for x in
                                       ([ln["scene"].get("label")] + [ln["scene"].get("big")] +
                                        [str((ln["scene"].get("card") or {}).get("value") or "")]) if x]}
-                if tech["renderer"].get("version") == "V7":
+                if tech["renderer"].get("version") in ("V7", "V8"):
                     tech["on_screen"] = rj(d / "wf" / "build" / "visible.json")
                 S.put_json(st, wk(s, "technical.json"), tech)
             s["step"] = "built"

@@ -59,7 +59,7 @@ def check(d, episode):
     with (d / "private.log").open("wb") as log:
         require(subprocess.run(cmd, cwd=P.REPO, stdout=log, stderr=log).returncode == 0, "build failed")
     proof = P.renderer_record(d, "wf")
-    require(proof.get("version") == "V7" and proof["joins"] > 0, "missing direction")
+    require(proof.get("version") == "V8" and proof["joins"] > 0, "missing direction")
     final = d / "build/final.mp4"
     stream = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0",
                         "-show_streams", "-of", "json", final]))["streams"][0]
@@ -73,7 +73,7 @@ def check(d, episode):
         summary = r.stdout if name == "visual_qc" else r.stderr
         require(r.returncode == 0 and "PASS" in (summary.strip().splitlines() or [""])[-1], name + " failed")
         print(name, "PASS")
-    print("V7", proof["shots"], "shots", proof["joins"], "moving joins", frames, "frames, identical audio",
+    print("V8", proof["shots"], "shots", proof["joins"], "moving joins", frames, "frames, identical audio",
           S.sha256(final))
 
 

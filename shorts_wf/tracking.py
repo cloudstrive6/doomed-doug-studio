@@ -22,7 +22,7 @@ def smooth(t):
 def design(plan):
     src = plan["source"]
     lines = src["lines"]
-    story = src.get("framework", {})
+    story = src.get("framework") or {}
     turns = {q["line"] for q in story.get("rehooks", [])}
     beats = {b["from"]: b["beat"] for b in story.get("beats", [])}
     title = src.get("title", "").lower()
@@ -110,6 +110,9 @@ def design(plan):
         if i and beat == "payoff":
             join = "cut"
         result.append(dict(set=cut, shot=shot, beat=beat, join=join, subject=subject, still=locked))
+    if plan.get("cinema") == 8:
+        import staging
+        return staging.direct(plan, result)
     return result
 
 
@@ -130,6 +133,13 @@ def camera(F, K, i, u, t):
         z0, z1 = 1.43, 1.15
     if not landscape:
         z0, z1 = 1+(z0-1)*.49, 1+(z1-1)*.49
+    if seq[i].get("framing") and not seq[i]["still"]:
+        # Vary height and scale across a continuing exchange.
+        angle = seq[i]["framing"]
+        if angle == "reverse":
+            z0,z1 = (1.86,1.33) if landscape else (1.37,1.09)
+        elif angle == "insert":
+            z0,z1 = (1.31,2.11) if landscape else (1.18,1.46)
     # Retain directional velocity through a run of related shots.
     s = .30*u+.70*smooth(u)
     zoom = z0+(z1-z0)*s
@@ -470,6 +480,10 @@ def scene(F,K,img,i,t,offset=0):
     x,y,z=camera(F,K,i,u,t)
     pan=(x-w*.5)+144*t+offset*w
     neutral(F)
+    if shot.get("action") == "chase":
+        import staging
+        staging.chase(F,d,img,shot,t,u,offset)
+        return
     if loc in ("tundra","twilight","melt","litter"):
         north(F,img,d,loc,t,pan,loc in ("twilight","tundra"))
     elif loc in ("cell","sugar","layers","vessel"):
@@ -485,6 +499,12 @@ def scene(F,K,img,i,t,offset=0):
         K.SETS[sc["set"]](img,d,t)
         field.habitat(F,d,sc["set"],t,i)
     set_camera(F,(x+offset*w*.26,y,z))
+    if shot.get("action") == "exchange":
+        import staging
+        if staging.exchange(F,K,img,d,i,t,lt,duration,offset,shot,sc):
+            neutral(F)
+            foreground(F,d,loc,t,pan)
+            return
     hero=sc.get("doug")
     actors=sc.get("actors") or []
     px=(hero or {}).get("x",.22)
@@ -545,6 +565,11 @@ def scene(F,K,img,i,t,offset=0):
         K.draw_actor(d,target,.8 if still and a["kind"]=="frog" else lt+.32,duration+.32,j,0,.38)
     if loc in LAB and not hero and not still:
         neutral(F)
+        if shot.get("framing"):
+            import staging
+            staging.bust(F,d,w*.19 if i%2 else w*.81,1550,1.16 if wide else .78,t,u,
+                         1 if i%2 else -1,shot["framing"]=="reaction",-.7)
+            return
         # Let Doug follow the evidence with his eyes instead of a fixed corner reaction.
         k=.84 if wide else .65
         side_x=268 if i%2 else w-268
@@ -656,6 +681,20 @@ def render(F,K,img,i,t):
         u=0.
     if 0<u<1:
         kind=board[n]["join"]
+        if kind=="occlude":
+            # A near-field root covers the frame before changing location.
+            # At the midpoint the entire old subject is masked.
+            outgoing=u<.5
+            scene(F,K,img,n-1 if outgoing else n,t,.16*(u if outgoing else u-1))
+            neutral(F)
+            w,h=F.W,F.H
+            edge=w*(1.31-2.84*u)
+            d=ImageDraw.Draw(img)
+            for shift,tint in [(0,"326466"),(.04,"12384a"),(.09,"092739")]:
+                x=edge+shift*w
+                F.poly(d,[(x,0),(x+w*1.24,0),(x+w*1.36,h),(x+w*.08,h)],color(tint))
+            labels(F,d,i,t)
+            return
         inward=kind in ("dive","surface")
         direction=1 if n%4 < 2 else -1
         scene(F,K,img,n-1,t,0 if inward else direction*u)

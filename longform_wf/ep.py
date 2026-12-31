@@ -353,7 +353,7 @@ def cmd_build(a):
                                       ([ln["scene"].get("label")] + [ln["scene"].get("big")] +
                                        [str((ln["scene"].get("card") or {}).get("value") or "")]) if x] +
                         [t["text"] for t in plan["thumbnails"]]}
-                if tech["renderer"].get("version") == "V7":
+                if tech["renderer"].get("version") in ("V7", "V8"):
                     tech["on_screen"] = P.rj(d / "wf" / "build" / "visible.json") + [t["text"] for t in plan["thumbnails"]]
                 if repair:
                     tech["replaces"] = prior["sha256"]

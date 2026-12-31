@@ -676,7 +676,7 @@ def wf_fields(plan: dict, max_hits: int = 3, *, cinema=False) -> dict:
             "doug_always": True, "direction": "classic" if os.environ.get("WF_CLASSIC")=="1" else "field", "scenes_module": "wfkit", "source": plan}
     if cinema and spec["direction"] == "field":
         import tracking
-        spec["cinema"] = 7
+        spec["cinema"] = 8 if cinema == 8 else 7
         spec["board"] = tracking.design(spec)
         spec["blocking"] = direct_poses(plan["lines"])
     return spec
@@ -700,7 +700,7 @@ def register(M, plan: dict | None = None):
     plan = plan or M.PLAN["source"]
     hits = {ln["scene"]: ln["hits"] for ln in M.PLAN["lines"]}
     poses = direct_poses(plan["lines"])
-    if M.PLAN.get("cinema") == 7:
+    if M.PLAN.get("cinema") in (7, 8):
         import tracking
         M.PLAN["board"] = tracking.design(M.PLAN)
         M.PLAN["blocking"] = poses
@@ -727,7 +727,7 @@ def _make_scene(ln, idx, hits):
                 fy = max(-60.0, min(60.0, sc["focus"][1] * H - H / 2))
                 return (F.CAM0[0] + fx, F.CAM0[1] + fy)
             return None
-        if F.PLAN.get("cinema") == 7:
+        if F.PLAN.get("cinema") in (7, 8):
             import sys, tracking
             tracking.render(F, sys.modules[__name__], img, idx, F.shot_bounds(idx)[0] + lt)
             return None
