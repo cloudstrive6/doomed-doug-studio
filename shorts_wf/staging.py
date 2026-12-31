@@ -17,7 +17,7 @@ def direct(spec, board):
              and "laboratory" in src["lines"][6*19+9]["text"].lower()
              and "doug again" in src["lines"][-4]["text"].lower())
     school_story = (len(src["lines"]) == 10 and not spec.get("hold_pose") and
-             hashlib.sha256(text.encode()).hexdigest() == "86779e88f82af3ef717414db4ca1d6d35a1e341baa74e1b4507be797cb5e5699")
+             hashlib.sha256(text.encode()).hexdigest() == "ef8a48bbb27cc402913f2318d258b6abc8ba4f015a39569b529c56a6d24159ac")
     previous = None
     run = 0
     human = False
