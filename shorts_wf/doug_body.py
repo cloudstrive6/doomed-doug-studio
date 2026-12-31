@@ -22,6 +22,7 @@ from __future__ import annotations
 import math
 
 import wf as F
+import field
 
 THIGH, SHIN, FOOT = 100, 100, 18
 UPPER, FORE, HAND = 88, 82, 25
@@ -139,6 +140,7 @@ def _leg(d, hip, thigh, knee, f, k, dark):
     skin = F.shade(F.SKIN, 0.86) if dark else F.SKIN
     shorts = F.shade(SHORTS, 0.82) if dark else SHORTS
     mid = (hip[0] + (kn[0] - hip[0]) * 0.55, hip[1] + (kn[1] - hip[1]) * 0.55)
+    if (F.PLAN or {}).get("direction")=="field": F.line(d, [mid, kn, an], field.INK, (LEG_W+8)*k)
     F.line(d, [mid, kn, an], skin, LEG_W * k)
     F.line(d, [hip, mid], shorts, (LEG_W + 10) * k)
     # shoe: points the way he faces, sole flat when the shin is upright
@@ -154,9 +156,12 @@ def _arm(d, sh, upper, elbow, f, k, dark):
     skin = F.shade(F.SKIN, 0.86) if dark else F.SKIN
     shirt = F.shade(F.YEL, 0.82) if dark else F.YEL
     mid = (sh[0] + (el[0] - sh[0]) * 0.5, sh[1] + (el[1] - sh[1]) * 0.5)
+    if (F.PLAN or {}).get("direction")=="field": F.line(d, [mid, el, wr], field.INK, (ARM_W+8)*k)
     F.line(d, [mid, el, wr], skin, ARM_W * k)
     F.line(d, [sh, mid], shirt, (ARM_W + 14) * k)
+    if (F.PLAN or {}).get("direction")=="field": F.circle(d, wr[0], wr[1], (HAND+4) * k, field.INK)
     F.circle(d, wr[0], wr[1], HAND * k, skin)
+    if (F.PLAN or {}).get("direction")=="field": F.circle(d, wr[0]+f*16*k,wr[1]-12*k,10*k,skin)
 
 
 def _lowest(hip_y, legs, k):
@@ -168,7 +173,7 @@ def _lowest(hip_y, legs, k):
     return lo + (FOOT + 6) * k
 
 
-def doug(d, x, gy, k=0.8, pose="stand", t=0.0, facing=1, face=None, clamp=True):
+def doug(d, x, gy, k=0.8, pose="stand", t=0.0, facing=1, face=None, clamp=True, stage=None):
     p = _pose(pose, t)
     f = 1 if facing >= 0 else -1
     x += p["dx"]
@@ -185,6 +190,15 @@ def doug(d, x, gy, k=0.8, pose="stand", t=0.0, facing=1, face=None, clamp=True):
     hip_y -= p["lift"] * k
     F.DOUG[0] = True
     lean = p["lean"] * f
+    if stage:
+        target, lens, _ = stage
+        dx,dy = target[0]-x,target[1]-(hip_y-385*k)
+        desire = max(-1,min(1,dx/(160*k)))
+        yaw = desire*field.ramp((t-.06)/.51)
+        gaze = (desire*field.ramp(t/.18), max(-1,min(1,dy/(220*k))))
+        lean += 5*yaw*field.ramp((t-.18)/.45) + 1.7*math.sin(4*t)
+        if pose not in ("swim","sleep","hide"):
+            F.ellipse(d,x,gy+3*k,k*140,k*15,(106,84,82))
     hips = [(x + f * HIP_X * k, hip_y), (x - f * HIP_X * k, hip_y)]  # near leg on the facing side
     sh = [_rot(x + s * SHOULDER_X * k, hip_y - (TORSO - 22) * k, x, hip_y, lean) for s in (f, -f)]
     neck = _rot(x, hip_y - (TORSO - 175) * k, x, hip_y, lean)  # person() neck base sits 175 above its y
@@ -194,12 +208,29 @@ def doug(d, x, gy, k=0.8, pose="stand", t=0.0, facing=1, face=None, clamp=True):
     top = [_rot(x + s * 98 * k, hip_y - TORSO * k, x, hip_y, lean) for s in (-1, 1)]
     bot = [_rot(x + s * 88 * k, hip_y + 8 * k, x, hip_y, lean) for s in (1, -1)]
     F.poly(d, [top[0], top[1], bot[0], bot[1]], F.YEL)
+    if stage:
+        hx,hy=neck[0]+13*yaw*k,neck[1]-350*k+5*k*math.sin(t*4)
+        collar=_rot(x,hip_y-(TORSO-8)*k,x,hip_y,lean)
+        F.line(d,[collar,(hx,hy)],field.INK,77*k)
+        F.line(d,[collar,(hx,hy)],(229,150,98),63*k)
+        F.line(d,[top[0],bot[1],bot[0],top[1]],field.INK,7*k)
+        F.poly(d,[_rot(x+(a+20*yaw)*k,hip_y+b*k,x,hip_y,lean)
+                  for a,b in [(-9,-137),(29,-137),(4,-103),(31,-103),(-24,-50),(-9,-90),(-32,-90)]],field.LIGHT)
     for s, pt in zip((-1, 1), top):  # rounded shoulders
         F.circle(d, pt[0] - s * 18 * k, pt[1] + 18 * k, 26 * k, F.YEL)
     sb = [_rot(x + s * 92 * k, hip_y - 24 * k, x, hip_y, lean) for s in (-1, 1)]
     sbb = [_rot(x + s * 92 * k, hip_y + 30 * k, x, hip_y, lean) for s in (1, -1)]
     F.poly(d, [sb[0], sb[1], sbb[0], sbb[1]], SHORTS)  # shorts waist
     _leg(d, hips[0], *p["legs"][0], f, k, False)
+    if stage:
+        # Lock the brim, neck and pupils to the same turned head.
+        field.head(F,d,hx,hy,k,face or p["face"],yaw,gaze,lean*.65+4*yaw,
+                   p["blink"] or abs(t-1.85)%3.3<.062,t)
+        if pose=="point":
+            field.inspect(F,d,sh[0],target,k,f,t,lens)
+        else:
+            _arm(d,sh[0],*p["arms"][0],f,k,False)
+        return x,hip_y
     F.person(d, neck[0], neck[1], k, face=face or p["face"], look=p["look"] * f, blink=p["blink"], body=True)
     _arm(d, sh[0], *p["arms"][0], f, k, False)
     return x, hip_y

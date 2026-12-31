@@ -12,9 +12,11 @@ popping in on the beat, a white flash and shake on the hit.
 from __future__ import annotations
 
 import math
+import os
 import random
 
 import wf as F
+import field
 import doug_body as DB
 from wf import (W, H, NAVY, SKIN, RED, RED_D, YEL, GRN, GRN_D, BROWN, WHITE, CREAM, GREY, DARK, BLUE, ORANGE,
                 PURPLE, poly, circle, ellipse, rrect, line, shade, mix, ease, pop, vgrad, rays, chip)
@@ -74,7 +76,15 @@ def set_ocean(img, d, t):
     n = 5 if XS < 1.2 else 7                  # wide frames: fewer, more spread shafts (a dense row read as a barcode)
     for i in range(n):
         x = (80 + i * 240 if n == 5 else W * (i + 0.2) / n) + math.sin(t * 0.4 + i) * 25
-        poly(d, [(x, 0), (x + 80, 0), (x + 220, 1500), (x + 110, 1500)], (130, 210, 240))
+        if (F.PLAN or {}).get("direction")=="field":
+            for j in range(19):
+                y=j*80
+                def edge(a):return x+a*.088
+                tint=mix((110,200,236),(20,70,130),y/H)
+                poly(d,[(edge(y),y),(edge(y)+113,y),(edge(y+81)+113,y+81),(edge(y+81),y+81)],
+                     mix(tint,(176,239,241),.2*(1-j/20)))
+        else:
+            poly(d, [(x, 0), (x + 80, 0), (x + 220, 1500), (x + 110, 1500)], (130, 210, 240))
     for i in range(int(14 * XS)):
         rnd = random.Random(i)
         y = (rnd.uniform(400, 1800) - t * 60 * (0.5 + rnd.random())) % 1500 + 400
@@ -305,6 +315,10 @@ def cr_jelly(d, x, y, k, t, c1, c2, flip):
             for a in range(180, 361, 10)]
     poly(d, dome, c1)
     ellipse(d, x, y + 22 * k, 82 * k, 16 * k, shade(c1, 0.85))
+    if (F.PLAN or {}).get("direction")=="field":
+        line(d,dome[12:26],mix(c1,WHITE,.7),4*k)
+        for j in range(5):
+            ellipse(d,x+(j-2)*29*k,y+18*k,15*k,10*k,mix(c1,WHITE,.28))
     for dx in (-24, 24):
         _eye(d, x + dx * k, y - 12 * k, 9 * k)
 
@@ -398,6 +412,9 @@ def cr_blob(d, x, y, k, t, c1, c2, flip):
 
 
 def cr_person(d, x, y, k, t, c1, c2, flip):
+    if (F.PLAN or {}).get("direction")=="field":
+        field.companion(F,d,x,y,k,t,flip,c1)
+        return
     F.person(d, x, y + 40 * k, min(0.6, 0.4 * k), face="calm", look=-0.5 if flip else 0.5, hat=False, shirt=c1 if c1 != (119, 119, 119) else GRN,
              hair=BROWN, bob=math.sin(t * 3) * 3)
 
@@ -464,7 +481,7 @@ def draw_actor(d, a, lt, D, idx, t_in, floor=TOP_SAFE + 0.03):
             chip(d, x * W, max(floor * H + 60, LABEL_Y + 100, y * H - 150 * k), a["label"].upper(), 38, fg=DARK, bg=YEL, k=k_in)
 
 
-def draw_doug(d, dg, lt, D, hit_lt, set_name=None):
+def draw_doug(d, dg, lt, D, hit_lt, set_name=None, stage=None):
     """Scene Doug, full body (Bryce, 2026-12-28: "Yes, wire it in"; rig in doug_body.py). He stands in the
     foreground: feet 0.13 of the height below his plan y, so his head stays under the label, card and shout chips.
     Walk and run travel at the stride speed (no skating) toward to_x, then he stands. The bust stays for the
@@ -501,7 +518,10 @@ def draw_doug(d, dg, lt, D, hit_lt, set_name=None):
             feet = min(feet, _sand_y(x) - 120 * k)   # never paddling with his feet in the sand
     if hit_lt is not None and 0 <= lt - hit_lt < 0.8:
         face = "shock"
-    DB.doug(d, x, feet, k, pose, lt, facing=facing, face=face)
+    if stage and pose=="point":
+        # Keep the arm on the planted side even if an animal crosses him.
+        facing=1 if stage[2]>=x else -1
+    DB.doug(d, x, feet, k, pose, lt, facing=facing, face=face, stage=stage)
 
 
 WATER_SETS = ("ocean",)
@@ -642,7 +662,7 @@ def wf_fields(plan: dict, max_hits: int = 3) -> dict:
                       **({"chapter": ln["chapter"]} if "chapter" in ln else {})})
     if not any(ln["hits"] for ln in lines):   # every Short needs one peak (WF check; emotion 60 without one)
         shocked = [i for i, ln in enumerate(plan["lines"]) if (ln["scene"].get("doug") or {}).get("pose") == "shock"]
-        i = shocked[0] if shocked else max(1, len(lines) * 2 // 5)
+        i = shocked[0] if shocked else min(len(lines)-1, max(1, len(lines) * 2 // 5))
         lines[i]["hits"] = [max(0, len(lines[i]["text"].split()) // 2)]
         lines[i]["react"] = "shock"
     # the WF check wants one peak: keep at most 3 hits in the whole Short (two science peaks and the punchline)
@@ -653,7 +673,7 @@ def wf_fields(plan: dict, max_hits: int = 3) -> dict:
             if seen > max_hits:
                 ln["hits"] = []
     return {"id": plan["id"], "title": plan["title"], "keywords": plan.get("keywords", []), "lines": lines,
-            "doug_always": True, "scenes_module": "wfkit", "source": plan}
+            "doug_always": True, "direction": "classic" if os.environ.get("WF_CLASSIC")=="1" else "field", "scenes_module": "wfkit", "source": plan}
 
 
 _SHARED = ("poly", "circle", "ellipse", "rrect", "line", "shade", "mix", "ease", "pop", "vgrad", "rays", "chip")
@@ -697,16 +717,63 @@ def _make_scene(ln, idx, hits):
                 fy = max(-60.0, min(60.0, sc["focus"][1] * H - H / 2))
                 return (F.CAM0[0] + fx, F.CAM0[1] + fy)
             return None
-        SETS[sc["set"]](img, d, lt)
+        live=F.PLAN.get("direction")=="field"
+        clock=F.shot_bounds(idx)[0]+lt if live else lt
+        if live:
+            # Move along the line of sight, returning to the neutral axis at the edit.
+            move=math.sin(math.pi*min(1,lt/max(.01,D)))**2
+            focus=sc.get("focus") or (sc.get("actors") or [{}])[0].get("from") or [.5,.5]
+            F.Cam.cx=F.CAM0[0]+max(-32,min(32,(focus[0]-.5)*W))*move
+            F.Cam.cy=F.CAM0[1]+max(-34,min(34,(focus[1]-.5)*H))*move
+            F.Cam.z=F.ZB*(1+.068*move)
+            # Track across a continuous patch of ground without disturbing text-safe shots.
+            if sc.get("doug") and not (sc.get("label") or sc.get("big") or sc.get("card")):
+                hero=sc["doug"]
+                center=hero.get("x",.5)
+                focus_x=focus[0] if isinstance(focus,(list,tuple)) else .5
+                push=.16*move if abs(focus_x-center)<.43 and .22<center<.78 else 0
+                F.Cam.z+=push
+                F.Cam.cx+=W*push*(center-.5)
+                F.Cam.cy+=H*push*.21
+        SETS[sc["set"]](img, d, clock)
+        if live:
+            field.habitat(F,d,sc["set"],clock,idx)
         actors = sc.get("actors", [])
         # keep actors clear of the chips: below the card or shout word, or below the label (first test: a card on a face)
         floor = 0.52 if (sc.get("card") or sc.get("big")) else (0.35 if sc.get("label") else TOP_SAFE + 0.03)
         back = [a for a in actors if a.get("layer") == "back"]
         front = [a for a in actors if a.get("layer") != "back"]
+        stage=None
+        if live and sc.get("doug"):
+            dg=sc["doug"]
+            side=1 if dg.get("x",.5)<.5 else -1
+            target=(CX+side*W*.26,H*.54)
+            lens=False
+            if actors:
+                a=actors[0]
+                px,py=_path(a,min(1,lt/max(.1,D)),a.get("motion","still"),lt,0)
+                target=(px*W,max(floor,py)*H)
+                lens=(dg.get("pose")=="point" and sc["set"] not in WATER_SETS
+                      and a.get("motion","still") in ("still","crawl")
+                      and not a.get("label") and len(actors)==1 and a.get("count",1)==1
+                      and a["kind"] in ("insect","fly","mosquito","larva","spider","worm","crab"))
+                if lens:
+                    # Reject an empty inspection or a lens across the face, including moving subjects.
+                    k=max(.62,min(.9,.75*dg.get("scale",1.1)/1.1))
+                    feet=min(dg.get("y",GROUND)*H+.13*H,H-80 if F.OW<=F.OH else 1585.)
+                    x0=dg.get("x",.5)*W
+                    def reachable(pos):
+                        dx=(pos[0]*W-x0)*(1 if a["from"][0]*W>=x0 else -1)/k
+                        dy=(max(floor,pos[1])*H-feet)/k
+                        return 258<=dx<=308 and math.hypot(dx-166,dy+480)<150
+                    lens=(.27<dg.get("x",.5)<.73 and all(reachable(pos) for pos in (a["from"],a.get("to") or a["from"])))
+                if lens:
+                    back,front=[a],[]
+            stage=(target,lens,(actors[0]["from"][0]*W if actors else target[0]))
         for j, a in enumerate(back):
             draw_actor(d, a, lt, D, j, 0.12 * j, floor)
         if sc.get("doug"):
-            draw_doug(d, sc["doug"], lt, D, hit_lt, sc.get("set"))
+            draw_doug(d, sc["doug"], lt, D, hit_lt, sc.get("set"),stage)
         for j, a in enumerate(front):
             draw_actor(d, a, lt, D, j + len(back), 0.12 * (j + len(back)), floor)
         if sc.get("card"):

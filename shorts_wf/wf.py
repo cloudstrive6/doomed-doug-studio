@@ -836,11 +836,27 @@ def frame(n):
                 jump = 60 * math.sin(math.pi * dh / 0.5)
         keep = (Cam.z, Cam.cx, Cam.cy)  # screen-fixed: camera moves and punches must not push him off frame
         Cam.z, Cam.cx, Cam.cy = 1.0, W / 2, H / 2
-        person(d, 215 * CORNER_K, 1990, 0.8 * CORNER_K, face=face, bob=math.sin(lt * 5) * 5 + jump)
+        if PLAN.get("direction")=="field":
+            import field
+            k=.8*CORNER_K
+            x=215*CORNER_K
+            y=H-288*k-jump
+            rrect(d,x-177*k,y+114*k,x+177*k,H+180,57*k,YEL)
+            field.head(sys.modules[__name__] if __name__=="wf" else _Here(),d,x,y,k,face,
+                       .74*field.ramp(lt/.4),(.83,-.7),4*math.sin(lt*3),1.22<lt<1.32,lt)
+        else:
+            person(d, 215 * CORNER_K, 1990, 0.8 * CORNER_K, face=face, bob=math.sin(lt * 5) * 5 + jump)
         Cam.z, Cam.cx, Cam.cy = keep
     seen = DOUG_SEEN.setdefault(i, [0, 0])
     seen[0] += DOUG[0]
     seen[1] += 1
+    if PLAN.get("direction")=="field" and i+1<len(lines) and s1-t<.56:
+        current, following = [row["scene"] for row in PLAN["source"]["lines"][i:i+2]]
+        if (current["set"]=="beach" and following["set"]=="ocean"
+                and not CHIPS and s1-s0>1.1 and not PLAN["lines"][i].get("hits")):
+            # The shoreline passes above the camera. Incoming actors start at the narration cue.
+            import field, wfkit
+            field.dive(sys.modules[__name__] if __name__=="wf" else _Here(),wfkit,img,t,s1,i)
     # hit punch (panel 2026-12-24: "no flash at the hits"): white flash 0.15 s + whole-frame shake 0.35 s
     for ht in HITS:
         dt = t - ht
@@ -969,6 +985,14 @@ def _sound(b, tl, plan, vid):
     run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i",
          "aevalsrc='0.55*sin(2*PI*90*t)*exp(-5*t)+0.45*sin(2*PI*180*t)*exp(-7*t)+0.35*sin(2*PI*360*t)*exp(-12*t)"
          "+0.5*(random(0)*2-1)*exp(-45*t)':d=0.6:s=48000", "-af", "afade=t=in:d=0.003,volume=1.0", str(hitf)])
+    narration=b / "narration.wav"
+    if plan.get("direction")=="field":
+        import field, wfkit
+        field.atmosphere(b,tl,plan,wfkit.direct_poses(plan["source"]["lines"]))
+        narration=b / "location.wav"
+        run(["ffmpeg","-y","-loglevel","error","-i",str(b / "narration.wav"),"-i",str(b / "field.wav"),
+             "-filter_complex","[0:a]aresample=48000[v];[v][1:a]amix=inputs=2:duration=first:normalize=0",
+             "-c:a","pcm_f32le",str(narration)])
     hits = hit_times(tl, plan)
     # the thud level adapts: a loud hook line or a music riser can sit within 6 dB of it (first automated WF build,
     # 2026-12-26: +4.4 dB at 1.9 s). Raise the thud by the shortfall and remix, at most 3 tries, at most +12 dB.
@@ -977,7 +1001,7 @@ def _sound(b, tl, plan, vid):
         hitf_g = b / "hit_g.wav"
         run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(hitf), "-af", f"volume={hit_db}dB", str(hitf_g)])
         pts = pop_times(tl, plan)
-        inp = ["-i", str(b / "narration.wav")] + sum([["-i", str(popf)] for _ in pts], []) + sum([["-i", str(hitf_g)] for _ in hits], [])
+        inp = ["-i", str(narration)] + sum([["-i", str(popf)] for _ in pts], []) + sum([["-i", str(hitf_g)] for _ in hits], [])
         pts = pop_times(tl, plan) + hits
         if pts:
             fc = ";".join(f"[{i + 1}:a]adelay={int(s * 1000)}|{int(s * 1000)}[p{i}]" for i, s in enumerate(pts))
@@ -986,7 +1010,7 @@ def _sound(b, tl, plan, vid):
                    "[n][ps]amix=inputs=2:normalize=0:duration=first[a]")
             run(["ffmpeg", "-y", "-loglevel", "error"] + inp + ["-filter_complex", fc, "-map", "[a]", str(b / "mix.wav")])
         else:
-            run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(b / "narration.wav"), "-ar", "48000", str(b / "mix.wav")])
+            run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(narration), "-ar", "48000", str(b / "mix.wav")])
         mus = plan.get("music")  # Bryce, 2026-12-25: "Yes, add music". The music team's bed, ducked under the voice stem
         if mus:
             import shutil
