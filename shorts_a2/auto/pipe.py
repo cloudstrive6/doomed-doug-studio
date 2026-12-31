@@ -210,7 +210,12 @@ def save_state(st, s):
 
 
 def wk(s, name):
-    return f"{WORK}{s['num']:04d}/{name}"
+    base = f"{WORK}{s['num']:04d}/"
+    if s.get("cut_sha256"):
+        if not re.fullmatch("[a-f0-9]{64}", s["cut_sha256"]):
+            raise ValueError("invalid cut identifier")
+        base += f"cuts/{s['cut_sha256']}/"
+    return base + name
 
 
 NEXT = {"reserved": "write", "written": "build", "built": "judge"}

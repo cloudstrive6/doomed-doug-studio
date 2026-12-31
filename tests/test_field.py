@@ -51,6 +51,21 @@ def fixture(scenes):
 
 
 class FieldTests(unittest.TestCase):
+    def test_no_pulse_holds_doug_across_hits_and_cutaways(self):
+        opening = dict(scene("swamp", pose="shock"), label="No pulse")
+        tl, plan = fixture([opening, scene("body"), scene("swamp", pose="walk")])
+        plan["hold_pose"] = ["1"]
+        F._init(tl, plan)
+        with patch.object(kit, "draw_doug", wraps=kit.draw_doug) as draw:
+            for frame in (9, 41, 90, 133, 175):
+                F.frame(frame)
+                args = draw.call_args.args
+                self.assertEqual(args[1]["pose"], "sleep")
+                self.assertEqual(args[2], 0)
+                self.assertIsNone(args[4])
+            F.frame(255)
+            self.assertNotEqual(draw.call_args.args[1]["pose"], "sleep")
+
     def setUp(self):
         self.old = F.SS
         F.SS = 1

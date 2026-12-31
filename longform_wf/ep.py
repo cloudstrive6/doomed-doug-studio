@@ -227,7 +227,7 @@ def cmd_write(a):
 
 
 # ------------------------------------------------------------------ build (no AI)
-def _frames(final: Path, tl: dict, dest: Path, thumb: Path) -> list[dict]:
+def _frames(final: Path, tl: dict, dest: Path, thumb: Path, hold=()) -> list[dict]:
     """What the judges see: thumbnail A, the first seconds, then frames spread through the episode."""
     dest.mkdir(parents=True, exist_ok=True)
     shots = [{"t": 0.0, "what": "thumbnail A (what viewers see before they click)", "thumb": True},
@@ -238,6 +238,12 @@ def _frames(final: Path, tl: dict, dest: Path, thumb: Path) -> list[dict]:
         t = k * step
         ln = next((x for x in tl["lines"] if x["start"] <= t < x["end"] + 0.2), None)
         shots.append({"t": round(t, 1), "what": f"line '{ln['id']}'" if ln else "between lines"})
+    if hold:
+        # Keep opening, mid-episode and pre-thaw checks inside the image budget.
+        for i, key in zip((3, len(shots)//2, len(shots)-2), (hold[1:2] or hold[:1]) + [hold[len(hold)//2], hold[-1]]):
+            line = next(x for x in tl["lines"] if x["id"] == key)
+            shots[i] = {"t": round((line["start"] + line["end"]) / 2, 2), "what": f"line '{key}'"}
+        shots.sort(key=lambda shot: shot["t"])
     for i, s in enumerate(shots):
         f = dest / f"f{i:02d}.jpg"
         if s.pop("thumb", False):
@@ -269,15 +275,40 @@ def cmd_build(a):
             s.update(step="written", id=plan["id"], title=plan["title"])
             s["log"].append(f"{P.now().isoformat()} written ({'/'.join(fc.get('providers', []))})")
             P.save_state(st, s)
-        if s["step"] == "written":
+        repair = None
+        if s["step"] == "built" and continuation.eligible(s):
+            prior = S.get_json(st, P.wk(s, "technical.json"))
+            repair = S.get_json(st, P.wk(s, "repair/" + prior["sha256"] + ".json"))
+        if s["step"] == "written" or repair:
             plan = S.get_json(st, P.wk(s, "plan.json"))
             with tempfile.TemporaryDirectory(prefix="ep-build-") as tmp:
                 d = Path(tmp) / plan["id"]
                 d.mkdir()
                 P.wj(d / "plan.json", plan)
                 kit = P.kit_get(st, Path(tmp) / "kit")
-                env = {**os.environ, **P.wf_env(st, Path(tmp), kit)}
-                r = subprocess.run([sys.executable, str(HERE / "build.py"), str(d)], cwd=REPO, env=env)
+                cmd = [sys.executable, str(HERE / "build.py"), str(d)]
+                env = os.environ.copy()
+                if repair:
+                    fc = S.get_json(st, P.wk(s, "factcheck.json"))
+                    if (repair.get("original") != prior["sha256"] or prior.get("replaces")
+                            or fc.get("verdict") != "PASS" or fc.get("fixes")
+                            or fc.get("plan_sha256") != P.sha_obj(plan) or E.check(plan, s["prefix"])
+                            or not repair.get("lines")
+                            or set(repair["lines"]) - {x["id"] for x in E.flat(plan)["lines"]}
+                            or any(st.get(P.wk(s, name)) for name in
+                                   ("approval.json", "score/review.json", "score/trust.json"))):
+                        raise agent.Failed("picture revision must target an unapproved, checked first cut")
+                    if not st.download(P.wk(s, "final.mp4"), d / "original.mp4") or S.sha256(d / "original.mp4") != prior["sha256"]:
+                        raise agent.Failed("original file changed")
+                    P.wj(d / "repair.json", repair)
+                    (d / "build").mkdir()
+                    for name in ("thumb_a.png", "thumb_b.png", "thumb_c.png", "timeline.json"):
+                        if not st.download(P.wk(s, name), d / "build" / name):
+                            raise agent.Failed("missing input for picture revision")
+                    cmd.append("--picture-only")
+                else:
+                    env.update(P.wf_env(st, Path(tmp), kit))
+                r = subprocess.run(cmd, cwd=REPO, env=env)
                 if r.returncode:
                     raise agent.Failed("the episode build failed (see the build log)")
                 b = d / "build"
@@ -296,7 +327,17 @@ def cmd_build(a):
                     raise agent.Failed("virality gates failed: " + gate_line[:300])
                 (b / "gates.json").write_text(gates.stdout, encoding="utf-8")
                 tl = P.rj(b / "timeline.json")
-                shots = _frames(final, tl, b / "frames", b / "thumb_a.png")
+                shots = _frames(final, tl, b / "frames", b / "thumb_a.png", repair["lines"] if repair else [])
+                if repair:
+                    # Publish the new pointer only after every upload. The prior cut stays addressable.
+                    for name in ("chapters.json", "master.wav"):
+                        if not st.download(P.wk(s, name), b / name):
+                            raise agent.Failed("missing original asset")
+                    s = {**s, "cut_sha256": S.sha256(final)}
+                    if s["cut_sha256"] == prior["sha256"]:
+                        raise agent.Failed("picture revision made no change")
+                    S.put_json(st, P.wk(s, "plan.json"), plan)
+                    S.put_json(st, P.wk(s, "factcheck.json"), fc)
                 for f in ("final.mp4", "gates.json", "timeline.json", "master.wav", "chapters.json",
                           "thumb_a.png", "thumb_b.png", "thumb_c.png"):
                     st.upload(b / f, P.wk(s, f))
@@ -312,6 +353,10 @@ def cmd_build(a):
                                       ([ln["scene"].get("label")] + [ln["scene"].get("big")] +
                                        [str((ln["scene"].get("card") or {}).get("value") or "")]) if x] +
                         [t["text"] for t in plan["thumbnails"]]}
+                if repair:
+                    tech["replaces"] = prior["sha256"]
+                    if not st.download(P.wk(s, "final.mp4"), d / "verify.mp4") or S.sha256(d / "verify.mp4") != tech["sha256"]:
+                        raise agent.Failed("picture revision readback failed")
                 S.put_json(st, P.wk(s, "technical.json"), tech)
             s["step"] = "built"
             s["look"] = "wf"

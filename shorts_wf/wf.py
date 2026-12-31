@@ -950,7 +950,7 @@ def pop_times(tl, plan):
     return out
 
 
-def render(dirp: Path):
+def render(dirp: Path, original=None):
     b = dirp / "build"
     tl = json.loads((b / "timeline.json").read_text(encoding="utf-8"))
     plan = json.loads((dirp / "plan.json").read_text(encoding="utf-8"))
@@ -971,7 +971,11 @@ def render(dirp: Path):
     ff.stdin.close()
     if ff.wait():
         sys.exit("ffmpeg encode failed")
-    _sound(b, tl, plan, vid)
+    if original is None:
+        _sound(b, tl, plan, vid)
+    else:
+        run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(vid), "-i", str(original),
+             "-map", "0:v:0", "-map", "1:a:0", "-c", "copy", "-movflags", "+faststart", str(b / "final.mp4")])
 
 
 def _sound(b, tl, plan, vid):
@@ -1145,6 +1149,8 @@ def main():
         aid_bad = first_aid_check(plan)
         print("first-aid order:", aid_bad or "ok", "FAIL" if aid_bad else "")
         sys.exit(1 if COLLIDE or peaks < 1 or not doug_ok or not flash_ok or baits or aid_bad else 0)
+    elif cmd == "picture-only":
+        render(dirp, dirp.parent / "original.mp4")
     elif cmd == "render":
         render(dirp)
 

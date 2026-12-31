@@ -65,6 +65,18 @@ def main():
     (w / "plan.json").write_text(json.dumps(wplan, indent=1, ensure_ascii=False), encoding="utf-8", newline="\n")
     env = {**os.environ, "WF_ASPECT": "16:9"}
     wfc = [sys.executable, str(WF / "wf.py"), str(w)]
+    if "--picture-only" in sys.argv[2:]:
+        request = json.loads((d / "repair.json").read_bytes())
+        wplan["hold_pose"] = request["lines"]
+        tl = json.loads((b / "timeline.json").read_bytes())
+        if [(x["id"], x["text"]) for x in tl["lines"]] != [(x["id"], x["text"]) for x in flat["lines"]]:
+            sys.exit("timeline no longer matches the checked script")
+        shutil.copy(b / "timeline.json", w / "build" / "timeline.json")
+        (w / "plan.json").write_text(json.dumps(wplan, ensure_ascii=False), encoding="utf-8")
+        run(wfc + ["check"], cwd=ROOT, env=env)
+        run(wfc + ["picture-only"], cwd=ROOT, env=env)
+        shutil.copy(w / "build" / "final.mp4", b / "final.mp4")
+        return
     run(wfc + ["voice"], cwd=ROOT, env=env)
 
     need = [k for k in ("WF_MUSIC_SFZ", "WF_MUSIC_SAMPLES", "WF_DUCK_TOOL", "WF_MIX_QA") if not os.environ.get(k)]

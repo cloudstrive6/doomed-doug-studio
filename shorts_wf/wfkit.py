@@ -770,12 +770,23 @@ def _make_scene(ln, idx, hits):
                 if lens:
                     back,front=[a],[]
             stage=(target,lens,(actors[0]["from"][0]*W if actors else target[0]))
+        still = live and (ln["id"] in F.PLAN.get("hold_pose", ()) or
+                          str(sc.get("label", "")).lower() in ("no pulse", "perfectly still"))
+
+        def actor(a, j, delay):
+            frozen = still and a["kind"] == "frog"
+            draw_actor(d, a, 0.8 if frozen else lt, D, j, 0 if frozen else delay, floor)
+
         for j, a in enumerate(back):
-            draw_actor(d, a, lt, D, j, 0.12 * j, floor)
-        if sc.get("doug"):
+            actor(a, j, 0.12 * j)
+        if still:
+            # Camera and surroundings can move. No gestures, flinches, eye tracking or hit reactions.
+            held = {**(sc.get("doug") or {"x": 0.2, "scale": 1.0}), "pose": "sleep"}
+            draw_doug(d, held, 0, D, None, sc["set"], ((CX, H / 2), False, CX))
+        elif sc.get("doug"):
             draw_doug(d, sc["doug"], lt, D, hit_lt, sc.get("set"),stage)
         for j, a in enumerate(front):
-            draw_actor(d, a, lt, D, j + len(back), 0.12 * (j + len(back)), floor)
+            actor(a, j + len(back), 0.12 * (j + len(back)))
         if sc.get("card"):
             card(d, sc["card"], lt, D, at(max(0, n // 4)))
         if sc.get("label"):
