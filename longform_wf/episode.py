@@ -212,7 +212,7 @@ def flat(p: dict) -> dict:
     for c, ch in enumerate(p["chapters"]):
         for i, ln in enumerate(ch["lines"]):
             lines.append({**ln, "chapter": c, **({"chapter_title": ch["title"]} if i == 0 else {})})
-    return {"id": p["id"], "title": p["title"], "keywords": p.get("keywords", []), "lines": lines}
+    return {"id": p["id"], "title": p["title"], "keywords": p.get("keywords", []), "lines": lines, "framework": p.get("framework", {})}
 
 
 # ------------------------------------------------------------------ JSON schemas for the agents' structured answers

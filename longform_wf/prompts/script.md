@@ -14,9 +14,9 @@ Per-video creative selection v1. Optional treatments [For a misconception, show 
 
 ## The episode's shape (the channel's What If beat sheet)
 
-- Line one: the strange thing is already happening to Doug, with a concrete number, and the threat is named within the first two lines. No throat clearing, no "today we", no channel intro.
-- The title drop, spoken as "So, what if ...?" matching the title, lands between 35 and 90 seconds (about lines 10 to 28).
-- Right after the title drop, tease three or four things still to come ("by day three... by the end of the week..."), and every one of them must really happen later.
+- Line one opens on an unexpected visible result and names the threat. Use a number only when supported and useful. Make the hazard clear without suggesting a real person could copy the fantasy.
+- Ask the exact What If title question on line one or two, within the first six spoken seconds. Make the imaginary premise explicit at once. Show a concrete consequence on frame one, then reveal the first supported cause by line four.
+- Skip the list of upcoming chapters. Use the first answer to raise one more specific question. Change the situation in each chapter. Start the next chapter by answering its previous question before opening a new one. Remove repeated previews, restatements and rhetorical filler.
 - Chapters escalate: each one raises the stakes or reveals a stranger true fact, and ends on a small turn that makes the next chapter needed. A visual change on every line.
 - Use a running joke once or twice, never more. Never put two science explanations back to back without a story beat between them.
 - The ending pays off: Doug gets through it because of something true he (and the viewer) learned in the episode, said as a fact about the animal or the science, never as a tip.
@@ -28,7 +28,7 @@ Build the episode on ONE of these frameworks and fill in "framework". Its beats 
 
 - "Euphoria, Silent Crash, Forbidden Truth" (the usual What If shape): euphoria = Doug's calm start or dream scenario, the danger already showing; crash = it goes wrong and keeps escalating; truth = the strange true facts that explain it and get him through.
 - "Myth, Bust, Science": myth = what people believe, said as obvious truth; bust = the surprising true counter-fact; science = the plain why, chapter by chapter on Doug.
-- "Pattern Interrupt, Problem, Curiosity Bridge, Value": interrupt = a strange opening line; problem = Doug's situation; bridge = the promise of what most people miss (the title drop and teases); value = the true payoff.
+- "Pattern Interrupt, Problem, Curiosity Bridge, Value": interrupt = a strange opening line; problem = Doug's situation; bridge = the promise of what most people miss (the title question and first visible consequence); value = the true payoff.
 
 The curiosity loop sits on top:
 - Hook: the first beat starts on line one, the stakes physically real in the first four lines.

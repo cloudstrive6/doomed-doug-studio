@@ -640,7 +640,7 @@ def _word_index(words, text):
     return max(0, len(words) // 2)
 
 
-def wf_fields(plan: dict, max_hits: int = 3) -> dict:
+def wf_fields(plan: dict, max_hits: int = 3, *, cinema=False) -> dict:
     """WF plan from a cloud plan: per line the scene name, pop words, hit words and corner-Doug reaction.
     A long-form episode passes a higher max_hits and its lines keep their "chapter" (the music makes one arc each)."""
     lines = []
@@ -672,8 +672,14 @@ def wf_fields(plan: dict, max_hits: int = 3) -> dict:
             seen += 1
             if seen > max_hits:
                 ln["hits"] = []
-    return {"id": plan["id"], "title": plan["title"], "keywords": plan.get("keywords", []), "lines": lines,
+    spec = {"id": plan["id"], "title": plan["title"], "keywords": plan.get("keywords", []), "lines": lines,
             "doug_always": True, "direction": "classic" if os.environ.get("WF_CLASSIC")=="1" else "field", "scenes_module": "wfkit", "source": plan}
+    if cinema and spec["direction"] == "field":
+        import tracking
+        spec["cinema"] = 7
+        spec["board"] = tracking.design(spec)
+        spec["blocking"] = direct_poses(plan["lines"])
+    return spec
 
 
 _SHARED = ("poly", "circle", "ellipse", "rrect", "line", "shade", "mix", "ease", "pop", "vgrad", "rays", "chip")
@@ -694,6 +700,10 @@ def register(M, plan: dict | None = None):
     plan = plan or M.PLAN["source"]
     hits = {ln["scene"]: ln["hits"] for ln in M.PLAN["lines"]}
     poses = direct_poses(plan["lines"])
+    if M.PLAN.get("cinema") == 7:
+        import tracking
+        M.PLAN["board"] = tracking.design(M.PLAN)
+        M.PLAN["blocking"] = poses
     for i, ln in enumerate(plan["lines"]):
         if poses[i]:
             ln = {**ln, "scene": {**ln["scene"], "doug": {**ln["scene"]["doug"], "pose": poses[i]}}}
@@ -716,6 +726,10 @@ def _make_scene(ln, idx, hits):
                 fx = max(-35.0, min(35.0, sc["focus"][0] * W - W / 2))
                 fy = max(-60.0, min(60.0, sc["focus"][1] * H - H / 2))
                 return (F.CAM0[0] + fx, F.CAM0[1] + fy)
+            return None
+        if F.PLAN.get("cinema") == 7:
+            import sys, tracking
+            tracking.render(F, sys.modules[__name__], img, idx, F.shot_bounds(idx)[0] + lt)
             return None
         live=F.PLAN.get("direction")=="field"
         clock=F.shot_bounds(idx)[0]+lt if live else lt

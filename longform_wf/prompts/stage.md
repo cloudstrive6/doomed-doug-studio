@@ -28,3 +28,7 @@ Frame coordinates are fractions: x 0 is the left edge, 1 the right; y 0 is the t
 ## The lines to stage
 
 {lines}
+
+## Direct the sequence within the existing schema
+Choose between following a moving subject through a reveal and first showing an unexpected result, then showing the cause. In the first three seconds show the problem in action, with the subject and its target visible. At each new question change the viewer's distance or viewpoint. On the answer show the evidence, then a physical consequence for Doug. Reverse the opening image for the payoff. Use a label only to clarify something the action cannot show.
+Use the established set names and valid poses. Connect shots through the same object, screen direction and matching positions. Follow Doug's gaze to the next focus. For an experiment use a distinct view of what changes and what stays the same. No premature results. Keep Doug still if the narration says he cannot move. Use a cutaway for the mechanism instead of a pointing presenter. Avoid consecutive pointing poses or changing the scenery without a story reason. A hand, tool or diagram must agree with the checked claim. Preserve the exact spoken text and all safety requirements. Do not invent fields.

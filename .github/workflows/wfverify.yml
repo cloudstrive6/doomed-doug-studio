@@ -1,0 +1,39 @@
+name: WF private picture verification
+on:
+  workflow_dispatch:
+    inputs:
+      short_number:
+        required: true
+        type: number
+      episode_number:
+        required: true
+        type: number
+permissions: {}
+jobs:
+  replay:
+    if: github.ref == 'refs/heads/main' && github.repository == 'cloudstrive6/doomed-doug-studio'
+    permissions: {contents: read}
+    runs-on: ubuntu-latest
+    timeout-minutes: 330
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [short, episode]
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q -r requirements.txt "b2sdk>=2,<3" soundfile scipy
+      - name: Verify approved inputs and pinned tools
+        env:
+          A2_B2_KEY_ID: ${{ secrets.A2_B2_KEY_ID }}
+          A2_B2_APP_KEY: ${{ secrets.A2_B2_APP_KEY }}
+          A2_B2_BUCKET: ${{ vars.A2_B2_BUCKET }}
+          A2_KIT_SHA: ${{ vars.A2_KIT_SHA }}
+          NUMBER: ${{ matrix.lane == 'episode' && inputs.episode_number || inputs.short_number }}
+        run: python -I shorts_a2/auto/verify_wf.py prepare ${{ matrix.lane }}
+      - name: Rebuild picture and verify the complete file without publishing
+        run: python -I shorts_a2/auto/verify_wf.py check ${{ matrix.lane }}

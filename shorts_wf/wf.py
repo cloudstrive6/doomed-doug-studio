@@ -850,7 +850,7 @@ def frame(n):
     seen = DOUG_SEEN.setdefault(i, [0, 0])
     seen[0] += DOUG[0]
     seen[1] += 1
-    if PLAN.get("direction")=="field" and i+1<len(lines) and s1-t<.56:
+    if not PLAN.get("cinema") and PLAN.get("direction")=="field" and i+1<len(lines) and s1-t<.56:
         current, following = [row["scene"] for row in PLAN["source"]["lines"][i:i+2]]
         if (current["set"]=="beach" and following["set"]=="ocean"
                 and not CHIPS and s1-s0>1.1 and not PLAN["lines"][i].get("hits")):
@@ -963,7 +963,8 @@ def render(dirp: Path, original=None):
     ff = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{OW}x{OH}",
                            "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt",
                            "yuv420p", str(vid)], stdin=subprocess.PIPE)
-    with Pool(initializer=_init, initargs=(tl, plan)) as p:
+    workers = int(os.environ.get("WF_RENDER_WORKERS", "0")) or None
+    with Pool(processes=workers, initializer=_init, initargs=(tl, plan)) as p:
         for k, fb in enumerate(p.imap(frame, range(n), chunksize=8)):
             ff.stdin.write(fb)
             if k % 600 == 0:
@@ -1128,8 +1129,13 @@ def main():
         tl = json.loads((dirp / "build" / "timeline.json").read_text(encoding="utf-8"))
         plan = json.loads((dirp / "plan.json").read_text(encoding="utf-8"))
         _init(tl, plan)
+        visible_words = {}
         for n in range(0, int(tl["total"] * FPS), 15):
             frame(n)
+            for chip_box in CHIPS:
+                visible_words[chip_box[4]] = True
+        if plan.get("cinema") == 7:
+            (dirp / "build" / "visible.json").write_text(json.dumps(list(visible_words)), encoding="utf-8")
         bad = sorted(set(c[1] for c in COLLIDE))
         print("caption collisions:", len(COLLIDE), bad)
         peaks = sum(len(x.get("hits", [])) for x in plan["lines"])

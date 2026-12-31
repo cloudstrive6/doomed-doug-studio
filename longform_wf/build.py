@@ -60,7 +60,7 @@ def main():
 
     w = d / "wf"
     (w / "build").mkdir(parents=True, exist_ok=True)
-    wplan = wfkit.wf_fields(flat, max_hits=MAX_HITS)
+    wplan = wfkit.wf_fields(flat, max_hits=MAX_HITS, cinema=True)
     wplan["source"] = flat
     (w / "plan.json").write_text(json.dumps(wplan, indent=1, ensure_ascii=False), encoding="utf-8", newline="\n")
     env = {**os.environ, "WF_ASPECT": "16:9"}
@@ -68,6 +68,9 @@ def main():
     if "--picture-only" in sys.argv[2:]:
         request = json.loads((d / "repair.json").read_bytes())
         wplan["hold_pose"] = request["lines"]
+        if wplan.get("cinema") == 7:
+            import tracking
+            wplan["board"] = tracking.design(wplan)
         tl = json.loads((b / "timeline.json").read_bytes())
         if [(x["id"], x["text"]) for x in tl["lines"]] != [(x["id"], x["text"]) for x in flat["lines"]]:
             sys.exit("timeline no longer matches the checked script")

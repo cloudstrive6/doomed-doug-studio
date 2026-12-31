@@ -55,9 +55,18 @@ def main():
 
     w = d / "wf"
     (w / "build").mkdir(parents=True, exist_ok=True)
-    wplan = wfkit.wf_fields(plan)
+    wplan = wfkit.wf_fields(plan, cinema=True)
     (w / "plan.json").write_text(json.dumps(wplan, indent=1, ensure_ascii=False), encoding="utf-8", newline="\n")
     wf = [sys.executable, str(HERE / "wf.py"), str(w)]
+    if "--picture-only" in sys.argv[2:]:
+        timeline = json.loads((b / "timeline.json").read_bytes())
+        if [(x["id"], x["text"]) for x in timeline["lines"]] != [(x["id"], x["text"]) for x in plan["lines"]]:
+            sys.exit("timeline no longer matches the checked script")
+        shutil.copy(b / "timeline.json", w / "build" / "timeline.json")
+        run(wf + ["check"], cwd=ROOT)
+        run(wf + ["picture-only"], cwd=ROOT)
+        shutil.copy(w / "build" / "final.mp4", b / "final.mp4")
+        return
     run(wf + ["voice"], cwd=ROOT)
 
     need = [k for k in ("WF_MUSIC_SFZ", "WF_MUSIC_SAMPLES", "WF_DUCK_TOOL", "WF_MIX_QA") if not os.environ.get(k)]
