@@ -42,6 +42,7 @@ for p in (str(A2), str(HERE), str(REPO)):
     if p not in sys.path:
         sys.path.insert(0, p)
 import store as S  # noqa: E402
+import continuation
 import agent  # noqa: E402
 
 CHANNEL = "Doomed Doug"
@@ -261,6 +262,7 @@ def cmd_reserve(a):
     lessons = S.get_json(st, LESSONS, None) or SEED_LESSONS
     wj(ctx_dir / "ctx.json", {"num": s["num"], "prefix": s["prefix"], "stage": stage, "done": done,
                               "lessons": writer_lessons(lessons)})
+    stage = continuation.resume(st, wk(s, ""), s, Path(a.out) / "ctx.json", stage)
     out_var(stage=stage, num=s["num"])
     print(why)
     return 0
@@ -431,9 +433,7 @@ def cmd_build(a):
     look.mkdir(parents=True, exist_ok=True)
     try:
         if s["step"] == "reserved":
-            src = Path(a.written)
-            plan = rj(src / "plan.json")
-            fc = rj(src / "factcheck.json")
+            plan, fc = continuation.draft(st, wk(s, ""), s, ctx, a.written)
             if fc.get("verdict") != "PASS" or fc.get("fixes") or fc.get("plan_sha256") != sha_obj(plan):
                 raise agent.Failed("the fact check does not cover this exact plan")
             errs = planlib.check(plan, s["prefix"])
@@ -514,6 +514,11 @@ def cmd_build(a):
                                 "transcript": [{"start": round(x["start"], 1), "end": round(x["end"], 1), "text": x["text"]}
                                                for x in tl["lines"]],
                                 "on_screen_words": tech["on_screen"], "frames": tech["shots"]})
+        cached = continuation.reviews(st, wk(s, ""), s, tech)
+        if cached:
+            # Only the same viewer data already produced by judge can cross the job boundary.
+            wj(look / "viewer-cache.json", {k: v for k, v in cached.items()
+                                                      if v.get("stage") in ("predict", "panel")})
         wj(look / "status.json", {"stage": "build", "result": "ok"})
         return 0
     except agent.Failed as e:
@@ -565,17 +570,19 @@ def cmd_judge(a):
     out.mkdir(parents=True, exist_ok=True)
     seen = rj(look / "seen.json")
     imgs = [look / "frames" / f["file"] for f in seen["frames"]]
+    cache = look / "viewer-cache.json"
+    run_viewer = continuation.reviewer(rj(cache) if cache.exists() else {}, agent.run, agent.check)
     words = _seen_text({**seen, "frames": []}).split("\n\nPictures")[0]
     try:
         if not (out / "prediction.json").exists():
-            pred, prov = agent.run("predict", _prompt("predict") + "\n\n" + words, PRED_SCHEMA, turns=4, timeout=600,
+            pred, prov = run_viewer("predict", _prompt("predict") + "\n\n" + words, PRED_SCHEMA, turns=4, timeout=600,
                                    logdir=out)
             tot = sum(pred["p"].values())
             if not tot > 0:
                 raise agent.Failed("the prediction has no chances")
             pred["p"] = {k: v / tot for k, v in pred["p"].items()}
             wj(out / "prediction.json", {**pred, "locked_at": now().isoformat(), "provider": prov})
-        panel, prov = agent.run("panel", _prompt("panel", viewers=str(VIEWERS)) + "\n\n" + _seen_text(seen),
+        panel, prov = run_viewer("panel", _prompt("panel", viewers=str(VIEWERS)) + "\n\n" + _seen_text(seen),
                                 panel_schema(VIEWERS), images=imgs, turns=4, timeout=1200, logdir=out)
         wj(out / "panel.json", {**panel, "provider": prov})
         wj(out / "status.json", {"stage": "judge", "result": "ok"})
@@ -633,6 +640,7 @@ def cmd_score(a):
         plan = S.get_json(st, wk(s, "plan.json"))
         tech = S.get_json(st, wk(s, "technical.json"))
         seen = rj(look / "seen.json")
+        run_review = continuation.reviewer(continuation.reviews(st, wk(s, ""), s, tech), agent.run, agent.check)
         pred, panel = rj(judged / "prediction.json"), rj(judged / "panel.json")
         imgs = [look / "frames" / f["file"] for f in seen["frames"]]
         with tempfile.TemporaryDirectory(prefix="a2-score-") as tmp:
@@ -648,7 +656,7 @@ def cmd_score(a):
             shutil.rmtree(kit)  # the reviewer runs while no kit file is on disk
             review = S.get_json(st, wk(s, "score/review.json"))
             if review is None:
-                review, prov = agent.run("review", _prompt("review") + "\n\nAreas and what 1, 3 and 5 mean:\n" +
+                review, prov = run_review("review", _prompt("review") + "\n\nAreas and what 1, 3 and 5 mean:\n" +
                                          json.dumps(criteria, ensure_ascii=False) + "\n\n" + _seen_text(seen) +
                                          "\n\nSimulated viewers' answers:\n" + json.dumps(panel["viewers"], ensure_ascii=False),
                                          review_schema(areas), images=imgs, turns=4, timeout=1200, logdir=tmp)
@@ -660,7 +668,7 @@ def cmd_score(a):
                 trust = S.get_json(st, wk(s, "score/trust.json"))
                 if trust is None:
                     listed = [{"id": f"V{i + 1}", "issue": x} for i, x in enumerate(raised)]
-                    ans, prov = agent.run("trust", f"# Role: trust checker\n\nYou did not make this {NOUN}. Decide each "
+                    ans, prov = run_review("trust", f"# Role: trust checker\n\nYou did not make this {NOUN}. Decide each "
                                           f"issue raised about it. An issue is a blocker only if the {NOUN} as it stands "
                                           "states something false, could lead a viewer to real harm, gives medical or "
                                           "safety advice, misleads with its title or caption, or could break platform "
@@ -671,7 +679,7 @@ def cmd_score(a):
                                           json.dumps(listed, ensure_ascii=False), TRUST_SCHEMA, images=imgs, turns=4,
                                           timeout=900, logdir=tmp)
                     got = {x["id"] for x in ans["answers"]}
-                    if got != {x["id"] for x in listed}:
+                    if len(ans["answers"]) != len(listed) or got != {x["id"] for x in listed}:
                         raise agent.Failed("the trust check did not answer every issue exactly once")
                     trust = {"issues": listed, **ans, "provider": prov}
                     S.put_json(st, wk(s, "score/trust.json"), trust)

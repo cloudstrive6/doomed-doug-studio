@@ -38,6 +38,7 @@ for p in (str(HERE), str(AUTO), str(REPO / "shorts_a2"), str(REPO)):
         sys.path.insert(0, p)
 import pipe as P  # noqa: E402
 import store as S  # noqa: E402
+import continuation
 import agent  # noqa: E402
 class _Episode:
     """episode.py (the plan rules) needs Pillow; the reserve and judge jobs install no Pillow, so load it on first use."""
@@ -124,6 +125,7 @@ def cmd_reserve(a):
     lessons = S.get_json(st, P.LESSONS, None) or SEED
     P.wj(Path(a.out) / "ctx.json", {"num": s["num"], "prefix": s["prefix"], "stage": stage, "done": done,
                                     "lessons": P.writer_lessons(lessons)})
+    stage = continuation.resume(st, P.wk(s, ""), s, Path(a.out) / "ctx.json", stage)
     P.out_var(stage=stage, num=s["num"])
     print(why)
     return 0
@@ -255,9 +257,7 @@ def cmd_build(a):
     look.mkdir(parents=True, exist_ok=True)
     try:
         if s["step"] == "reserved":
-            src = Path(a.written)
-            plan = P.rj(src / "plan.json")
-            fc = P.rj(src / "factcheck.json")
+            plan, fc = continuation.draft(st, P.wk(s, ""), s, ctx, a.written)
             if fc.get("verdict") != "PASS" or fc.get("fixes") or fc.get("plan_sha256") != P.sha_obj(plan):
                 raise agent.Failed("the fact check does not cover this exact plan")
             errs = E.check(plan, s["prefix"])
@@ -324,6 +324,11 @@ def cmd_build(a):
                                   "transcript": [{"start": round(x["start"], 1), "end": round(x["end"], 1),
                                                   "text": x["text"]} for x in tl["lines"]],
                                   "on_screen_words": tech["on_screen"], "frames": tech["shots"]})
+        cached = continuation.reviews(st, P.wk(s, ""), s, tech)
+        if cached:
+            # Only the same viewer data already produced by judge can cross the job boundary.
+            P.wj(look / "viewer-cache.json", {k: v for k, v in cached.items()
+                                                      if v.get("stage") in ("predict", "panel")})
         P.wj(look / "status.json", {"stage": "build", "result": "ok"})
         return 0
     except agent.Failed as e:
