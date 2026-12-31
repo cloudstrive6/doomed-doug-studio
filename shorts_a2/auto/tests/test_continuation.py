@@ -44,3 +44,14 @@ class Resume(unittest.TestCase):
             self.assertEqual(run("panel", "other", {}, [p]), "fresh")
             p.write_bytes(b"changed")
             self.assertEqual(run(*args), "fresh")
+
+    def test_renderer_record(self):
+        import pipe
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "wf" / "plan.json"
+            path.parent.mkdir()
+            path.write_text('{"direction":"field","scenes_module":"wfkit"}')
+            self.assertEqual(pipe.renderer_record(tmp, "wf")["version"], "V6")
+            self.assertNotIn("version", pipe.renderer_record(tmp, "a2"))
+            path.write_text('{"direction":"classic","scenes_module":"wfkit"}')
+            self.assertNotIn("version", pipe.renderer_record(tmp, "wf"))

@@ -424,6 +424,19 @@ def _frames(final: Path, tl: dict, dest: Path) -> list[dict]:
     return shots
 
 
+def renderer_record(d, kind):
+    """Read the render input actually used, after any fallback."""
+    proof = {"engine": kind, "commit": os.environ.get("GITHUB_SHA", "")}
+    if kind == "wf":
+        path = Path(d) / "wf" / "plan.json"
+        spec = rj(path)
+        proof.update(direction=spec.get("direction", "classic"), plan_sha256=S.sha256(path))
+        if proof["direction"] == "field" and spec.get("scenes_module") == "wfkit":
+            proof["version"] = "V6"
+    print("Renderer:", kind, proof.get("direction", ""), proof.get("version", ""))
+    return proof
+
+
 def cmd_build(a):
     import plan as planlib
     st = S.open_store()
@@ -492,7 +505,8 @@ def cmd_build(a):
                     st.upload(b / "frames" / sh["file"], wk(s, "frames/" + sh["file"]))
                 lufs = subprocess.run(["ffmpeg", "-i", str(final), "-af", "ebur128=peak=true", "-f", "null", "-"],
                                       capture_output=True, text=True).stderr
-                tech = {"visual_qc": qc_line, "gates": gate_line, "duration": tl["total"], "shots": shots,
+                tech = {"renderer": renderer_record(d, kind),
+                        "visual_qc": qc_line, "gates": gate_line, "duration": tl["total"], "shots": shots,
                         "sha256": S.sha256(final),
                         "lufs": re.findall(r" I:\s+(-?[\d.]+) LUFS", lufs)[-1:],
                         "on_screen": [x for ln in plan["lines"] for x in

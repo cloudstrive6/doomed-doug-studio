@@ -304,7 +304,8 @@ def cmd_build(a):
                 lufs = subprocess.run(["ffmpeg", "-i", str(final), "-af", "ebur128=peak=true", "-f", "null", "-"],
                                       capture_output=True, text=True).stderr
                 flat = E.flat(plan)
-                tech = {"visual_qc": qc_line, "gates": gate_line, "duration": tl["total"], "shots": shots,
+                tech = {"renderer": P.renderer_record(d, "wf"),
+                        "visual_qc": qc_line, "gates": gate_line, "duration": tl["total"], "shots": shots,
                         "sha256": S.sha256(final), "lufs": re.findall(r" I:\s+(-?[\d.]+) LUFS", lufs)[-1:],
                         "on_screen": [x for ln in flat["lines"] for x in
                                       ([ln["scene"].get("label")] + [ln["scene"].get("big")] +
