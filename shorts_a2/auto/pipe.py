@@ -285,6 +285,17 @@ FACT_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["ve
                                            "maxItems": 10}}}
 
 
+def clean_page_links(draft):
+    """Strip a PDF viewer page selector before validation and independent review."""
+    if not isinstance(draft, dict) or not isinstance(draft.get("facts"), list):
+        return
+    for fact in draft["facts"]:
+        if isinstance(fact, dict) and isinstance(fact.get("urls"), list):
+            fact["urls"] = [re.sub(r"#page=[1-9][0-9]*\Z", "", url)
+                            if isinstance(url, str) and url.startswith("https://") and url.count("#") == 1
+                            else url for url in fact["urls"]]
+
+
 def cmd_write(a):
     import plan as planlib
     ctx = rj(Path(a.ctx) / "ctx.json")
@@ -308,6 +319,7 @@ def cmd_write(a):
             plan, prov = agent.run(f"write{writes}", prompt, schema, tools=("WebSearch", "WebFetch"), search=True,
                                    turns=80, timeout=2700, logdir=logs)
             providers.append(prov)
+            clean_page_links(plan)
             errs = planlib.check(plan, ctx["prefix"])
             if isinstance(plan, dict) and "framework" not in plan:
                 errs.append("framework: missing; name the Kaltstein framework and map its beats, re-hook and reward")

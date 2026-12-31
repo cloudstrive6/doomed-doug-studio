@@ -158,6 +158,7 @@ def cmd_write(a):
             script, prov = agent.run(f"script{writes}", prompt, E.script_schema(), tools=("WebSearch", "WebFetch"),
                                      search=True, turns=140, timeout=3600, logdir=logs)
             providers.append(prov)
+            P.clean_page_links(script)
             errs = E.check_script(script, ctx["prefix"])
             if isinstance(script, dict) and "framework" not in script:
                 errs.append("framework: missing; name the Kaltstein framework and map its beats, re-hooks and reward")

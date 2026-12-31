@@ -55,3 +55,11 @@ class Resume(unittest.TestCase):
             self.assertNotIn("version", pipe.renderer_record(tmp, "a2"))
             path.write_text('{"direction":"classic","scenes_module":"wfkit"}')
             self.assertNotIn("version", pipe.renderer_record(tmp, "wf"))
+
+    def test_clean_only_page_links_before_review(self):
+        import pipe
+        doc = "https://example.org/paper.pdf"
+        urls = [doc + "#page=6", doc + "#foo", doc + "#x#page=2", None]
+        draft = {"facts": [{"urls": list(urls)}]}
+        pipe.clean_page_links(draft)
+        self.assertEqual(draft["facts"][0]["urls"], [doc] + urls[1:])
