@@ -46,3 +46,14 @@ class StagingTests(unittest.TestCase):
             self.assertEqual(at(9,.9)[1],820)
             self.assertLess(at(10,.3)[1],at(10,.9)[1])
             self.assertEqual(at(10,1),at(11,0))
+
+    def test_replay_holds_and_cam_paths(self):
+        from PIL import Image, ImageDraw
+        with patch.object(F,"SS",1), patch.object(staging,"swimmer", wraps=staging.swimmer) as fish:
+            tracking.neutral(F)
+            img=Image.new("RGB",(F.OW,F.OH))
+            for loc,c,j in [("signal",4,10),("passage",4,16),("replay",5,9),
+                            ("split",5,12),("drift",5,17),("tracking",6,8),("tracking",7,6)]:
+                for u in (.01,.64,.99):
+                    staging.replay(F,ImageDraw.Draw(img),img,dict(set=loc,sequence=c,position=j),2,u)
+                    self.assertEqual(fish.call_args.args[6],-61)

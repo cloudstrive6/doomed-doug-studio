@@ -48,7 +48,7 @@ def direct(spec, board):
                               "insert","hypothesis","release","payoff")[i])
             continue
         human |= "doug again" in s
-        if not chase or (human and row["id"]!="c9_16") or row["id"] in spec.get("hold_pose", []):
+        if not chase or (human and row["id"]!="c9_16"):
             continue
         c = row.get("chapter", -1)+1
         j = int(row["id"].rsplit("_", 1)[-1]) if re.fullmatch(r"c\d+_\d+",row["id"]) else 0
@@ -60,10 +60,30 @@ def direct(spec, board):
         nerve = c==3 and j in (1,2,4,7,8,9,16,17,18,19)
         hide = (c==1 and 5<=j<=14) or (c==2 and not tank) or c==9 and 10<=j<=13
         loc = "axon" if nerve else "tank" if tank else "roots" if hide else "channel"
+        # Alternate the chase with the relevant evidence and a fixed-camera replay.
+        if (c==4 and j in (1,9,10,12)) or (c==5 and j<=2):
+            loc="signal"
+        if (c==4 and 16<=j<=18) or (c==6 and j in (11,12,17,18)):
+            loc="passage"
+        if c==5 and 3<=j<=10:
+            loc="replay" if j not in (6,7,8) else "channel"
+        if c==5 and 11<=j<=15:
+            loc="split"
+        if (c==5 and j>=17) or (c==6 and j==1):
+            loc="drift"
+        if c==6 and 7<=j<=10 or c==7 and 3<=j<=6:
+            loc="tracking"
+        if c==6 and j==13:
+            loc="roots"
         if i and loc!=board[i-1]["set"]:
             b["join"] = "dive" if nerve or tank else "surface" if board[i-1]["set"]=="axon" else "pass"
         b.update(action="chase", set=loc, sequence=c, position=j,
                  still=(c==4 and j>=5 and j!=7 or c==5 and j>=7 or c in (6,7,8) or c==9 and j<=3))
+        if row["id"] in spec.get("hold_pose", []):
+            b["still"]=True
+            b["hold"]=True
+        if c==4 and j==14:
+            b["still"]=False
         if i and loc==board[i-1]["set"]:
             b["join"]="cut"
         if (c==1 and j in (1,4,15)) or (c==2 and j==14):
@@ -243,6 +263,9 @@ def chase(F,d,img,b,t,u,offset):
     q=smooth(u)
     tank=loc=="tank"
     drift=-t*(98 if c in (1,2,3) else 286)+w*offset*.57+108*sin(t*.84)
+    if loc in ("signal","passage","replay","split","drift","tracking"):
+        replay(F,d,img,b,t,u)
+        return
     water(F,img,d,t,drift,loc)
     frame=b["framing"]
     x=w*(.63+.065*sin(t*.85)-offset*.42)
@@ -273,6 +296,9 @@ def chase(F,d,img,b,t,u,offset):
         bend=78*sin(4*t)
     if c==9 and j==4:
         bend+=q*47*sin(6*t)
+    if b.get("hold"):
+        bend=-61
+        face="worry"
     if c==9 and j==16:
         eel(F,d,w*(.16+.72*q),1370,1.47,t,1)
         swimmer(F,d,w*.6,890,1.78,t,-54,"shock")
@@ -419,7 +445,7 @@ def chase(F,d,img,b,t,u,offset):
     if c==2 and j<=3:
         for n in range(3):
             ring(F,d,x-245*k,y,34+((t*263+124*n)%427),"81ccc4",8)
-    swimmer(F,d,x,y,k,t,bend,face)
+    swimmer(F,d,x,y,k,.4 if locked else t,bend,face)
     fronds(F,d,t,drift,loc)
 
 
@@ -436,7 +462,7 @@ def river_angle(F,d,t,drift,bend,face,framing,q):
                 lw=28+177*s
                 F.line(d,[(gx+side*250,yy+330),(gx,yy),(gx-side*170*s,yy-320*s),
                           (gx+side*415*s,yy-942*s)],C("163346"),lw)
-        swimmer(F,d,w*(.59+.12*q),941+51*sin(t*2),1.21-.35*q,t,bend,face)
+        swimmer(F,d,w*(.59+.12*q),941+51*sin(t*2),1.21-.35*q,.4 if bend==-61 else t,bend,face)
         # Back of the eel with one eye past the brow. It stays below Doug.
         a=w*(.21+.059*sin(t*.9))
         F.ellipse(d,a-480,1830,1390,545,C("0b1a30"),-.34)
@@ -454,8 +480,115 @@ def river_angle(F,d,t,drift,bend,face,framing,q):
         if framing=="reaction":
             # A reverse look. The threat falls behind as Doug fills the frame.
             eel(F,d,560+160*q,1130,1.27,t,1)
-            swimmer(F,d,w*.651,1140,2.71+q*.76,t,bend,face)
+            swimmer(F,d,w*.651,1140,2.71+q*.76,.4 if bend==-61 else t,bend,face)
         else:
             # Close on the hinge so a stopped tail is unambiguous.
-            swimmer(F,d,w*(.69+.069*q),1135,3.28+.45*q,t,bend,face)
+            swimmer(F,d,w*(.69+.069*q),1135,3.28+.45*q,.4 if bend==-61 else t,bend,face)
     fronds(F,d,t,drift,"channel")
+
+
+def replay(F,d,img,b,t,u):
+    """Replay a locked stroke against stationary references. Motion is diagrammatic."""
+    c,j=b["sequence"],b["position"]
+    w=F.W
+    q=smooth(u)
+    loc=b["set"]
+    if loc=="passage":
+        # Look across the channel through a split in the roots. A stationary
+        # sunlit gap separates the predator and prey in the two-shot.
+        F.vgrad(img,C("e6ba62"),C("287277"))
+        for v in range(6):
+            x=244+v*560+115*sin(.4*t+v)
+            F.poly(d,[(x,0),(x+134,0),(x+416,1550),(x+385,1550)],C("a99d62"))
+        for side in (-1,1):
+            x=w*(.5+.47*side)
+            for n in range(3):
+                tip=x-side*(842-250*n+135*sin(t*.59))
+                F.line(d,[(x,2000),(x,1370),(tip,1400+136*n),(tip-212*side,1190+122*n)],C("233e43"),135)
+                F.ellipse(d,tip,1530+n*143,520,148,C("24494a"),side*.12)
+        gap=540+290*q
+        eel(F,d,w*.5-gap,940,2.01,t,1)
+        swimmer(F,d,w*.5+gap+240,955,1.89,.4,-61,"worry")
+        fronds(F,d,t,-135*t,loc)
+        return
+    if loc=="signal":
+        # Return to the same nerve from the earlier explanation, now in section.
+        F.vgrad(img,C("642f63"),C("1a1736"))
+        for v in range(6):
+            y=598+v*169
+            pull=smooth((u-.22)/.33)
+            x=2160+84*sin(v)
+            r=956-245*pull
+            F.ellipse(d,x,y,r,69+13*pull,C("aa4065"))
+            F.ellipse(d,x,y-18,r-52,29,C("e86977"))
+            for k in range(-6,7):
+                a=x+r*k*.125
+                F.line(d,[(a+16,y-46),(a-18,y+38)],C("ffc39e"),12)
+        for k in (-1,1):
+            path=[(1140,1000),(1448,1000+209*k),(1620,1000+264*k),(1811,1000+318*k)]
+            F.line(d,path,C("84e6e5"),29)
+            for idx,(x,y) in enumerate(path):
+                F.circle(d,x,y,44,C("fff8b1" if u*6>=idx else "5686b5"))
+        swimmer(F,d,693,1011,1.62,.4,-61,"worry")
+        return
+    # The lab replay has a fixed film gate. The fish changes position, not scale.
+    compare=loc=="split"
+    motion=loc=="drift"
+    F.vgrad(img,C("2b2245" if not motion else "17434e"),C("0b1931"))
+    left,right=150,w-150
+    F.rrect(d,left,402,right,1656,53,C("152843"))
+    for z in range(16):
+        x=232+z*196
+        for yy in (420,1575):
+            F.rrect(d,x,yy,x+71,yy+45,9,C("9aabaf"))
+    for y0,y1,col in ([(500,1003,"216f82"),(1022,1540,"593e70")] if compare else
+                      [(500,1540,"287f83" if motion else "375788")]):
+        F.rrect(d,170,y0,w-170,y1,21,C(col))
+        for n in range(12):
+            x=305+251*n
+            for y in (y0,y1-44):
+                F.line(d,[(x,y),(x,y+44)],C("7dabc2"),6)
+    if compare:
+        travel=(j-11+u)/5
+        swimmer(F,d,832+2920*travel,758,1.12,t,87*sin(8*t),"",hero=False)
+        swimmer(F,d,1540+552*travel,1325,1.12,.4,-61,"worry")
+        return
+    if motion:
+        # The anchor remains fixed while the already moving body coasts past it.
+        a,bx=(j-16,4) if c==5 else (j+3,7)
+        v=min(1.,max(0.,(a+u)/bx))
+        gx=1570
+        F.line(d,[(gx,625),(gx,1425)],C("ffe48b"),11)
+        for y in (625,1425):
+            F.line(d,[(gx-67,y),(gx+67,y)],C("ffe48b"),12)
+        for m in range(3):
+            x=1077+1540*v-m*132
+            F.line(d,[(x-400,944+m*64),(x-201,944+m*64)],C("92ded1"),12)
+        swimmer(F,d,1480+1270*v,1023,1.54,.4,-61,"smile" if c==6 and j==2 else "worry")
+        return
+    if c==7:
+        # Diagram of a low-power search, followed by the faster hunting burst.
+        rate=.62 if j<6 else 1.73
+        eel(F,d,1034,1089,1.98,t,1)
+        for v in range(4):
+            r=(t*rate+v*.25)%1
+            xx=1450+r*1190
+            F.line(d,[(xx-84,710),(xx,883),(xx+46,1040),(xx,1202),(xx-84,1375)],
+                   C("82e7df" if j<6 else "ffe38b"),16)
+        swimmer(F,d,w*.81,1070,1.19,.4,-61,"worry")
+        return
+    if c==6:
+        # A wake on the left marks where the fish was, not a second fish.
+        a=smooth((j-7+u)/3.9)
+        for v in range(3):
+            ring(F,d,1350,1020,151+v*62+23*sin(t*2),"83cdc7",11)
+        eel(F,d,607+523*min(1,a*2),1072,1.51,t,1)
+        swimmer(F,d,1970+632*a,1005,1.35,.4,-61,"worry")
+        return
+    a=smooth((j-3+u)/8)
+    ex=620+566*a
+    eel(F,d,ex,1095,1.61,t,1)
+    if j in (5,6):
+        ring(F,d,ex+270,1080,65+630*q,"fff4c2",19)
+    bend=82*sin(3*t) if j<7 else -61
+    swimmer(F,d,2220+266*a,1016,1.90,t if j<7 else .4,bend,"shock")
