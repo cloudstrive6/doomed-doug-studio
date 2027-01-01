@@ -28,6 +28,22 @@ class Production(unittest.TestCase):
             self.assertEqual((row["action"],row["event"],row["peak"]),(1,"duck",[30]))
             self.assertEqual(row["labels"],["Look","DUCKS","8","Flock"])
             self.assertEqual(len(row["subjects"]),8)
+    def test_distinct_actors_keep_color_and_layer(self):
+        timeline,plan=story()
+        actors=plan['lines'][0]['scene']['actors']
+        actors[:]=[dict(kind='fish',color='#c0c8d0',count=7,layer='back',**{'from':[.4,.34]}),
+                   dict(kind='fish',color='#2e7ab8',color2='#000000',layer='front',**{'from':[.55,.38]})]
+        subjects=prod.schedule(timeline,plan,True)['lines'][0]['subjects']
+        self.assertEqual([v['color'] for v in subjects],['#c0c8d0']*7+['#2e7ab8'])
+        self.assertEqual(subjects[-1]['color2'],'#000000')
+        self.assertEqual([v['layer'] for v in subjects],['back']*7+['front'])
+    def test_risk_caption_stops_before_voice(self):
+        _,plan=story()
+        plan['lines'][0]['scene']['card']['value']='No added risk!'
+        with self.assertRaisesRegex(ValueError,'measured outcome'):
+            prod.prepare_voice(None,plan,plan,True)
+        plan['lines'][0]['scene']['card']['value']='Capture rate'
+        prod.check_overlay_claims(plan)
     def test_changed_script(self):
         timeline,plan=story()
         timeline["lines"][0]["text"]="Other."

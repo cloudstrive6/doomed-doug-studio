@@ -51,7 +51,7 @@ def schedule(timeline,flat,wide):
             if a.get('label'):
                 labels.append(a['label'])
             for j in range(a.get('count',1)):
-                subjects.append(dict(kind=a['kind'],motion=a.get('motion','still'),size=a.get('size',1),
+                subjects.append(dict(kind=a['kind'],color=a.get('color'),color2=a.get('color2'),layer=a.get('layer','front'),motion=a.get('motion','still'),size=a.get('size',1),
                                      **{'from':a['from'],'to':a.get('to')}))
         events=[(j,k) for j,c in enumerate(cues) for k,pat in EVENTS.items()
                 if re.match(pat,re.sub('[^a-z]','',c['w'].lower()))]
@@ -66,7 +66,17 @@ def schedule(timeline,flat,wide):
     return dict(lines=result,width=1920 if wide else 1080,height=1080 if wide else 1920,story='directed',
                 total=int(timeline['total']*60),proof='qc.json')
 
+def check_overlay_claims(flat):
+    """Do not turn a null result about capture success into an individual safety claim."""
+    for row in flat['lines']:
+        sc=row['scene']
+        text=[sc.get('label'),sc.get('big'),(sc.get('card') or {}).get('value')]
+        text.extend(a.get('label') for a in sc.get('actors') or [])
+        if any(re.search(r'\bno\W+added\W+risk\b',str(t),re.I) for t in text):
+            raise ValueError('Unsupported risk caption. Name the measured outcome and qualify the result.')
+
 def prepare_voice(st,plan,flat,wide):
+    check_overlay_claims(flat)
     import pipe as P
     key=prefix()
     with tempfile.TemporaryDirectory() as tmp:

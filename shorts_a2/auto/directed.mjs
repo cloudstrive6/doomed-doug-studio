@@ -38,11 +38,14 @@ export function build(api){
    }
   }
  }
- function animal(kind){
-  const a=group(root),skin={frog:0x87b82f,crab:0xff663b,shark:0x5593af,fish:0xffad16,jelly:0xff83b1,octopus:0x9d55bb,
+ function identity(v,j){return JSON.stringify([v.kind,j,v.color,v.color2])}
+ function animal({kind,color,color2}){
+  const a=group(root),fallback={frog:0x87b82f,crab:0xff663b,shark:0x5593af,fish:0xffad16,jelly:0xff83b1,octopus:0x9d55bb,
    worm:0xe5916f,bee:0xffc848,larva:0xffefa4,blob:0xed7877,person:0xffbd8e,bird:0x45aadc,beast:0xc28d55,
    snake:0x5ca845,croc:0x688747,spider:0x49354c,mosquito:0x49354c,insect:0x86b743,fly:0x244a60,eel:0x514087}[kind]
-  if(!skin)throw Error('Missing native creature')
+  if(!fallback)throw Error('Missing native creature')
+  const skin=color?parseInt(color.slice(1),16):fallback
+  const accent=color2?parseInt(color2.slice(1),16):skin
   const parts=[],add=(o,axis,n,r,base=0)=>parts.push({o,axis,n,r,base})
   const long=['eel','snake','worm','larva','croc'].includes(kind)
   ball(a,mat(skin,.38),0,0,0,long?.27:.39,.27,.274)
@@ -56,7 +59,7 @@ export function build(api){
   }
   if(kind==='mosquito'||kind==='bird')rod(a,kind==='bird'?0xff9616:ink,[.23,0,0],[.83,-.14,0],kind==='bird'?.087:.02)
   if(kind==='shark')ball(a,skin,-.14,.244,0,.091,.21,.025).rotation.z=.51
-  if(['fish','shark'].includes(kind))for(let j of [-1,1])add(ball(a,skin,-.49,.08*j,0,.075,.18,.04),'zrot',j,.26,-.67*j)
+  if(['fish','shark'].includes(kind))for(let j of [-1,1])add(ball(a,accent,-.49,.08*j,0,.075,.18,.04),'zrot',j,.26,-.67*j)
   for(let k of [-1,1]){
    ball(a,0xfff9ed,.21,.084,.174*k,.091)
    ball(a,ink,.258,.086,.215*k,.049)
@@ -79,8 +82,8 @@ export function build(api){
   return {a,parts}
  }
  for(const l of lines)for(const [j,v] of l.subjects.entries()){
-  const key=v.kind+j
-  if(!subjects.has(key))subjects.set(key,animal(v.kind))
+  const key=identity(v,j)
+  if(!subjects.has(key))subjects.set(key,animal(v))
  }
  const splash=Array.from({length:12},()=>ball(root,lit(0xc4f7fc),0,0,0,.021))
  const gleam=ring(root,lit(0xffdc78),0,0,0,1,.017)
@@ -160,7 +163,7 @@ export function build(api){
   for(const v of subjects.values())v.a.visible=false
   let tx=.86*dir,ty=1.47,wet=false
   l.subjects.forEach((v,j)=>{
-   const {a,parts}=subjects.get(v.kind+j)
+   const {a,parts}=subjects.get(identity(v,j))
    a.visible=true
    const q=v.motion==='still'?0:step(-.62,.02,b)
    const scale=cl(v.size*.67)*(wide?1.35:1)*Math.min(1,2.1/Math.sqrt(l.subjects.length))*(v.motion==='grow'?.28+.72*step(-.52,.48,b):1)
@@ -172,7 +175,7 @@ export function build(api){
    const py=Math.max(.15,height+(v.motion==='pounce'?.49*sin(Math.PI*q):.066*sin(t*2+j)))
    const orbit=v.motion==='orbit'
    const cx=px+(orbit?.36*cos(t*3):0),cy=py+(orbit?.34*sin(t*3):0)+.24*sin(1.7*j)+(j%3)*.076
-   a.position.set(distance+cx,cy,.18-.26*Math.floor(j/4));a.rotation.y=dir>0?Math.PI-.24:.24;a.scale.setScalar(scale)
+   a.position.set(distance+cx,cy,(v.layer==='back'?-.21:.18)-.26*Math.floor(j/4));a.rotation.y=dir>0?Math.PI-.24:.24;a.scale.setScalar(scale)
    for(const p of parts){
     const m=p.base+(l.hold?0:p.r*sin(t*(p.axis==='xrot'?17:7)+p.n))
     if(p.axis==='y')p.o.position.y=m
