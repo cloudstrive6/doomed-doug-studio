@@ -1148,6 +1148,27 @@ def cmd_publish(a):
     return 0
 
 
+def verify_pilot(st, s, plan, appr):
+    """Additional pilot audit after the publisher has read back and hashed the MP4."""
+    if (WORK, s["num"]) not in (("work/",35),("ep/work/",6)):
+        return
+    def read(key):
+        return S.get_json(st, wk(s,key))
+    tech = read("technical.json")
+    fc = read("factcheck.json")
+    review = read("score/review.json")
+    trust = read("score/trust.json")
+    if (not tech or tech.get("renderer",{}).get("version")!="V9"
+            or tech["sha256"] != appr["sha256"] or appr["id"]!=plan["id"]
+            or not fc or fc["verdict"]!="PASS" or fc.get("fixes") or fc["plan_sha256"]!=sha_obj(plan)
+            or not review or (review.get("trust_issues") and not trust)
+            or (trust and (not trust.get("answers") or any(x["blocker"] for x in trust["answers"])))):
+        raise agent.Failed("V9 publication evidence mismatch")
+    if WORK=="ep/work/" and not s.get("artwork_sha256"):
+        raise agent.Failed("Missing reviewed V9 thumbnail set")
+    print("Verified V9 production record and approved file for",plan["id"])
+
+
 def post_one(st, s, slot):
     plan = S.get_json(st, wk(s, "plan.json"))
     appr = S.get_json(st, wk(s, "approval.json"))
@@ -1174,6 +1195,7 @@ def post_one(st, s, slot):
             save_state(st, s)
             notify(f"Doomed Doug A2 {plan['id']} NOT posted: the stored file does not match the approved one.")
             return []
+        verify_pilot(st, s, plan, appr)
         desc, cap = texts(plan)
         if s["step"] == "ready":
             S.put_json(st, "state/last_slot.json", {"slot": slot, "posted": plan["id"]})  # first: one Short per slot

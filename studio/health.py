@@ -379,12 +379,6 @@ def needs_agent(report: dict, max_attempts: int = 3, cooldown_h: float = 6) -> l
         if last and NOW() - _utc(last) < dt.timedelta(hours=cooldown_h):
             continue
         out.append(i)
-    import os
-    if (not out and os.getenv("GITHUB_JOB")=="monitor" and os.getenv("GITHUB_REF")=="refs/heads/main"
-            and os.getenv("GITHUB_REPOSITORY")=="cloudstrive6/doomed-doug-studio"
-            and not (ROOT/"data/monitor/wf-codex-proof.json").exists()
-            and not state["issues"].get("wf-followup-replay-35",{}).get("agent_attempts")):
-        out.append({"key":"wf-followup-replay-35"})
     return out
 
 

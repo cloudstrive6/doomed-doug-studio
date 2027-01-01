@@ -604,6 +604,7 @@ def cmd_publish(a):
             return 0
         if not st.download(P.wk(s, "thumb_a.png"), thumb):
             raise agent.Failed("thumbnail missing")
+        P.verify_pilot(st, s, plan, appr)
         check_thumbnail(s, appr, thumb)
         if s.get("artwork_sha256"):
             for name in ("thumb_b.png","thumb_c.png"):

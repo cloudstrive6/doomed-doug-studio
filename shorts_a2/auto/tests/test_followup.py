@@ -43,6 +43,25 @@ class FollowUp(unittest.TestCase):
                 self.assertEqual(agent.run(name,"Fix this earlier draft",{})[1],"codex-repair")
             self.assertEqual(fix.call_count,3)
 
+    def test_episode_evidence(self):
+        import pipe
+        s={"num":6,"artwork_sha256":"package"}
+        plan={"id":"test"}
+        approval={"id":"test","sha256":"original"}
+        files={"technical.json":{"renderer":{"version":"V9"},"sha256":"original"},
+               "factcheck.json":{"verdict":"PASS","plan_sha256":pipe.sha_obj(plan)},
+               "score/review.json":{"trust_issues":["test"]},
+               "score/trust.json":{"answers":[{"blocker":False}]}}
+        with patch.object(pipe,"WORK","ep/work/"),patch.object(pipe.S,"get_json",side_effect=lambda _,k:files[k.split("0006/")[1]]):
+            pipe.verify_pilot(None,s,plan,approval)
+            with self.assertRaises(agent.Failed):
+                pipe.verify_pilot(None,{"num":6},plan,approval)
+            with self.assertRaises(agent.Failed):
+                pipe.verify_pilot(None,s,plan,dict(approval,sha256="other"))
+            files["score/trust.json"]["answers"][0]["blocker"]=True
+            with self.assertRaises(agent.Failed):
+                pipe.verify_pilot(None,s,plan,approval)
+
     def test_desktop_and_untrusted_contexts_do_not_dispatch(self):
         with patch.dict(os.environ, {},clear=True):
             self.assertFalse(followup.available())
