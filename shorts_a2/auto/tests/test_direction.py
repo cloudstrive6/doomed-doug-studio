@@ -15,6 +15,18 @@ class Direction(unittest.TestCase):
             self.assertIn("Open both links", story.direction(role))
         self.assertIn("every pair", story.direction("factcheck"))
 
+    def test_source_only_repair_never_changes_story(self):
+        p = {"facts":[{"claim":"unchanged","urls":["https://a.example/x","https://b.example/y"]}]}
+        fix = "REPLACE_SOURCE 0 1 https://c.example/z"
+        q = story.source_repair(p,dict(verdict="FAIL",fixes=[fix]))
+        self.assertEqual(q["facts"][0]["urls"],["https://a.example/x","https://c.example/z"])
+        self.assertEqual(p["facts"][0]["urls"][1],"https://b.example/y")
+        self.assertEqual(p["facts"][0]["claim"],q["facts"][0]["claim"])
+        for bad in [fix+" extra",fix.replace("0 1","2 1"),fix.replace("https","http"),"rewrite the line"]:
+            self.assertIsNone(story.source_repair(p,dict(verdict="FAIL",fixes=[bad])))
+        self.assertIsNone(story.source_repair(p,dict(verdict="FAIL",fixes=[fix,"fix title"])))
+        self.assertIsNone(story.source_repair(p,dict(verdict="PASS",fixes=[fix])))
+
     def test_changes(self):
         lines = [{"id":str(i),"text":f"Each new observation changes the question in scene number {i}"} for i in range(27)]
         p = {"chapters":[{"lines":lines}],"advances":[{"line":str(i),"change":f"New evidence {i}"} for i in (0,9,18)]}

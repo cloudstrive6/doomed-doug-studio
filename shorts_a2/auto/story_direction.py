@@ -16,7 +16,7 @@ V9 story direction. Compare a visible outcome first with a clue first and use th
 """ + extra
     if role == "factcheck":
         return """
-In this single pass inspect both URLs of every pair, including the final claim. Report every mismatch together. Identify the claim and failing link and preserve the good link. Where possible give a directly verified replacement URL or a narrower supported wording. Never pass an unsupported statement.
+In this single pass inspect both URLs of every pair, including the final claim. Report every mismatch together. Identify the claim and failing link and preserve the good link. Where possible give a directly verified replacement URL or a narrower supported wording. Never pass an unsupported statement. Only when every remaining issue can be resolved by replacing source URLs alone, format each fixes entry exactly as REPLACE_SOURCE 0 1 https://example.org/page with the actual zero-based facts index, zero-based URL index and the verified replacement URL. Explain it in report. Otherwise give ordinary fixes. Never suggest a link you have not opened.
 """
     if role == "stage":
         return """
@@ -65,3 +65,31 @@ def check(p, long=False):
         if gap > 120 or (gap < 55 and i+1 < len(keys)):
             errs.append(f"{k}: {gap} words to next change. Place a real turn every 85 to 100 words.")
     return errs
+
+def source_repair(draft, report):
+    """Apply only unanimous, unambiguous URL-only fixes. Caller must independently recheck."""
+    from copy import deepcopy
+    from urllib.parse import urlsplit
+    if report.get("verdict") != "FAIL" or not report.get("fixes"):
+        return None
+    result = deepcopy(draft)
+    touched = set()
+    for fix in report["fixes"]:
+        match = re.fullmatch(r"REPLACE_SOURCE ([0-9]+) ([01]) (https://[^\s]+)", fix.strip())
+        if not match:
+            return None
+        i,j = int(match[1]),int(match[2])
+        if i >= len(result["facts"]) or i in touched:
+            return None
+        pair = result["facts"][i]["urls"]
+        url = match[3]
+        try:
+            parts = urlsplit(url)
+            if (not parts.hostname or "." not in parts.hostname or parts.username or parts.password
+                    or parts.port or url in pair or parts.hostname == urlsplit(pair[1-j]).hostname):
+                return None
+        except ValueError:
+            return None
+        pair[j] = url
+        touched.add(i)
+    return result

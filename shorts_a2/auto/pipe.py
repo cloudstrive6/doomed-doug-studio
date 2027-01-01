@@ -353,13 +353,20 @@ def cmd_write(a):
     plan = None
     providers = []
     writes = checks = 0
+    proposal = None
     try:
-        while writes < (2 if ctx.get("num")==35 else WRITE_ROUNDS):
-            prompt = base + (f"\n\n## Fix this earlier draft\n\n{note}\n\nEarlier draft:\n{json.dumps(plan)}" if note else "")
-            writes += 1
-            plan, prov = agent.run(f"write{writes}", prompt, schema, tools=("WebSearch", "WebFetch"), search=True,
-                                   turns=80, timeout=2700, logdir=logs)
-            providers.append(prov)
+        while writes < WRITE_ROUNDS and checks < CHECK_ROUNDS:
+            if proposal is not None:
+                # A source-only correction consumes a round and never counts as approval.
+                plan, proposal = proposal, None
+                writes += 1
+                print("Applying source-only corrections for independent recheck")
+            else:
+                prompt = base + (f"\n\n## Fix this earlier draft\n\n{note}\n\nEarlier draft:\n{json.dumps(plan)}" if note else "")
+                writes += 1
+                plan, prov = agent.run(f"write{writes}", prompt, schema, tools=("WebSearch", "WebFetch"), search=True,
+                                       turns=80, timeout=2700, logdir=logs)
+                providers.append(prov)
             clean_page_links(plan)
             normalize_short_metadata(plan)
             errs = planlib.check(plan, ctx["prefix"]) or story_direction.check(plan)
@@ -381,6 +388,7 @@ def cmd_write(a):
                 wj(out / "status.json", {"stage": "write", "result": "ok"})
                 print("written:", plan["id"], plan["title"])
                 return 0
+            proposal = story_direction.source_repair(plan, fc)
             note = ("The fact checker failed it. Make every required fix, and carry the same true wording into EVERY "
                     "field that states that claim (spoken lines, labels, cards, title, caption, description). Change "
                     "nothing else.\nRequired:\n" + "\n".join("- " + x for x in fc["fixes"]) +

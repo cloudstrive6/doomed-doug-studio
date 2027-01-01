@@ -187,18 +187,25 @@ def cmd_write(a):
                      done="\n".join(f"- {d['title']}" for d in ctx["done"]) or "- none yet")
     providers, note, script = [], "", None
     writes = checks = 0
+    proposal = None
     try:
         done_script = out / "script.json"
         if done_script.exists():      # a re-run of this job keeps a checked script
             script = P.rj(done_script)
         while script is None or not done_script.exists():
-            if writes >= (2 if ctx.get("num")==6 else SCRIPT_ROUNDS):
+            if writes >= SCRIPT_ROUNDS:
                 raise agent.Failed(f"no checked script after {writes} drafts and {checks} fact checks; last: {note[:400]}")
-            prompt = base + (f"\n\n## Fix this earlier draft\n\n{note}\n\nEarlier draft:\n{json.dumps(script)}" if note else "")
-            writes += 1
-            script, prov = agent.run(f"script{writes}", prompt, story_direction.script_schema(E.script_schema()), tools=("WebSearch", "WebFetch"),
-                                     search=True, turns=140, timeout=3600, logdir=logs)
-            providers.append(prov)
+            if proposal is not None:
+                # A source-only correction consumes a round and never counts as approval.
+                script, proposal = proposal, None
+                writes += 1
+                print("Applying source-only corrections for independent recheck")
+            else:
+                prompt = base + (f"\n\n## Fix this earlier draft\n\n{note}\n\nEarlier draft:\n{json.dumps(script)}" if note else "")
+                writes += 1
+                script, prov = agent.run(f"script{writes}", prompt, story_direction.script_schema(E.script_schema()), tools=("WebSearch", "WebFetch"),
+                                         search=True, turns=140, timeout=3600, logdir=logs)
+                providers.append(prov)
             P.clean_page_links(script)
             errs = E.check_script(script, ctx["prefix"]) or story_direction.check(script, True)
             if isinstance(script, dict) and "framework" not in script:
@@ -217,6 +224,7 @@ def cmd_write(a):
                 P.wj(done_script, script)
                 P.wj(out / "factcheck.json", {**fc, "script_sha256": P.sha_obj(script), "providers": providers})
                 break
+            proposal = story_direction.source_repair(script, fc)
             note = ("The fact checker failed it. Make every required fix, and carry the same true wording into EVERY "
                     "field that states that claim. Change nothing else.\nRequired:\n" +
                     "\n".join("- " + x for x in fc["fixes"]) +
