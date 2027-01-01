@@ -38,7 +38,7 @@ jobs:
         with: {python-version: '3.12'}
       - run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq ffmpeg
+          sudo apt-get install -y -qq ffmpeg xvfb xauth libgl1-mesa-dri
           pip install -q -r requirements.txt 'b2sdk>=2,<3' soundfile scipy
       - name: prepare native Tideframe
         env:
@@ -48,7 +48,7 @@ jobs:
           A2_KIT_SHA: ${{ vars.A2_KIT_SHA }}
         run: python -I shorts_a2/auto/native.py prepare ${{ matrix.lane }} ${{ matrix.part }} ${{ matrix.count }}
       - name: draw native Tideframe
-        run: python -I shorts_a2/auto/native.py draw ${{ matrix.lane }} ${{ matrix.part }} ${{ matrix.count }}
+        run: xvfb-run -a -s "-screen 0 1920x1080x24" python -I shorts_a2/auto/native.py draw ${{ matrix.lane }} ${{ matrix.part }} ${{ matrix.count }}
       - name: store native Tideframe
         env:
           A2_B2_KEY_ID: ${{ secrets.A2_B2_KEY_ID }}

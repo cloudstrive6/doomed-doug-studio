@@ -6,7 +6,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 import store as S
 
-SHA = '895098f90fc611caa7368ec3371c7ef9dcb8c10e9a00255dfd8d90c24a5ba60a'
+SHA = '6d7bdee92c97b835af619b0edaa90b0cd5fd78d1848782e4be4ee8c29e79df19'
 FILES = ['scripts/run.mjs','scripts/stage.mjs','scripts/study.mjs','.runtime/three.core.js',
          '.runtime/three.module.js','.runtime/LICENSE','LICENSE','ASSETS.md']
 SHOWS = {
@@ -55,13 +55,16 @@ def render(path, cfg, archive, output, start=0, end=None):
     shutil.copyfile(HERE/'performance.mjs',path/'scripts/episode.mjs')
     count=(end or cfg['total'])-start
     save(path/'job.json',dict(cfg,start=start,frames=count))
-    env={k:v for k,v in os.environ.items() if k.upper() in ('SYSTEMROOT','TEMP','TMP','WINDIR','PATH','PROGRAMFILES','PROGRAMFILES(X86)','LANG','HOME')}
+    env={k:v for k,v in os.environ.items() if k.upper() in ('SYSTEMROOT','TEMP','TMP','WINDIR','PATH','PROGRAMFILES','PROGRAMFILES(X86)','LANG','HOME','DISPLAY','XAUTHORITY','LIBGL_ALWAYS_SOFTWARE','XDG_RUNTIME_DIR')}
+    if sys.platform=='linux':
+        env['LIBGL_ALWAYS_SOFTWARE']='1'
     with sp.Popen(['node','scripts/run.mjs'],cwd=path,env=env,stdout=sp.PIPE) as node:
         r=sp.run(['ffmpeg','-loglevel','error','-f','image2pipe','-framerate','60','-c:v','mjpeg','-i','pipe:0',
                   '-vf','scale=in_range=full:out_range=tv:out_color_matrix=bt709','-pix_fmt','yuv420p',
                   '-c:v','libx264','-preset','veryfast','-crf','17','-video_track_timescale','60000',output],stdin=node.stdout)
         node.stdout.close()
-        require(node.wait()==r.returncode==0,'native picture failed')
+        code=node.wait()
+        require(code==r.returncode==0,'native picture failed')
     qc=read(path/'qc.json')
     require(qc['fps']==60 and qc['frames']==count and not qc['stopped'],'stage failed')
     return qc
