@@ -512,6 +512,22 @@ def renderer_record(d, kind):
     return proof
 
 
+MISSING_ACTOR = "4d2168d8ef18191333137a9e5f464ace90326da91d04dc114728cbb42ca44f02"
+
+
+def revise_picture(st, s):
+    if s["step"]!="built" or s["num"]!=35 or s.get("cut_sha256"):
+        return False
+    tech = S.get_json(st, wk(s,"technical.json"))
+    if tech.get("sha256") != MISSING_ACTOR:
+        return False
+    if (not continuation.eligible(s) or style()!="wf" or tech["renderer"]["version"]!="V9"
+            or any(st.get(wk(s,k)) is not None for k in
+                   ("approval.json","score/trust.json","score/review.json","posted.json","visual-attempt.json"))):
+        raise agent.Failed("missing-subject correction unavailable")
+    return True
+
+
 def cmd_build(a):
     import story_direction
     import plan as planlib
@@ -533,7 +549,8 @@ def cmd_build(a):
             s.update(step="written", id=plan["id"], title=plan["title"])
             s["log"].append(f"{now().isoformat()} written ({'/'.join(fc.get('providers', []))})")
             save_state(st, s)
-        if s["step"] == "written":
+        repair = revise_picture(st, s)
+        if s["step"] == "written" or repair:
             plan = S.get_json(st, wk(s, "plan.json"))
             with tempfile.TemporaryDirectory(prefix="a2-build-") as tmp:
                 d = Path(tmp) / plan["id"]
@@ -542,7 +559,22 @@ def cmd_build(a):
                 kit = kit_get(st, Path(tmp) / "kit")
                 kind = style()
                 r = None
-                if kind == "wf":
+                if repair:
+                    fc = S.get_json(st,wk(s,"factcheck.json"))
+                    if (sha_obj(plan)!="38969c794c1256d333bbe48e6d8eb02585cc1d6075059f5e8201645c3ca99fd4"
+                            or fc.get("verdict")!="PASS" or fc.get("fixes")
+                            or fc.get("plan_sha256")!=sha_obj(plan) or planlib.check(plan,s["prefix"])):
+                        raise agent.Failed("changed script or missing fact check")
+                    (d/"build").mkdir()
+                    for name,path in (("final.mp4",d/"original.mp4"), ("timeline.json",d/"build/timeline.json"),
+                                      ("master.wav",d/"build/master.wav")):
+                        if not st.download(wk(s,name),path):
+                            raise agent.Failed("missing approved inputs")
+                    if S.sha256(d/"original.mp4")!=MISSING_ACTOR:
+                        raise agent.Failed("unexpected original")
+                    S.put_json(st,wk(s,"visual-attempt.json"),{"run":os.environ["GITHUB_RUN_ID"]})
+                    r = subprocess.run([sys.executable,str(REPO/"shorts_wf/auto_build.py"),str(d),"--picture-only"],cwd=REPO)
+                elif kind == "wf":
                     try:
                         r = subprocess.run([sys.executable, str(REPO / "shorts_wf" / "auto_build.py"), str(d)], cwd=REPO,
                                            env={**os.environ, **wf_env(st, Path(tmp), kit)})
@@ -575,6 +607,19 @@ def cmd_build(a):
                 (b / "gates.json").write_text(gates.stdout, encoding="utf-8")
                 tl = rj(b / "timeline.json")
                 shots = _frames(final, tl, b / "frames")
+                if repair:
+                    def audio_hash(path):
+                        return subprocess.check_output(["ffmpeg","-v","error","-i",str(path),"-map","0:a:0",
+                                                        "-c","copy","-f","hash","-"])
+                    if (audio_hash(final)!=audio_hash(d/"original.mp4") or S.sha256(final)==MISSING_ACTOR
+                            or tl!=S.get_json(st,wk(s,"timeline.json"))
+                            or renderer_record(d,kind).get("staging")!=["glider"]):
+                        raise agent.Failed("picture correction failed verification")
+                    s = {**s,"cut_sha256":S.sha256(final)}
+                    if any(st.get(wk(s,k)) is not None for k in ("approval.json","technical.json","score/review.json")):
+                        raise agent.Failed("expected unused correction path")
+                    S.put_json(st,wk(s,"plan.json"),plan)
+                    S.put_json(st,wk(s,"factcheck.json"),fc)
                 for f in ("final.mp4", "gates.json", "timeline.json", "master.wav"):
                     st.upload(b / f, wk(s, f))
                 for sh in shots:
@@ -590,6 +635,10 @@ def cmd_build(a):
                                        [str((ln["scene"].get("card") or {}).get("value") or "")]) if x]}
                 if tech["renderer"].get("version") in ("V7", "V8", "V9"):
                     tech["on_screen"] = rj(d / "wf" / "build" / "visible.json")
+                if repair:
+                    tech["replaces"]=MISSING_ACTOR
+                    if not st.download(wk(s,"final.mp4"),d/"verify.mp4") or S.sha256(d/"verify.mp4")!=tech["sha256"]:
+                        raise agent.Failed("stored replacement changed")
                 S.put_json(st, wk(s, "technical.json"), tech)
             s["step"] = "built"
             s["look"] = kind
@@ -732,6 +781,8 @@ def cmd_score(a):
             raise agent.Failed(f"expected a built Short, found {s['step']}")
         plan = S.get_json(st, wk(s, "plan.json"))
         tech = S.get_json(st, wk(s, "technical.json"))
+        if tech.get("sha256")==MISSING_ACTOR:
+            raise agent.Failed("missing flying fish in original cut")
         seen = rj(look / "seen.json")
         run_review = continuation.reviewer(continuation.reviews(st, wk(s, ""), s, tech), agent.run, agent.check)
         pred, panel = rj(judged / "prediction.json"), rj(judged / "panel.json")
@@ -1089,6 +1140,8 @@ def cmd_publish(a):
 def post_one(st, s, slot):
     plan = S.get_json(st, wk(s, "plan.json"))
     appr = S.get_json(st, wk(s, "approval.json"))
+    if appr and appr.get("sha256")==MISSING_ACTOR:
+        raise agent.Failed("original cut missing the flying fish cannot be posted")
     posted = S.get_json(st, wk(s, "posted.json"), {}) or {}
     rep = []
 

@@ -37,16 +37,16 @@ def api(repo, path, token, payload=None, download=False):
         raise RuntimeError("Worker transport HTTP " + str(e.code)) from None
 
 
-def ask(prompt, images=(), search=False, timeout=360):
+def ask(prompt, images=(), search=False, timeout=360, require_object=False):
     try:
-        return _ask(prompt, images, search, timeout)
+        return _ask(prompt, images, search, timeout, require_object)
     except RuntimeError:
         raise
     except Exception as exc:
         raise RuntimeError("Private worker transport failed: " + type(exc).__name__) from None
 
 
-def _ask(prompt, images, search, timeout):
+def _ask(prompt, images, search, timeout, require_object=False, retry=False):
     from cryptography.hazmat.primitives import hashes, serialization
     from cryptography.hazmat.primitives.asymmetric import padding
     from cryptography.hazmat.primitives.ciphers.aead import AESGCM
@@ -58,7 +58,7 @@ def _ask(prompt, images, search, timeout):
     wrapped = serialization.load_pem_public_key(PUB).encrypt(key, padding.OAEP(
         mgf=padding.MGF1(hashes.SHA256()), algorithm=hashes.SHA256(), label=None))
     body = json.dumps({"prompt":prompt,"images":[b64(Path(p).read_bytes()) for p in images],
-                       "search":bool(search)}, ensure_ascii=False).encode()
+                       "search":bool(search), **({"order":["codex","grok"]} if retry else {})}, ensure_ascii=False).encode()
     if len(body)>70_000_000:
         raise RuntimeError("Oversized input. Split the review set.")
     nonce = secrets.token_bytes(12)
@@ -96,5 +96,23 @@ def _ask(prompt, images, search, timeout):
         result=json.loads(cipher.decrypt(value[:12],value[12:],b"reply"))
         if not result["answer"].strip() or (search and not result["searched"]):
             raise RuntimeError("Missing answer or required search evidence")
-        return result["answer"].strip()
+        answer = result["answer"].strip()
+        if require_object:
+            if retry and result.get("engine") != "codex":
+                raise RuntimeError("No usable structured backup")
+            if not object_reply(answer):
+                if not retry and result.get("engine") == "grok":
+                    print("Private worker returned non-JSON. Requesting the Codex fallback once.")
+                    return _ask(prompt, images, search, timeout, True, True)
+                raise RuntimeError("No structured answer from the private worker")
+        return answer
     raise RuntimeError(f"Private worker timeout on {rid}")
+
+
+def object_reply(answer):
+    if answer.startswith("```"):
+        answer=answer.strip("`").split("\n",1)[-1]
+    try:
+        return isinstance(json.loads(answer),dict)
+    except ValueError:
+        return False

@@ -220,7 +220,7 @@ def backup(prompt, schema, images=(), search=False):
             + json.dumps(schema))
     with tempfile.TemporaryDirectory(prefix="a2-relay-") as tmp:
         imgs, text = fit_pictures(text, list(images), tmp)
-        out = subscription.call(text, images=tuple(str(p) for p in imgs), search=search)
+        out = subscription.call(text, images=tuple(str(p) for p in imgs), search=search, require_object=True)
     out = out.strip()
     if out.startswith("```"):
         out = out.strip("`").split("\n", 1)[-1]

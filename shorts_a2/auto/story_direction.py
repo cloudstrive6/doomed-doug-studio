@@ -7,7 +7,7 @@ def direction(role):
         extra = ("""
 Supply advances in chronological order, each with the exact starting line id in line and a short concrete change in change. Start on the first line. Mark a genuine change every 20 to 40 seconds, including across chapter boundaries. Aim for 85 to 100 spoken words between starts (roughly nine or ten breaths). Allow 55 to 120 words, with a shorter final payoff allowed. A reliable structure is nine chapters of about 190 words with two changes each, one at the start and another halfway through. Do not announce the changes. The line itself must perform the turn. No extra recap at chapter boundaries. Finish the previous question with a new action. Keep Doug human as an observer. Show any animal's effect on that animal. Each of the three thumbnail concepts must match the actual subject and action in the opening. No transformed narrator or implied experiment on people.
 """ if role == "script" else """
-Resolve the opening with a visible change by second 20 to 30, or earlier for a shorter story. Set up, show the decisive detail, then land its consequence. Leave out the second explanation and generic loop request. Stage the cause, detail and reaction at different distances. Change the view as each clue arrives. Keep a moving group in view, then isolate the consequential action. No invented footage labels or experimental claims.
+Resolve the opening with a visible change by second 20 to 30, or earlier for a shorter story. Set up, show the decisive detail, then land its consequence. Leave out the second explanation and generic loop request. Stage the cause, detail and reaction at different distances. Change the view as each clue arrives. Keep a moving group in view, then isolate the consequential action. No invented footage labels or experimental claims. Draw the named subject as an actor in the hook, mechanism and payoff. Labels and cards cannot replace the subject.
 """)
         return """
 V9 evidence first. Open both links for each independent claim before writing the hook. For each URL locate the passage supporting the exact species, age, behavior, place and qualifiers you use. A general habitat account or a paper on another population may not support a specific predation claim. Prefer a direct, readable species account over a hard to inspect PDF when both cover the same fact. If you cannot verify both sources, narrow the claim to their intersection or remove that detail everywhere. Use a subject that can be shown with this kit. On revision re-open replacement sources and recheck every changed field, including the unchanged half of each source pair.
@@ -51,6 +51,9 @@ def check(p, long=False):
                 errs.append(f"{x['id']} repeats {seen[phrase]}. Replace it with a new consequence.")
             seen[phrase] = x["id"]
     if not long:
+        if (re.search(r"\b(fish|shark|crab|bird|frog|snake|spider|ant|mosquito|eel|jellyfish)s?\b",p.get("title",""),re.I)
+                and not any((ln.get("scene") or {}).get("actors") for ln in lines)):
+            errs.append("Missing animal actor. Draw the actual subject with the kit at the hook, action and payoff. Cards alone cannot represent it.")
         return errs
     turns = p.get("advances") or []
     if not turns or turns[0].get("line") != lines[0]["id"]:

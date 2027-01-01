@@ -509,6 +509,10 @@ def scene(F,K,img,i,t,offset=0):
     sc=row["scene"]
     w,h=F.W,F.H
     wide=F.OW>F.OH
+    if shot.get("action")=="glider":
+        import glider
+        glider.draw(F,d,img,i,t,u,offset)
+        return
     x,y,z=camera(F,K,i,u,t)
     pan=(x-w*.5)+144*t+offset*w
     neutral(F)

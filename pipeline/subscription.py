@@ -47,12 +47,12 @@ def read(path):
     return Path(path).read_text(encoding="utf-8")
 
 
-def call(prompt, images=(), search=False):
+def call(prompt, images=(), search=False, require_object=False):
     if not os.environ.get("SUBSCRIPTION_DISPATCH_TOKEN"):
         raise RuntimeError("Private subscription dispatch not configured")
     sys.path.insert(0, str(Path(__file__).resolve().parent))
     from private_relay import ask
-    result = ask(prompt, images=images, search=search, timeout=360)
+    result = ask(prompt, images=images, search=search, timeout=360, **({"require_object":True} if require_object else {}))
     if not isinstance(result, str) or not result.strip():
         raise RuntimeError("Private worker did not return usable output")
     return result.strip()
