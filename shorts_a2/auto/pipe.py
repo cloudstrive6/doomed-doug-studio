@@ -886,6 +886,25 @@ def _score_rows(tool, last, before, card, gates, s, tech, review, kit, ledger, s
 
 
 # ------------------------------------------------------------------ fail: count an attempt (no AI)
+def recovery_marker(s, stage):
+    """Emit only from the trusted failure job, never on a trust hold or exhausted attempt."""
+    run = os.getenv("GITHUB_RUN_ID","")
+    if (os.getenv("GITHUB_JOB")!="fail" or not run.isdecimal()
+            or os.getenv("A2_FORCE")=="1" or s.get("step") not in ("reserved","built")
+            or stage not in ("write","judge","score") or s.get("attempts",{}).get(stage,0)>=ATTEMPTS
+            or stage in s.get("cloud_recovery",{})):
+        return
+    s.setdefault("cloud_recovery",{})[stage] = run
+
+
+def save_failure(st, s, stage):
+    recovery_marker(s,stage)
+    save_state(st,s)
+    run = s.get("cloud_recovery",{}).get(stage)
+    if run and run==os.getenv("GITHUB_RUN_ID"):
+        print("WF_RESUME",int(s["num"]),stage,run)
+
+
 def cmd_fail(a):
     st = S.open_store()
     ctx = rj(Path(a.ctx) / "ctx.json")
@@ -903,7 +922,7 @@ def cmd_fail(a):
     paused = [x for x in bad if x["result"] == "paused"]
     if paused and not [x for x in bad if x["result"] == "failed"]:
         s["log"].append(f"{now().isoformat()} paused at {paused[0]['stage']}: {paused[0].get('reason', '')[:200]}")
-        save_state(st, s)
+        save_failure(st, s, paused[0]["stage"])
         notify(f"{LABEL} {NOUN} {s.get('id') or s['prefix']} paused (usage limit, no backup answered). "
                f"It resumes from the same step on the next run; nothing was lost. {os.environ.get('RUN_URL', '')}")
         return 0
@@ -915,7 +934,7 @@ def cmd_fail(a):
         s["step"] = "skipped"
         notify(f"{LABEL} {NOUN} {s.get('id') or s['prefix']} SKIPPED after {ATTEMPTS} failed tries at {stage}: "
                f"{why[:200]}. The next run starts a new one. {os.environ.get('RUN_URL', '')}")
-    save_state(st, s)
+    save_failure(st, s, stage)
     return 0
 
 

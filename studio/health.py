@@ -331,8 +331,10 @@ def check_ticks() -> list[Issue]:
 
 
 def run(fix: bool = False) -> dict:
+    from . import wf_recovery
     issues: list[Issue] = []
-    for name, fn in (("stages", lambda: check_stages(fix)), ("production", lambda: check_production(fix)),
+    for name, fn in (("WF recovery", lambda: wf_recovery.run(_gh, NOW()) if fix else []),
+                     ("stages", lambda: check_stages(fix)), ("production", lambda: check_production(fix)),
                      ("youtube", lambda: check_youtube(fix)), ("social", check_social),
                      ("related", check_related), ("ticks", check_ticks)):
         try:
