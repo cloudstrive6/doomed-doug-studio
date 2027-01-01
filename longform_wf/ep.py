@@ -21,6 +21,7 @@ Judge, score and fail are the Shorts' own code, pointed at the episodes' store f
 from __future__ import annotations
 
 import argparse
+import hashlib
 import datetime as dt
 import json
 import os
@@ -90,6 +91,32 @@ def enabled() -> bool:
 
 
 # ------------------------------------------------------------------ reserve (no AI)
+def label_request(st, s):
+    # Single operator-authorized correction of a specific rejected picture.
+    key = s.get("cut_sha256") or ""
+    if (s.get("step") != "skipped" or s.get("num") != 5
+            or hashlib.sha256(key.encode()).hexdigest() != "1bfe1278d9bd1c9488d7781f035d7f464337888834d88256e7dcf4dd26c12149"
+            or os.getenv("A2_FORCE") != "1" or os.getenv("GITHUB_EVENT_NAME") != "workflow_dispatch"
+            or P.rj(Path(os.environ["GITHUB_EVENT_PATH"])).get("inputs", {}).get("book") != "false"):
+        return None
+    def read(name):
+        return S.get_json(st, P.wk(s, name), None)
+    if read("label-request.json") != {"original": key, "kind": "labels"}:
+        return None
+    prior = read("technical.json")
+    blockers = {x["id"] for x in read("score/trust.json")["answers"] if x["blocker"]}
+    if (prior["sha256"] != key or prior["renderer"]["version"] != "V8"
+            or not {"CONTROL TRIAL", "FIELD FOOTAGE"} <= set(prior["on_screen"])
+            or blockers != {"V13", "V18", "V23", "V25"} or not read("score/review.json")
+            or st.get(P.wk(s, "approval.json")) is not None
+            or st.get(P.wk(s, "label-attempt.json")) is not None):
+        raise agent.Failed("label correction is spent or ineligible")
+    previous = S.get_json(st, f"{P.WORK}{s['num']:04d}/repair/{prior['replaces']}.json")
+    if previous["original"] != prior["replaces"]:
+        raise agent.Failed("missing prior picture instructions")
+    return {"original": key, "lines": previous["lines"]}
+
+
 def cmd_reserve(a):
     if not enabled():
         P.out_var(stage="none")
@@ -100,7 +127,10 @@ def cmd_reserve(a):
     open_ = [s for s in all_ if s["step"] in P.NEXT]
     waiting = [s for s in all_ if s["step"] in ("ready", "booking") or
                (s["step"] == "booked" and s.get("publish_at", "") > P.now().isoformat())]
-    if open_:
+    correction = next((x for x in all_ if label_request(st, x)), None)
+    if correction:
+        s, stage, why = correction, "build", "one authorized label correction"
+    elif open_:
         s = open_[0]
         stage = P.NEXT[s["step"]]
         why = f"resuming {s.get('id') or s['prefix']} at {stage}"
@@ -275,7 +305,12 @@ def cmd_build(a):
             s.update(step="written", id=plan["id"], title=plan["title"])
             s["log"].append(f"{P.now().isoformat()} written ({'/'.join(fc.get('providers', []))})")
             P.save_state(st, s)
-        repair = None
+        correction = label_request(st, s)
+        if s["step"] == "skipped" and not correction:
+            raise agent.Failed("no authorization to rebuild skipped episode")
+        repair = correction
+        if correction:
+            prior = S.get_json(st, P.wk(s, "technical.json"))
         if s["step"] == "built" and continuation.eligible(s):
             prior = S.get_json(st, P.wk(s, "technical.json"))
             repair = S.get_json(st, P.wk(s, "repair/" + prior["sha256"] + ".json"))
@@ -290,13 +325,13 @@ def cmd_build(a):
                 env = os.environ.copy()
                 if repair:
                     fc = S.get_json(st, P.wk(s, "factcheck.json"))
-                    if (repair.get("original") != prior["sha256"] or prior.get("replaces")
+                    if (repair.get("original") != prior["sha256"] or (not correction and prior.get("replaces"))
                             or fc.get("verdict") != "PASS" or fc.get("fixes")
                             or fc.get("plan_sha256") != P.sha_obj(plan) or E.check(plan, s["prefix"])
                             or not repair.get("lines")
                             or set(repair["lines"]) - {x["id"] for x in E.flat(plan)["lines"]}
-                            or any(st.get(P.wk(s, name)) for name in
-                                   ("approval.json", "score/review.json", "score/trust.json"))):
+                            or any(st.get(P.wk(s, name)) for name in (("approval.json",) if correction else
+                                   ("approval.json", "score/review.json", "score/trust.json")))):
                         raise agent.Failed("picture revision must target an unapproved, checked first cut")
                     if not st.download(P.wk(s, "final.mp4"), d / "original.mp4") or S.sha256(d / "original.mp4") != prior["sha256"]:
                         raise agent.Failed("original file changed")
@@ -305,6 +340,8 @@ def cmd_build(a):
                     for name in ("thumb_a.png", "thumb_b.png", "thumb_c.png", "timeline.json"):
                         if not st.download(P.wk(s, name), d / "build" / name):
                             raise agent.Failed("missing input for picture revision")
+                    if correction:
+                        S.put_json(st, P.wk(s, "label-attempt.json"), {"run": os.environ["GITHUB_RUN_ID"]})
                     cmd.append("--picture-only")
                 else:
                     env.update(P.wf_env(st, Path(tmp), kit))
@@ -327,7 +364,19 @@ def cmd_build(a):
                     raise agent.Failed("virality gates failed: " + gate_line[:300])
                 (b / "gates.json").write_text(gates.stdout, encoding="utf-8")
                 tl = P.rj(b / "timeline.json")
-                shots = _frames(final, tl, b / "frames", b / "thumb_a.png", repair["lines"] if repair else [])
+                checks = repair["lines"] if repair else []
+                if correction:
+                    def audio_hash(file):
+                        return subprocess.check_output(["ffmpeg", "-v", "error", "-i", str(file),
+                                                        "-map", "0:a:0", "-c", "copy", "-f", "hash", "-"])
+                    words = set(P.rj(d / "wf" / "build" / "visible.json"))
+                    if (not {"COMPARISON", "ANIMATION"} <= words or {"CONTROL TRIAL", "FIELD FOOTAGE"} & words
+                            or P.renderer_record(d, "wf")["version"] != "V8"
+                            or audio_hash(final) != audio_hash(d / "original.mp4")
+                            or tl != S.get_json(st, P.wk(s, "timeline.json"))):
+                        raise agent.Failed("label, timing or audio mismatch")
+                    checks = checks[:2] + ["c5_11", "c9_01"]
+                shots = _frames(final, tl, b / "frames", b / "thumb_a.png", checks)
                 if repair:
                     # Publish the new pointer only after every upload. The prior cut stays addressable.
                     for name in ("chapters.json", "master.wav"):
@@ -336,6 +385,9 @@ def cmd_build(a):
                     s = {**s, "cut_sha256": S.sha256(final)}
                     if s["cut_sha256"] == prior["sha256"]:
                         raise agent.Failed("picture revision made no change")
+                    if correction and any(st.get(P.wk(s, name)) is not None for name in
+                                          ("technical.json", "approval.json", "score/review.json", "score/trust.json")):
+                        raise agent.Failed("expected a fresh revision")
                     S.put_json(st, P.wk(s, "plan.json"), plan)
                     S.put_json(st, P.wk(s, "factcheck.json"), fc)
                 for f in ("final.mp4", "gates.json", "timeline.json", "master.wav", "chapters.json",
