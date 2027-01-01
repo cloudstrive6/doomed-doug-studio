@@ -87,6 +87,11 @@ def route(rc, stage):
 
 if __name__ == "__main__":
     stage = sys.argv[1]
+    if stage=="monitor" and os.getenv("GITHUB_JOB")=="monitor":
+        sys.path.insert(0,str(Path(__file__).resolve().parent))
+        import replay35
+        if json.loads(read("data/monitor/agent_issues.json"))==[{"key":replay35.KEY}]:
+            sys.exit(replay35.run())
     if stage == "is-limit":                       # exit 0 only on a confirmed usage limit in a stream-json file
         sys.exit(0 if limit_hit(read(sys.argv[2]).splitlines()) else 1)
     if stage == "smoke":

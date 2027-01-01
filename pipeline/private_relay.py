@@ -37,9 +37,9 @@ def api(repo, path, token, payload=None, download=False):
         raise RuntimeError("Worker transport HTTP " + str(e.code)) from None
 
 
-def ask(prompt, images=(), search=False, timeout=360, require_object=False):
+def ask(prompt, images=(), search=False, timeout=360, require_object=False, followup=False):
     try:
-        return _ask(prompt, images, search, timeout, require_object)
+        return _ask(prompt, images, search, timeout, require_object, retry=followup)
     except RuntimeError:
         raise
     except Exception as exc:

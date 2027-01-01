@@ -229,6 +229,16 @@ def backup(prompt, schema, images=(), search=False):
 
 def run(name, prompt, schema, images=(), tools=(), search=False, turns=12, timeout=1800, logdir=None):
     """Returns (obj, provider). Raises Failed or Paused."""
+    # Only the second, already budgeted correction turn can use the dedicated repair worker.
+    import re
+    if re.fullmatch(r"(?:write2|script2|stage[1-9][0-9]*_2)",name) and not images:
+        import followup
+        if followup.available() and ("Fix this earlier draft" in prompt or "Fix your earlier answer" in prompt):
+            try:
+                return followup.correction(name,prompt,schema,search), "codex-repair"
+            except Exception as exc:
+                print("::warning::Private follow-up unavailable",type(exc).__name__)
+                raise Failed("No usable correction. Original rejection stands.") from None
     log = Path(logdir) / f"{name}.jsonl" if logdir else None
     status, val = claude(prompt, schema, images, tools, turns, timeout, log)
     if status == "ok":

@@ -370,6 +370,17 @@ def cmd_write(a):
             clean_page_links(plan)
             normalize_short_metadata(plan)
             errs = planlib.check(plan, ctx["prefix"]) or story_direction.check(plan)
+            if (writes == 1 and len(errs)==1 and errs[0].startswith("Missing animal actor.")
+                    and checks < CHECK_ROUNDS):
+                import followup
+                if followup.available() and followup.animal(plan) in planlib.CREATURES:
+                    try:
+                        writes += 1
+                        plan = followup.restore_subject(plan)
+                        providers.append("codex-repair")
+                        errs = planlib.check(plan, ctx["prefix"]) or story_direction.check(plan)
+                    except Exception as exc:
+                        print("Actor-only repair declined",type(exc).__name__)
             if isinstance(plan, dict) and "framework" not in plan:
                 errs.append("framework: missing; name the Kaltstein framework and map its beats, re-hook and reward")
             if errs:
