@@ -1,5 +1,5 @@
 {
- "at": "2027-01-01T07:11:43+00:00",
+ "at": "2027-01-01T07:16:22+00:00",
  "issues": [
   {
    "key": "schedule_gap",
@@ -42,5 +42,7 @@
    "extra": {}
   }
  ],
- "resolved_since_last": []
+ "resolved_since_last": [
+  "wf-followup-replay-35"
+ ]
 }
