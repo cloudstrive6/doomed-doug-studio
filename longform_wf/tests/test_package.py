@@ -1,7 +1,7 @@
 import sys
 import unittest
 from pathlib import Path
-from unittest.mock import Mock
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import ep
@@ -20,7 +20,16 @@ class PackageTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             ep.P.wk(dict(s, package_sha256="../x"), "thumb_a.png")
 
-    def test_refuse_other_states(self):
-        for step in ("reserved", "written", "built", "ready", "skipped", "booked"):
+    def test_booking_binds_film_and_artwork(self):
+        hashes = {"thumb_a.png": "first", "thumb_b.png": "second", "thumb_c.png": "third"}
+        state = {"package_sha256": ep.continuation.digest(["film", hashes])}
+        approval = {"sha256": "film", "thumbnail_sha256": hashes}
+        with patch.object(ep.S, "sha256", return_value="first"):
+            ep.check_thumbnail(state, approval, "file")
             with self.assertRaises(ep.agent.Failed):
-                ep.verify_package(Mock(), dict(num=5, step=step, log=[]))
+                ep.check_thumbnail(state, dict(approval, sha256="other"), "file")
+            with self.assertRaises(ep.agent.Failed):
+                ep.check_thumbnail(state, dict(approval, thumbnail_sha256={}), "file")
+        with patch.object(ep.S, "sha256", return_value="second"):
+            with self.assertRaises(ep.agent.Failed):
+                ep.check_thumbnail(state, approval, "file")
