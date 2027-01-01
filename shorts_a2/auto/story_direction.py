@@ -1,0 +1,61 @@
+"""V9 editorial rules shared by cloud writers, desktop continuation and review."""
+import re
+
+
+def direction(role):
+    if role in ("script", "plan"):
+        extra = ("""
+Supply advances in chronological order, each with the exact starting line id in line and a short concrete change in change. Start on the first line. Mark a genuine change every 20 to 40 seconds, including across chapter boundaries. Aim for 85 to 100 spoken words between starts (roughly nine or ten breaths). Allow 55 to 120 words, with a shorter final payoff allowed. A reliable structure is nine chapters of about 190 words with two changes each, one at the start and another halfway through. Do not announce the changes. The line itself must perform the turn. No extra recap at chapter boundaries. Finish the previous question with a new action. Keep Doug human as an observer. Show any animal's effect on that animal. Each of the three thumbnail concepts must match the actual subject and action in the opening. No transformed narrator or implied experiment on people.
+""" if role == "script" else """
+Resolve the opening with a visible change by second 20 to 30, or earlier for a shorter story. Set up, show the decisive detail, then land its consequence. Leave out the second explanation and generic loop request. Stage the cause, detail and reaction at different distances. Change the view as each clue arrives. Keep a moving group in view, then isolate the consequential action. No invented footage labels or experimental claims.
+""")
+        return """
+V9 story direction. Compare a visible outcome first with a clue first and use the clearer truthful promise. Enter on an action. Keep it moving through the title. Each sentence changes a decision, obstacle, observation or consequence. Replace repeated questions and summaries with a distinct action or evidence. Say a mechanism once. A replay must expose a new clue. Retain previous factual corrections. Respect the evidence, especially who experienced the effect. Keep source claims distinct from the imaginary scene.
+""" + extra
+    if role == "stage":
+        return """
+V9 coverage. Anchor the new obstacle in a wide shot. Follow the approach, isolate the object as it changes, then show the reaction from the opposite end of the same sight line. Stage contact before recoil. Carry one landmark through the move. Vary depth, scale and blocking. Do not invent a lab control, species, footage label or data. Use the closest accurate kit subject. Keep motionless subjects still. A comparison needs the same scale.
+"""
+    if role in ("panel", "review"):
+        return """
+Inspect the opening against each thumbnail, distinguish actual evidence from dramatization, and identify repeated information. Cite the times of any 40 second stretch without a new obstacle, observation, choice or consequence. A camera move alone is not progress.
+"""
+    return ""
+
+
+def script_schema(schema):
+    schema["required"].append("advances")
+    schema["properties"]["advances"] = {"type":"array","minItems":14,"maxItems":32,
+        "items":{"type":"object","additionalProperties":False,"required":["line","change"],
+        "properties":{"line":{"type":"string","maxLength":20},
+                      "change":{"type":"string","minLength":10,"maxLength":170}}}}
+    return schema
+
+
+def check(p, long=False):
+    lines = [x for c in p["chapters"] for x in c["lines"]] if long else p["lines"]
+    errs, seen, offsets, total = [], {}, {}, 0
+    for x in lines:
+        words = re.findall(r"[a-z0-9']+", x["text"].lower())
+        offsets[x["id"]] = total
+        total += len(words)
+        if len(words) >= 5:
+            phrase = tuple(words)
+            if phrase in seen:
+                errs.append(f"{x['id']} repeats {seen[phrase]}. Replace it with a new consequence.")
+            seen[phrase] = x["id"]
+    if not long:
+        return errs
+    turns = p.get("advances") or []
+    if not turns or turns[0].get("line") != lines[0]["id"]:
+        return errs + ["Start advances at the first spoken line."]
+    if len(set(t["change"].lower().strip() for t in turns)) != len(turns):
+        errs.append("Every advance needs a different change.")
+    keys = [t["line"] for t in turns]
+    if any(k not in offsets for k in keys):
+        return errs + ["Use only existing line ids in advances."]
+    for i,k in enumerate(keys):
+        gap = (offsets[keys[i+1]] if i+1 < len(keys) else total) - offsets[k]
+        if gap > 120 or (gap < 55 and i+1 < len(keys)):
+            errs.append(f"{k}: {gap} words to next change. Place a real turn every 85 to 100 words.")
+    return errs

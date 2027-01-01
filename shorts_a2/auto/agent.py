@@ -164,12 +164,18 @@ def relay_size(text, images):
     return len(base64.b64encode(b"x" * 28 + zlib.compress(body)))
 
 
-def fit_pictures(text, images, workdir):
-    """One contact sheet of all the pictures, as small as needed to fit the private worker's inline limit."""
-    if not images:
-        return [], text
+def _sheet_key(images):
+    import hashlib
+    return hashlib.sha256(b"".join(hashlib.sha256(Path(p).read_bytes()).digest() for p in images)).hexdigest()
+
+
+def make_sheets(images, dest):
     from PIL import Image
-    ims = [Image.open(p).convert("RGB") for p in images]
+    dest.mkdir(exist_ok=True, parents=True)
+    ims = []
+    for p in images:
+        with Image.open(p) as source:
+            ims.append(source.convert("RGB"))
     cols = min(4, len(ims))
     rows = (len(ims) + cols - 1) // cols
     for w, q in ((200, 55), (160, 45), (120, 40), (96, 35)):
@@ -177,15 +183,35 @@ def fit_pictures(text, images, workdir):
         sheet = Image.new("RGB", (cols * w, rows * h), "white")
         for i, im in enumerate(ims):
             sheet.paste(im.resize((w, h)), ((i % cols) * w, (i // cols) * h))
-        out = Path(workdir) / "sheet.jpg"
-        sheet.save(out, quality=q)
-        note = (text + f"\n\n(The pictures come as ONE contact sheet: image k is in reading order, left to right, "
-                       f"{cols} per row.)")
+        sheet.save(dest / f"{w}.jpg", quality=q)
+    (dest / "manifest.json").write_text(json.dumps({
+        "frames": _sheet_key(images), "sheets": _sheet_key([dest / f"{w}.jpg" for w in (200,160,120,96)])
+    }), encoding="utf-8")
+
+
+def prepare_panel(look, shots):
+    if shots:
+        make_sheets([look / "frames" / x["file"] for x in shots], look / "panel-sheets")
+
+
+def fit_pictures(text, images, workdir):
+    """Build carries hash-bound contact sheets to the isolated, Pillow-free judge."""
+    if not images:
+        return [], text
+    dest = Path(images[0]).parent.parent / "panel-sheets"
+    if not (dest / "manifest.json").is_file():
+        dest = Path(workdir) / "sheets"
+        make_sheets(images, dest)
+    paths = [dest / f"{w}.jpg" for w in (200,160,120,96)]
+    if json.loads((dest / "manifest.json").read_bytes()) != {
+            "frames": _sheet_key(images), "sheets": _sheet_key(paths)}:
+        raise RuntimeError("contact sheet does not match the review inputs")
+    cols = min(4, len(images))
+    note = text + f"\n\n(The pictures come as ONE contact sheet: image k is in reading order, left to right, {cols} per row.)"
+    for out in paths:
         if relay_size(note, [out]) <= RELAY_LIMIT:
             return [out], note
-    if relay_size(text, []) <= RELAY_LIMIT:
-        return [], text + "\n\n(The pictures could not be sent this time; judge from the words, and say so.)"
-    raise RuntimeError("the request is too large for the private worker")
+    raise RuntimeError("visual evidence cannot fit the inline relay, keep the full frames for desktop review")
 
 
 def backup(prompt, schema, images=(), search=False):

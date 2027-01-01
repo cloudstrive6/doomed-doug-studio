@@ -110,9 +110,10 @@ def design(plan):
         if i and beat == "payoff":
             join = "cut"
         result.append(dict(set=cut, shot=shot, beat=beat, join=join, subject=subject, still=locked))
-    if plan.get("cinema") == 8:
+    if plan.get("cinema") in (8, 9):
         import staging
-        return staging.direct(plan, result)
+        board = staging.direct(plan, result)
+        return staging.sequence(plan,board) if plan["cinema"]==9 else board
     return result
 
 
@@ -126,7 +127,7 @@ def camera(F, K, i, u, t):
     fx = (sc.get("actors") or [{"from": (.72 if dx < .5 else .28, .58)}])[0]["from"][0]
     if shot == "track" and hero.get("to_x") is not None:
         dx += (hero["to_x"] - dx)*smooth(u*1.4)
-    z0, z1 = {"open": (2.28, 1.22), "track": (1.32, 1.63), "pull": (2.04, 1.16),
+    z0, z1 = {"reveal": (1.09,1.38), "steady":(1.08,1.08), "arc":(1.11,1.32), "sightline":(1.46,1.2), "open": (2.28, 1.22), "track": (1.32, 1.63), "pull": (2.04, 1.16),
               "reaction": (1.46, 2.12), "macro": (1.28, 2.23), "orbit": (1.75, 1.31),
               "push": (1.14, 1.89)}[shot]
     if seq[i]["still"] and len(sc.get("actors", [])) >= 2:
@@ -151,6 +152,37 @@ def camera(F, K, i, u, t):
     arc = sin(t*.68 + .1)*.115
     x = F.W*(.5+follow+arc*(.95-.58*close))
     y = (1090 if landscape else 1010)+54*sin(t*.88)
+    if F.PLAN.get("cinema")==9:
+        if shot=="steady":
+            return F.W*.5, F.H*.5, 1.04
+        axis=1 if fx>=dx else -1
+        if len(sc.get("actors",[]))>1 or (not hero.get("pose") and sc.get("actors")):
+            # Keep a moving group in view. Move toward the first subject on its insert.
+            actors=sc["actors"]
+            targets=[((1-s)*a["from"][0]+s*(a.get("to") or a["from"])[0],
+                      (1-s)*a["from"][1]+s*(a.get("to") or a["from"])[1]) for a in actors]
+            tx,ty=targets[0] if shot=="macro" else tuple(sum(v)/len(v) for v in zip(*targets))
+            if shot=="macro":
+                zoom=1.19+.52*s
+            elif shot in ("open","reaction","track"):
+                zoom=1.12+.23*(1-s if shot=="open" else s)
+            x=F.W*(.5+(tx-.5)*.84)
+            y=F.H*(.5+(ty-.5)*.74)
+        elif shot=="reveal":
+            y=F.H*(.47+.085*s)
+            x=F.W*(.5+axis*.086*s)
+        elif shot=="sightline":
+            y=F.H*(.59-.085*s)
+            x=F.W*(.5+axis*(.105-.16*s))
+        elif shot=="arc":
+            y=F.H*(.525-.048*sin(pi*s))
+            x=F.W*(.5+axis*(s-.5)*.135)
+            zoom+=.085*sin(pi*s)
+        elif shot=="macro":
+            x=F.W*(.5+(fx-.5)*.78*s)
+        reach=max(0,.5-.5/zoom)
+        x=max((.5-reach)*F.W,min((.5+reach)*F.W,x))
+        y=max(F.H/(2*zoom),min(F.H-F.H/(2*zoom),y))
     # Avoid trimming the cap in an extreme close-up.
     if seq[i]["still"]:
         if len(sc.get("actors", [])) >= 2:
@@ -527,7 +559,10 @@ def scene(F,K,img,i,t,offset=0):
             fy=y-125/z
         magnification = 1 if loc=="cell" else .75+.65*(smooth(u) if shot["shot"]!="pull" else 1-smooth(u))
         specimen(F,d,loc,fx,fy,(410 if wide else 288)/z*magnification,u,t,row["text"].lower())
-    for j,a in enumerate(actors):
+    order=list(enumerate(actors))
+    if F.PLAN.get("cinema")==9 and not wide and not still:
+        order.sort(key=lambda item:-item[1].get("size",1))
+    for j,a in order:
         if loc in ("tunnel","cell","sugar") and a["kind"] in ("blob","person"):
             continue
         target=dict(a)
@@ -566,6 +601,18 @@ def scene(F,K,img,i,t,offset=0):
             target["size"]=min(1.95,a.get("size",1)*1.38)
         elif not wide:
             target["from"]=[max(.15,min(.85,a["from"][0])),a["from"][1]]
+            if F.PLAN.get("cinema")==9 and not still:
+                # Frame the entire trajectory, using the same transform on both endpoints.
+                scale=min(a.get("size",1), (1.58 if len(actors)>1 else 2.15)/max(1,z*.8))
+                target["size"]=scale
+                pad=min(.38,(189*scale*z+12)/w)
+                bounds=[((point[0]*w-x)*z/w+.5) for point in (a["from"],a.get("to") or a["from"])]
+                span=max(bounds)-min(bounds)
+                fit=min(1.,(1-2*pad)/max(.001,span))
+                start=max(pad,min(1-pad-span*fit,min(bounds)))
+                for key,pos in zip(("from","to"),bounds):
+                    if a.get(key):
+                        target[key]=[x/w+(start+(pos-min(bounds))*fit-.5)/z,a[key][1]]
         K.draw_actor(d,target,.8 if still and a["kind"]=="frog" else lt+.32,duration+.32,j,0,.38)
     if loc in LAB and not hero and not still:
         neutral(F)
@@ -645,7 +692,7 @@ def labels(F,d,i,t):
         if not text or t<when:
             return
         k=F.pop(t,when,.21)
-        if F.PLAN.get("cinema")==8:
+        if F.PLAN.get("cinema") in (8,9):
             text=illustration_label(text)
         text=text.upper()
         factor=min(1.,(w*.84)/(max(1,len(text))*size*.76))
@@ -676,7 +723,7 @@ def labels(F,d,i,t):
     card_data=sc.get("card") or {}
     if card_data.get("type") in ("check","cross","meter","counter"):
         import wfkit
-        if F.PLAN.get("cinema")==8 and card_data.get("value"):
+        if F.PLAN.get("cinema") in (8,9) and card_data.get("value"):
             card_data=dict(card_data,value=illustration_label(card_data["value"]))
         wfkit.card(d,card_data,local,b-a,min(.4,(b-a)*.2))
         key=sc.get("big") if not label else None

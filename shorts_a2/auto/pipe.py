@@ -284,7 +284,8 @@ def _prompt(name, **kw):
     t = (PROMPTS / f"{name}.md").read_text(encoding="utf-8")
     for k, v in kw.items():
         t = t.replace("{" + k + "}", v)
-    return t
+    import story_direction
+    return t + story_direction.direction(name)
 
 
 FACT_SCHEMA = {"type": "object", "additionalProperties": False, "required": ["verdict", "report", "fixes", "optional"],
@@ -336,6 +337,7 @@ def clean_page_links(draft):
 
 
 def cmd_write(a):
+    import story_direction
     import plan as planlib
     ctx = rj(Path(a.ctx) / "ctx.json")
     out = Path(a.out)
@@ -352,7 +354,7 @@ def cmd_write(a):
     providers = []
     writes = checks = 0
     try:
-        while writes < WRITE_ROUNDS:
+        while writes < (2 if ctx.get("num")==35 else WRITE_ROUNDS):
             prompt = base + (f"\n\n## Fix this earlier draft\n\n{note}\n\nEarlier draft:\n{json.dumps(plan)}" if note else "")
             writes += 1
             plan, prov = agent.run(f"write{writes}", prompt, schema, tools=("WebSearch", "WebFetch"), search=True,
@@ -360,7 +362,7 @@ def cmd_write(a):
             providers.append(prov)
             clean_page_links(plan)
             normalize_short_metadata(plan)
-            errs = planlib.check(plan, ctx["prefix"])
+            errs = planlib.check(plan, ctx["prefix"]) or story_direction.check(plan)
             if isinstance(plan, dict) and "framework" not in plan:
                 errs.append("framework: missing; name the Kaltstein framework and map its beats, re-hook and reward")
             if errs:
@@ -485,10 +487,16 @@ def renderer_record(d, kind):
         proof.update(direction=spec.get("direction", "classic"), plan_sha256=S.sha256(path))
         if proof["direction"] == "field" and spec.get("scenes_module") == "wfkit":
             proof["version"] = "V6"
-            if spec.get("cinema") in (7, 8) and spec.get("board"):
-                if spec["cinema"] == 8:
+            if spec.get("cinema") in (7, 8, 9) and spec.get("board"):
+                if spec["cinema"] in (8, 9):
                     proof["staging"] = sorted({x["action"] for x in spec["board"]})
                     proof["framing"] = sorted({x["framing"] for x in spec["board"]})
+                if spec["cinema"]==9:
+                    proof["camera_moves"] = sorted({x["shot"] for x in spec["board"]})
+                    tl = rj(path.parent / "build" / "timeline.json")
+                    marks = [round(line["start"],2) for line,b in zip(tl["lines"],spec["board"]) if b.get("change")]
+                    proof["turns_s"] = marks
+                    proof["gaps_s"] = [round(y-x,2) for x,y in zip(marks,marks[1:]+[tl["total"]])]
                 proof.update(version="V" + str(spec["cinema"]), shots=len(spec["board"]),
                              joins=sum(x["join"] != "cut" for x in spec["board"]),
                              environments=sorted({x["set"] for x in spec["board"]}))
@@ -497,6 +505,7 @@ def renderer_record(d, kind):
 
 
 def cmd_build(a):
+    import story_direction
     import plan as planlib
     st = S.open_store()
     ctx = rj(Path(a.ctx) / "ctx.json")
@@ -508,7 +517,7 @@ def cmd_build(a):
             plan, fc = continuation.draft(st, wk(s, ""), s, ctx, a.written)
             if fc.get("verdict") != "PASS" or fc.get("fixes") or fc.get("plan_sha256") != sha_obj(plan):
                 raise agent.Failed("the fact check does not cover this exact plan")
-            errs = planlib.check(plan, s["prefix"])
+            errs = planlib.check(plan, s["prefix"]) or story_direction.check(plan)
             if errs:
                 raise agent.Failed("plan refused by the trusted checker: " + "; ".join(errs[:5]))
             S.put_json(st, wk(s, "plan.json"), plan)
@@ -571,7 +580,7 @@ def cmd_build(a):
                         "on_screen": [x for ln in plan["lines"] for x in
                                       ([ln["scene"].get("label")] + [ln["scene"].get("big")] +
                                        [str((ln["scene"].get("card") or {}).get("value") or "")]) if x]}
-                if tech["renderer"].get("version") in ("V7", "V8"):
+                if tech["renderer"].get("version") in ("V7", "V8", "V9"):
                     tech["on_screen"] = rj(d / "wf" / "build" / "visible.json")
                 S.put_json(st, wk(s, "technical.json"), tech)
             s["step"] = "built"
@@ -589,6 +598,7 @@ def cmd_build(a):
                                 "transcript": [{"start": round(x["start"], 1), "end": round(x["end"], 1), "text": x["text"]}
                                                for x in tl["lines"]],
                                 "on_screen_words": tech["on_screen"], "frames": tech["shots"]})
+        agent.prepare_panel(look, tech["shots"])
         cached = continuation.reviews(st, wk(s, ""), s, tech)
         if cached:
             # Only the same viewer data already produced by judge can cross the job boundary.

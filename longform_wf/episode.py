@@ -90,7 +90,7 @@ def check_script(p: dict, prefix: str | None = None) -> list[str]:
         e.append("id must look like ep-0001-topic-words")
     elif prefix and not p["id"].startswith(prefix + "-"):
         e.append(f"id must start with {prefix}-")
-    extra = set(p) - {"id", "title", "description", "hashtags", "keywords", "facts", "thumbnails", "chapters", "framework"}
+    extra = set(p) - {"id", "title", "description", "hashtags", "keywords", "facts", "thumbnails", "chapters", "framework", "advances"}
     if extra:
         e.append(f"unknown keys {sorted(extra)}")
     t = p.get("title")
@@ -212,7 +212,7 @@ def flat(p: dict) -> dict:
     for c, ch in enumerate(p["chapters"]):
         for i, ln in enumerate(ch["lines"]):
             lines.append({**ln, "chapter": c, **({"chapter_title": ch["title"]} if i == 0 else {})})
-    return {"id": p["id"], "title": p["title"], "keywords": p.get("keywords", []), "lines": lines, "framework": p.get("framework", {})}
+    return {"id": p["id"], "title": p["title"], "keywords": p.get("keywords", []), "lines": lines, "framework": p.get("framework", {}), "advances": p.get("advances", [])}
 
 
 # ------------------------------------------------------------------ JSON schemas for the agents' structured answers

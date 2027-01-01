@@ -55,7 +55,7 @@ def main():
 
     w = d / "wf"
     (w / "build").mkdir(parents=True, exist_ok=True)
-    wplan = wfkit.wf_fields(plan, cinema=8)
+    wplan = wfkit.wf_fields(plan, cinema=9)
     (w / "plan.json").write_text(json.dumps(wplan, indent=1, ensure_ascii=False), encoding="utf-8", newline="\n")
     wf = [sys.executable, str(HERE / "wf.py"), str(w)]
     if "--picture-only" in sys.argv[2:]:

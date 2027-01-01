@@ -40,6 +40,7 @@ for p in (str(HERE), str(AUTO), str(REPO / "shorts_a2"), str(REPO)):
 import pipe as P  # noqa: E402
 import store as S  # noqa: E402
 import continuation
+import story_direction
 import agent  # noqa: E402
 class _Episode:
     """episode.py (the plan rules) needs Pillow; the reserve and judge jobs install no Pillow, so load it on first use."""
@@ -190,19 +191,19 @@ def cmd_write(a):
         if done_script.exists():      # a re-run of this job keeps a checked script
             script = P.rj(done_script)
         while script is None or not done_script.exists():
-            if writes >= SCRIPT_ROUNDS:
+            if writes >= (2 if ctx.get("num")==6 else SCRIPT_ROUNDS):
                 raise agent.Failed(f"no checked script after {writes} drafts and {checks} fact checks; last: {note[:400]}")
             prompt = base + (f"\n\n## Fix this earlier draft\n\n{note}\n\nEarlier draft:\n{json.dumps(script)}" if note else "")
             writes += 1
-            script, prov = agent.run(f"script{writes}", prompt, E.script_schema(), tools=("WebSearch", "WebFetch"),
+            script, prov = agent.run(f"script{writes}", prompt, story_direction.script_schema(E.script_schema()), tools=("WebSearch", "WebFetch"),
                                      search=True, turns=140, timeout=3600, logdir=logs)
             providers.append(prov)
             P.clean_page_links(script)
-            errs = E.check_script(script, ctx["prefix"])
+            errs = E.check_script(script, ctx["prefix"]) or story_direction.check(script, True)
             if isinstance(script, dict) and "framework" not in script:
                 errs.append("framework: missing; name the Kaltstein framework and map its beats, re-hooks and reward")
             if errs:
-                note = "The plan checker refused it:\n" + "\n".join("- " + e for e in errs[:40])
+                note = note + "\nKeep every prior factual correction. The plan checker refused it:\n" + "\n".join("- " + e for e in errs[:40])
                 continue
             if checks >= CHECK_ROUNDS:
                 raise agent.Failed(f"the fact checker failed {checks} drafts; last: {note[:400]}")
@@ -308,7 +309,7 @@ def cmd_build(a):
             plan, fc = continuation.draft(st, P.wk(s, ""), s, ctx, a.written)
             if fc.get("verdict") != "PASS" or fc.get("fixes") or fc.get("plan_sha256") != P.sha_obj(plan):
                 raise agent.Failed("the fact check does not cover this exact plan")
-            errs = E.check(plan, s["prefix"])
+            errs = E.check(plan, s["prefix"]) or story_direction.check(plan, True)
             if errs:
                 raise agent.Failed("plan refused by the trusted checker: " + "; ".join(errs[:5]))
             S.put_json(st, P.wk(s, "plan.json"), plan)
@@ -416,7 +417,7 @@ def cmd_build(a):
                                       ([ln["scene"].get("label")] + [ln["scene"].get("big")] +
                                        [str((ln["scene"].get("card") or {}).get("value") or "")]) if x] +
                         [t["text"] for t in plan["thumbnails"]]}
-                if tech["renderer"].get("version") in ("V7", "V8"):
+                if tech["renderer"].get("version") in ("V7", "V8", "V9"):
                     tech["on_screen"] = P.rj(d / "wf" / "build" / "visible.json") + [t["text"] for t in plan["thumbnails"]]
                 if repair:
                     tech["replaces"] = prior["sha256"]
@@ -441,6 +442,7 @@ def cmd_build(a):
                                   "transcript": [{"start": round(x["start"], 1), "end": round(x["end"], 1),
                                                   "text": x["text"]} for x in tl["lines"]],
                                   "on_screen_words": tech["on_screen"], "frames": tech["shots"]})
+        agent.prepare_panel(look, tech["shots"])
         cached = continuation.reviews(st, P.wk(s, ""), s, tech)
         if cached:
             # Only the same viewer data already produced by judge can cross the job boundary.

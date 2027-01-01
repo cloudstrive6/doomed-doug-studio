@@ -6,6 +6,43 @@ import field
 from tracking import color as C, smooth, ring, neutral, set_camera
 
 
+def sequence(spec, board):
+    """Connect the change to its cause, show the detail, then return to Doug."""
+    turns = {x["line"]: x["change"] for x in spec["source"].get("advances", [])}
+    previous = None
+    for i,(line,b) in enumerate(zip(spec["source"]["lines"], board)):
+        sc = line["scene"]
+        text = line["text"].lower()
+        if b["action"] in ("school", "chase"):
+            continue
+        change = turns.get(line["id"])
+        if change:
+            b["change"] = change
+        if b["still"] or sc.get("card") or re.search(r"\b(same scale|side by side|comparison|measured distance)\b",text):
+            b.update(framing="reference", shot="steady")
+        elif i == 0:
+            b.update(framing="hook",shot="open")
+        elif b["beat"] == "payoff" or (previous == "insert" and not change):
+            b.update(framing="reaction",shot="reaction",join="cut")
+        elif change or b["set"] != board[i-1]["set"]:
+            b.update(framing="establish", shot="reveal")
+        elif previous not in ("follow","reverse") and ((sc.get("doug") or {}).get("pose") in ("walk","run","swim") or any(a.get("to") for a in sc.get("actors", []))):
+            b.update(framing="follow",shot="track")
+        elif previous not in ("insert","reaction") and (b["subject"]=="detail" or
+                re.search(r"\b(tiny|spot|notice|inside|watch|look|edge|tip|touch|clue|see)\b",text)):
+            b.update(framing="insert",shot="macro",join="cut")
+        elif previous in ("establish","pair","follow","hook"):
+            b.update(framing="reverse",shot="sightline",join="cut")
+        elif previous == "reverse":
+            b.update(framing="insert",shot="macro",join="cut")
+        else:
+            b.update(framing="pair", shot="arc")
+        if b["framing"]=="follow" and i>1 and board[i-1]["framing"]=="reaction":
+            b.update(framing="pair",shot="arc")
+        previous=b["framing"]
+    return board
+
+
 def direct(spec, board):
     src = spec["source"]
     text = " ".join(line["text"] for line in src["lines"]).lower()
@@ -149,6 +186,16 @@ def exchange(F,K,img,d,i,t,lt,duration,offset,shot,sc):
     target = dict(a)
     target["from"]=[x/w,y/F.H]
     target["size"]=min(2.65 if wide else 1.24,a.get("size",1)*(1.2 if near else 1.55+.65*q))
+    if F.PLAN.get("cinema")==9 and shot["framing"] in ("insert","reverse"):
+        # Look past the near shoulder to the specimen without reversing its travel.
+        reverse=shot["framing"]=="reverse"
+        target["from"]=[.5+f*(.12+.055*q)-offset*.14,.525 if wide else .45]
+        target["size"]=min(3.05 if wide else 1.45,a.get("size",1)*(2.6-.52*q if reverse else 1.6+1.04*q))
+        K.draw_actor(d,target,lt+.32,duration+.32,0,0,.38)
+        side=w*(.5-f*(.35+.04*q)-offset*.34)
+        height=(1350 if wide else 1510)+(140*q if not reverse else -108*q)
+        bust(F,d,side,height,(2.46 if wide else 1.04)*(1-.18*q if reverse else .68),t,u,f,False,-.62)
+        return True
     K.draw_actor(d,target,lt+.32,duration+.32,0,0,.38)
     scale = (2.24 if near else 1.48) if wide else (1.24 if near else .98)
     bust(F,d,w*(.5-f*.247-offset*.35),1160 if wide else 1370,scale*(1+.14*q),t,u,f,near,-.35)
