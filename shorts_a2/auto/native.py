@@ -43,6 +43,9 @@ def direct(tl, wide):
     return dict(width=1920 if wide else 1080,height=1080 if wide else 1920,story=SHOWS[key],
                 lines=lines,total=int(tl['total']*60),proof='qc.json')
 
+def performance(cfg):
+    return HERE/('directed.mjs' if cfg['story']=='directed' else 'performance.mjs')
+
 def render(path, cfg, archive, output, start=0, end=None):
     require(S.sha256(archive)==SHA,'runtime mismatch')
     path.mkdir(exist_ok=True)
@@ -52,7 +55,7 @@ def render(path, cfg, archive, output, start=0, end=None):
             dst=path/f
             dst.parent.mkdir(exist_ok=True)
             dst.write_bytes(z.read(f))
-    shutil.copyfile(HERE/'performance.mjs',path/'scripts/episode.mjs')
+    shutil.copyfile(performance(cfg),path/'scripts/episode.mjs')
     count=(end or cfg['total'])-start
     save(path/'job.json',dict(cfg,start=start,frames=count))
     env={k:v for k,v in os.environ.items() if k.upper() in ('SYSTEMROOT','TEMP','TMP','WINDIR','PATH','PROGRAMFILES','PROGRAMFILES(X86)','LANG','HOME','DISPLAY','XAUTHORITY','LIBGL_ALWAYS_SOFTWARE','XDG_RUNTIME_DIR')}
@@ -81,7 +84,7 @@ def audit(final,cfg):
     stamps=sorted(float(t) for t in sp.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_entries',
             'packet=pts_time','-of','csv=p=0',final]).splitlines())
     require(len(stamps)==cfg['total'] and all(abs(t-i/60)<.000002 for i,t in enumerate(stamps)),'bad cadence')
-    return dict(engine='Tideframe',version='Native60',runtime=SHA,performance=S.sha256(HERE/'performance.mjs'),
+    return dict(engine='Tideframe',version='Native60',runtime=SHA,performance=S.sha256(performance(cfg)),
                 frames=cfg['total'],fps=60,width=cfg['width'],height=cfg['height'],lines=len(cfg['lines']),
                 cues=sum(len(l['words']) for l in cfg['lines']),sha256=S.sha256(final))
 

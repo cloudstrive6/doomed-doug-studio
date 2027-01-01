@@ -1,20 +1,4 @@
-"""Build one automated Short in the WF look from a checked cloud plan. Plain code, no AI.
-
-    python shorts_wf/auto_build.py <short-dir>
-
-Same contract as shorts_a2/build.py: <short-dir>/plan.json must pass shorts_a2/plan.py; writes script.json,
-build/text.txt, build/timeline.json, build/master.wav and build/final.mp4 (1080x1920, 60 fps, about -14 LUFS).
-
-Steps: WF plan from the cloud plan (wfkit.wf_fields) -> Charon narration with word times (wf.voice) -> D1 music bed
-from real orchestral samples (music_bed.py) -> frames, sound effects, music ducked under the voice, master
-(wf.render) -> the WF checks (caption collisions, one peak, Doug on screen, every hit flashes, no share bait) ->
-music mix QA when the tool is present.
-
-Environment (set by the cloud workflow; a PC run sets them itself, all four are required):
-  WF_MUSIC_SFZ, WF_MUSIC_SAMPLES   SFZ instrument files and the VSCO 2 CE sample folder
-  WF_DUCK_TOOL, WF_MIX_QA          music_duck.py and music_mix_qa.py from the private scoring kit
-  WF_MUSIC_PY                      Python for the music steps (default: this one)
-"""
+"""Native Tideframe master assembly. Existing WF helpers supply sound and metadata only."""
 from __future__ import annotations
 
 import json
@@ -55,20 +39,14 @@ def main():
 
     w = d / "wf"
     (w / "build").mkdir(parents=True, exist_ok=True)
-    wplan = wfkit.wf_fields(plan, cinema=9)
+    wplan = wfkit.wf_fields(plan, cinema=False)
     (w / "plan.json").write_text(json.dumps(wplan, indent=1, ensure_ascii=False), encoding="utf-8", newline="\n")
-    wf = [sys.executable, str(HERE / "wf.py"), str(w)]
-    if "--picture-only" in sys.argv[2:]:
-        timeline = json.loads((b / "timeline.json").read_bytes())
-        if [(x["id"], x["text"]) for x in timeline["lines"]] != [(x["id"], x["text"]) for x in plan["lines"]]:
-            sys.exit("timeline no longer matches the checked script")
-        shutil.copy(b / "timeline.json", w / "build" / "timeline.json")
-        run(wf + ["check"], cwd=ROOT)
-        run(wf + ["picture-only"], cwd=ROOT)
-        shutil.copy(w / "build" / "final.mp4", b / "final.mp4")
-        return
-    run(wf + ["voice"], cwd=ROOT)
-
+    if '--picture-only' in sys.argv or os.environ.get('TIDEFRAME_MASTER')!='1':
+        sys.exit('Native Tideframe segments required. Legacy picture animation is disabled.')
+    sys.path.insert(0,str(ROOT/'shorts_a2/auto'))
+    import production3d
+    if not (w/'build/config.json').exists():
+        sys.exit('No native stage receipt')
     need = [k for k in ("WF_MUSIC_SFZ", "WF_MUSIC_SAMPLES", "WF_DUCK_TOOL", "WF_MIX_QA") if not os.environ.get(k)]
     if need:
         sys.exit("set " + ", ".join(need))
@@ -80,8 +58,7 @@ def main():
                       "palette": "D1 sneaky suspense (picked 2026-12-25, level 2)"}
     (w / "plan.json").write_text(json.dumps(wplan, indent=1, ensure_ascii=False), encoding="utf-8", newline="\n")
 
-    run(wf + ["check"], cwd=ROOT)       # stops the build on a caption collision, no peak, Doug off screen or bait
-    run(wf + ["render"], cwd=ROOT)
+    production3d.finish(w,wplan)
     qa = os.environ["WF_MIX_QA"]
     if Path(qa).exists():
         tl = json.loads((w / "build" / "timeline.json").read_text(encoding="utf-8"))

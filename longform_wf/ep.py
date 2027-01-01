@@ -335,6 +335,18 @@ def cmd_build(a):
         if s["step"] == "built" and not s.get("package_sha256") and continuation.eligible(s):
             prior = S.get_json(st, P.wk(s, "technical.json"))
             repair = S.get_json(st, P.wk(s, "repair/" + prior["sha256"] + ".json"))
+        import production3d
+        if os.getenv('TIDEFRAME_VOICE')=='1':
+            if repair:
+                raise agent.Failed('A picture repair needs an approved native performance')
+            if s['step']=='written' and True:
+                plan=S.get_json(st,P.wk(s,'plan.json'))
+                fc=S.get_json(st,P.wk(s,'factcheck.json'))
+                if fc['verdict']!='PASS' or fc['fixes'] or fc['plan_sha256']!=P.sha_obj(plan):
+                    raise agent.Failed('timeline input changed')
+                return production3d.prepare_voice(st,plan,E.flat(plan),True)
+            P.out_var(picture='no')
+            return 0
         if s["step"] == "written" or repair:
             plan = S.get_json(st, P.wk(s, "plan.json"))
             with tempfile.TemporaryDirectory(prefix="ep-build-") as tmp:
@@ -365,6 +377,7 @@ def cmd_build(a):
                         S.put_json(st, P.wk(s, "label-attempt.json"), {"run": os.environ["GITHUB_RUN_ID"]})
                     cmd.append("--picture-only")
                 else:
+                    production3d.collect(st,d,plan,True)
                     env.update(P.wf_env(st, Path(tmp), kit))
                 r = subprocess.run(cmd, cwd=REPO, env=env)
                 if r.returncode:
@@ -399,7 +412,7 @@ def cmd_build(a):
                     checks = checks[:2] + ["c5_11", "c9_01"]
                 shots = _frames(final, tl, b / "frames", b / "thumb_a.png", checks)
                 art = {}
-                if P.rj(d / "wf" / "plan.json").get("cinema") == 9:
+                if (d / "wf/build/native.json").exists() or P.rj(d / "wf" / "plan.json").get("cinema") == 9:
                     from shutil import copyfile
                     thumbnails = []
                     for ch in "abc":
@@ -440,7 +453,7 @@ def cmd_build(a):
                 if art:
                     tech["thumbnail_sha256"] = art
                     s["artwork_sha256"] = continuation.digest([tech["sha256"], art])
-                if tech["renderer"].get("version") in ("V7", "V8", "V9"):
+                if tech["renderer"].get("version") in ("V7", "V8", "V9", "Native60"):
                     tech["on_screen"] = P.rj(d / "wf" / "build" / "visible.json") + [t["text"] for t in plan["thumbnails"]]
                 if repair:
                     tech["replaces"] = prior["sha256"]

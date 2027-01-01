@@ -454,6 +454,9 @@ def wf_env(st, tmp: Path, kit: Path) -> dict:
             raise agent.Failed("the WF music pack has unexpected entries")
         tf.extractall(dest, filter="data")
     tar.unlink()
+    if os.environ.get('TIDEFRAME_MASTER')=='1':
+        return {'WF_MUSIC_SFZ':str(dest/'sfz'),'WF_MUSIC_SAMPLES':str(dest/'samples'),
+                'WF_DUCK_TOOL':str(kit/'tools/music_duck.py'),'WF_MIX_QA':str(kit/'tools/music_mix_qa.py')}
     from shorts_wf import tideframe
     try:
         rig = tideframe.provision(st, tmp)
@@ -506,6 +509,15 @@ def _frames(final: Path, tl: dict, dest: Path) -> list[dict]:
 
 def renderer_record(d, kind):
     """Read the render input actually used, after any fallback."""
+    native_proof=Path(d)/'wf/build/native.json'
+    if kind=='wf' and native_proof.exists():
+        import native
+        data=rj(native_proof)
+        master=Path(d)/'build/final.mp4'
+        if (data['runtime']!=native.SHA or data['performance']!=S.sha256(HERE/'directed.mjs')
+                or data['sha256']!=S.sha256(master) or data['fps']!=60 or data['engine']!='Tideframe'):
+            raise agent.Failed('bad native Tideframe receipt')
+        return data
     proof = {"engine": kind, "commit": os.environ.get("GITHUB_SHA", "")}
     if kind == "wf":
         path = Path(d) / "wf" / "plan.json"
@@ -572,6 +584,18 @@ def cmd_build(a):
             s["log"].append(f"{now().isoformat()} written ({'/'.join(fc.get('providers', []))})")
             save_state(st, s)
         repair = revise_picture(st, s)
+        import production3d
+        if os.getenv('TIDEFRAME_VOICE')=='1':
+            if repair:
+                raise agent.Failed('A picture repair needs an approved native performance')
+            if s['step']=='written' and style()=="wf":
+                plan=S.get_json(st,wk(s,'plan.json'))
+                fc=S.get_json(st,wk(s,'factcheck.json'))
+                if fc['verdict']!='PASS' or fc['fixes'] or fc['plan_sha256']!=sha_obj(plan):
+                    raise agent.Failed('timeline input changed')
+                return production3d.prepare_voice(st,plan,plan,False)
+            out_var(picture='no')
+            return 0
         if s["step"] == "written" or repair:
             plan = S.get_json(st, wk(s, "plan.json"))
             with tempfile.TemporaryDirectory(prefix="a2-build-") as tmp:
@@ -597,17 +621,9 @@ def cmd_build(a):
                     S.put_json(st,wk(s,"visual-attempt.json"),{"run":os.environ["GITHUB_RUN_ID"]})
                     r = subprocess.run([sys.executable,str(REPO/"shorts_wf/auto_build.py"),str(d),"--picture-only"],cwd=REPO)
                 elif kind == "wf":
-                    try:
-                        r = subprocess.run([sys.executable, str(REPO / "shorts_wf" / "auto_build.py"), str(d)], cwd=REPO,
-                                           env={**os.environ, **wf_env(st, Path(tmp), kit)})
-                    except agent.Failed as e:
-                        print("WF setup failed:", e)
-                    if r is None or r.returncode:
-                        # the A2 look draws the same checked plan, so posting never stops on a WF build problem
-                        print(f"WF build of {plan['id']} failed: building it in the A2 look (the score job reports this)")
-                        shutil.rmtree(d / "build", ignore_errors=True)
-                        shutil.rmtree(d / "wf", ignore_errors=True)
-                        kind = "a2"
+                    production3d.collect(st,d,plan,False)
+                    r = subprocess.run([sys.executable,str(REPO/"shorts_wf/auto_build.py"),str(d)],
+                                       cwd=REPO,env={**os.environ,**wf_env(st,Path(tmp),kit)})
                 if kind == "a2":
                     r = subprocess.run([sys.executable, str(A2 / "build.py"), str(d)], cwd=REPO)
                 if r.returncode:
@@ -655,7 +671,7 @@ def cmd_build(a):
                         "on_screen": [x for ln in plan["lines"] for x in
                                       ([ln["scene"].get("label")] + [ln["scene"].get("big")] +
                                        [str((ln["scene"].get("card") or {}).get("value") or "")]) if x]}
-                if tech["renderer"].get("version") in ("V7", "V8", "V9"):
+                if tech["renderer"].get("version") in ("V7", "V8", "V9", "Native60"):
                     tech["on_screen"] = rj(d / "wf" / "build" / "visible.json")
                 if repair:
                     tech["replaces"]=MISSING_ACTOR

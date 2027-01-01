@@ -1,4 +1,4 @@
-name: WF episodes (make and book)
+name: Tideframe episodes (make and book)
 
 # Makes ONE WF long-form What If episode (8 to 10 min, 16:9, Bryce 2026-12-27: "Native 8-10 min episode") in the cloud,
 # approves it and books it on YouTube (private, with a publish time: 12:00 New York, one long video a day, at least
@@ -7,7 +7,7 @@ name: WF episodes (make and book)
 #
 # The same split as a2shorts.yml (longform_wf/ep.py reuses its stages): AI and keys never share a job.
 #   write, judge : AI only (Claude subscription, else the private worker on a confirmed limit). No keys.
-#   build        : no AI. Voice key + private store. Re-checks the plan, voices, draws, masters, technical checks.
+#   voice, picture, build : verified script, cue times, native Windows 3D and master QC. No AI.
 #   score        : private store + kit; its AI reviewer and trust checker run with NO tools.
 #   publish      : no AI. YouTube keys. Books the oldest approved episode; never re-uploads a lost ID blindly.
 #   fail         : no AI. Counts a failed try (a usage limit is not counted); 2 failures at one step skip it.
@@ -87,11 +87,13 @@ jobs:
         if: always()
         with: { name: written, path: "written/*.json", retention-days: 1, if-no-files-found: ignore }
 
-  build:
+  voice:
+    outputs:
+      picture: ${{ steps.voice.outputs.picture }}
     needs: [reserve, write]
     if: ${{ always() && contains(fromJSON('["write","build","judge"]'), needs.reserve.outputs.stage) && (needs.write.result == 'success' || needs.write.result == 'skipped') }}
     runs-on: ubuntu-latest
-    timeout-minutes: 330   # about 33,000 frames at 60 fps on a 4-core runner
+    timeout-minutes: 330   # includes voice timing or native master checks
     permissions: { contents: read }
     steps:
       - uses: actions/checkout@v4
@@ -106,9 +108,74 @@ jobs:
       - uses: actions/download-artifact@v4
         if: needs.write.result == 'success'
         with: { name: written, path: written }
-      - name: Voice, draw, master and check (no AI)
+      - name: Check script and time the voice
+        id: voice
         env:
+          TIDEFRAME_VOICE: '1'
           GOOGLE_TTS_API_KEY: ${{ secrets.GOOGLE_TTS_API_KEY }}
+          A2_B2_KEY_ID: ${{ secrets.A2_B2_KEY_ID }}
+          A2_B2_APP_KEY: ${{ secrets.A2_B2_APP_KEY }}
+        run: python -I longform_wf/ep.py build --ctx ctx --written written --out look
+
+  picture:
+    needs: voice
+    if: ${{ !cancelled() && needs.voice.result == 'success' && needs.voice.outputs.picture == 'yes' }}
+    runs-on: windows-latest
+    timeout-minutes: 330
+    permissions: { contents: read }
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Prepare Windows encoder
+        shell: pwsh
+        run: |
+          python -m pip install -q -r requirements.txt "b2sdk>=2,<3" imageio-ffmpeg==0.6.0
+          if ($LASTEXITCODE -ne 0) { throw 'dependency setup' }
+          $bin = New-Item -ItemType Directory -Path "$env:RUNNER_TEMP/encoder"
+          $encoder = python -I -c "import imageio_ffmpeg as f;print(f.get_ffmpeg_exe())"
+          Copy-Item -LiteralPath $encoder -Destination "$bin/ffmpeg.exe"
+          $bin.FullName | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+      - name: prepare native 3D segment
+        env:
+          A2_B2_KEY_ID: ${{ secrets.A2_B2_KEY_ID }}
+          A2_B2_APP_KEY: ${{ secrets.A2_B2_APP_KEY }}
+        run: python -I shorts_a2/auto/production3d.py prepare ${{ matrix.part }} 16
+      - name: draw native 3D segment
+        run: python -I shorts_a2/auto/production3d.py draw ${{ matrix.part }} 16
+      - name: store native 3D segment
+        env:
+          A2_B2_KEY_ID: ${{ secrets.A2_B2_KEY_ID }}
+          A2_B2_APP_KEY: ${{ secrets.A2_B2_APP_KEY }}
+        run: python -I shorts_a2/auto/production3d.py store ${{ matrix.part }} 16
+
+  build:
+    needs: [reserve, write, voice, picture]
+    if: ${{ !cancelled() && needs.voice.result == 'success' && (needs.picture.result == 'success' || needs.voice.outputs.picture == 'no') && contains(fromJSON('["write","build","judge"]'), needs.reserve.outputs.stage) && (needs.write.result == 'success' || needs.write.result == 'skipped') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 330   # includes voice timing or native master checks
+    permissions: { contents: read }
+    steps:
+      - uses: actions/checkout@v4
+        with: { persist-credentials: false }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          pip install -q -r requirements.txt "b2sdk>=2,<3" soundfile scipy faster-whisper
+      - uses: actions/download-artifact@v4
+        with: { name: ctx, path: ctx }
+      - uses: actions/download-artifact@v4
+        if: needs.write.result == 'success'
+        with: { name: written, path: written }
+      - name: Assemble native segments, mix audio and check
+        env:
+          TIDEFRAME_MASTER: '1'
           A2_B2_KEY_ID: ${{ secrets.A2_B2_KEY_ID }}
           A2_B2_APP_KEY: ${{ secrets.A2_B2_APP_KEY }}
         run: python -I longform_wf/ep.py build --ctx ctx --written written --out look
@@ -213,7 +280,7 @@ jobs:
           exit 1
 
   fail:
-    needs: [reserve, write, build, judge, score]
+    needs: [reserve, write, voice, picture, build, judge, score]
     if: ${{ always() && needs.reserve.result == 'success' && needs.reserve.outputs.stage != 'none' && (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled')) }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -232,5 +299,5 @@ jobs:
           A2_B2_APP_KEY: ${{ secrets.A2_B2_APP_KEY }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-          FIRST_FAILED: ${{ (needs.write.result == 'failure' || needs.write.result == 'cancelled') && 'write' || (needs.build.result == 'failure' || needs.build.result == 'cancelled') && 'build' || (needs.judge.result == 'failure' || needs.judge.result == 'cancelled') && 'judge' || (needs.score.result == 'failure' || needs.score.result == 'cancelled') && 'score' || 'unknown' }}
+          FIRST_FAILED: ${{ (needs.write.result == 'failure' || needs.write.result == 'cancelled') && 'write' || (needs.voice.result == 'failure' || needs.picture.result == 'failure' || needs.voice.result == 'cancelled' || needs.picture.result == 'cancelled' || needs.build.result == 'failure' || needs.build.result == 'cancelled') && 'build' || (needs.judge.result == 'failure' || needs.judge.result == 'cancelled') && 'judge' || (needs.score.result == 'failure' || needs.score.result == 'cancelled') && 'score' || 'unknown' }}
         run: python -I longform_wf/ep.py fail --ctx statuses/ctx --statuses statuses --stage "$FIRST_FAILED"

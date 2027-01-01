@@ -1,19 +1,4 @@
-"""Build one WF long-form episode from a checked episode plan. Plain code, no AI.
-
-    python longform_wf/build.py <episode-dir> [--test]
-
-<episode-dir>/plan.json must pass longform_wf/episode.py (--test skips that, for local trials on joined Short plans).
-Writes build/final.mp4 (1920x1080, 60 fps, about -14 LUFS), build/master.wav, build/timeline.json, build/chapters.json
-(YouTube chapter times), build/thumb_a.png, thumb_b.png, thumb_c.png, script.json and build/text.txt.
-
-Steps: the episode as one list of lines (episode.flat) -> WF plan (wfkit.wf_fields, up to 18 peaks) -> Charon
-narration with word times (wf.py voice) -> D1 music, one arc per chapter (music_bed.py) -> the WF checks (caption
-collisions, peaks, Doug on screen, every hit flashes, no share bait) -> frames in 16:9 (WF_ASPECT), sound, master ->
-music mix QA -> thumbnails.
-
-Environment: the same four music variables as shorts_wf/auto_build.py (WF_MUSIC_SFZ, WF_MUSIC_SAMPLES, WF_DUCK_TOOL,
-WF_MIX_QA; WF_MUSIC_PY optional).
-"""
+"""Native Tideframe master assembly. Existing WF helpers supply sound and metadata only."""
 from __future__ import annotations
 
 import json
@@ -60,28 +45,15 @@ def main():
 
     w = d / "wf"
     (w / "build").mkdir(parents=True, exist_ok=True)
-    wplan = wfkit.wf_fields(flat, max_hits=MAX_HITS, cinema=9)
+    wplan = wfkit.wf_fields(flat, max_hits=MAX_HITS, cinema=False)
     wplan["source"] = flat
     (w / "plan.json").write_text(json.dumps(wplan, indent=1, ensure_ascii=False), encoding="utf-8", newline="\n")
-    env = {**os.environ, "WF_ASPECT": "16:9"}
-    wfc = [sys.executable, str(WF / "wf.py"), str(w)]
-    if "--picture-only" in sys.argv[2:]:
-        request = json.loads((d / "repair.json").read_bytes())
-        wplan["hold_pose"] = request["lines"]
-        if wplan.get("cinema") in (7, 8, 9):
-            import tracking
-            wplan["board"] = tracking.design(wplan)
-        tl = json.loads((b / "timeline.json").read_bytes())
-        if [(x["id"], x["text"]) for x in tl["lines"]] != [(x["id"], x["text"]) for x in flat["lines"]]:
-            sys.exit("timeline no longer matches the checked script")
-        shutil.copy(b / "timeline.json", w / "build" / "timeline.json")
-        (w / "plan.json").write_text(json.dumps(wplan, ensure_ascii=False), encoding="utf-8")
-        run(wfc + ["check"], cwd=ROOT, env=env)
-        run(wfc + ["picture-only"], cwd=ROOT, env=env)
-        shutil.copy(w / "build" / "final.mp4", b / "final.mp4")
-        return
-    run(wfc + ["voice"], cwd=ROOT, env=env)
-
+    if '--picture-only' in sys.argv or os.environ.get('TIDEFRAME_MASTER')!='1':
+        sys.exit('Native Tideframe segments required. Legacy picture animation is disabled.')
+    sys.path.insert(0,str(ROOT/'shorts_a2/auto'))
+    import production3d
+    if not (w/'build/config.json').exists():
+        sys.exit('No native stage receipt')
     need = [k for k in ("WF_MUSIC_SFZ", "WF_MUSIC_SAMPLES", "WF_DUCK_TOOL", "WF_MIX_QA") if not os.environ.get(k)]
     if need:
         sys.exit("set " + ", ".join(need))
@@ -93,8 +65,7 @@ def main():
                       "palette": "D1 sneaky suspense, one arc per chapter"}
     (w / "plan.json").write_text(json.dumps(wplan, indent=1, ensure_ascii=False), encoding="utf-8", newline="\n")
 
-    run(wfc + ["check"], cwd=ROOT, env=env)
-    run(wfc + ["render"], cwd=ROOT, env=env)
+    production3d.finish(w,wplan)
     tl = json.loads((w / "build" / "timeline.json").read_text(encoding="utf-8"))
     qa = os.environ["WF_MIX_QA"]
     if Path(qa).exists():
