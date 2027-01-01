@@ -215,6 +215,12 @@ def wk(s, name):
         if not re.fullmatch("[a-f0-9]{64}", s["cut_sha256"]):
             raise ValueError("invalid cut identifier")
         base += f"cuts/{s['cut_sha256']}/"
+    if s.get("package_sha256"):
+        if not s.get("cut_sha256") or not re.fullmatch("[a-f0-9]{64}", s["package_sha256"]):
+            raise ValueError("invalid package identifier")
+        if (not name or name in ("technical.json", "approval.json", "posted.json")
+                or name.startswith(("thumb_", "frames/thumb_", "score/", "continuation/"))):
+            base += f"packages/{s['package_sha256']}/"
     return base + name
 
 
@@ -799,7 +805,8 @@ def cmd_score(a):
             lessons = S.get_json(st, LESSONS, None) or list(SEED_LESSONS)
             if not done_row:
                 S.put_json(st, LESSONS, keep_lessons(lessons, [f"{x['change']} ({s['id']})" for x in review["lessons"]]))
-            S.put_json(st, wk(s, "approval.json"), {"id": s["id"], "sha256": tech["sha256"], "result": result,
+            package = {"thumbnail_sha256": tech["thumbnail_sha256"]} if s.get("package_sha256") else {}
+            S.put_json(st, wk(s, "approval.json"), {**package, "id": s["id"], "sha256": tech["sha256"], "result": result,
                                                     "vscore": row.get("vscore"), "approved_at": now().isoformat()})
         s["step"] = "ready"
         s["log"].append(f"{now().isoformat()} approved ({result} {row.get('vscore')})")

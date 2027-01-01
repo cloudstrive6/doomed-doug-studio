@@ -117,6 +117,48 @@ def label_request(st, s):
     return {"original": key, "lines": previous["lines"]}
 
 
+def forced_review():
+    return (os.getenv("A2_FORCE") == "1" and os.getenv("GITHUB_EVENT_NAME") == "workflow_dispatch"
+            and P.rj(Path(os.environ["GITHUB_EVENT_PATH"])).get("inputs", {}).get("book") == "false")
+
+
+PACKAGE = "d24133a9d63731949646f2922d67fb8af97a7149a42c4de8494d2fa7cac07e7d"
+
+
+def verify_package(st, s):
+    """Only add thumbnails to an existing checked film. No authoring or rendering."""
+    if (s["num"] != 5 or s["step"] != "built" or not continuation.eligible(s)
+            or not s.get("cut_sha256") or s.get("package_sha256")):
+        raise agent.Failed("expected the paused episode without an active package")
+    old = S.get_json(st, P.wk(s, "technical.json"))
+    candidate = {**s, "package_sha256": PACKAGE}
+    base = P.wk(candidate, "")
+    tech = S.get_json(st, base + "technical.json")
+    def sha(data):
+        return hashlib.sha256(data).hexdigest()
+    thumbs = {f"thumb_{ch}.png": sha(st.get(base + f"thumb_{ch}.png")) for ch in "abc"}
+    if (continuation.digest([s["cut_sha256"], thumbs]) != PACKAGE or old["sha256"] != s["cut_sha256"]
+            or old["renderer"]["version"] != "V8" or len(set(thumbs.values())) != 3
+            or any(st.get(prefix + file) is not None for prefix in (P.wk(s, ""), base)
+                   for file in ("approval.json", "score/review.json", "score/trust.json", "posted.json"))):
+        raise agent.Failed("package is not bound to an unapproved V8 cut")
+    shots = [{"t": 0.0, "what": "thumbnail " + ch.upper() + (" (default)" if ch == "a" else " (alternate)"),
+              "file": f"thumb_{ch}.png"} for ch in "abc"] + old["shots"][1:]
+    if tech != {**old, "thumbnail_sha256": thumbs, "shots": shots}:
+        raise agent.Failed("unexpected changes outside the thumbnails")
+    for name, expected in thumbs.items():
+        if sha(st.get(base + "frames/" + name)) != expected:
+            raise agent.Failed("review thumbnail mismatch")
+    fc = S.get_json(st, P.wk(s, "factcheck.json"))
+    if (fc["verdict"] != "PASS" or fc.get("fixes")
+            or fc["plan_sha256"] != P.sha_obj(S.get_json(st, P.wk(s, "plan.json")))):
+        raise agent.Failed("plan changed")
+    cache = continuation.reviews(st, base, candidate, tech)
+    if not {"predict", "panel", "review"} <= {x["stage"] for x in cache.values()}:
+        raise agent.Failed("review package incomplete")
+    return candidate
+
+
 def cmd_reserve(a):
     if not enabled():
         P.out_var(stage="none")
@@ -128,7 +170,13 @@ def cmd_reserve(a):
     waiting = [s for s in all_ if s["step"] in ("ready", "booking") or
                (s["step"] == "booked" and s.get("publish_at", "") > P.now().isoformat())]
     correction = next((x for x in all_ if label_request(st, x)), None)
-    if correction:
+    if forced_review():
+        # Temporary dispatch lock. A forced, unbooked invocation cannot start a build.
+        target = next(x for x in all_ if x["num"] == 5)
+        s = verify_package(st, target)
+        P.save_state(st, s)
+        stage, why = "judge", "reviewing new artwork with existing film"
+    elif correction:
         s, stage, why = correction, "build", "one authorized label correction"
     elif open_:
         s = open_[0]
@@ -293,6 +341,10 @@ def cmd_build(a):
     look = Path(a.out)
     look.mkdir(parents=True, exist_ok=True)
     try:
+        if forced_review() and (s.get("package_sha256") != PACKAGE or s["step"] != "built"):
+            raise agent.Failed("review only")
+        if s.get("package_sha256") and s["step"] != "built":
+            raise agent.Failed("packaged episode cannot be rendered")
         if s["step"] == "reserved":
             plan, fc = continuation.draft(st, P.wk(s, ""), s, ctx, a.written)
             if fc.get("verdict") != "PASS" or fc.get("fixes") or fc.get("plan_sha256") != P.sha_obj(plan):
@@ -311,7 +363,7 @@ def cmd_build(a):
         repair = correction
         if correction:
             prior = S.get_json(st, P.wk(s, "technical.json"))
-        if s["step"] == "built" and continuation.eligible(s):
+        if s["step"] == "built" and not s.get("package_sha256") and continuation.eligible(s):
             prior = S.get_json(st, P.wk(s, "technical.json"))
             repair = S.get_json(st, P.wk(s, "repair/" + prior["sha256"] + ".json"))
         if s["step"] == "written" or repair:
@@ -420,7 +472,12 @@ def cmd_build(a):
         tech = S.get_json(st, P.wk(s, "technical.json"))
         tl = json.loads(st.get(P.wk(s, "timeline.json")).decode())
         for sh in tech["shots"]:
-            st.download(P.wk(s, "frames/" + sh["file"]), look / "frames" / sh["file"])
+            frame = look / "frames" / sh["file"]
+            if not st.download(P.wk(s, "frames/" + sh["file"]), frame):
+                raise agent.Failed("missing review frame")
+            if s.get("package_sha256") and sh["file"].startswith("thumb_"):
+                if S.sha256(frame) != tech["thumbnail_sha256"][sh["file"]]:
+                    raise agent.Failed("review image changed")
         P.wj(look / "seen.json", {"title": plan["title"], "length_seconds": round(tl["total"], 1),
                                   "transcript": [{"start": round(x["start"], 1), "end": round(x["end"], 1),
                                                   "text": x["text"]} for x in tl["lines"]],
@@ -561,7 +618,13 @@ def cmd_publish(a):
             P.save_state(st, s)
             P.notify(f"Doomed Doug WF episode {plan['id']} NOT booked: the stored file does not match the approved one.")
             return 0
-        st.download(P.wk(s, "thumb_a.png"), thumb)
+        if not st.download(P.wk(s, "thumb_a.png"), thumb):
+            raise agent.Failed("thumbnail missing")
+        if s.get("package_sha256"):
+            hashes = appr.get("thumbnail_sha256", {})
+            if (continuation.digest([appr["sha256"], hashes]) != s["package_sha256"]
+                    or S.sha256(thumb) != hashes.get("thumb_a.png")):
+                raise agent.Failed("thumbnail differs from approved package")
         chapters = S.get_json(st, P.wk(s, "chapters.json"), []) or []
         desc = texts(plan, chapters)
         if not posted.get("youtube") and posted.get("youtube_started"):
