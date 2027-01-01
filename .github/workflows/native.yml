@@ -1,0 +1,95 @@
+name: Native Tideframe private masters
+on: workflow_dispatch
+permissions: {contents: read}
+concurrency:
+  group: native-tideframe
+  cancel-in-progress: false
+jobs:
+  picture:
+    if: github.ref == 'refs/heads/main' && github.repository == 'cloudstrive6/doomed-doug-studio'
+    timeout-minutes: 330
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {lane: short, part: 0, count: 2}
+          - {lane: short, part: 1, count: 2}
+          - {lane: episode, part: 0, count: 16}
+          - {lane: episode, part: 1, count: 16}
+          - {lane: episode, part: 2, count: 16}
+          - {lane: episode, part: 3, count: 16}
+          - {lane: episode, part: 4, count: 16}
+          - {lane: episode, part: 5, count: 16}
+          - {lane: episode, part: 6, count: 16}
+          - {lane: episode, part: 7, count: 16}
+          - {lane: episode, part: 8, count: 16}
+          - {lane: episode, part: 9, count: 16}
+          - {lane: episode, part: 10, count: 16}
+          - {lane: episode, part: 11, count: 16}
+          - {lane: episode, part: 12, count: 16}
+          - {lane: episode, part: 13, count: 16}
+          - {lane: episode, part: 14, count: 16}
+          - {lane: episode, part: 15, count: 16}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install -q -r requirements.txt 'b2sdk>=2,<3' soundfile scipy
+      - name: prepare native Tideframe
+        env:
+          A2_B2_KEY_ID: ${{ secrets.A2_B2_KEY_ID }}
+          A2_B2_APP_KEY: ${{ secrets.A2_B2_APP_KEY }}
+          A2_B2_BUCKET: ${{ vars.A2_B2_BUCKET }}
+          A2_KIT_SHA: ${{ vars.A2_KIT_SHA }}
+        run: python -I shorts_a2/auto/native.py prepare ${{ matrix.lane }} ${{ matrix.part }} ${{ matrix.count }}
+      - name: draw native Tideframe
+        run: python -I shorts_a2/auto/native.py draw ${{ matrix.lane }} ${{ matrix.part }} ${{ matrix.count }}
+      - name: store native Tideframe
+        env:
+          A2_B2_KEY_ID: ${{ secrets.A2_B2_KEY_ID }}
+          A2_B2_APP_KEY: ${{ secrets.A2_B2_APP_KEY }}
+          A2_B2_BUCKET: ${{ vars.A2_B2_BUCKET }}
+          A2_KIT_SHA: ${{ vars.A2_KIT_SHA }}
+        run: python -I shorts_a2/auto/native.py store ${{ matrix.lane }} ${{ matrix.part }} ${{ matrix.count }}
+  master:
+    needs: picture
+    if: github.ref == 'refs/heads/main' && github.repository == 'cloudstrive6/doomed-doug-studio'
+    timeout-minutes: 330
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {lane: short, part: 0, count: 2}
+          - {lane: episode, part: 0, count: 16}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install -q -r requirements.txt 'b2sdk>=2,<3' soundfile scipy
+      - name: fetch native Tideframe
+        env:
+          A2_B2_KEY_ID: ${{ secrets.A2_B2_KEY_ID }}
+          A2_B2_APP_KEY: ${{ secrets.A2_B2_APP_KEY }}
+          A2_B2_BUCKET: ${{ vars.A2_B2_BUCKET }}
+          A2_KIT_SHA: ${{ vars.A2_KIT_SHA }}
+        run: python -I shorts_a2/auto/native.py fetch ${{ matrix.lane }} ${{ matrix.part }} ${{ matrix.count }}
+      - name: finish native Tideframe
+        run: python -I shorts_a2/auto/native.py finish ${{ matrix.lane }} ${{ matrix.part }} ${{ matrix.count }}
+      - name: archive native Tideframe
+        env:
+          A2_B2_KEY_ID: ${{ secrets.A2_B2_KEY_ID }}
+          A2_B2_APP_KEY: ${{ secrets.A2_B2_APP_KEY }}
+          A2_B2_BUCKET: ${{ vars.A2_B2_BUCKET }}
+          A2_KIT_SHA: ${{ vars.A2_KIT_SHA }}
+        run: python -I shorts_a2/auto/native.py archive ${{ matrix.lane }} ${{ matrix.part }} ${{ matrix.count }}
+
