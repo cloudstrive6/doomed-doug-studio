@@ -2,6 +2,7 @@
 from math import sin, cos, pi, hypot, ceil
 from functools import lru_cache
 import re
+import os
 
 from PIL import Image, ImageDraw, ImageColor
 
@@ -234,13 +235,14 @@ def north(F, img, d, loc, t, pan, ice):
         ("3678ac","f9e7cd","6e9db9","234769","d9f4ff"))
     F.vgrad(img, color(sky), color(light), 0, 1160)
     F.rrect(d, -10,1157,w+10,h+10,0,color(floor))
-    sx = w*.73-pan*.16
+    sx = (w*.73-pan*.16+190)%(w+380)-190
     F.circle(d, sx,552,148,color("fff5c4"))
     if night:
         F.circle(d, sx+49,501,128,color("355885"))
         for j in range(40):
             F.circle(d,(j*173-pan*.08)%w, (j*231)%800, 2+j%4, color("d6f8ff"))
-    for j in range(-2,ceil(w/710)+3):
+    first = int(pan*.18//710)
+    for j in range(first-2,first+ceil(w/710)+3):
         x = j*710-pan*.18
         y = 460+110*sin(j*18)
         F.poly(d,[(x-820,1180),(x,y),(x+730,1180)],color(far))
@@ -394,6 +396,15 @@ def specimen(F,d,loc,x,y,r,u,t,words):
 def foreground(F,d,loc,t,pan):
     w,h=F.W,F.H
     cold=loc in ("tundra","twilight","melt","litter")
+    if cold and os.environ.get("WF_TIDEFRAME"):
+        # Independent depth planes keep the distant mountain ridge anchored.
+        for j in range(28):
+            near=j%3==0
+            x=(j*977-pan*(1.4 if near else .34)+41*sin(t*1.7+j))%(w+48)-24
+            y=(j*713+t*(211 if near else 86))%(h+44)-22
+            if 380 < y < 1010 and .12*w < x < .88*w:
+                continue
+            F.circle(d,x,y,6 if near else 3,color("fff5d4" if loc in ("litter","melt") else "ffffff"))
     if cold or loc in ("swamp","jungle","beach","ocean"):
         for j in range(15):
             x=(j*327-pan*1.35)%(w+400)-200
@@ -514,6 +525,21 @@ def scene(F,K,img,i,t,offset=0):
         glider.draw(F,d,img,i,t,u,offset)
         return
     x,y,z=camera(F,K,i,u,t)
+    if os.environ.get("WF_TIDEFRAME") and not still and shot["shot"] != "steady":
+        # Match the lens and camera path on both sides of a continuous travel join.
+        for n, delta in [(i,t-lo),(i+1,t-hi)]:
+            if 0<n<len(F.PLAN["board"]) and abs(delta)<.35 and F.PLAN["board"][n]["join"]=="travel":
+                prior=F.PLAN["board"][n-1]
+                following=F.PLAN["board"][n]
+                if prior["still"] or following["still"] or "steady" in (prior["shot"],following["shot"]):
+                    continue
+                end=F.shot_bounds(n)[0]
+                a=camera(F,K,n-1,1.,end)
+                b=camera(F,K,n,0.,end)
+                r=smooth(.5+delta/.7)
+                weight=smooth(1-abs(delta)/.35)
+                x,y,z=[v+(aa+(bb-aa)*r-v)*weight for aa,bb,v in zip(a,b,(x,y,z))]
+                z+=.052*weight
     pan=(x-w*.5)+144*t+offset*w
     neutral(F)
     if shot.get("action") == "school" and not wide:

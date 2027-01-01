@@ -950,6 +950,13 @@ def pop_times(tl, plan):
     return out
 
 
+def _render_sample(n):
+    import tideframe
+    before = tideframe.pastes
+    result = frame(n)
+    return result, tideframe.pastes != before
+
+
 def render(dirp: Path, original=None):
     b = dirp / "build"
     tl = json.loads((b / "timeline.json").read_text(encoding="utf-8"))
@@ -964,8 +971,11 @@ def render(dirp: Path, original=None):
                            "-r", str(FPS), "-i", "-", "-c:v", "libx264", "-preset", "medium", "-crf", "18", "-pix_fmt",
                            "yuv420p", str(vid)], stdin=subprocess.PIPE)
     workers = int(os.environ.get("WF_RENDER_WORKERS", "0")) or None
+    rig = os.environ.get("WF_TIDEFRAME")
+    used = 0
     with Pool(processes=workers, initializer=_init, initargs=(tl, plan)) as p:
-        for k, fb in enumerate(p.imap(frame, range(n), chunksize=8)):
+        for k, (fb, animated) in enumerate(p.imap(_render_sample, range(n), chunksize=8)):
+            used += int(animated)
             ff.stdin.write(fb)
             if k % 600 == 0:
                 print(f"frame {k}/{n}", flush=True)
@@ -977,6 +987,11 @@ def render(dirp: Path, original=None):
     else:
         run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(vid), "-i", str(original),
              "-map", "0:v:0", "-map", "1:a:0", "-c", "copy", "-movflags", "+faststart", str(b / "final.mp4")])
+
+
+    if rig:
+        import tideframe
+        tideframe.record(b, rig, used, n, OW, OH)
 
 
 def _sound(b, tl, plan, vid):

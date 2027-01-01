@@ -454,7 +454,14 @@ def wf_env(st, tmp: Path, kit: Path) -> dict:
             raise agent.Failed("the WF music pack has unexpected entries")
         tf.extractall(dest, filter="data")
     tar.unlink()
-    return {"WF_MUSIC_SFZ": str(dest / "sfz"), "WF_MUSIC_SAMPLES": str(dest / "samples"),
+    from shorts_wf import tideframe
+    try:
+        rig = tideframe.provision(st, tmp)
+    except Exception as exc:
+        # Preserve the existing production route if the private animation kit is unavailable.
+        print("::warning::Tideframe unavailable, keeping WF direction:", type(exc).__name__)
+        rig = {"WF_TIDEFRAME": ""}
+    return {**rig, "WF_MUSIC_SFZ": str(dest / "sfz"), "WF_MUSIC_SAMPLES": str(dest / "samples"),
             "WF_DUCK_TOOL": str(kit / "tools/music_duck.py"), "WF_MIX_QA": str(kit / "tools/music_mix_qa.py")}
 
 
@@ -519,6 +526,10 @@ def renderer_record(d, kind):
                 proof.update(version="V" + str(spec["cinema"]), shots=len(spec["board"]),
                              joins=sum(x["join"] != "cut" for x in spec["board"]),
                              environments=sorted({x["set"] for x in spec["board"]}))
+        receipt = path.parent / "build" / "tideframe.json"
+        if receipt.is_file():
+            from shorts_wf import tideframe
+            proof["tideframe"] = tideframe.validate(rj(receipt), path.parent / "build" / "final.mp4")
     print("Renderer:", kind, proof.get("direction", ""), proof.get("version", ""))
     return proof
 

@@ -17,6 +17,9 @@ def ramp(t):
 def head(F, d, x, y, k, face, yaw, gaze, tilt, blink, t):
     """Move eyes before the skull, compress the far cheek and rotate the brim around the crown."""
     F.DOUG[0] = True
+    import tideframe
+    if tideframe.head(F,d,x,y,k,face,yaw,gaze,tilt,blink):
+        return
     angle = math.radians(tilt)
     c, s = math.cos(angle), math.sin(angle)
 

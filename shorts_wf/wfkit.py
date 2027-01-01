@@ -521,6 +521,10 @@ def draw_doug(d, dg, lt, D, hit_lt, set_name=None, stage=None):
     if stage and pose=="point":
         # Keep the arm on the planted side even if an animal crosses him.
         facing=1 if stage[2]>=x else -1
+    if stage and os.environ.get("WF_TIDEFRAME"):
+        import tideframe
+        if tideframe.draw(F, d, x, feet, k, pose, lt, facing, stage):
+            return
     DB.doug(d, x, feet, k, pose, lt, facing=facing, face=face, stage=stage)
 
 

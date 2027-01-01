@@ -1,0 +1,27 @@
+name: Tideframe 60 fps verification
+on: workflow_dispatch
+permissions: {}
+jobs:
+  picture:
+    if: github.ref == 'refs/heads/main' && github.repository == 'cloudstrive6/doomed-doug-studio'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions: {contents: read}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Prepare picture dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg
+          pip install -q -r requirements.txt "b2sdk>=2,<3"
+      - name: Read private character pack and verify digest
+        env:
+          A2_B2_KEY_ID: ${{ secrets.A2_B2_KEY_ID }}
+          A2_B2_APP_KEY: ${{ secrets.A2_B2_APP_KEY }}
+          A2_B2_BUCKET: ${{ vars.A2_B2_BUCKET }}
+        run: python -I shorts_wf/verify_tideframe.py prepare "$RUNNER_TEMP"
+      - name: Render both sizes without credentials or publication
+        run: python -I shorts_wf/verify_tideframe.py verify "$RUNNER_TEMP"
