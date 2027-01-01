@@ -10,8 +10,14 @@ Supply advances in chronological order, each with the exact starting line id in 
 Resolve the opening with a visible change by second 20 to 30, or earlier for a shorter story. Set up, show the decisive detail, then land its consequence. Leave out the second explanation and generic loop request. Stage the cause, detail and reaction at different distances. Change the view as each clue arrives. Keep a moving group in view, then isolate the consequential action. No invented footage labels or experimental claims.
 """)
         return """
+V9 evidence first. Open both links for each independent claim before writing the hook. For each URL locate the passage supporting the exact species, age, behavior, place and qualifiers you use. A general habitat account or a paper on another population may not support a specific predation claim. Prefer a direct, readable species account over a hard to inspect PDF when both cover the same fact. If you cannot verify both sources, narrow the claim to their intersection or remove that detail everywhere. Use a subject that can be shown with this kit. On revision re-open replacement sources and recheck every changed field, including the unchanged half of each source pair.
+
 V9 story direction. Compare a visible outcome first with a clue first and use the clearer truthful promise. Enter on an action. Keep it moving through the title. Each sentence changes a decision, obstacle, observation or consequence. Replace repeated questions and summaries with a distinct action or evidence. Say a mechanism once. A replay must expose a new clue. Retain previous factual corrections. Respect the evidence, especially who experienced the effect. Keep source claims distinct from the imaginary scene.
 """ + extra
+    if role == "factcheck":
+        return """
+In this single pass inspect both URLs of every pair, including the final claim. Report every mismatch together. Identify the claim and failing link and preserve the good link. Where possible give a directly verified replacement URL or a narrower supported wording. Never pass an unsupported statement.
+"""
     if role == "stage":
         return """
 V9 coverage. Anchor the new obstacle in a wide shot. Follow the approach, isolate the object as it changes, then show the reaction from the opposite end of the same sight line. Stage contact before recoil. Carry one landmark through the move. Vary depth, scale and blocking. Do not invent a lab control, species, footage label or data. Use the closest accurate kit subject. Keep motionless subjects still. A comparison needs the same scale.

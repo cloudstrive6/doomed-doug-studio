@@ -10,6 +10,11 @@ import story_direction as story
 
 
 class Direction(unittest.TestCase):
+    def test_source_brief_reaches_both_writers(self):
+        for role in ("plan", "script"):
+            self.assertIn("Open both links", story.direction(role))
+        self.assertIn("every pair", story.direction("factcheck"))
+
     def test_changes(self):
         lines = [{"id":str(i),"text":f"Each new observation changes the question in scene number {i}"} for i in range(27)]
         p = {"chapters":[{"lines":lines}],"advances":[{"line":str(i),"change":f"New evidence {i}"} for i in (0,9,18)]}
