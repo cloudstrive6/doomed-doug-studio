@@ -815,7 +815,7 @@ def cmd_score(a):
             lessons = S.get_json(st, LESSONS, None) or list(SEED_LESSONS)
             if not done_row:
                 S.put_json(st, LESSONS, keep_lessons(lessons, [f"{x['change']} ({s['id']})" for x in review["lessons"]]))
-            package = {"thumbnail_sha256": tech["thumbnail_sha256"]} if s.get("package_sha256") else {}
+            package = {"thumbnail_sha256": tech["thumbnail_sha256"]} if s.get("package_sha256") or s.get("artwork_sha256") else {}
             S.put_json(st, wk(s, "approval.json"), {**package, "id": s["id"], "sha256": tech["sha256"], "result": result,
                                                     "vscore": row.get("vscore"), "approved_at": now().isoformat()})
         s["step"] = "ready"

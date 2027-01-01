@@ -120,9 +120,10 @@ def label_request(st, s):
 
 def check_thumbnail(s, appr, thumb):
     """Bind the booked thumbnail and its alternates to the same reviewed MP4."""
-    if s.get("package_sha256"):
+    expected = s.get("package_sha256") or s.get("artwork_sha256")
+    if expected:
         hashes = appr.get("thumbnail_sha256", {})
-        if (continuation.digest([appr["sha256"], hashes]) != s["package_sha256"]
+        if (continuation.digest([appr["sha256"], hashes]) != expected
                 or S.sha256(thumb) != hashes.get("thumb_a.png")):
             raise agent.Failed("thumbnail differs from approved package")
 
@@ -389,6 +390,17 @@ def cmd_build(a):
                         raise agent.Failed("label, timing or audio mismatch")
                     checks = checks[:2] + ["c5_11", "c9_01"]
                 shots = _frames(final, tl, b / "frames", b / "thumb_a.png", checks)
+                art = {}
+                if P.rj(d / "wf" / "plan.json").get("cinema") == 9:
+                    from shutil import copyfile
+                    thumbnails = []
+                    for ch in "abc":
+                        name = f"thumb_{ch}.png"
+                        art[name] = S.sha256(b / name)
+                        copyfile(b / name, b / "frames" / name)
+                        thumbnails.append({"file": name, "t": 0., "what": "thumbnail " + ch.upper()
+                                           + (" (default)" if ch=="a" else " (alternate)")})
+                    shots = thumbnails + shots[1:]
                 if repair:
                     # Publish the new pointer only after every upload. The prior cut stays addressable.
                     for name in ("chapters.json", "master.wav"):
@@ -417,6 +429,9 @@ def cmd_build(a):
                                       ([ln["scene"].get("label")] + [ln["scene"].get("big")] +
                                        [str((ln["scene"].get("card") or {}).get("value") or "")]) if x] +
                         [t["text"] for t in plan["thumbnails"]]}
+                if art:
+                    tech["thumbnail_sha256"] = art
+                    s["artwork_sha256"] = continuation.digest([tech["sha256"], art])
                 if tech["renderer"].get("version") in ("V7", "V8", "V9"):
                     tech["on_screen"] = P.rj(d / "wf" / "build" / "visible.json") + [t["text"] for t in plan["thumbnails"]]
                 if repair:
@@ -435,7 +450,7 @@ def cmd_build(a):
             frame = look / "frames" / sh["file"]
             if not st.download(P.wk(s, "frames/" + sh["file"]), frame):
                 raise agent.Failed("missing review frame")
-            if s.get("package_sha256") and sh["file"].startswith("thumb_"):
+            if (s.get("package_sha256") or s.get("artwork_sha256")) and sh["file"].startswith("thumb_"):
                 if S.sha256(frame) != tech["thumbnail_sha256"][sh["file"]]:
                     raise agent.Failed("review image changed")
         P.wj(look / "seen.json", {"title": plan["title"], "length_seconds": round(tl["total"], 1),
@@ -582,6 +597,11 @@ def cmd_publish(a):
         if not st.download(P.wk(s, "thumb_a.png"), thumb):
             raise agent.Failed("thumbnail missing")
         check_thumbnail(s, appr, thumb)
+        if s.get("artwork_sha256"):
+            for name in ("thumb_b.png","thumb_c.png"):
+                picture = st.get(P.wk(s,name))
+                if not picture or hashlib.sha256(picture).hexdigest() != appr["thumbnail_sha256"].get(name):
+                    raise agent.Failed("alternate thumbnail differs from approval")
         chapters = S.get_json(st, P.wk(s, "chapters.json"), []) or []
         desc = texts(plan, chapters)
         if not posted.get("youtube") and posted.get("youtube_started"):

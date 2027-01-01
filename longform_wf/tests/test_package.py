@@ -20,6 +20,16 @@ class PackageTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             ep.P.wk(dict(s, package_sha256="../x"), "thumb_a.png")
 
+    def test_native_art_keeps_normal_film_key(self):
+        hashes = {"thumb_a.png": "first", "thumb_b.png": "second", "thumb_c.png": "third"}
+        state = {"num": 6, "artwork_sha256": ep.continuation.digest(["film", hashes])}
+        approval = {"sha256":"film", "thumbnail_sha256": hashes}
+        self.assertEqual(ep.P.wk(state,"approval.json"), ep.P.WORK+"0006/approval.json")
+        with patch.object(ep.S, "sha256", return_value="first"):
+            ep.check_thumbnail(state,approval,"file")
+            with self.assertRaises(ep.agent.Failed):
+                ep.check_thumbnail(state,dict(approval,thumbnail_sha256=dict(hashes, **{"thumb_b.png":"new"})),"file")
+
     def test_booking_binds_film_and_artwork(self):
         hashes = {"thumb_a.png": "first", "thumb_b.png": "second", "thumb_c.png": "third"}
         state = {"package_sha256": ep.continuation.digest(["film", hashes])}
