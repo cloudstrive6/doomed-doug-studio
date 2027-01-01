@@ -6,7 +6,7 @@ ROOT = HERE.parents[1]
 sys.path.insert(0, str(HERE))
 import store as S
 
-SHA = '6d7bdee92c97b835af619b0edaa90b0cd5fd78d1848782e4be4ee8c29e79df19'
+SHA = '3663666afe408d363d4b0cf0a08bbc3be9487b2869b63d3c8c2aac3b75bb0983'
 FILES = ['scripts/run.mjs','scripts/stage.mjs','scripts/study.mjs','.runtime/three.core.js',
          '.runtime/three.module.js','.runtime/LICENSE','LICENSE','ASSETS.md']
 SHOWS = {
@@ -56,6 +56,11 @@ def render(path, cfg, archive, output, start=0, end=None):
     count=(end or cfg['total'])-start
     save(path/'job.json',dict(cfg,start=start,frames=count))
     env={k:v for k,v in os.environ.items() if k.upper() in ('SYSTEMROOT','TEMP','TMP','WINDIR','PATH','PROGRAMFILES','PROGRAMFILES(X86)','LANG','HOME','DISPLAY','XAUTHORITY','LIBGL_ALWAYS_SOFTWARE','XDG_RUNTIME_DIR')}
+    if sys.platform=='win32':
+        env['LOCALAPPDATA']=os.environ['LOCALAPPDATA']
+        env['USERPROFILE']=os.environ['USERPROFILE']
+        env['COMSPEC']=os.environ['COMSPEC']
+        env['SYSTEMDRIVE']=os.environ['SYSTEMDRIVE']
     if sys.platform=='linux':
         env['LIBGL_ALWAYS_SOFTWARE']='1'
     with sp.Popen(['node','scripts/run.mjs'],cwd=path,env=env,stdout=sp.PIPE) as node:
@@ -112,6 +117,11 @@ def replay(d, step, lane, index, count):
                 require(q['start']==j*cfg['total']//count and q['end']==(j+1)*cfg['total']//count and
                         q['input']==S.sha256(cfgfile) and q['commit']==os.environ['GITHUB_SHA'] and
                         st.download(prefix+p.name,p) and S.sha256(p)==q['sha256'],'segment mismatch')
+    elif step=='probe':
+        cfg=read(cfgfile)
+        qc=render(d/'stage',cfg,d/'native.zip',part,0,12)
+        sp.run(['ffmpeg','-v','error','-xerror','-i',part,'-f','null','-'],check=True)
+        print('Tideframe native graphics check',qc)
     elif step=='draw':
         cfg=read(cfgfile)
         a,b=[i*cfg['total']//count for i in (index,index+1)]
