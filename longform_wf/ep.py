@@ -137,7 +137,12 @@ def reserve_revision(st, out):
             or os.getenv("GITHUB_EVENT_NAME") != "workflow_dispatch"
             or os.getenv("A2_FORCE") == "1" or os.getenv("GITHUB_RUN_ATTEMPT") != "1"):
         raise agent.Failed("Invalid revision request")
-    if st.get(P.WORK+"0006/state.json") is not None:
+    checkpoint=S.get_json(st,P.WORK+"0006/state.json")
+    if not (checkpoint and checkpoint.get("run")=="53240133076" and checkpoint.get("original")==original
+            and checkpoint.get("step")=="reserved" and checkpoint.get("attempts")=={"write":1}
+            and not checkpoint.get("resume") and not checkpoint.get("id")
+            and not any(st.get(P.WORK+"0006/"+k) is not None for k in
+                        ("technical.json","plan.json","approval.json","score/review.json"))):
         P.out_var(stage="none")
         return 0
     before = S.get_json(st,key+"state.json")
@@ -147,8 +152,7 @@ def reserve_revision(st, out):
             or prior.get("sha256") != original or st.get(key+"approval.json") is not None
             or {r["id"] for r in trust["answers"] if r["blocker"]} != {"V18","V20","V25"}):
         raise agent.Failed("Original rejection changed")
-    s = dict(num=6, prefix="ep-0006", id=None, step="reserved", attempts={}, log=[],
-             created=P.now().isoformat(), original=original, run=os.environ["GITHUB_RUN_ID"])
+    s = dict(checkpoint,resume=os.environ["GITHUB_RUN_ID"])
     lessons=P.writer_lessons(S.get_json(st,"ep/lessons.json",None) or SEED)
     S.put_json(st,P.WORK+"lessons.json",lessons)
     P.wj(Path(out)/"ctx.json",dict(num=6,prefix=s["prefix"],stage="write",done=[],lessons=lessons))
@@ -208,6 +212,21 @@ def _stage_lines(ch):
     return "\n".join(f'{ln["id"]}: {ln["text"]}' for ln in ch["lines"])
 
 
+def checked_script(path):
+    import io,zipfile
+    data=Path(path).read_bytes()
+    if hashlib.sha256(data).hexdigest()!="fafd847427c6fe5cf384c71c2490aa13c6a295abfb0973e3df5803e4e85afbf9":
+        raise agent.Failed("Unexpected checkpoint archive")
+    with zipfile.ZipFile(io.BytesIO(data)) as z:
+        script=json.loads(z.read("script.json"))
+        fc=json.loads(z.read("factcheck.json"))
+    if (fc["verdict"]!="PASS" or fc["fixes"] or fc["script_sha256"]!=P.sha_obj(script)
+            or script["id"]!="ep-0006-blue-minnow" or E.check_script(script,"ep-0006")
+            or story_direction.check(script,True)):
+        raise agent.Failed("Invalid script checkpoint")
+    return script,fc
+
+
 def cmd_write(a):
     ctx = P.rj(Path(a.ctx) / "ctx.json")
     out = Path(a.out)
@@ -225,6 +244,11 @@ Correct the blue minnow episode. Keep id ep-0006-blue-minnow and Doug as the hum
     proposal = None
     try:
         done_script = out / "script.json"
+        if REVISION:
+            script,fc=checked_script("checked-script.zip")
+            P.wj(done_script,script)
+            P.wj(out/"factcheck.json",fc)
+            providers.extend(fc["providers"])
         if done_script.exists():      # a re-run of this job keeps a checked script
             script = P.rj(done_script)
         while script is None or not done_script.exists():
@@ -279,13 +303,21 @@ Correct the blue minnow episode. Keep id ep-0006-blue-minnow and Doug as the hum
                                where=where, kit=E.kit_text(), lines=_stage_lines(ch), big=str(budget[c]))
             if REVISION:
                 prompt += """
-Keep Doug on the left at x .2. For the opening comparison, put a large green fish first (size 1.45), seven separate silver fish (count 7, size .32, color #C0C8D0), and one blue fish (size .32, color #2274EE). Keep counts and colors consistent with each line. Use realistic fish blocking and match movement across locations. Show the bass capture result with the same framing at both sizes. Never use a safety or risk label. Vary framing through zoom and focus. Leave at least one word before the cue on each location change.
+Omit all optional overlay fields entirely (label, label_color, big, card and actor labels). Never use null or empty placeholders. Use one exact unique whitespace token in cue, keeping its punctuation. Keep Doug on the left at x .2. For the opening comparison, put a large green fish first (size 1.45), seven separate silver fish (count 7, size .32, color #C0C8D0), and one blue fish (size .32, color #2274EE). Keep counts and colors consistent with each line. Use realistic fish blocking and match movement across locations. Show the bass capture result with the same framing at both sizes. Never use a safety or risk label. Vary framing through zoom and focus. Leave at least one word before the cue on each location change.
 """
             staged, fix = None, ""
-            for r in range(STAGE_ROUNDS):
+            for r in range(1 if REVISION and c==0 else 0,STAGE_ROUNDS):
                 ask = prompt + (f"\n\n## Fix your earlier answer\n\n{fix}\n\nEarlier answer:\n{json.dumps(staged)}" if fix else "")
-                staged, prov = agent.run(f"stage{c + 1}_{r + 1}", ask, E.stage_schema(len(ch["lines"])), turns=6,
-                                         timeout=1500, logdir=logs)
+                name=f"stage{c + 1}_{r + 1}"
+                try:
+                    staged, prov = agent.run(name, ask, E.stage_schema(len(ch["lines"])), turns=6,
+                                             timeout=1500, logdir=logs)
+                except agent.Failed as exc:
+                    if not str(exc).startswith(name+".lines["):
+                        raise
+                    prompt += "\nPrevious answer failed schema validation. Regenerate this chapter only. "+str(exc)[:200]
+                    fix=""
+                    continue
                 providers.append(prov)
                 errs = E.check_staged_chapter(ch, staged, f"chapters[{c}].lines", c == 0)
                 if not errs:

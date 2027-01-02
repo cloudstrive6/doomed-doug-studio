@@ -348,6 +348,10 @@ def cmd_write(a):
     base = _prompt("plan", kit=planlib.kit_text(), prefix=ctx["prefix"], look=look, layout=layout,
                    lessons="\n".join("- " + x for x in ctx["lessons"]),
                    done="\n".join(f"- {d['title']}" for d in ctx["done"]) or "- none yet")
+    if ctx.get("num")==40:
+        base += """
+For this frigatebird flight story anchor the research to the great frigatebird, Fregata minor. Do not use a page for the magnificent frigatebird to support a great frigatebird claim. Open https://pubmed.ncbi.nlm.nih.gov/27485308/ and https://www.mpg.de/11816031/mpio_jb_2018 as starting points and check both for every claim. Prefer a single surprising observation over extra unsupported details. Show the bird still flying as Doug guesses whether it sleeps, then pay off the question with what the brain recordings revealed. Distinguish Doug's imaginary situation from real birds. Avoid unshowable locations or promises. Use the bird actor throughout. Omit unused fields instead of blank or null labels.
+"""
     schema = planlib.schema()
     note = ""
     plan = None

@@ -182,11 +182,15 @@ class Pipeline(unittest.TestCase):
             with patch.dict(os.environ,GITHUB_RUN_ATTEMPT="2"),self.assertRaises(ep.agent.Failed):
                 ep.reserve_revision(st,out)
             ep.reserve_revision(st,out)
+            self.assertFalse((out/"ctx.json").exists())
+            ep.S.put_json(st,ep.P.WORK+"0006/state.json",dict(num=6,prefix="ep-0006",run="53240133076",step="reserved",
+                 original=ep.S.get_json(st,src+"technical.json")["sha256"],attempts=dict(write=1)))
+            ep.reserve_revision(st,out)
             self.assertEqual(ep.P.rj(out/"ctx.json")["num"],6)
             ep.reserve_revision(st,Path(root)/"duplicate")
             self.assertFalse((Path(root)/"duplicate/ctx.json").exists())
             self.assertEqual(st.get(src+"state.json"),before)
-            self.assertEqual(ep.S.get_json(st,ep.P.WORK+"0006/state.json")["run"],"123")
+            self.assertEqual(ep.S.get_json(st,ep.P.WORK+"0006/state.json")["resume"],"123")
 
     def test_hooks_point_shorts_code_at_the_episode_folder(self):
         P = self.ep.P
