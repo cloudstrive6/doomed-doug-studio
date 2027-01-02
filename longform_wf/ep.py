@@ -53,11 +53,12 @@ class _Episode:
 E = _Episode()
 
 # the Shorts' stages work on episodes through these hooks
-P.WORK = "ep/work/"
-P.LESSONS = "ep/lessons.json"
+REVISION = os.getenv("EP6_REVIEW") == "1"
+P.WORK = "ep/revisions/blue-minnow-01/" if REVISION else "ep/work/"
+P.LESSONS = P.WORK+"lessons.json" if REVISION else "ep/lessons.json"
 P.PROMPTS = HERE / "prompts"
 P.NOUN = "episode"
-P.LABEL = "Doomed Doug WF"
+P.LABEL = "Doomed Doug private revision" if REVISION else "Doomed Doug WF"
 P.ARCHIVE_KIND, P.ARCHIVE_FORMAT = "longform", "WF flat explainer What If episode, 16:9 (cloud)"
 P.card_format = lambda tech: (f"long 16:9, {tech['duration'] / 60:.1f} min, 1920x1080 60 fps, WF flat explainer, "
                               "English narration")
@@ -128,12 +129,42 @@ def check_thumbnail(s, appr, thumb):
             raise agent.Failed("thumbnail differs from approved package")
 
 
+def reserve_revision(st, out):
+    """One separate private revision, never reset or publish the rejected item."""
+    key = "ep/work/0006/"
+    original = "16bc63213b0bc9872a59304c03787335944ebb446e98cbf2eac1911b143f09a0"
+    if (not REVISION or P.WORK != "ep/revisions/blue-minnow-01/"
+            or os.getenv("GITHUB_EVENT_NAME") != "workflow_dispatch"
+            or os.getenv("A2_FORCE") == "1" or os.getenv("GITHUB_RUN_ATTEMPT") != "1"):
+        raise agent.Failed("Invalid revision request")
+    if st.get(P.WORK+"0006/state.json") is not None:
+        P.out_var(stage="none")
+        return 0
+    before = S.get_json(st,key+"state.json")
+    prior = S.get_json(st,key+"technical.json")
+    trust = S.get_json(st,key+"score/trust.json")
+    if (before.get("id") != "ep-0006-blue-minnow" or before.get("step") != "skipped"
+            or prior.get("sha256") != original or st.get(key+"approval.json") is not None
+            or {r["id"] for r in trust["answers"] if r["blocker"]} != {"V18","V20","V25"}):
+        raise agent.Failed("Original rejection changed")
+    s = dict(num=6, prefix="ep-0006", id=None, step="reserved", attempts={}, log=[],
+             created=P.now().isoformat(), original=original, run=os.environ["GITHUB_RUN_ID"])
+    lessons=P.writer_lessons(S.get_json(st,"ep/lessons.json",None) or SEED)
+    S.put_json(st,P.WORK+"lessons.json",lessons)
+    P.wj(Path(out)/"ctx.json",dict(num=6,prefix=s["prefix"],stage="write",done=[],lessons=lessons))
+    P.save_state(st,s)
+    P.out_var(stage="write",num=6)
+    return 0
+
+
 def cmd_reserve(a):
     if not enabled():
         P.out_var(stage="none")
         print("WF long-form automation is off (config/channel.yaml production.wf_longform_auto)")
         return 0
     st = S.open_store()
+    if REVISION:
+        return reserve_revision(st,a.out)
     all_ = P.items(st)
     open_ = [s for s in all_ if s["step"] in P.NEXT]
     waiting = [s for s in all_ if s["step"] in ("ready", "booking") or
@@ -185,6 +216,10 @@ def cmd_write(a):
     base = P._prompt("script", kit=E.kit_text(), prefix=ctx["prefix"],
                      lessons="\n".join("- " + x for x in ctx["lessons"]),
                      done="\n".join(f"- {d['title']}" for d in ctx["done"]) or "- none yet")
+    if REVISION:
+        base += """
+Correct the blue minnow episode. Keep id ep-0006-blue-minnow and Doug as the human observer who can pause an imaginary chase. Start with one green bass facing seven silver minnows and one blue minnow. Invite a prediction about which fish is caught. Show why the answer changes when the group grows. Recheck Landeau and Terborgh on the confusion effect at https://scholars.duke.edu/publication/801906 and independent supporting sources. In groups of eight, odd coloring affected bass success catching both ordinary and unusual minnows. At fifteen the study did not detect that increase. Never assert safety or zero risk. Separate imaginary action from research. All three thumbnails show the blue fish. No claims about location or outcomes the animation cannot show. Each chapter pays off one observable question before changing the comparison. Keep the narration concise without repeating the explanation.
+"""
     providers, note, script = [], "", None
     writes = checks = 0
     proposal = None
@@ -208,6 +243,9 @@ def cmd_write(a):
                 providers.append(prov)
             P.clean_page_links(script)
             errs = E.check_script(script, ctx["prefix"]) or story_direction.check(script, True)
+            if REVISION and (script.get("id") != "ep-0006-blue-minnow" or
+                             any(t.get("creature") != "fish" for t in script.get("thumbnails",[]))):
+                errs.append("Preserve ep-0006-blue-minnow and fish thumbnails.")
             if isinstance(script, dict) and "framework" not in script:
                 errs.append("framework: missing; name the Kaltstein framework and map its beats, re-hooks and reward")
             if errs:
@@ -239,6 +277,10 @@ def cmd_write(a):
                      if c == 0 else "The chapter before ended with: " + script["chapters"][c - 1]["lines"][-1]["text"])
             prompt = P._prompt("stage", title=script["title"], num=str(c + 1), total=str(n), chapter=ch["title"],
                                where=where, kit=E.kit_text(), lines=_stage_lines(ch), big=str(budget[c]))
+            if REVISION:
+                prompt += """
+Keep Doug on the left at x .2. For the opening comparison, put a large green fish first (size 1.45), seven separate silver fish (count 7, size .32, color #C0C8D0), and one blue fish (size .32, color #2274EE). Keep counts and colors consistent with each line. Use realistic fish blocking and match movement across locations. Show the bass capture result with the same framing at both sizes. Never use a safety or risk label. Vary framing through zoom and focus. Leave at least one word before the cue on each location change.
+"""
             staged, fix = None, ""
             for r in range(STAGE_ROUNDS):
                 ask = prompt + (f"\n\n## Fix your earlier answer\n\n{fix}\n\nEarlier answer:\n{json.dumps(staged)}" if fix else "")
@@ -691,6 +733,8 @@ def main():
     f.add_argument("--stage", default="")
     sub.add_parser("publish")
     a = ap.parse_args()
+    if REVISION and (a.cmd == "publish" or os.getenv("GITHUB_RUN_ATTEMPT") != "1"):
+        raise agent.Failed("Private correction cannot publish or rerun")
     fn = {"reserve": cmd_reserve, "write": cmd_write, "build": cmd_build, "judge": P.cmd_judge, "score": P.cmd_score,
           "fail": P.cmd_fail, "publish": cmd_publish}[a.cmd]
     sys.exit(fn(a))

@@ -166,6 +166,28 @@ class Pipeline(unittest.TestCase):
         os.environ.pop("A2_FORCE", None)
         cls.tmp.cleanup()
 
+    def test_private_revision_isolated_once(self):
+        from unittest.mock import patch
+        ep=self.ep
+        with tempfile.TemporaryDirectory() as root, patch.object(ep,"REVISION",True), patch.object(
+                ep.P,"WORK","ep/revisions/blue-minnow-01/"), patch.dict(os.environ,
+                GITHUB_EVENT_NAME="workflow_dispatch",GITHUB_RUN_ID="123",GITHUB_RUN_ATTEMPT="1",A2_FORCE="0"):
+            st=ep.S.DirStore(root)
+            src="ep/work/0006/"
+            ep.S.put_json(st,src+"state.json",dict(id="ep-0006-blue-minnow",step="skipped"))
+            ep.S.put_json(st,src+"technical.json",dict(sha256="16bc63213b0bc9872a59304c03787335944ebb446e98cbf2eac1911b143f09a0"))
+            ep.S.put_json(st,src+"score/trust.json",dict(answers=[dict(id=i,blocker=True) for i in ["V18","V20","V25"]]))
+            before=st.get(src+"state.json")
+            out=Path(root)/"ctx"
+            with patch.dict(os.environ,GITHUB_RUN_ATTEMPT="2"),self.assertRaises(ep.agent.Failed):
+                ep.reserve_revision(st,out)
+            ep.reserve_revision(st,out)
+            self.assertEqual(ep.P.rj(out/"ctx.json")["num"],6)
+            ep.reserve_revision(st,Path(root)/"duplicate")
+            self.assertFalse((Path(root)/"duplicate/ctx.json").exists())
+            self.assertEqual(st.get(src+"state.json"),before)
+            self.assertEqual(ep.S.get_json(st,ep.P.WORK+"0006/state.json")["run"],"123")
+
     def test_hooks_point_shorts_code_at_the_episode_folder(self):
         P = self.ep.P
         self.assertEqual(P.WORK, "ep/work/")

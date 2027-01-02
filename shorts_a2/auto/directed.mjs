@@ -112,6 +112,37 @@ export function build(api){
  const splash=Array.from({length:12},()=>ball(root,lit(0xc4f7fc),0,0,0,.021))
  const gleam=ring(root,lit(0xffdc78),0,0,0,1,.017)
  const camera=new T.PerspectiveCamera(40,config.width/config.height,.035,130)
+ // Sweep an opaque near-lens shape across a location join. Absolute time keeps
+ // both halves identical even when adjacent frames run on different workers.
+ const joins=[]
+ for(let i=1;i<lines.length;i++){
+  const a=lines[i-1],b=lines[i]
+  if(a.scene.set===b.scene.set)continue
+  const cut=b.start,exit=a.words[a.action].s,arrival=b.words[b.action].s
+  const protectedOut=Math.max(exit,...a.peak.map(f=>f/60))
+  const protectedIn=Math.min(arrival,...b.peak.map(f=>f/60))
+  const span=Math.min(.32,(cut-protectedOut-.07)*.68,(cut-a.start)*.35,(b.end-cut)*.35,
+   (protectedIn-protectedOut-.12)*.45)
+  if(span<.11)continue // preserve back-to-back decisive words as a matched cut
+  const mid=Math.min(cut,protectedIn-span-.04)
+  if(mid-span<=protectedOut+.04||a.peak.some(f=>f>=Math.floor((mid-span)*60))||b.peak.some(f=>f<=Math.ceil((mid+span)*60)))continue
+  joins.push({mid,span,cut,dir:(a.scene.doug?.x??.34)<.5?1:-1,from:i-1,to:i})
+ }
+ const wing=new T.Group()
+ scene.add(wing)
+ for(const [j,color] of [0x16465a,0x207283,0x103950,0x174559].entries()){
+  const fin=new T.PlaneGeometry(1,1,1,24)
+  const edge=fin.attributes.position
+  for(let v=0;v<edge.count;v++){
+   const y=edge.getY(v)
+   edge.setX(v,edge.getX(v)+.11*y*y+.046*sin(7*y+.13*j))
+  }
+  const layer=new T.Mesh(fin,new T.MeshBasicMaterial({color,depthTest:false,depthWrite:false,fog:false,transparent:true}))
+  layer.renderOrder=10010+j
+  layer.scale.set([1.62,1.55,1.44,.32][j],2,1)
+  layer.position.x=j===3?-.39:0
+  wing.add(layer)
+ }
  const display=document.createElement('canvas')
  display.width=wide?1740:1000;display.height=wide?112:177
  const ctx=display.getContext('2d'),map=new T.CanvasTexture(display)
@@ -156,7 +187,9 @@ export function build(api){
    if(active.peak.includes(frame))q.peaks.push(frame)
  })
  return (f,t)=>{
-  const i=Math.max(0,lines.findLastIndex(l=>t>=l.start)),l=lines[i],s=l.scene,name=s.set
+  const join=joins.find(j=>t>=j.mid-j.span&&t<=j.cut+j.span)
+  const i=join&&t>=join.mid&&t<join.cut?join.to:Math.max(0,lines.findLastIndex(l=>t>=l.start))
+  const l=lines[i],s=l.scene,name=s.set
   if(current!==i){current=i;labels(l)}
   frame=Math.round(2*f);active=l
   const hit=l.peak.reduce((v,n)=>Math.max(v,Math.exp(-(((frame-n)/7)**2))),0)
@@ -204,9 +237,19 @@ export function build(api){
    const px=dir*reach+(v.from[0]+dx*q-.5)*.56+drift*.065*sin(t*1.36+j)
    const py=Math.max(dive?-.72:.15,height-(dive?.51*step(0,.27,b):0)+(v.motion==='pounce'?.49*sin(Math.PI*q):drift*.066*sin(t*2+j)))
    const orbit=!l.hold&&v.motion==='orbit'
-   const cx=px+(orbit?.36*cos(t*3):0),cy=py+(orbit?.34*sin(t*3):0)+.24*sin(1.7*j)+(j%3)*.076
+   let cx=px+(orbit?.36*cos(t*3):0),cy=py+(orbit?.34*sin(t*3):0)+.24*sin(1.7*j)+(j%3)*.076
+   if(wide&&l.subjects.length>=5&&v.kind==='fish'&&l.subjects.every(a=>a.kind==='fish')){
+    // Separate an outsized predator from a countable shoal. Preserve actor colors.
+    const predator=l.subjects.findIndex(a=>a.size>=1.25)
+    if(j===predator){cx=dir*(2.43-(approach?.37*jolt:0));cy=1.51}
+    else{
+     const slot=j-(predator>=0&&j>predator?1:0)
+     cx=dir*(.68+.357*(slot%4))+.12*dx*q
+     cy=1.95-.36*Math.floor(slot/4)-.14*dy*q+.035*drift*sin(3*t+j)
+    }
+   }
    a.position.set(distance+cx,cy,(v.layer==='back'?-.21:.18)-.26*Math.floor(j/4));a.rotation.z=dive?-1.18*step(-.58,-.08,b):0
-   a.rotation.y=dir>0?Math.PI-.24:.24;a.scale.setScalar(scale)
+   a.rotation.y=dir>0?Math.PI-.24:.24;a.scale.setScalar(wide&&l.subjects.length>=5&&v.kind==='fish'?Math.min(v.size>=1.25?.76:.295,scale):scale)
    for(const p of parts){
     const m=p.base+(!drift?0:drift*p.r*sin(t*(p.axis==='xrot'?17:7)+p.n))
     if(p.axis==='y')p.o.position.y=m
@@ -230,6 +273,14 @@ export function build(api){
   camera.position.set(...pos);camera.fov=fov;camera.updateProjectionMatrix()
   camera.lookAt(...aimAt);camera.rotateZ(roll);camera.updateMatrixWorld()
   const sy=2*Math.tan(fov*Math.PI/360)
+  wing.visible=!!join&&Math.abs(t-join.mid)<join.span
+  if(wing.visible){
+   const w=sy*camera.aspect,phase=(t-join.mid)/join.span
+   wing.position.copy(camera.localToWorld(V(join.dir*1.55*w*phase,0,-1)))
+   wing.quaternion.copy(camera.quaternion)
+   wing.scale.set(w,sy,1)
+   wing.rotateZ(-join.dir*.105)
+  }
   strip.position.copy(camera.localToWorld(V(0,.333*sy,-1)));strip.quaternion.copy(camera.quaternion)
   strip.scale.set(.91*sy*camera.aspect,.91*sy*camera.aspect*display.height/display.width,1)
   practical.intensity=1.55+1.44*hit

@@ -920,7 +920,9 @@ def cmd_score(a):
         save_state(st, s)
         wj(status, {"stage": "score", "result": "ok"})
         notify(f"{LABEL} {NOUN} ready: {plan['title']} | Virality {row.get('vscore')} {result} | "
-               f"{tech['duration']:.0f} s, {s.get('look', 'a2')} look. It posts at the next free slot."
+               f"{tech['duration']:.0f} s, {s.get('look', 'a2')} look. "
+               + ("Private review only. No upload scheduled." if os.getenv("EP6_REVIEW")=="1"
+                  else "It posts at the next free slot.")
                + (" NOTE: the WF build failed, so this one was drawn in the A2 look; check the build log."
                   if s.get("wf_fallback") else ""))
         return 0
@@ -969,7 +971,7 @@ def _score_rows(tool, last, before, card, gates, s, tech, review, kit, ledger, s
             _private_error(st, s, "override", o.stderr or o.stdout)
             raise agent.Failed("the standing override could not be recorded (details in the private store)")
         result = "OVERRIDE"
-    st.upload(ledger, "ledger.jsonl")
+    st.upload(ledger, WORK+"ledger.jsonl" if WORK=="ep/revisions/blue-minnow-01/" else "ledger.jsonl")
     S.put_json(st, wk(s, "score/row.json"), row)
     return row, result
 
