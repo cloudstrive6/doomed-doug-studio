@@ -245,6 +245,22 @@ def cinema_reserve(st,out,wide):
         original="04da82f8998f4709f050a3c0c8b40c6640cfd8ec3c1c2cd7bd093ac747f27be9"
     dest=WORK+f"{num:04d}/"
     if st.list(dest):
+        # One interrupted panel on an immutable master. A scored or blocked film cannot enter.
+        master="f72e9270f9d4a900b7431cd82e3e7b5348fc37d7dde62b6581f1fa87b69f5528"
+        s=S.get_json(st,dest+"state.json") or {}
+        if (wide and s.get("run")=="53268070754" and s.get("num")==6 and s.get("step")=="built"
+                and s.get("cloud_recovery")=={"judge":"53268070754"} and not s.get("attempts")
+                and continuation.eligible(s) and not s.get("panel_resume")
+                and not any(st.get(dest+k) for k in ("approval.json","score/review.json","score/trust.json",
+                                                     "score/row.json","repair/"+master+".json"))
+                and S.get_json(st,dest+"technical.json")["sha256"]==master
+                and S.get_json(st,dest+"gates.json")["sha256"]==master
+                and sha_obj(S.get_json(st,dest+"plan.json"))==locked):
+            s["panel_resume"]=os.environ["GITHUB_RUN_ID"]
+            save_state(st,s)
+            wj(Path(out)/"ctx.json",dict(num=num,prefix=s["prefix"],stage="judge",done=[],lessons=[],master=master))
+            out_var(stage="judge",num=num)
+            return 0
         out_var(stage="none")
         return 0
     plan,fc,previous=[S.get_json(st,source+k+".json") for k in ("plan","factcheck","approval")]

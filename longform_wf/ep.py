@@ -411,6 +411,10 @@ def cmd_build(a):
         if s["step"] == "built" and not s.get("package_sha256") and continuation.eligible(s):
             prior = S.get_json(st, P.wk(s, "technical.json"))
             repair = S.get_json(st, P.wk(s, "repair/" + prior["sha256"] + ".json"))
+        if P.CINEMA and ctx.get("stage")=="judge":
+            if (s["step"]!="built" or repair or s.get("panel_resume")!=os.environ["GITHUB_RUN_ID"]
+                    or S.get_json(st,P.wk(s,"technical.json"))["sha256"]!=ctx["master"]):
+                raise agent.Failed("review resume cannot render or change master")
         import production3d
         if os.getenv('TIDEFRAME_VOICE')=='1':
             if repair:
