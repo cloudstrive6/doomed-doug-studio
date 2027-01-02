@@ -75,7 +75,9 @@ def schedule(timeline,flat,wide):
     starts={l['id']:l['start'] for l in result}
     turns=[starts[a['line']] for a in flat.get('advances',[])]
     intervals=[round(end-start,3) for start,end in zip(turns,turns[1:]+[timeline['total']])]
-    return dict(lines=result,advance_intervals=intervals,width=1920 if wide else 1080,height=1080 if wide else 1920,story='directed',
+    import cinema
+    joins=cinema.spot(result)
+    return dict(lines=result,joins=joins,advance_intervals=intervals,width=1920 if wide else 1080,height=1080 if wide else 1920,story='directed',
                 total=int(timeline['total']*60),proof='qc.json')
 
 def check_overlay_claims(flat):
@@ -185,12 +187,19 @@ def finish(w,spec):
     N.require(not wf.first_aid_check(spec) and any(l.get('hits') for l in spec['lines']),'editorial check failed')
     N.require(not any(re.search(r'\b(send this to|share this|tag a|comment if|follow for)\b',l['text'],re.I)
                       for l in spec['lines']),'share bait')
-    wf._sound(b,tl,spec,b/'video_noaudio.mp4')
+    import foley
+    sound=foley.make(b,cfg)
+    music=N.read(b/'score.json')
+    N.require(music['bed_sha256']==S.sha256(b/'bed.wav') and len(music['cues'])==len(cfg['lines']),'missing score cues')
+    wf._sound(b,tl,dict(spec,cinema_foley=True),b/'video_noaudio.mp4')
     proof=N.audit(b/'final.mp4',cfg)
     proof.update(commit=os.environ['GITHUB_SHA'],direction='native',shots=len(cfg['lines']),
                  planned_turn_seconds=cfg.get('advance_intervals',[]),
                  action_frames=[round(l['words'][l['action']]['s']*60) for l in cfg['lines']],
                  estimated_lines=sum(l.get('align')!='whisper' for l in tl['lines']))
+    proof.update(music=music,foley=sound,transitions=cfg['joins'],
+                 habitats=sorted(set(l['habitat'] for l in cfg['lines'])),
+                 mixed_music=S.sha256(b/'music_ducked.wav'),master_audio=S.sha256(b/'master.wav'))
     N.save(b/'native.json',proof)
     N.require((b/'visible.json').is_file(),'missing screen check')
 

@@ -1006,7 +1006,12 @@ def _sound(b, tl, plan, vid):
          "aevalsrc='0.55*sin(2*PI*90*t)*exp(-5*t)+0.45*sin(2*PI*180*t)*exp(-7*t)+0.35*sin(2*PI*360*t)*exp(-12*t)"
          "+0.5*(random(0)*2-1)*exp(-45*t)':d=0.6:s=48000", "-af", "afade=t=in:d=0.003,volume=1.0", str(hitf)])
     narration=b / "narration.wav"
-    if plan.get("direction")=="field":
+    if plan.get("cinema_foley"):
+        narration=b / "location.wav"
+        run(["ffmpeg","-y","-loglevel","error","-i",str(b/"narration.wav"),"-i",str(b/"foley.wav"),
+             "-filter_complex","[0:a]aresample=48000[v];[v][1:a]amix=inputs=2:duration=first:normalize=0",
+             "-c:a","pcm_f32le",str(narration)])
+    elif plan.get("direction")=="field":
         import field, wfkit
         field.atmosphere(b,tl,plan,wfkit.direct_poses(plan["source"]["lines"]))
         narration=b / "location.wav"
@@ -1020,9 +1025,9 @@ def _sound(b, tl, plan, vid):
     for attempt in range(3):
         hitf_g = b / "hit_g.wav"
         run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(hitf), "-af", f"volume={hit_db}dB", str(hitf_g)])
-        pts = pop_times(tl, plan)
+        pts = [] if plan.get("cinema_foley") else pop_times(tl, plan)
         inp = ["-i", str(narration)] + sum([["-i", str(popf)] for _ in pts], []) + sum([["-i", str(hitf_g)] for _ in hits], [])
-        pts = pop_times(tl, plan) + hits
+        pts = pts + hits
         if pts:
             fc = ";".join(f"[{i + 1}:a]adelay={int(s * 1000)}|{int(s * 1000)}[p{i}]" for i, s in enumerate(pts))
             duck = "".join(f",volume=0.3:enable='between(t,{h - 0.02:.3f},{h + 0.4:.3f})'" for h in hits)

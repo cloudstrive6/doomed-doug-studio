@@ -54,8 +54,8 @@ E = _Episode()
 
 # the Shorts' stages work on episodes through these hooks
 REVISION = os.getenv("EP6_REVIEW") == "1"
-P.WORK = "ep/revisions/blue-minnow-01/" if REVISION else "ep/work/"
-P.LESSONS = P.WORK+"lessons.json" if REVISION else "ep/lessons.json"
+P.WORK = "cinema/v2/episode/" if P.CINEMA else "ep/revisions/blue-minnow-01/" if REVISION else "ep/work/"
+P.LESSONS = P.WORK+"lessons.json" if REVISION or P.CINEMA else "ep/lessons.json"
 P.PROMPTS = HERE / "prompts"
 P.NOUN = "episode"
 P.LABEL = "Doomed Doug private revision" if REVISION else "Doomed Doug WF"
@@ -167,6 +167,8 @@ def cmd_reserve(a):
         print("WF long-form automation is off (config/channel.yaml production.wf_longform_auto)")
         return 0
     st = S.open_store()
+    if P.CINEMA:
+        return P.cinema_reserve(st,a.out,True)
     if REVISION:
         return reserve_revision(st,a.out)
     all_ = P.items(st)
@@ -765,7 +767,7 @@ def main():
     f.add_argument("--stage", default="")
     sub.add_parser("publish")
     a = ap.parse_args()
-    if REVISION and (a.cmd == "publish" or os.getenv("GITHUB_RUN_ATTEMPT") != "1"):
+    if (P.CINEMA or REVISION) and (a.cmd == "publish" or os.getenv("GITHUB_RUN_ATTEMPT") != "1"):
         raise agent.Failed("Private correction cannot publish or rerun")
     fn = {"reserve": cmd_reserve, "write": cmd_write, "build": cmd_build, "judge": P.cmd_judge, "score": P.cmd_score,
           "fail": P.cmd_fail, "publish": cmd_publish}[a.cmd]

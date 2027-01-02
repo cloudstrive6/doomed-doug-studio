@@ -62,7 +62,7 @@ def main():
     run([mpy, WF / "music_bed.py", w / "build" / "timeline.json", w / "plan.json", os.environ["WF_MUSIC_SFZ"],
          os.environ["WF_MUSIC_SAMPLES"], bed])
     wplan["music"] = {"bed": str(bed), "phone_gap": PHONE_GAP, "python": mpy, "duck": os.environ["WF_DUCK_TOOL"],
-                      "palette": "D1 sneaky suspense, one arc per chapter"}
+                      "palette": "Tideframe orchestral score v2"}
     (w / "plan.json").write_text(json.dumps(wplan, indent=1, ensure_ascii=False), encoding="utf-8", newline="\n")
 
     production3d.finish(w,wplan)
@@ -74,8 +74,15 @@ def main():
                             str(w / "build" / "music_ducked.wav"), "--mix", str(w / "build" / "master.wav"),
                             "--phone-gap", "17", "23", "--gap", "8", "40", "--cuts", cuts], capture_output=True, text=True)
         print(r.stdout[-1500:])
-        if "ERROR" in r.stdout.split("SUMMARY")[-1]:
-            sys.exit("music mix QA found an error")
+        summary = r.stdout.strip().splitlines()[-1] if r.stdout.strip() else ""
+        if r.returncode or not summary.startswith(("SUMMARY PASS ", "SUMMARY WARN ")):
+            sys.exit("music mix QA failed or returned no verdict")
+        proof = w / "build" / "native.json"
+        data = json.loads(proof.read_text(encoding="utf-8"))
+        data["mix_qa"] = summary
+        proof.write_text(json.dumps(data), encoding="utf-8")
+    else:
+        sys.exit("missing music mix QA")
     # YouTube chapters: the first at 0:00, then each chapter's first line
     chapters, i = [], 0
     for ln, fl in zip(tl["lines"], flat["lines"]):

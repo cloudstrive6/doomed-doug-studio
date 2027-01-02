@@ -14,6 +14,10 @@ name: Tideframe episodes (make and book)
 on:
   workflow_dispatch:
     inputs:
+      cinema:
+        description: "One private comparison from the locked narrated story. No publishing."
+        type: boolean
+        default: false
       correction:
         description: "One private Episode 6 revision, independent scoring only"
         type: boolean
@@ -30,13 +34,14 @@ on:
 permissions: {}
 
 concurrency:
-  group: ${{ inputs.correction && 'wfepisode-e06-review' || 'wfepisode' }}
+  group: ${{ inputs.cinema && 'cinema-episode-6' || inputs.correction && 'wfepisode-e06-review' || 'wfepisode' }}
   cancel-in-progress: false
 
 env:
   A2_KIT_SHA: ${{ vars.A2_KIT_SHA }}
   A2_B2_BUCKET: ${{ vars.A2_B2_BUCKET }}
   EP6_REVIEW: ${{ inputs.correction && '1' || '0' }}
+  DOUG_CINEMA: ${{ inputs.cinema && '1' || '0' }}
   A2_FORCE: ${{ inputs.force && '1' || '' }}
   RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
   CLAUDE_CODE_VERSION: "2.1.168"
@@ -259,7 +264,7 @@ jobs:
 
   publish:
     needs: [reserve, score]
-    if: ${{ !cancelled() && needs.reserve.result == 'success' && inputs.correction != true && (inputs.force != true || inputs.book == true) }}
+    if: ${{ !cancelled() && needs.reserve.result == 'success' && inputs.cinema != true && inputs.correction != true && (inputs.force != true || inputs.book == true) }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
     permissions: { contents: write }   # the public booking record (IDs only)

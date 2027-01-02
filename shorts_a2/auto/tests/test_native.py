@@ -48,6 +48,22 @@ class Production(unittest.TestCase):
             with self.assertRaisesRegex(Exception,'invalid direction cue'):
                 prod.schedule(timeline,plan,wide)
 
+    def test_joins_keep_habitat_and_respect_cues(self):
+        import cinema
+        lines=[]
+        for i in range(10):
+            line=dict(start=3*i,end=3*i+3,scene=dict(set="studio" if i%2 else "ocean"),
+                      words=[dict(s=3*i+1)],action=0,peak=[],event="move",subjects=[dict(kind="fish",motion="swim")])
+            lines.append(line)
+        joins=cinema.spot(lines)
+        self.assertEqual({l["habitat"] for l in lines},{"lagoon"})
+        self.assertGreaterEqual(len({v["kind"] for v in joins}),5)
+        for v in joins:
+            self.assertGreater(v["mid"]-v["span"],lines[v["from"]]["words"][0]["s"])
+            self.assertLess(v["mid"]+v["span"],lines[v["to"]]["words"][0]["s"])
+        lines[0]["peak"]=[179]
+        self.assertFalse(any(v["from"]==0 for v in cinema.spot(lines)))
+
     def test_timing_and_staging(self):
         for wide in (False,True):
             timeline,plan=story()

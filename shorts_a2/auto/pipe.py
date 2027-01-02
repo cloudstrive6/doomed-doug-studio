@@ -46,7 +46,7 @@ import continuation
 import agent  # noqa: E402
 
 CHANNEL = "Doomed Doug"
-VERSION = "v1"
+VERSION = "cinema-v2" if os.getenv("DOUG_CINEMA")=="1" else "v1"
 READY_MAX = 3          # never more than one day of approved Shorts waiting
 DAILY_STARTS = 4       # new Shorts started per UTC day, at most (3 a day plus one spare for a skip)
 ATTEMPTS = 2           # failed tries per step, then the Short is skipped (lesson: render loops need an attempt cap)
@@ -80,8 +80,9 @@ TRUST = "Trust check BLOCKED"
 
 # What this run makes. The WF long-form episodes (longform_wf/ep.py, Bryce 2026-12-27) reuse these stages with their
 # own store folder, lessons, prompts and names; a Short run never changes them.
-WORK = "work/"                 # each item's folder in the private store
-LESSONS = "lessons.json"
+CINEMA = os.getenv("DOUG_CINEMA")=="1"
+WORK = "cinema/v2/short/" if CINEMA else "work/"                 # each item's folder in the private store
+LESSONS = WORK+"lessons.json" if CINEMA else "lessons.json"
 PROMPTS = HERE / "prompts"
 NOUN = "Short"                 # in alerts and in the trust checker's brief
 LABEL = "Doomed Doug A2"       # alert prefix
@@ -227,12 +228,51 @@ def wk(s, name):
 NEXT = {"reserved": "write", "written": "build", "built": "judge"}
 
 
+def cinema_reserve(st,out,wide):
+    """Reuse only an exact checked story. Never copy the prior score or publication state."""
+    if (not CINEMA or os.getenv("GITHUB_EVENT_NAME")!="workflow_dispatch" or
+            os.getenv("GITHUB_RUN_ATTEMPT")!="1" or os.getenv("A2_FORCE")=="1" or
+            os.getenv("EP6_REVIEW")=="1" or (not wide and style()!="wf") or
+            WORK!=("cinema/v2/episode/" if wide else "cinema/v2/short/")):
+        raise agent.Failed("Invalid comparison mode")
+    if wide:
+        source,num="ep/revisions/blue-minnow-01/0006/",6
+        locked="b4a10169aa4c636c2c7dea92ffeae090a7a9c157eac7d10f840ac399ef9b286d"
+        original="ebea912bf4b977785863285c5f343ebd9b2cf02e5cd911cde411e229e7fa4856"
+    else:
+        source,num="work/0040/",40
+        locked="081bb69bc360425129b20eb1e31d9e1dcc76d92684f72f41ade865bd54e9f5fb"
+        original="04da82f8998f4709f050a3c0c8b40c6640cfd8ec3c1c2cd7bd093ac747f27be9"
+    dest=WORK+f"{num:04d}/"
+    if st.list(dest):
+        out_var(stage="none")
+        return 0
+    plan,fc,previous=[S.get_json(st,source+k+".json") for k in ("plan","factcheck","approval")]
+    if (sha_obj(plan)!=locked or fc["verdict"]!="PASS" or fc["fixes"] or fc["plan_sha256"]!=locked
+            or previous["sha256"]!=original or previous["result"] not in ("PASS","OVERRIDE")):
+        raise agent.Failed("Comparison inputs changed")
+    s=dict(num=num,prefix=plan["id"][:7],id=plan["id"],title=plan["title"],
+           step="written",created=now().isoformat(),attempts={},log=[],run=os.environ["GITHUB_RUN_ID"])
+    wj(Path(out)/"ctx.json",dict(num=num,prefix=s["prefix"],stage="build",done=[],lessons=[]))
+    baseline=S.get_json(st,source+"score/row.json")
+    if baseline["gates"]["sha256"]!=original or baseline["video"]!=plan["id"] or baseline["version"]==VERSION:
+        raise agent.Failed("Wrong scoring baseline")
+    S.put_json(st,dest+"baseline.json",baseline)
+    S.put_json(st,dest+"plan.json",plan)
+    S.put_json(st,dest+"factcheck.json",fc)
+    save_state(st,s)
+    out_var(stage="build",num=num)
+    return 0
+
+
 def cmd_reserve(a):
     if not enabled():
         out_var(stage="none")
         print("A2 automation is off (config/channel.yaml shorts.a2_auto)")
         return 0
     st = S.open_store()
+    if CINEMA:
+        return cinema_reserve(st,a.out,False)
     ctx_dir = Path(a.out)
     all_ = items(st)
     ready = [s for s in all_ if s["step"] == "ready"]
@@ -895,6 +935,13 @@ def cmd_score(a):
             ledger = tmp / "ledger.jsonl"
             if not st.download("ledger.jsonl", ledger):
                 raise agent.Failed("the private ledger copy is missing")
+            if CINEMA:
+                baseline=S.get_json(st,wk(s,"baseline.json"))
+                old=ledger.read_text(encoding="utf-8").splitlines()
+                if not any((json.loads(v).get("gates") or {}).get("sha256")==baseline["gates"]["sha256"]
+                           and json.loads(v).get("result")==baseline["result"] for v in old if v.strip()):
+                    with ledger.open("a",encoding="utf-8") as fp:
+                        fp.write("\n"+json.dumps(baseline)+"\n")
             before = ledger.read_text(encoding="utf-8").splitlines()
             env = {**os.environ, "VIRALITY_LEDGER": str(ledger)}
             tool = lambda *x: subprocess.run([sys.executable, "-I", str(kit / "tools/virality_score.py"), *x],
@@ -925,7 +972,7 @@ def cmd_score(a):
         wj(status, {"stage": "score", "result": "ok"})
         notify(f"{LABEL} {NOUN} ready: {plan['title']} | Virality {row.get('vscore')} {result} | "
                f"{tech['duration']:.0f} s, {s.get('look', 'a2')} look. "
-               + ("Private review only. No upload scheduled." if os.getenv("EP6_REVIEW")=="1"
+               + ("Private review only. No upload scheduled." if CINEMA or os.getenv("EP6_REVIEW")=="1"
                   else "It posts at the next free slot.")
                + (" NOTE: the WF build failed, so this one was drawn in the A2 look; check the build log."
                   if s.get("wf_fallback") else ""))
@@ -975,7 +1022,7 @@ def _score_rows(tool, last, before, card, gates, s, tech, review, kit, ledger, s
             _private_error(st, s, "override", o.stderr or o.stdout)
             raise agent.Failed("the standing override could not be recorded (details in the private store)")
         result = "OVERRIDE"
-    st.upload(ledger, WORK+"ledger.jsonl" if WORK=="ep/revisions/blue-minnow-01/" else "ledger.jsonl")
+    st.upload(ledger, WORK+"ledger.jsonl" if CINEMA or WORK=="ep/revisions/blue-minnow-01/" else "ledger.jsonl")
     S.put_json(st, wk(s, "score/row.json"), row)
     return row, result
 
@@ -1341,6 +1388,8 @@ def main():
     k.add_argument("--seed-ledger", action="store_true")
     lp = sub.add_parser("ledger-pull"); lp.add_argument("--vault", required=True)
     a = ap.parse_args()
+    if CINEMA and (a.cmd=="publish" or os.getenv("GITHUB_RUN_ATTEMPT")!="1"):
+        raise agent.Failed("Private comparison cannot publish or rerun")
     fn = {"reserve": cmd_reserve, "write": cmd_write, "build": cmd_build, "judge": cmd_judge, "score": cmd_score,
           "fail": cmd_fail, "publish": cmd_publish, "kit-push": cmd_kit_push,
           "ledger-pull": cmd_ledger_pull}[a.cmd.replace("_", "-")]

@@ -16,6 +16,10 @@ name: Tideframe Shorts (make)
 on:
   workflow_dispatch:
     inputs:
+      cinema:
+        description: "One private comparison from the locked narrated story. No publishing."
+        type: boolean
+        default: false
       force:
         description: "Run even if shorts.a2_auto is off (watched test runs)"
         type: boolean
@@ -29,12 +33,13 @@ on:
 permissions: {}
 
 concurrency:
-  group: a2shorts
+  group: ${{ inputs.cinema && 'cinema-short-40' || 'a2shorts' }}
   cancel-in-progress: false
 
 env:
   A2_KIT_SHA: ${{ vars.A2_KIT_SHA }}
   A2_B2_BUCKET: ${{ vars.A2_B2_BUCKET }}
+  DOUG_CINEMA: ${{ inputs.cinema && '1' || '0' }}
   A2_FORCE: ${{ inputs.force && '1' || '' }}
   A2_STYLE: ${{ inputs.style != 'config' && inputs.style || '' }}
   RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
