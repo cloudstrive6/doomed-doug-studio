@@ -46,7 +46,7 @@ import continuation
 import agent  # noqa: E402
 
 CHANNEL = "Doomed Doug"
-VERSION = "story-v3" if os.getenv("DOUG_CINEMA")=="1" else "v1"
+VERSION = "story-v4" if os.getenv("DOUG_CINEMA")=="1" else "v1"
 READY_MAX = 3          # never more than one day of approved Shorts waiting
 DAILY_STARTS = 4       # new Shorts started per UTC day, at most (3 a day plus one spare for a skip)
 ATTEMPTS = 2           # failed tries per step, then the Short is skipped (lesson: render loops need an attempt cap)
@@ -81,7 +81,7 @@ TRUST = "Trust check BLOCKED"
 # What this run makes. The WF long-form episodes (longform_wf/ep.py, Bryce 2026-12-27) reuse these stages with their
 # own store folder, lessons, prompts and names; a Short run never changes them.
 CINEMA = os.getenv("DOUG_CINEMA")=="1"
-WORK = "cinema/v3/short/" if CINEMA else "work/"                 # each item's folder in the private store
+WORK = "cinema/v4/short/" if CINEMA else "work/"                 # each item's folder in the private store
 LESSONS = WORK+"lessons.json" if CINEMA else "lessons.json"
 PROMPTS = HERE / "prompts"
 NOUN = "Short"                 # in alerts and in the trust checker's brief
@@ -233,16 +233,16 @@ def cinema_reserve(st,out,wide):
     if (not CINEMA or os.getenv("GITHUB_EVENT_NAME")!="workflow_dispatch" or
             os.getenv("GITHUB_RUN_ATTEMPT")!="1" or os.getenv("A2_FORCE")=="1" or
             os.getenv("EP6_REVIEW")=="1" or (not wide and style()!="wf") or
-            WORK!=("cinema/v3/episode/" if wide else "cinema/v3/short/")):
+            WORK!=("cinema/v3/episode/" if wide else "cinema/v4/short/")):
         raise agent.Failed("Invalid comparison mode")
     if wide:
         source,num="cinema/v2/episode/0006/",6
         locked="b4a10169aa4c636c2c7dea92ffeae090a7a9c157eac7d10f840ac399ef9b286d"
         original="f72e9270f9d4a900b7431cd82e3e7b5348fc37d7dde62b6581f1fa87b69f5528"
     else:
-        source,num="cinema/v2/short/0040/",40
+        source,num="cinema/v3/short/0040/",40
         locked="081bb69bc360425129b20eb1e31d9e1dcc76d92684f72f41ade865bd54e9f5fb"
-        original="ddf135a217140042d4a18f6b377ec6971908f527201ec67e0b310d7fd8c7012a"
+        original="d8b0ea232b9099d927053623dd57ff78018d9da657fd49be205f430aa95a99eb"
     dest=WORK+f"{num:04d}/"
     if st.list(dest):
         # One interrupted panel on an immutable master. A scored or blocked film cannot enter.

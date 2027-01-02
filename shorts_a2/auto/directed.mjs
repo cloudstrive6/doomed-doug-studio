@@ -587,11 +587,17 @@ export function build(api){
   const angle=yaw+.052*sin(t*.64)+(kind==='arc'?.18:kind==='track'?-.09:0)*slide
   const roll=.008*sin(t*.7)+(kind==='bank'?.061:0)*slide
   const pos=[center+sin(angle)*lens,aim+lens*(height+(kind==='rise'?.12*arc:0)),lens*cos(angle)],aimAt=[center,aim,0]
+  if(typeof birdStory!=="undefined"&&birdStory){
+   const s=step(lines[10].start-.9,lines[10].start+.55,t)
+   const dx=distance-.71
+   for(const [arr,target] of [[pos,[dx+.13,1.94,6.92+.28*sin(t*1.3)]],[aimAt,[dx,1.04,0]]])
+     arr.forEach((v,k)=>arr[k]=v+s*(target[k]-v))
+  }
   cam(pos,aimAt,fov,roll,.28)
   camera.position.set(...pos);camera.fov=fov;camera.updateProjectionMatrix()
   camera.lookAt(...aimAt);camera.rotateZ(roll);camera.updateMatrixWorld()
   const sy=2*Math.tan(fov*Math.PI/360)
-  wing.visible=kind==='pass'&&Math.abs(t-join.mid)<join.span
+  wing.visible=kind==='pass'&&Math.abs(t-join.mid)<join.span&&!(typeof birdStory!=='undefined'&&birdStory&&join.to===10)
   if(wing.visible){
    const w=sy*camera.aspect,phase=(t-join.mid)/join.span
    wing.position.copy(camera.localToWorld(V(join.dir*1.55*w*phase,0,-1)))

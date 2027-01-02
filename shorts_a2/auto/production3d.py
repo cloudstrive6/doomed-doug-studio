@@ -97,8 +97,8 @@ def prepare_voice(st,plan,flat,wide):
         d=Path(tmp)
         spec={'lines':[{'text':l['text'],'id':l['id']} for l in flat['lines']]}
         N.save(d/'plan.json',spec)
-        if P.CINEMA and wide:
-            prior='native/work/53284931170/'
+        if P.CINEMA:
+            prior='native/work/53284931170/' if wide else 'native/work/53284940632/'
             source=S.get_json(st,prior+'meta.json')
             timeline=S.get_json(st,prior+'timeline.json')
             (d/'build').mkdir()
@@ -106,7 +106,7 @@ def prepare_voice(st,plan,flat,wide):
             N.require(source['plan']==digest(plan) and source['timeline']==digest(timeline)
                       and source['commit']=='fdb5daa30c05d6e252dd60d57d0d5c523142c222'
                       and st.download(prior+'narration.wav',path) and S.sha256(path)==source['voice'],
-                      'changed episode checkpoint')
+                      'changed narration checkpoint')
             N.require(digest(schedule(timeline,flat,wide))==source['config'],'changed stage cues')
         else:
             sp.run([sys.executable,ROOT/'shorts_wf/wf.py',d,'voice'],cwd=ROOT,check=True)
