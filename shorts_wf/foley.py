@@ -8,6 +8,27 @@ from scipy.signal import butter,sosfilt
 
 RATE=24000
 
+def check_stock_hit(master):
+    """Reject the old three-part bass hit anywhere in the master, including between cues."""
+    from scipy.signal import correlate, resample_poly
+    t=np.arange(2400)/12000
+    ref=sum(a*np.sin(2*np.pi*f*t)*np.exp(-r*t) for a,f,r in ((.55,90,5),(.45,180,7),(.35,360,12)))
+    ref*=np.minimum(1,t/.003)
+    peak=0.
+    with sf.SoundFile(master) as src:
+        if src.samplerate != 48000:
+            raise ValueError('expected 48 kHz master')
+        for block in src.blocks(blocksize=480000, overlap=12000,always_2d=True):
+            audio=resample_poly(block.mean(axis=1),1,4)
+            if len(audio)<len(ref):continue
+            q=np.r_[0.,np.cumsum(audio**2)]
+            energy=np.maximum(0,q[len(ref):]-q[:-len(ref)])
+            score=correlate(audio,ref,'valid',method='fft')/np.sqrt(energy*np.dot(ref,ref)+1e-6)
+            peak=max(peak,float(np.max(score)))
+    if peak>.79:
+        raise ValueError(f'legacy impact detected in master ({peak:.3f})')
+    return round(peak,4)
+
 def make(folder,cfg):
     seed=int(hashlib.sha256(json.dumps(cfg['lines'],sort_keys=True).encode()).hexdigest()[:12],16)
     rng=np.random.default_rng(seed)
@@ -30,9 +51,8 @@ def make(folder,cfg):
             .42*noise(t,high,high*1.65)*np.sin(np.pi*u)**5),db)
     def flecks(at,n,db):
         for j in range(n):
-            f=rng.uniform(370,1780)
-            t=time(.125)
-            put(at+rng.uniform(-.045,.22),np.sin(2*np.pi*f*(t+2.3*t*t))*np.exp(-49*t)*np.minimum(1,400*t),db-rng.uniform(0,5))
+            # Soft turbulent water, no rising oscillator or sharp pop.
+            swish(at+rng.uniform(-.045,.22),.24,310,780,db-7-rng.uniform(0,5))
     def stamp(at,kind):
         events.append([round(at,3),kind])
     rows=cfg['lines']
@@ -64,7 +84,10 @@ def make(folder,cfg):
             elif i%4==2:
                 flecks(at,3,-35);stamp(at,'bubbles')
         elif any(a['kind']=='bird' for a in l['subjects']):
-            if not l['hold']:
+            if 'has to land to sleep' in words:
+                land=next(w['s'] for w in l['words'] if w['w'].lower()=='land')
+                swish(land-.36,.62,270,980,-40);stamp(land-.36,'feather-settle')
+            elif not l['hold']:
                 for j in range(2 if l['event']=='move' else 1):
                     swish(at+.39*j,.29,130,650,-32)
                     for feather in range(4):swish(at+.39*j+feather*.021,.11,1200,3850,-44)
@@ -73,8 +96,8 @@ def make(folder,cfg):
                 for n in range(1,5):
                     foot=start+(end-start)*n/5
                     t=time(.115)
-                    put(foot,(noise(t,130,490)+.3*noise(t,1200,3300))*np.exp(-29*t)*np.minimum(1,240*t),-30)
-                    stamp(foot,'dock-step')
+                    put(foot,noise(t,520,2100)*np.sin(np.pi*t/.115)**2,-41)
+                    stamp(foot,'sand-step' if coast else 'footstep')
         elif any(a['motion']=='drop' for a in l['subjects']) and coast:
             swish(at,.26,270,2500,-29);flecks(at,9,-31);stamp(at,'splash')
         elif l['event'] in ('duck','impact','move'):

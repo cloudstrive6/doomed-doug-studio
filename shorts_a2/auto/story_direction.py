@@ -3,6 +3,7 @@ import re
 
 
 BLOCKING = """
+Storyboard the literal action of every clause before staging. Check it with captions and sound off. For a prediction, clearly enter a thought or imagined scene, play the predicted action through to its result, then return to reality on matching action. Never show only a bystander or a label while describing another subject doing something. Preserve identities, counts, positions and changed states from one line to the next. If the available actions cannot show a clause, rewrite the unlocked line to a supported visual or flag the missing shot. Keep predictions and examples distinct from observed facts.
 For every scene copy one unique whitespace-delimited word of this line into cue, including original case and punctuation. Pick the decisive verb or the revealed detail. Set beat to duck, impact, move, hold or observe. A named animal is not a verb. Never animate a denied or hypothetical strike as contact. Use observe for comparisons. Put the changing subject first, specify its path and hold supporting actors still. Set zoom from 1 for geography to 1.8 for detail and focus on the clue. Carry direction, pose, eyeline and endpoints across lines. Change location on matching motion or a shared landmark. Time approach before the cue, contact or reveal on it, then let the response read. Keep the deciding object unobscured.
 """
 LOOP = """
@@ -31,7 +32,7 @@ V9 coverage. Anchor the new obstacle in a wide shot. Follow the approach, isolat
 """
     if role in ("panel", "review"):
         return """
-Reconstruct the stake, likely prediction, evidence and answer from the supplied material. Flag missing payoffs and unrelated resets. Cite line ids or times for mismatched actions, premature reactions, obstructed clues or broken motion across joins. Distinguish what stills prove from timing that needs playback. Never infer smooth motion from a storyboard.
+Check spoken verbs against visible actions including predictions, landings, captures and sleep. Report mismatches by line and distinguish missing visual evidence from proven errors. Reconstruct the stake, likely prediction, evidence and answer from the supplied material. Flag missing payoffs and unrelated resets. Cite line ids or times for mismatched actions, premature reactions, obstructed clues or broken motion across joins. Distinguish what stills prove from timing that needs playback. Never infer smooth motion from a storyboard.
 Inspect the opening against each thumbnail, distinguish actual evidence from dramatization, and identify repeated information. Cite the times of any 40 second stretch without a new obstacle, observation, choice or consequence. A camera move alone is not progress.
 """
     return ""

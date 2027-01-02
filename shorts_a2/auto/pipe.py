@@ -46,7 +46,7 @@ import continuation
 import agent  # noqa: E402
 
 CHANNEL = "Doomed Doug"
-VERSION = "cinema-v2" if os.getenv("DOUG_CINEMA")=="1" else "v1"
+VERSION = "story-v3" if os.getenv("DOUG_CINEMA")=="1" else "v1"
 READY_MAX = 3          # never more than one day of approved Shorts waiting
 DAILY_STARTS = 4       # new Shorts started per UTC day, at most (3 a day plus one spare for a skip)
 ATTEMPTS = 2           # failed tries per step, then the Short is skipped (lesson: render loops need an attempt cap)
@@ -81,7 +81,7 @@ TRUST = "Trust check BLOCKED"
 # What this run makes. The WF long-form episodes (longform_wf/ep.py, Bryce 2026-12-27) reuse these stages with their
 # own store folder, lessons, prompts and names; a Short run never changes them.
 CINEMA = os.getenv("DOUG_CINEMA")=="1"
-WORK = "cinema/v2/short/" if CINEMA else "work/"                 # each item's folder in the private store
+WORK = "cinema/v3/short/" if CINEMA else "work/"                 # each item's folder in the private store
 LESSONS = WORK+"lessons.json" if CINEMA else "lessons.json"
 PROMPTS = HERE / "prompts"
 NOUN = "Short"                 # in alerts and in the trust checker's brief
@@ -233,23 +233,25 @@ def cinema_reserve(st,out,wide):
     if (not CINEMA or os.getenv("GITHUB_EVENT_NAME")!="workflow_dispatch" or
             os.getenv("GITHUB_RUN_ATTEMPT")!="1" or os.getenv("A2_FORCE")=="1" or
             os.getenv("EP6_REVIEW")=="1" or (not wide and style()!="wf") or
-            WORK!=("cinema/v2/episode/" if wide else "cinema/v2/short/")):
+            WORK!=("cinema/v3/episode/" if wide else "cinema/v3/short/")):
         raise agent.Failed("Invalid comparison mode")
     if wide:
-        source,num="ep/revisions/blue-minnow-01/0006/",6
+        source,num="cinema/v2/episode/0006/",6
         locked="b4a10169aa4c636c2c7dea92ffeae090a7a9c157eac7d10f840ac399ef9b286d"
-        original="ebea912bf4b977785863285c5f343ebd9b2cf02e5cd911cde411e229e7fa4856"
+        original="f72e9270f9d4a900b7431cd82e3e7b5348fc37d7dde62b6581f1fa87b69f5528"
     else:
-        source,num="work/0040/",40
+        source,num="cinema/v2/short/0040/",40
         locked="081bb69bc360425129b20eb1e31d9e1dcc76d92684f72f41ade865bd54e9f5fb"
-        original="04da82f8998f4709f050a3c0c8b40c6640cfd8ec3c1c2cd7bd093ac747f27be9"
+        original="ddf135a217140042d4a18f6b377ec6971908f527201ec67e0b310d7fd8c7012a"
     dest=WORK+f"{num:04d}/"
     if st.list(dest):
         # One interrupted panel on an immutable master. A scored or blocked film cannot enter.
-        master="f72e9270f9d4a900b7431cd82e3e7b5348fc37d7dde62b6581f1fa87b69f5528"
         s=S.get_json(st,dest+"state.json") or {}
-        if (wide and s.get("run")=="53268070754" and s.get("num")==6 and s.get("step")=="built"
-                and s.get("cloud_recovery")=={"judge":"53268070754"} and not s.get("attempts")
+        tech=S.get_json(st,dest+"technical.json") or {}
+        master=tech.get("sha256")
+        if (wide and master and master!=original and s.get("num")==6 and s.get("step")=="built"
+                and s.get("run") and s.get("cloud_recovery")=={"judge":s["run"]} and not s.get("attempts")
+                and tech.get("renderer",{}).get("stock_hits") == 0
                 and continuation.eligible(s) and not s.get("panel_resume")
                 and not any(st.get(dest+k) for k in ("approval.json","score/review.json","score/trust.json",
                                                      "score/row.json","repair/"+master+".json"))

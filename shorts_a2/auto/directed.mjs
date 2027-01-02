@@ -187,9 +187,11 @@ export function build(api){
   if(!base&&name!=='shore')throw Error('No stage for set')
   if(waters.has(name)){
    // Leave open water on both sides of the landing for contact and reflections.
+   if(!(name==='shore'&&/frigatebird has to land to sleep/i.test(lines[0].text)&&lines.length===11)){
    const boards=name==='shore'&&shoreBird?16:2
    for(let j=-boards;j<=boards;j++)box(g,j%2?0xb76631:0xe69750,.234*j,-.05,0,.227,.1,1.85)
    for(let j of [-1,1])rod(g,0x623c31,[.47*j,-1,.74],[.47*j,.12,.74],.087)
+   }
   }else box(g,mat(accent,.64),0,-.13,0,75,.26,50)
   if(!waters.has(name))box(g,base,0,2,-15,90,40,.24)
   if(name==='shore'){shore(g);continue}
@@ -385,6 +387,7 @@ export function build(api){
    }
    map.needsUpdate=true
  }
+ // INJECT_STORY_ACTORS
  api.after(()=>{
    const q=window.qc
    if(!checks){
@@ -590,6 +593,7 @@ export function build(api){
   }
   strip.position.copy(camera.localToWorld(V(0,.333*sy,-1)));strip.quaternion.copy(camera.quaternion)
   strip.scale.set(.91*sy*camera.aspect,.91*sy*camera.aspect*display.height/display.width,1)
+  // RUN_STORY_ACTORS
   practical.intensity=1.55+1.44*hit
  }
 }

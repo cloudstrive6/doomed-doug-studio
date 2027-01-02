@@ -46,6 +46,16 @@ def direct(tl, wide):
 def performance(cfg):
     return HERE/('directed.mjs' if cfg['story']=='directed' else 'performance.mjs')
 
+def stage_script(cfg):
+    script=performance(cfg).read_text(encoding="utf8")
+    if cfg["story"]=="directed":
+        actors="\n".join((HERE/name).read_text(encoding="utf8") for name in ("bird_story.js","fish_story.js"))
+        call="""if(birdTexts.length && l.subjects[0]?.kind==='bird')birdBeat(i,l,t,subjects.get(identity(l.subjects[0],0)))
+  if(fishTexts.length)fishBeat(i,l,t)
+  window.qc.storyText=birdTexts.concat(fishTexts)"""
+        script=script.replace("// INJECT_STORY_ACTORS",actors).replace("// RUN_STORY_ACTORS",call)
+    return script.encode("utf8")
+
 def render(path, cfg, archive, output, start=0, end=None):
     require(S.sha256(archive)==SHA,'runtime mismatch')
     path.mkdir(exist_ok=True)
@@ -55,7 +65,7 @@ def render(path, cfg, archive, output, start=0, end=None):
             dst=path/f
             dst.parent.mkdir(exist_ok=True)
             dst.write_bytes(z.read(f))
-    shutil.copyfile(performance(cfg),path/'scripts/episode.mjs')
+    (path/'scripts/episode.mjs').write_bytes(stage_script(cfg))
     count=(end or cfg['total'])-start
     save(path/'job.json',dict(cfg,start=start,frames=count))
     env={k:v for k,v in os.environ.items() if k.upper() in ('SYSTEMROOT','TEMP','TMP','WINDIR','PATH','PROGRAMFILES','PROGRAMFILES(X86)','LANG','HOME','DISPLAY','XAUTHORITY','LIBGL_ALWAYS_SOFTWARE','XDG_RUNTIME_DIR')}

@@ -996,15 +996,18 @@ def render(dirp: Path, original=None):
 
 def _sound(b, tl, plan, vid):
     # sound: narration + soft pops (no whooshes, no music), compress, gain to -14 LUFS, limit
-    popf = b / "pop.wav"
-    run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "sine=f=880:d=0.09", "-af",
-         "afade=t=in:d=0.005,afade=t=out:st=0.02:d=0.07,asetrate=48000*0.9,aresample=48000,volume=0.22", str(popf)])
-    hitf = b / "hit.wav"
-    # layered thud: a pure 120 Hz tone vanished on phone speakers (panel 2026-12-24: hit only 1-2 dB over the bed),
-    # so 90/180/360 Hz partials plus a short noise crack, and the voice ducks under it
-    run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i",
-         "aevalsrc='0.55*sin(2*PI*90*t)*exp(-5*t)+0.45*sin(2*PI*180*t)*exp(-7*t)+0.35*sin(2*PI*360*t)*exp(-12*t)"
-         "+0.5*(random(0)*2-1)*exp(-45*t)':d=0.6:s=48000", "-af", "afade=t=in:d=0.003,volume=1.0", str(hitf)])
+    # Native peaks direct acting and camera only. Never print stock effects into a native stem.
+    native = bool(plan.get("cinema_foley"))
+    if not native:
+        popf = b / "pop.wav"
+        run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i", "sine=f=880:d=0.09", "-af",
+             "afade=t=in:d=0.005,afade=t=out:st=0.02:d=0.07,asetrate=48000*0.9,aresample=48000,volume=0.22", str(popf)])
+        hitf = b / "hit.wav"
+        # layered thud: a pure 120 Hz tone vanished on phone speakers (panel 2026-12-24: hit only 1-2 dB over the bed),
+        # so 90/180/360 Hz partials plus a short noise crack, and the voice ducks under it
+        run(["ffmpeg", "-y", "-loglevel", "error", "-f", "lavfi", "-i",
+             "aevalsrc='0.55*sin(2*PI*90*t)*exp(-5*t)+0.45*sin(2*PI*180*t)*exp(-7*t)+0.35*sin(2*PI*360*t)*exp(-12*t)"
+             "+0.5*(random(0)*2-1)*exp(-45*t)':d=0.6:s=48000", "-af", "afade=t=in:d=0.003,volume=1.0", str(hitf)])
     narration=b / "narration.wav"
     if plan.get("cinema_foley"):
         narration=b / "location.wav"
@@ -1018,15 +1021,17 @@ def _sound(b, tl, plan, vid):
         run(["ffmpeg","-y","-loglevel","error","-i",str(b / "narration.wav"),"-i",str(b / "field.wav"),
              "-filter_complex","[0:a]aresample=48000[v];[v][1:a]amix=inputs=2:duration=first:normalize=0",
              "-c:a","pcm_f32le",str(narration)])
-    hits = hit_times(tl, plan)
+    hits = [] if native else hit_times(tl, plan)
     # the thud level adapts: a loud hook line or a music riser can sit within 6 dB of it (first automated WF build,
     # 2026-12-26: +4.4 dB at 1.9 s). Raise the thud by the shortfall and remix, at most 3 tries, at most +12 dB.
     hit_db = 0.0
     for attempt in range(3):
-        hitf_g = b / "hit_g.wav"
-        run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(hitf), "-af", f"volume={hit_db}dB", str(hitf_g)])
-        pts = [] if plan.get("cinema_foley") else pop_times(tl, plan)
-        inp = ["-i", str(narration)] + sum([["-i", str(popf)] for _ in pts], []) + sum([["-i", str(hitf_g)] for _ in hits], [])
+        pts = []
+        if not native:
+            hitf_g = b / "hit_g.wav"
+            run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(hitf), "-af", f"volume={hit_db}dB", str(hitf_g)])
+            pts = pop_times(tl, plan)
+            inp = ["-i", str(narration)] + sum([["-i", str(popf)] for _ in pts], []) + sum([["-i", str(hitf_g)] for _ in hits], [])
         pts = pts + hits
         if pts:
             fc = ";".join(f"[{i + 1}:a]adelay={int(s * 1000)}|{int(s * 1000)}[p{i}]" for i, s in enumerate(pts))
@@ -1053,6 +1058,8 @@ def _sound(b, tl, plan, vid):
             if abs(I + 14) < 0.4:
                 break
             g += -14 - I
+        if native:
+            break
         # hit check: each hit must sit at least 6 dB over the 1 s before it in the master, else stop
         with wave.open(str(b / "master.wav")) as wv:
             sr, ch = wv.getframerate(), wv.getnchannels()
@@ -1073,7 +1080,7 @@ def _sound(b, tl, plan, vid):
         short = max(6 - (rms_rise[h]) for h in bad)
         hit_db = min(12.0, hit_db + 2 * short + 1.0)   # the compressor and limiter give back about half of a raise
         print(f"raising the thud to {hit_db:+.1f} dB and remixing")
-    if bad:
+    if not native and bad:
         sys.exit(f"hit too quiet at {bad}: needs 6 dB over the bed")
     run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(vid), "-i", str(b / "master.wav"), "-map", "0:v", "-map", "1:a",
          "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-shortest", "-movflags", "+faststart", str(b / "final.mp4")])

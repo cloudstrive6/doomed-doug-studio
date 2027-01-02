@@ -8,6 +8,24 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import music_bed
 
 
+class MixerRegression(unittest.TestCase):
+    def test_no_legacy_impulse(self):
+        import foley, tempfile
+        import numpy as np
+        import soundfile as sf
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp)/'master.wav'
+            a=np.zeros(540000)
+            sf.write(p,a,48000)
+            self.assertEqual(foley.check_stock_hit(p),0)
+            t=np.arange(9600)/48000
+            a[476000:485600]=.33*sum(x*np.sin(2*np.pi*y*t)*np.exp(-z*t)
+                                    for x,y,z in ((.55,90,5),(.45,180,7),(.35,360,12)))
+            sf.write(p,a,48000)
+            with self.assertRaisesRegex(ValueError,'legacy impact'):
+                foley.check_stock_hit(p)
+
+
 def fixture():
     rows = []
     for idx, (kind, text, action, setting) in enumerate([

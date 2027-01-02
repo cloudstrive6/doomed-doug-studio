@@ -54,7 +54,7 @@ E = _Episode()
 
 # the Shorts' stages work on episodes through these hooks
 REVISION = os.getenv("EP6_REVIEW") == "1"
-P.WORK = "cinema/v2/episode/" if P.CINEMA else "ep/revisions/blue-minnow-01/" if REVISION else "ep/work/"
+P.WORK = "cinema/v3/episode/" if P.CINEMA else "ep/revisions/blue-minnow-01/" if REVISION else "ep/work/"
 P.LESSONS = P.WORK+"lessons.json" if REVISION or P.CINEMA else "ep/lessons.json"
 P.PROMPTS = HERE / "prompts"
 P.NOUN = "episode"

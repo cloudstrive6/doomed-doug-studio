@@ -102,7 +102,7 @@ def prepare_voice(st,plan,flat,wide):
         config=schedule(timeline,flat,wide)
         narration=d/'build/narration.wav'
         meta=dict(plan=digest(plan),config=digest(config),voice=S.sha256(narration),timeline=digest(timeline),
-                  commit=os.environ['GITHUB_SHA'],runtime=N.SHA,performance=S.sha256(HERE/'directed.mjs'))
+                  commit=os.environ['GITHUB_SHA'],runtime=N.SHA,performance=hashlib.sha256(N.stage_script(dict(story='directed'))).hexdigest())
         st.upload(narration,key+'narration.wav')
         for name,data in [('timeline',timeline),('config',config),('meta',meta)]:
             S.put_json(st,key+name+'.json',data)
@@ -115,7 +115,7 @@ def load(st,name):
 def check(st):
     meta=load(st,'meta')
     N.require(meta['commit']==os.environ['GITHUB_SHA'] and meta['runtime']==N.SHA
-              and meta['performance']==S.sha256(HERE/'directed.mjs'),'changed production version')
+              and meta['performance']==hashlib.sha256(N.stage_script(dict(story='directed'))).hexdigest(),'changed production version')
     return meta
 
 def worker(step,i,n):
@@ -158,6 +158,7 @@ def collect(st,d,plan,wide):
     seen=set()
     peaks=set()
     visible=set()
+    story_text=set()
     for i in range(n):
         part=b/f'part{i}.mp4'
         q=load(st,part.name)
@@ -169,10 +170,11 @@ def collect(st,d,plan,wide):
         N.require(qc['screenChecks']==end-a and not qc['collisions'] and qc['hero']==end-a,'framing failure')
         seen.update(qc['rows'])
         peaks.update(qc['peaks'])
+        story_text.update(qc.get('storyText',[]))
         visible.update(qc['shown'])
     N.require(seen==set(range(len(cfg['lines']))) and peaks=={h for l in cfg['lines'] for h in l['peak']},'missed hit or line')
     N.require(visible=={v for l in cfg['lines'] for v in l['labels']},'missing overlay')
-    N.save(b/'visible.json',sorted(visible))
+    N.save(b/'visible.json',sorted(visible | story_text))
     listing=b/'list.txt'
     listing.write_text(''.join(f'file part{i}.mp4\n' for i in range(n)))
     sp.run(['ffmpeg','-v','error','-f','concat','-i',listing,'-vf','settb=1/60000,setpts=N*1000','-r','60',
@@ -197,7 +199,7 @@ def finish(w,spec):
                  planned_turn_seconds=cfg.get('advance_intervals',[]),
                  action_frames=[round(l['words'][l['action']]['s']*60) for l in cfg['lines']],
                  estimated_lines=sum(l.get('align')!='whisper' for l in tl['lines']))
-    proof.update(music=music,foley=sound,transitions=cfg['joins'],
+    proof.update(stock_hit_similarity=foley.check_stock_hit(b/"master.wav"),stock_hits=0,music=music,foley=sound,transitions=cfg['joins'],
                  habitats=sorted(set(l['habitat'] for l in cfg['lines'])),
                  mixed_music=S.sha256(b/'music_ducked.wav'),master_audio=S.sha256(b/'master.wav'))
     N.save(b/'native.json',proof)
