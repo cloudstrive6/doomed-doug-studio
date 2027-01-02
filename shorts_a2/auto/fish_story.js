@@ -76,12 +76,8 @@
   // Retain Doug as an observer on the margin, bringing him up for reactions.
   const react=has(4,5,12,20,23,28,32,49,60,73,75,87,102,113,145,157,158)
   const emphasis=react?step(0,.24,u)*(1-step(.75,1,u)):0
-  const distanceToDoug=4.02
-  const unit=2*distanceToDoug*Math.tan(camera.fov*Math.PI/360)/100
-  // World-space targets on the old rig would stretch the arm after reframing.
+  // Preserve the rig's world-space stance. Camera, not pelvis, controls apparent size.
   doug.targets.length=0
-  doug.a.scale.setScalar(unit*(20+5*emphasis))
-  doug.a.position.copy(camera.localToWorld(V((-60+3*emphasis)*unit,-32*unit,-distanceToDoug)))
   doug.a.rotation.y+=.08*sin(t*1.3)
   const frozen=has(0,1,2,39,40,51,68,79,116,127,142,155,156)
   const timer=frozen?l.start:t

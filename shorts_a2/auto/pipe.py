@@ -249,8 +249,18 @@ def cinema_reserve(st,out,wide):
         s=S.get_json(st,dest+"state.json") or {}
         tech=S.get_json(st,dest+"technical.json") or {}
         master=tech.get("sha256")
+        if (wide and not tech and s.get("num")==6 and s.get("run")=="53284931170"
+                and s.get("step")=="written" and s.get("attempts")=={"build":1}
+                and not s.get("stance_resume") and not st.get(dest+"approval.json")
+                and sha_obj(S.get_json(st,dest+"plan.json"))==locked):
+            run=os.environ["GITHUB_RUN_ID"]
+            s.update(stance_resume=run,run=run)
+            save_state(st,s)
+            wj(Path(out)/"ctx.json",dict(num=num,prefix=s["prefix"],stage="build",done=[],lessons=[]))
+            out_var(stage="build",num=num)
+            return 0
         if (wide and master and master!=original and s.get("num")==6 and s.get("step")=="built"
-                and s.get("run") and s.get("cloud_recovery")=={"judge":s["run"]} and not s.get("attempts")
+                and s.get("run") and s.get("cloud_recovery")=={"judge":s["run"]} and s.get("attempts") in ({},{"build":1})
                 and tech.get("renderer",{}).get("stock_hits") == 0
                 and continuation.eligible(s) and not s.get("panel_resume")
                 and not any(st.get(dest+k) for k in ("approval.json","score/review.json","score/trust.json",

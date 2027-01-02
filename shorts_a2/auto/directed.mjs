@@ -454,7 +454,8 @@ export function build(api){
    })
   }
   particles.forEach((p,j)=>p.position.set(7*sin(j*6.7+.13*t),((j*.61+t*.21)%4.2),-3+2.76*cos(.34*t+j)))
-  const distance=l.travel+l.stride*step(0,1,u)
+  const anchored=typeof minnowStory!=="undefined"&&minnowStory
+  const distance=anchored?0:l.travel+l.stride*step(0,1,u)
   const prev=lines[i-1],same=prev?.scene.set===name
   const turn=same&&((prev.scene.doug?.x??.34)<.5)!==(x<0)
   const facing=turn?dir*(2*step(0,.38,t-l.start)-1):dir
@@ -570,7 +571,14 @@ export function build(api){
   splash.forEach((o,k)=>{o.visible=wet&&response>.02;o.position.set(distance+tx+(.13+.33*settle)*cos(k),-.12+(.24+.23*(k%4)/3)*response,.18+.36*sin(k)*settle)})
   gleam.visible=!wet&&!shoreBird&&!submerged&&l.event==='impact'&&b>=0&&b<.36&&l.subjects.length>0
   gleam.position.set(distance+tx,ty,.57);gleam.scale.setScalar(.13+.45*settle)
-  const [offset,aim,radius,yaw,height,fov]=framing(t)
+  let [offset,aim,radius,yaw,height,fov]=framing(t)
+  if(anchored){
+   // Project the stationary observer onto the left third with a dolly and a small orbit.
+   radius=6.35+.31*sin(t*.51)+.15*cos(t*.95)
+   yaw=yaw*.48; height*=.45; aim=1.46+.065*sin(t*.54)
+   const lateral=1.18*Math.tan(fov*Math.PI/360)
+   offset=lateral*radius/(cos(yaw)-lateral*sin(yaw))
+  }
   const kind=join?.kind,phase=join?cl((t-join.mid)/join.span*.5+.5):0
   const arc=sin(Math.PI*phase)**2
   const slide=(join?.dir||1)*arc
