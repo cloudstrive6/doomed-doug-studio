@@ -18,6 +18,36 @@ def story():
     return dict(total=1.2,lines=[line]),dict(id="test",title="Ducks",lines=[row])
 
 class Production(unittest.TestCase):
+    def test_denied_strike_cannot_pounce_and_hold_cannot_grow(self):
+        for beat,motion in [('observe','pounce'),('hold','grow')]:
+            timeline,plan=story()
+            row=plan['lines'][0]
+            line=timeline['lines'][0]
+            row['text']=line['text']='No strike.'
+            for word,token in zip(line['words'],line['text'].split()):
+                word['w']=token
+            row['scene'].update(cue='strike.',beat=beat)
+            row['scene']['actors'][0].update(motion=motion,to=[.5,.5])
+            plan['advances']=[dict(line='a')]
+            cfg=prod.schedule(timeline,plan,True)
+            self.assertEqual(cfg['advance_intervals'],[1.1])
+            self.assertTrue(all(a['motion']=='still' and a['to'] is None for a in cfg['lines'][0]['subjects']))
+
+    def test_spoken_mark_overrides_first_action(self):
+        for wide in (False,True):
+            timeline,plan=story()
+            row=plan['lines'][0]
+            line=timeline['lines'][0]
+            line['text']=row['text']='Flying fish!'
+            for word,token in zip(line['words'],line['text'].split()):
+                word['w']=token
+            row['scene'].update(cue='fish!',beat='observe',zoom=1.7,focus=[.71,.3])
+            cfg=prod.schedule(timeline,plan,wide)['lines'][0]
+            self.assertEqual((cfg['action'],cfg['event'],cfg['scene']['zoom'],cfg['scene']['focus']),(1,'observe',1.7,[.71,.3]))
+            row['scene']['cue']='missing'
+            with self.assertRaisesRegex(Exception,'invalid direction cue'):
+                prod.schedule(timeline,plan,wide)
+
     def test_timing_and_staging(self):
         for wide in (False,True):
             timeline,plan=story()

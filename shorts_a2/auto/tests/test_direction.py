@@ -10,6 +10,14 @@ import story_direction as story
 
 
 class Direction(unittest.TestCase):
+    def test_loop_and_coverage_reach_live_roles(self):
+        for role in ('plan','script'):
+            self.assertIn('pay off the promise',story.direction(role))
+        for role in ('plan','stage'):
+            self.assertIn('into cue',story.direction(role))
+        for role in ('panel','review'):
+            self.assertIn('missing payoffs',story.direction(role))
+
     def test_source_brief_reaches_both_writers(self):
         for role in ("plan", "script"):
             self.assertIn("Open both links", story.direction(role))

@@ -56,14 +56,26 @@ def schedule(timeline,flat,wide):
         events=[(j,k) for j,c in enumerate(cues) for k,pat in EVENTS.items()
                 if re.match(pat,re.sub('[^a-z]','',c['w'].lower()))]
         j,event=events[0] if events else (max(0,len(cues)//2),'observe')
+        if 'cue' in sc or 'beat' in sc:
+            tokens=[c['w'] for c in cues]
+            N.require(tokens.count(sc.get('cue'))==1 and sc.get('beat') in (*EVENTS,'observe'),'invalid direction cue')
+            j,event=tokens.index(sc['cue']),sc['beat']
+        hold=event=='hold' or bool(re.search(r'no pulse|perfectly still|cannot move',l['text'],re.I))
+        if hold:
+            event='hold'
+        for actor in subjects:
+            if hold or (actor['motion']=='pounce' and event!='impact'):
+                actor.update(motion='still',to=None)
         peak=[round(60*cues[min(len(cues)-1,v)]['s']) for v in edit['hits']]
         stride={'walk':.98,'run':1.96}.get((sc.get('doug') or {}).get('pose'),0) if event!='hold' else 0
-        result.append(dict(l,words=cues,scene={'set':sc['set'],'doug':sc.get('doug')},
+        result.append(dict(l,words=cues,scene={'set':sc['set'],'doug':sc.get('doug'),'zoom':sc.get('zoom',1),'focus':sc.get('focus',[.5,.5])},
                            labels=list(dict.fromkeys(labels)),peak=peak,travel=distance,stride=stride,
-                           subjects=subjects,action=j,event=event,hold=event=='hold' or
-                           bool(re.search(r'no pulse|perfectly still|cannot move',l['text'],re.I))))
+                           subjects=subjects,action=j,event=event,hold=hold))
         distance+=stride
-    return dict(lines=result,width=1920 if wide else 1080,height=1080 if wide else 1920,story='directed',
+    starts={l['id']:l['start'] for l in result}
+    turns=[starts[a['line']] for a in flat.get('advances',[])]
+    intervals=[round(end-start,3) for start,end in zip(turns,turns[1:]+[timeline['total']])]
+    return dict(lines=result,advance_intervals=intervals,width=1920 if wide else 1080,height=1080 if wide else 1920,story='directed',
                 total=int(timeline['total']*60),proof='qc.json')
 
 def check_overlay_claims(flat):
@@ -176,6 +188,8 @@ def finish(w,spec):
     wf._sound(b,tl,spec,b/'video_noaudio.mp4')
     proof=N.audit(b/'final.mp4',cfg)
     proof.update(commit=os.environ['GITHUB_SHA'],direction='native',shots=len(cfg['lines']),
+                 planned_turn_seconds=cfg.get('advance_intervals',[]),
+                 action_frames=[round(l['words'][l['action']]['s']*60) for l in cfg['lines']],
                  estimated_lines=sum(l.get('align')!='whisper' for l in tl['lines']))
     N.save(b/'native.json',proof)
     N.require((b/'visible.json').is_file(),'missing screen check')

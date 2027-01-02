@@ -94,6 +94,11 @@ def check_lines(lines: list, e: list, ids: set | None = None, where: str = "line
             continue
         if sc.get("set") not in SETS:
             e.append(f"{w}.scene.set: one of {sorted(SETS)}")
+        if "cue" in sc or "beat" in sc:
+            if str(ln.get("text","")).split().count(sc.get("cue")) != 1:
+                e.append(f"{w}.scene.cue: copy one unique spoken token exactly, including punctuation")
+            if sc.get("beat") not in ("duck","impact","move","hold","observe"):
+                e.append(f"{w}.scene.beat: duck, impact, move, hold or observe")
         if "zoom" in sc and not _num(sc["zoom"], 1.0, 1.8):
             e.append(f"{w}.scene.zoom: 1.0 to 1.8")
         if "focus" in sc and not _pt(sc["focus"]):
@@ -165,7 +170,7 @@ def check_lines(lines: list, e: list, ids: set | None = None, where: str = "line
         if c is not None and not (isinstance(c, dict) and c.get("type") in CARDS and
                                   (c.get("value") is None or _txt(str(c["value"]), 14))):
             e.append(f"{w}.scene.card: type one of {sorted(CARDS)}, value up to 14 characters")
-        extra = set(sc) - {"set", "zoom", "focus", "shake", "doug", "actors", "label", "label_color", "big", "card"}
+        extra = set(sc) - {"set", "cue", "beat", "zoom", "focus", "shake", "doug", "actors", "label", "label_color", "big", "card"}
         if extra:
             e.append(f"{w}.scene: unknown keys {sorted(extra)}")
     return words
@@ -302,7 +307,8 @@ def schema() -> dict:
         "kind": {"type": "string", "enum": sorted(CREATURES)}, "from": pt, "to": pt,
         "motion": {"type": "string", "enum": sorted(MOTIONS)}, "size": N(0.2, 3.5), "count": {"type": "integer", "minimum": 1, "maximum": 12},
         "color": S_(7, 7), "color2": S_(7, 7), "label": S_(1, 16), "layer": {"type": "string", "enum": ["back", "front"]}}}
-    scene = {"type": "object", "additionalProperties": False, "required": ["set"], "properties": {
+    scene = {"type": "object", "additionalProperties": False, "required": ["set","cue","beat"], "properties": {
+        "cue": S_(1,160), "beat": {"type":"string","enum":["duck","impact","move","hold","observe"]},
         "set": {"type": "string", "enum": sorted(SETS)}, "zoom": N(1.0, 1.8), "focus": pt, "shake": {"type": "boolean"},
         "doug": {"type": "object", "additionalProperties": False, "required": ["pose"], "properties": {
             "pose": {"type": "string", "enum": sorted(POSES)}, "x": N(0.05, 0.95), "to_x": N(0.0, 1.0), "y": N(0.3, 0.95),
